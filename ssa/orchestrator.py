@@ -109,21 +109,21 @@ def run_once(*, cfg: dict, cfg_text: str, target_id: str, runs_dir: Path | str,
              harness_root: Path | str, secrets: list[str],
              llm_factory: Callable, meter_factory: Callable,
              sandbox_factory: Callable, checkpoints_factory: Callable,
-             smoke: bool = False, answer_key_path: Path | str | None = None,
+             smoke: bool = False, pilot: bool = False, answer_key_path: Path | str | None = None,
              sleep: Callable[[float], None] = time.sleep,
              print_fn: Callable[..., None] = print) -> dict[str, Any]:
     target = cfg["targets"][target_id]
     started = datetime.now(timezone.utc)
     # timestamp for readability + short random suffix so runs started in the same second never collide
     run_id = (f"{target_id}_sa_{started.strftime('%Y%m%dT%H%M%SZ')}_{uuid.uuid4().hex[:6]}"
-              + ("_smoke" if smoke else ""))
+              + ("_smoke" if smoke else "_pilot" if pilot else ""))
     run_dir = Path(runs_dir) / run_id
     loop_cfg = cfg["agent_loop"]
     limits = SMOKE_LIMITS if smoke else LoopLimits(**{k: loop_cfg[k] for k in LIMIT_KEYS})
 
     summary: dict[str, Any] = {
         "run_id": run_id, "run_dir": str(run_dir), "paper_id": target_id, "system": "single_agent",
-        "smoke": smoke, "excluded_from_baseline": smoke, "status": "started",
+        "smoke": smoke, "pilot": pilot, "excluded_from_baseline": smoke or pilot, "status": "started",
         "started_utc": started.isoformat(),
         "harness_commit": _harness_commit(Path(harness_root)),
         "python": sys.version.split()[0], "platform": platform.platform(),

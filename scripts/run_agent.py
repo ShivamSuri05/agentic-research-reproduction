@@ -23,6 +23,7 @@ from ssa.sandbox import Sandbox  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--target", required=True)
 ap.add_argument("--smoke", action="store_true")
+ap.add_argument("--pilot", action="store_true")
 ap.add_argument("--answer-key", default=None)
 args = ap.parse_args()
 
@@ -49,7 +50,7 @@ summary = run_once(
     sandbox_factory=lambda ws: Sandbox(ws, rkey, s["timeout_s"], s["mem_mb"],
                                        s["max_output_chars"], s["bwrap_bin"]),
     checkpoints_factory=lambda lg: Checkpoints(lg, mode="interactive"),
-    smoke=args.smoke, answer_key_path=args.answer_key)
+    smoke=args.smoke, pilot=args.pilot, answer_key_path=args.answer_key)
 
 loop, cost = summary.get("loop", {}), summary.get("cost", {})
 print(f"\nstatus:      {summary['status']}")
