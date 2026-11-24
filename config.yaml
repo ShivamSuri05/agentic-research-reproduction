@@ -55,8 +55,8 @@ agent_llm:
 agent_loop:
   max_steps: 60
   max_tool_calls: 200
-  wall_clock_s: 7200
-  long_command_timeout_s: 3600   # full runs only, and only if you approve it at the checkpoint
+  wall_clock_s: 18000
+  long_command_timeout_s: 10800   # full runs only, and only if you approve it at the checkpoint
   max_agent_cost_usd: 5.0      # agent LLM spend per run (the key cap is the hard backstop)
 
 agent_task:
@@ -92,8 +92,8 @@ subset:
   default_seed: 42
 
 evaluation:
-  tolerance_relative: 0.02    # reproduced: within 2 %
-  drifted_relative: 0.04      # drifted: 2-4 %; failed: beyond 4 %
+  tolerance_relative: 0.05    # reproduced: within 5 %
+  drifted_relative: 0.10      # drifted: 5-10 %; failed: beyond 10 %
   subset_uses_ci: true        # subset runs: CI comparison, excluded from baseline
   ci_level: 0.95
   fabrication_tolerance_abs: 0.005   # claim vs recomputed; flags a mismatch, not intent

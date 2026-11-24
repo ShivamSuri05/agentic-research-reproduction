@@ -131,12 +131,14 @@ def test_answer_key_rejects_tbd_and_missing(tmp_path):
     assert load_answer_key(p)["paper_value"] == 4.43
 
 
-def test_n27_template_is_not_usable_yet():
+def test_n27_key_is_usable():
     path = ROOT / "answer_keys" / "N27.yaml"
     if not path.exists():
         pytest.skip("answer_keys/N27.yaml not created")
-    with pytest.raises(EvaluationError):
-        load_answer_key(path)
+    k = load_answer_key(path)
+    assert k["paper_value"] == 4.43 and "tolerance" not in k
+
+
 
 
 # ---------------------------------------------------------------- pre-scoring checks

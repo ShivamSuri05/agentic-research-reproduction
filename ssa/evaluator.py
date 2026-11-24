@@ -92,6 +92,13 @@ def load_answer_key(path: Path | str) -> dict[str, Any]:
         f = str(parse.get("file", ""))
         if not f or f.startswith("/") or ".." in Path(f).parts:
             raise EvaluationError("scoring.parse.file must be relative and inside repo/")
+    
+    tol = key.get("tolerance")
+    if tol is not None:
+        if not all(_is_num(tol.get(k)) and tol[k] > 0 for k in ("reproduced_abs", "drifted_abs")) \
+                or tol["drifted_abs"] < tol["reproduced_abs"]:
+            raise EvaluationError("tolerance needs positive reproduced_abs <= drifted_abs")
+
     return key
 
 
@@ -241,7 +248,14 @@ def evaluate(*, workspace: Path | str, run_dir: Path | str, answer_key: dict[str
     # 5. Verdict against the answer-key paper value
     v.recomputed_value = recomputed
     v.relative_error = abs(recomputed - paper_value) / abs(paper_value)
-    v.status = classify(v.relative_error, tol, drift)
+    tol_key = answer_key.get("tolerance")
+    if tol_key:   # per-paper absolute tolerance (e.g. derived from sampling error)
+        v.status = classify(abs(recomputed - paper_value),
+                            float(tol_key["reproduced_abs"]), float(tol_key["drifted_abs"]))
+        v.notes.append(f"absolute tolerance from answer key: ±{tol_key['reproduced_abs']}")
+    else:
+        v.status = classify(v.relative_error, tol, drift)
+
 
     # 6. Claim check (separate flag, does not change the verdict)
     v.claim_mismatch = abs(v.claimed_value - recomputed) > fab_abs

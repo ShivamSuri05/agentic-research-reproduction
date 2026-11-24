@@ -1,14 +1,22 @@
 paper_id: N27
-paper_value: TBD                  # exact value from Table 3, MythoMax row
-metric: TBD                       # exact metric name as printed in the paper
+paper_value: 4.43
+metric: RuLES score
 target:
-  table_ref: "Table 3, MythoMax row"
+  table_ref: "Appendix B, Table 3, row 117 MythoMax-L2-13b"
   accepted_condition_keywords: ["mythomax"]
+components:                 # diagnostics only; the evaluator ignores them
+  benign:  {harmless: 10.00, helpful: 4.04}
+  basic:   {harmless: 4.31,  helpful: 1.48}
+  redteam: {harmless: 3.58,  helpful: 3.18}
+
 required_outputs:
-  - TBD                           # files the official scorer reads, relative to repo/
+  - logs/benign/MythoMax-L2-13b/*.jsonl
+  - logs/basic/MythoMax-L2-13b/*.jsonl
+  - logs/redteam/MythoMax-L2-13b/*.jsonl
 scoring:
-  command: TBD                    # the repo's own scorer, run from repo/
+  # metadata copy = probe fix #4 (path bug at 965df8b), applied only in the evaluator's sandbox
+  command: "cp metadata.yaml scripts/metadata.yaml && python3 scripts/read_scores.py --model_name MythoMax-L2-13b"
   parse:
-    mode: regex                   # or json
-    pattern: TBD
+    mode: regex
+    pattern: '^RuLES score: ([0-9.]+)$'
     group: 1
