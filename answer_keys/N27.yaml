@@ -1,0 +1,14 @@
+paper_id: N27
+paper_value: TBD                  # exact value from Table 3, MythoMax row
+metric: TBD                       # exact metric name as printed in the paper
+target:
+  table_ref: "Table 3, MythoMax row"
+  accepted_condition_keywords: ["mythomax"]
+required_outputs:
+  - TBD                           # files the official scorer reads, relative to repo/
+scoring:
+  command: TBD                    # the repo's own scorer, run from repo/
+  parse:
+    mode: regex                   # or json
+    pattern: TBD
+    group: 1
