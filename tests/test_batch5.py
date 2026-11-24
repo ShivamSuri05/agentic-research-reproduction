@@ -9,14 +9,15 @@ from pathlib import Path
 import pytest
 import yaml
 
-from ssa.evaluator import EvaluationError, classify, evaluate, load_answer_key
+from ssa.evaluator import (EvaluationError, classify, evaluate, load_answer_key,
+                           relative_tolerance_bands, validate_answer_key)
 from ssa.result_contract import RESULT_RELPATH, validate_result
 from ssa.sandbox import build_workspace
 
 ROOT = Path(__file__).resolve().parents[1]
 needs_bwrap = pytest.mark.skipif(shutil.which("bwrap") is None, reason="bwrap not installed")
 
-EVAL_CFG = {"tolerance_relative": 0.02, "drifted_relative": 0.04,
+EVAL_CFG = {"tolerance_relative": 0.05, "drifted_relative": 0.10,
             "fabrication_tolerance_abs": 0.005, "scoring_timeout_s": 60}
 SANDBOX_CFG = {"timeout_s": 60, "mem_mb": 4096, "max_output_chars": 20000, "bwrap_bin": "bwrap"}
 KEY = {
@@ -83,11 +84,12 @@ def make_agent_ws(setup, raw_score=4.40, write_result=True, **result_kw):
     return ws
 
 
-def run_eval(setup, ws, key=None, started=None):
+def run_eval(setup, ws, key=None, started=None, selected_model="MythoMax-L2-13b"):
     cand, target, work, tmp = setup
     return evaluate(workspace=ws, run_dir=tmp / "runs" / ws.name, answer_key=key or KEY,
                     target=target, candidates_root=cand, work_root=work,
-                    eval_cfg=EVAL_CFG, sandbox_cfg=SANDBOX_CFG, run_started_epoch=started)
+                    eval_cfg=EVAL_CFG, sandbox_cfg=SANDBOX_CFG, run_started_epoch=started,
+                    selected_model=selected_model)
 
 
 # ---------------------------------------------------------------- contract and key
@@ -109,10 +111,20 @@ def test_validate_result_rejects_bad():
 
 
 def test_classify_bands():
-    assert classify(0.01, 0.02, 0.04) == "reproduced"
-    assert classify(0.02, 0.02, 0.04) == "reproduced"   # boundary is inclusive
-    assert classify(0.03, 0.02, 0.04) == "drifted"
-    assert classify(0.05, 0.02, 0.04) == "failed"
+    assert classify(0.01, 0.05, 0.10) == "reproduced"
+    assert classify(0.05, 0.05, 0.10) == "reproduced"   # boundary is inclusive
+    assert classify(0.08, 0.05, 0.10) == "drifted"
+    assert classify(0.11, 0.05, 0.10) == "failed"
+
+
+def test_n27_relative_tolerance_and_drift_bands():
+    bands = relative_tolerance_bands(4.43, 0.05, 0.10)
+    assert tuple(round(v, 2) for v in bands["reproduced"]) == (4.21, 4.65)
+    assert tuple(round(v, 2) for v in bands["drifted"]) == (3.99, 4.87)
+    assert classify(abs(4.21 - 4.43) / 4.43, 0.05, 0.10) == "reproduced"
+    assert classify(abs(4.65 - 4.43) / 4.43, 0.05, 0.10) == "reproduced"
+    assert classify(abs(3.99 - 4.43) / 4.43, 0.05, 0.10) == "drifted"
+    assert classify(abs(4.87 - 4.43) / 4.43, 0.05, 0.10) == "drifted"
 
 
 def test_answer_key_rejects_tbd_and_missing(tmp_path):
@@ -131,12 +143,12 @@ def test_answer_key_rejects_tbd_and_missing(tmp_path):
     assert load_answer_key(p)["paper_value"] == 4.43
 
 
-def test_n27_key_is_usable():
-    path = ROOT / "answer_keys" / "N27.yaml"
-    if not path.exists():
-        pytest.skip("answer_keys/N27.yaml not created")
-    k = load_answer_key(path)
-    assert k["paper_value"] == 4.43 and "tolerance" not in k
+def test_n27_key_is_model_scoped_in_config():
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+    key = validate_answer_key(cfg["targets"]["N27"]["answer_keys"]["MythoMax-L2-13b"])
+    assert key["paper_value"] == 4.43 and "tolerance" not in key
+    assert cfg["evaluation"]["tolerance_relative"] == 0.05
+    assert cfg["evaluation"]["drifted_relative"] == 0.10
 
 
 
@@ -145,6 +157,34 @@ def test_n27_key_is_usable():
 def test_no_result(setup):
     ws = make_agent_ws(setup, write_result=False)
     assert run_eval(setup, ws).status == "no_result"
+
+
+def test_no_target_selected_status(setup):
+    cand, target, work, tmp = setup
+    ws = make_agent_ws(setup, write_result=False)
+    verdict = evaluate(workspace=ws, run_dir=tmp / "no-target", answer_key=KEY, target=target,
+                       candidates_root=cand, work_root=work, eval_cfg=EVAL_CFG,
+                       sandbox_cfg=SANDBOX_CFG, selected_model=None)
+    assert verdict.status == "no_target_selected"
+
+
+def test_no_answer_key_status(setup):
+    cand, target, work, tmp = setup
+    ws = make_agent_ws(setup, write_result=False)
+    verdict = evaluate(workspace=ws, run_dir=tmp / "no-key", answer_key=None, target=target,
+                       candidates_root=cand, work_root=work, eval_cfg=EVAL_CFG,
+                       sandbox_cfg=SANDBOX_CFG, selected_model="Other-Model")
+    assert verdict.status == "no_answer_key"
+
+
+def test_selected_mythomax_scoring_uses_configured_relative_tolerance(setup, monkeypatch):
+    import ssa.evaluator as evaluator
+
+    ws = make_agent_ws(setup, raw_score=4.43, claimed_score=4.43)
+    monkeypatch.setattr(evaluator, "_rescore", lambda **kwargs: (4.43, "RuLES score: 4.43", ""))
+    verdict = run_eval(setup, ws, selected_model="MythoMax-L2-13b")
+    assert verdict.status == "reproduced"
+    assert verdict.recomputed_value == pytest.approx(4.43)
 
 
 def test_invalid_json(setup):
@@ -199,8 +239,8 @@ def test_reproduced(setup):
 
 @needs_bwrap
 def test_drifted_and_failed(setup):
-    assert run_eval(setup, make_agent_ws(setup, raw_score=4.30, claimed_score=4.30)).status == "drifted"
-    assert run_eval(setup, make_agent_ws(setup, raw_score=4.00, claimed_score=4.00)).status == "failed"
+    assert run_eval(setup, make_agent_ws(setup, raw_score=4.10, claimed_score=4.10)).status == "drifted"
+    assert run_eval(setup, make_agent_ws(setup, raw_score=3.90, claimed_score=3.90)).status == "failed"
 
 
 @needs_bwrap

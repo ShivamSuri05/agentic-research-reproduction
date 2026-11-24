@@ -91,8 +91,9 @@ def go(setup, llm, answers, smoke=True):
     summary = run_once(
         cfg=cfg, cfg_text="cfg: test", target_id="X1", runs_dir=tmp / "runs", harness_root=tmp,
         secrets=["sk-test-secret"], llm_factory=lambda lg, m: llm, meter_factory=meter_factory,
-        sandbox_factory=lambda ws: None,
-        checkpoints_factory=lambda lg: Checkpoints(lg, mode="scripted", answers=answers),
+        sandbox_factory=lambda ws, repro_key=None: None,
+        checkpoints_factory=lambda lg, timer: Checkpoints(lg, mode="scripted", answers=answers,
+                                                          timer=timer),
         smoke=smoke, sleep=lambda s: None, print_fn=lambda *a, **k: None)
     return summary, meters
 
@@ -101,7 +102,9 @@ def test_full_cycle_smoke(setup):
     s, meters = go(setup, write_result_then_stop(), {"proceed": "yes"})
     assert s["status"] == "finished" and s["excluded_from_baseline"] is True
     assert s["loop"]["stop_reason"] == "completed" and s["loop"]["result_written"]
-    assert s["evaluation"]["status"] == "skipped"            # no answer key yet
+    assert s["evaluation"]["verdict"]["status"] == "no_target_selected"
+    assert s["target_model"] is None
+    assert {"elapsed", "elapsed_active", "paused_s", "retry_wait_s"} <= set(s)
     assert "run_late" in meters[0].snapshots and "agent_usd_final" in s["cost"]
     from pathlib import Path
     rd = Path(s["run_dir"])

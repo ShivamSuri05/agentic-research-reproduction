@@ -19,9 +19,10 @@ from pathlib import Path
 from typing import Any, Callable
 import uuid
 
-from .agent_loop import LoopLimits, LoopOutcome, require_proceed, run_agent
-from .evaluator import EvaluationError, evaluate, load_answer_key
+from .agent_loop import LoopLimits, LoopOutcome, RunTimer, require_proceed, run_agent
+from .evaluator import EvaluationError, evaluate, load_answer_key, validate_answer_key
 from .logger import TraceLogger
+from .model_select import clean_model_name
 from .prompts import SYSTEM_PROMPT, build_task_card
 from .result_contract import RESULT_RELPATH
 from .sandbox import build_workspace, sha256_file
@@ -83,21 +84,32 @@ def _settle_costs(meter: Any, cfg: dict, sleep: Callable[[float], None],
 
 def _evaluate(*, cfg: dict, target_id: str, target: dict, ws: Path, run_dir: Path,
               answer_key_path: Path | None, run_started_epoch: float,
+              selected_model: str | None,
               lg: TraceLogger) -> dict[str, Any]:
-    key_path = answer_key_path or Path(cfg["paths"]["answer_keys_dir"]) / f"{target_id}.yaml"
-    if not key_path.is_file():
-        return {"status": "skipped", "note": f"no answer key at {key_path}"}
-    try:
-        key = load_answer_key(key_path)
-    except EvaluationError as exc:
-        return {"status": "skipped", "note": f"answer key not usable: {exc}"}
-    if key["paper_id"] != target_id:
+    key = None
+    if answer_key_path:
+        try:
+            key = load_answer_key(answer_key_path)
+        except (EvaluationError, OSError) as exc:
+            return {"status": "skipped", "note": f"answer key not usable: {exc}"}
+    elif selected_model:
+        model_keys = target.get("answer_keys", {})
+        raw_key = next((value for name, value in model_keys.items()
+                        if clean_model_name(name).casefold()
+                        == clean_model_name(selected_model).casefold()), None)
+        if raw_key is not None:
+            try:
+                key = validate_answer_key(raw_key)
+            except EvaluationError as exc:
+                return {"status": "skipped", "note": f"answer key not usable: {exc}"}
+    if key is not None and key["paper_id"] != target_id:
         return {"status": "skipped", "note": "answer key paper_id does not match target"}
     try:
         v = evaluate(workspace=ws, run_dir=run_dir / "evaluation", answer_key=key, target=target,
                      candidates_root=cfg["paths"]["candidates_root"],
                      work_root=Path(cfg["paths"]["work_root"]).expanduser(),
                      eval_cfg=cfg["evaluation"], sandbox_cfg=cfg["sandbox"],
+                     selected_model=selected_model,
                      run_started_epoch=run_started_epoch, logger=lg)
         return {"status": "done", "verdict": v.to_dict()}
     except Exception as exc:  # noqa: BLE001
@@ -109,7 +121,9 @@ def run_once(*, cfg: dict, cfg_text: str, target_id: str, runs_dir: Path | str,
              harness_root: Path | str, secrets: list[str],
              llm_factory: Callable, meter_factory: Callable,
              sandbox_factory: Callable, checkpoints_factory: Callable,
+             repro_api_key: str | None = None,
              smoke: bool = False, pilot: bool = False, answer_key_path: Path | str | None = None,
+             target_model_override: str | None = None,
              sleep: Callable[[float], None] = time.sleep,
              print_fn: Callable[..., None] = print) -> dict[str, Any]:
     target = cfg["targets"][target_id]
@@ -131,6 +145,7 @@ def run_once(*, cfg: dict, cfg_text: str, target_id: str, runs_dir: Path | str,
         "agent_model": cfg["agent_llm"]["model"], "agent_provider": cfg["agent_llm"]["provider"],
         "agent_temperature": cfg["agent_llm"].get("temperature"),
         "target_commit": target["commit"], "limits": asdict(limits),
+        "target_model": None,
     }
 
     with TraceLogger(run_dir, run_id, secrets=secrets) as lg:
@@ -157,11 +172,16 @@ def run_once(*, cfg: dict, cfg_text: str, target_id: str, runs_dir: Path | str,
                  f"agent:    {cfg['agent_llm']['model']}  pin={cfg['agent_llm']['provider'].get('order')}\n"
                  f"limits:   {asdict(limits)}\n"
                  f"workspace:{ws}\n")
-        cp = checkpoints_factory(lg)
+        run_state: dict[str, Any] = {"paused_s": 0.0, "target_model": None}
+        timer = RunTimer()
+        cp = checkpoints_factory(lg, timer)
         try:
             require_proceed(cp)
         except RuntimeError as exc:
             summary.update(status="not_started", note=str(exc))
+            summary.update(elapsed=round(timer.elapsed, 3),
+                           elapsed_active=round(timer.active_elapsed, 3),
+                           paused_s=round(timer.paused_s, 3))
             return _finish(summary, run_dir, lg)
 
         long_t = None
@@ -174,16 +194,28 @@ def run_once(*, cfg: dict, cfg_text: str, target_id: str, runs_dir: Path | str,
 
         meter = meter_factory(lg)
         print_fn("start cost snapshot (waits for key usage to settle) ...")
-        meter.snapshot("run_start", settle=True)
+        with timer.pause():
+            meter.snapshot("run_start", settle=True)
 
         t = cfg["tools"]
-        tools = ToolRegistry(ws, sandbox_factory(ws), lg,
+        sandbox = sandbox_factory(ws, None)
+
+        def activate_repro_key(_choice: dict[str, Any]) -> None:
+            if repro_api_key:
+                sandbox.set_repro_api_key(repro_api_key)
+
+        tools = ToolRegistry(ws, sandbox, lg,
                              default_timeout_s=cfg["sandbox"]["timeout_s"],
                              max_timeout_s=cfg["sandbox"]["timeout_s"],
                              model_output_chars=t["model_output_chars"],
                              read_max_lines=t["read_max_lines"],
                              write_max_bytes=t["write_max_bytes"],
                              list_max_entries=t["list_max_entries"],
+                             run_state=run_state,
+                             serving_routes=target.get("serving_routes", {}),
+                             target_model_override=target_model_override,
+                             on_target_selected=activate_repro_key,
+                             timer=timer,
                              output_dir=run_dir / "tool_outputs")
         if long_t:
             tools.set_max_timeout(long_t)
@@ -191,10 +223,11 @@ def run_once(*, cfg: dict, cfg_text: str, target_id: str, runs_dir: Path | str,
         run_started_epoch = time.time()
         summary["run_started_epoch"] = run_started_epoch
         print_fn("agent running ... (Ctrl-C stops it; costs are still settled)")
+        llm = None
         try:
             llm = llm_factory(lg, meter)
             outcome = run_agent(llm=llm, tools=tools, logger=lg, task_card=card,
-                                limits=limits, meter=meter)
+                                limits=limits, meter=meter, timer=timer)
         except KeyboardInterrupt:
             outcome = LoopOutcome(stop_reason="interrupted", error="KeyboardInterrupt")
             lg.error("orchestrator", "run interrupted by user")
@@ -202,6 +235,10 @@ def run_once(*, cfg: dict, cfg_text: str, target_id: str, runs_dir: Path | str,
             outcome = LoopOutcome(stop_reason="harness_error", error=f"{type(exc).__name__}: {exc}")
             lg.error("orchestrator", "agent run crashed", exception=repr(exc))
         summary["loop"] = outcome.to_dict()
+        summary["target_model"] = run_state.get("target_model")
+        summary["elapsed"] = outcome.elapsed_s
+        summary["elapsed_active"] = outcome.elapsed_active_s
+        summary["paused_s"] = outcome.paused_s
         summary["tool_timeout_cap_s"] = tools.max_timeout_s
 
         res = ws / RESULT_RELPATH
@@ -210,9 +247,13 @@ def run_once(*, cfg: dict, cfg_text: str, target_id: str, runs_dir: Path | str,
             summary["agent_result_sha256"] = sha256_file(run_dir / "agent_result.json")
 
         summary["cost"] = _settle_costs(meter, cfg, sleep, print_fn, lg)
+        summary["retry_wait_s"] = round(
+            float(getattr(llm, "retry_wait_s", 0.0))
+            + meter.retry_wait_s, 3)
         summary["evaluation"] = _evaluate(
             cfg=cfg, target_id=target_id, target=target, ws=ws, run_dir=run_dir,
             answer_key_path=Path(answer_key_path) if answer_key_path else None,
+            selected_model=(run_state.get("target_model") or {}).get("model"),
             run_started_epoch=run_started_epoch, lg=lg)
         summary["status"] = (outcome.stop_reason
                              if outcome.stop_reason in ("harness_error", "interrupted") else "finished")

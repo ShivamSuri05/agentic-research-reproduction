@@ -1,9 +1,10 @@
 """Agent tools for the single-agent baseline.
 
-Six tools, all scoped to the run workspace (/workspace inside the sandbox):
+Seven tools, all scoped to the run workspace (/workspace inside the sandbox):
   run_shell, run_python                        executed inside the bwrap sandbox
   read_file, write_file, edit_file, list_files executed by the harness on the
                                                workspace copy, with path checks
+  select_target_model                          user checkpoint (ssa/model_select.py)
 Every call is logged as a tool_call + tool_result pair. Full command output is
 saved outside the sandbox (output_dir) with a sha256; the model gets a clipped
 head+tail version. The paper/ folder is read-only for the file tools.
@@ -19,6 +20,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from .logger import TraceLogger
+from .model_select import TOOL_SCHEMA as MODEL_SELECT_SCHEMA, select_target_model
 from .sandbox import WS_IN_SANDBOX, ExecResult, Sandbox, clip
 
 SKIP_DIRS = {".git", "__pycache__", "node_modules", ".venv", "venv", ".mypy_cache", ".pytest_cache"}
@@ -78,6 +80,7 @@ TOOL_SCHEMAS: list[dict] = [
         "List files and folders under a path (default /workspace) up to a depth (default 2, max 5).",
         {"path": {"type": "string"}, "depth": {"type": "integer"}},
         []),
+    MODEL_SELECT_SCHEMA,
 ]
 
 
@@ -93,7 +96,15 @@ class ToolRegistry:
         read_max_lines: int = 400,
         write_max_bytes: int = 1_000_000,
         list_max_entries: int = 500,
+        preselection_timeout_cap_s: int = 900,
         output_dir: Path | str | None = None,
+        run_state: dict[str, Any] | None = None,
+        serving_routes: dict[str, str] | None = None,
+        target_model_override: str | None = None,
+        on_target_selected: Any = None,
+        timer: Any = None,
+        ask: Any = input,
+        print_fn: Any = print,
     ) -> None:
         self.ws = Path(workspace).resolve()
         self.sandbox = sandbox
@@ -104,7 +115,15 @@ class ToolRegistry:
         self.read_max_lines = read_max_lines
         self.write_max_bytes = write_max_bytes
         self.list_max_entries = list_max_entries
+        self.preselection_timeout_cap_s = preselection_timeout_cap_s
         self.output_dir = Path(output_dir) if output_dir else None
+        self.run_state = run_state if run_state is not None else {}
+        self.serving_routes = dict(serving_routes or {})
+        self.target_model_override = target_model_override
+        self.on_target_selected = on_target_selected
+        self.timer = timer
+        self.ask = ask
+        self.print_fn = print_fn
         if self.output_dir:
             self.output_dir.mkdir(parents=True, exist_ok=True)
         self.calls = 0
@@ -112,6 +131,7 @@ class ToolRegistry:
             "run_shell": self._run_shell, "run_python": self._run_python,
             "read_file": self._read_file, "write_file": self._write_file,
             "edit_file": self._edit_file, "list_files": self._list_files,
+            "select_target_model": self._select_target_model,
         }
         self._params = {s["function"]["name"]: s["function"]["parameters"] for s in TOOL_SCHEMAS}
         assert set(self._handlers) == set(self._params), "schemas and handlers out of sync"
@@ -239,7 +259,30 @@ class ToolRegistry:
     def _run_shell(self, command: str, timeout_s: int | None = None) -> ToolOutcome:
         if not command.strip():
             raise ToolError("command is empty")
+        requested = self.default_timeout_s if timeout_s is None else max(1, timeout_s)
+        if not self.run_state.get("target_model") and requested > self.preselection_timeout_cap_s:
+            message = "Call select_target_model before running long commands."
+            self.logger.error("gate", message, tool="run_shell", requested_timeout_s=requested,
+                              default_timeout_s=self.preselection_timeout_cap_s)
+            raise ToolError(message)
         return self._exec("run_shell", command, timeout_s)
+
+    def _select_target_model(self, candidates: list[dict[str, Any]]) -> ToolOutcome:
+        if not isinstance(candidates, list) or any(not isinstance(c, dict) for c in candidates):
+            raise ToolError("candidates must be a list of model objects")
+        already_selected = bool(self.run_state.get("target_model"))
+        text = select_target_model(
+            candidates, self.run_state, self.logger,
+            routes=self.serving_routes, override=self.target_model_override,
+            timer=self.timer,
+            ask=self.ask, out=self.print_fn,
+        )
+        if self.on_target_selected and not already_selected and self.run_state.get("target_model"):
+            self.on_target_selected(self.run_state["target_model"])
+        if self.timer:
+            self.run_state["paused_s"] = self.timer.paused_s
+        return ToolOutcome("select_target_model", True, text,
+                           {"target_model": self.run_state.get("target_model")})
 
     def _run_python(self, code: str, python: str = "python3", timeout_s: int | None = None) -> ToolOutcome:
         scripts = self.ws / ".ssa" / "scripts"

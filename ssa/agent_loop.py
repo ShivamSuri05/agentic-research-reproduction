@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 import time
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass
-from typing import Any, Callable
+from typing import Any, Callable, Iterator
 
 from .cost_meter import CostMeter
-from .llm_client import LLMError
+from .llm_client import InfraError, LLMError
 from .logger import TraceLogger
 from .prompts import SYSTEM_PROMPT
 from .result_contract import RESULT_RELPATH
@@ -21,6 +22,31 @@ class LoopLimits:
     max_agent_cost_usd: float = 5.0
 
 
+class RunTimer:
+    """Monotonic total timer whose explicitly paused intervals do not consume active time."""
+
+    def __init__(self, clock: Callable[[], float] = time.monotonic) -> None:
+        self._clock = clock
+        self.started_at = clock()
+        self.paused_s = 0.0
+
+    @contextmanager
+    def pause(self) -> Iterator[None]:
+        start = self._clock()
+        try:
+            yield
+        finally:
+            self.paused_s += max(0.0, self._clock() - start)
+
+    @property
+    def elapsed(self) -> float:
+        return max(0.0, self._clock() - self.started_at)
+
+    @property
+    def active_elapsed(self) -> float:
+        return max(0.0, self.elapsed - self.paused_s)
+
+
 @dataclass
 class LoopOutcome:
     # completed | max_steps | max_tool_calls | wall_clock | cost_limit | llm_error
@@ -31,6 +57,8 @@ class LoopOutcome:
     final_text: str = ""
     error: str = ""
     elapsed_s: float = 0.0
+    elapsed_active_s: float = 0.0
+    paused_s: float = 0.0
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -41,17 +69,23 @@ class Checkpoints:
 
     def __init__(self, logger: TraceLogger, mode: str = "scripted",
                  answers: dict[str, str] | None = None,
-                 input_fn: Callable[[str], str] = input) -> None:
+                 input_fn: Callable[[str], str] = input,
+                 timer: RunTimer | None = None) -> None:
         if mode not in ("scripted", "interactive"):
             raise ValueError("checkpoint mode must be 'scripted' or 'interactive'")
         self.logger = logger
         self.mode = mode
         self.answers = dict(answers or {})
         self.input_fn = input_fn
+        self.timer = timer
 
     def ask(self, name: str, question: str, default: str = "yes") -> str:
         if self.mode == "interactive":
-            ans = self.input_fn(f"{question} [{default}]: ").strip() or default
+            if self.timer:
+                with self.timer.pause():
+                    ans = self.input_fn(f"{question} [{default}]: ").strip() or default
+            else:
+                ans = self.input_fn(f"{question} [{default}]: ").strip() or default
             source = "user"
         else:
             ans = str(self.answers.get(name, default))
@@ -69,7 +103,8 @@ def require_proceed(cp: Checkpoints, question: str = "Start the agent run now?")
 
 def run_agent(*, llm: Any, tools: ToolRegistry, logger: TraceLogger, task_card: str,
               limits: LoopLimits, meter: CostMeter | None = None,
-              clock: Callable[[], float] = time.monotonic) -> LoopOutcome:
+              clock: Callable[[], float] = time.monotonic,
+              timer: RunTimer | None = None) -> LoopOutcome:
     out = LoopOutcome()
     messages: list[dict[str, Any]] = [
         {"role": "system", "content": SYSTEM_PROMPT},
@@ -77,14 +112,16 @@ def run_agent(*, llm: Any, tools: ToolRegistry, logger: TraceLogger, task_card: 
     ]
     logger.log("agent_start", {"limits": asdict(limits),
                                "tools": [s["function"]["name"] for s in tools.schemas]})
-    t0 = clock()
+    timer = timer or RunTimer(clock)
 
     while True:
-        out.elapsed_s = round(clock() - t0, 3)
+        out.elapsed_s = round(timer.elapsed, 3)
+        out.elapsed_active_s = round(timer.active_elapsed, 3)
+        out.paused_s = round(timer.paused_s, 3)
         if out.steps >= limits.max_steps:
             out.stop_reason = "max_steps"
             break
-        if out.elapsed_s > limits.wall_clock_s:
+        if out.elapsed_active_s > limits.wall_clock_s:
             out.stop_reason = "wall_clock"
             break
         if meter is not None and meter.agent_cost_from_calls() >= limits.max_agent_cost_usd:
@@ -95,6 +132,10 @@ def run_agent(*, llm: Any, tools: ToolRegistry, logger: TraceLogger, task_card: 
         logger.log("agent_step", {"step": out.steps, "tool_calls_so_far": out.tool_calls})
         try:
             resp = llm.chat(messages, tools=tools.schemas, tool_choice="auto", phase="agent")
+        except InfraError as exc:
+            out.stop_reason = "infra_error"
+            out.error = str(exc)
+            break
         except LLMError as exc:
             out.stop_reason = "llm_error"
             out.error = str(exc)
@@ -125,7 +166,9 @@ def run_agent(*, llm: Any, tools: ToolRegistry, logger: TraceLogger, task_card: 
         if out.stop_reason == "max_tool_calls":
             break
 
-    out.elapsed_s = round(clock() - t0, 3)
+    out.elapsed_s = round(timer.elapsed, 3)
+    out.elapsed_active_s = round(timer.active_elapsed, 3)
+    out.paused_s = round(timer.paused_s, 3)
     out.result_written = (tools.ws / RESULT_RELPATH).is_file()
     logger.log("agent_end", out.to_dict())
     return out

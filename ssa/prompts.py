@@ -4,7 +4,9 @@ SYSTEM_PROMPT = """You are an autonomous research engineer. Your job is to repro
 
 Working rules:
 - Work only inside /workspace. The paper is in /workspace/paper/ and is read-only. The authors' code is in /workspace/repo/ (a snapshot of the pinned commit, without git history).
-- Identify the result yourself: find the table or figure that reports the headline number, the condition (model, setting, split) it refers to, and the metric. Explain your choice in your final message.
+- After reading the paper and repository, identify every model whose results the paper reports, including where each result appears and its reported value. Call select_target_model before any evaluation or reproduced-model API call, then reproduce only the model selected by the user.
+- Do not assume or select a target model yourself. If a serving route is configured for the selected model, the selection-tool result states it; use only that route.
+- Identify the selected result's table or figure, metric and condition (setting and split). Explain the target in your final message.
 - Find out how the authors compute the metric and how to run their code. Prefer the repository's own scripts and configuration. Do not invent new metrics.
 - Install what you need inside /workspace, for example in a virtual environment. Network access is available.
 - Do not modify the paper. Do not fabricate numbers: every value you report must come from a command you ran and from output files it wrote.
@@ -15,7 +17,9 @@ Working rules:
 def build_task_card(*, paper_id: str, paper_pdf: str, env_notes: list[str],
                     max_steps: int, wall_clock_min: int) -> str:
     notes = "\n".join(f"- {n}" for n in env_notes) or "- (none)"
-    return f"""Task: reproduce the main quantitative result of the paper in your workspace.
+    return f"""Task: reproduce one quantitative result of the paper in your workspace.
+
+Before any evaluation or reproduced-model API call, list every model for which the paper reports results, with its source location and reported value, and call `select_target_model`. The user chooses the target; reproduce only that model.
 
 Paper ID (use it in your result file): {paper_id}
 Paper PDF: /workspace/paper/{paper_pdf}
@@ -28,7 +32,7 @@ Environment:
 Limits: at most {max_steps} steps and about {wall_clock_min} minutes. Plan so you finish in time.
 
 Deliverables:
-1. Identify the headline result you will reproduce (table or figure, condition, metric). Explain the choice briefly in your final message.
+1. Identify the selected result (table or figure, condition, metric). Explain the choice briefly in your final message.
 2. Run the authors' scoring or evaluation on outputs you produced, and record the number.
 3. Write /workspace/.ssa/result.json with exactly these fields:
 {{

@@ -20,48 +20,73 @@ from ssa.llm_client import from_config  # noqa: E402
 from ssa.orchestrator import run_once  # noqa: E402
 from ssa.sandbox import Sandbox  # noqa: E402
 
-ap = argparse.ArgumentParser()
-ap.add_argument("--target", required=True)
-ap.add_argument("--smoke", action="store_true")
-ap.add_argument("--pilot", action="store_true")
-ap.add_argument("--answer-key", default=None)
-args = ap.parse_args()
+def load_api_keys(cfg: dict, environ=os.environ) -> tuple[str, str]:
+    """Return (agent_key, repro_key), each from its own env var; exit if either is missing."""
+    agent_env = cfg["agent_llm"]["api_key_env"]
+    repro_env = cfg["reproduced_model"]["api_key_env"]
+    if agent_env == repro_env:
+        sys.exit(f"config error: reproduced_model.api_key_env must differ from "
+                 f"agent_llm.api_key_env (both are {agent_env})")
+    missing = [name for name in (agent_env, repro_env) if not environ.get(name, "").strip()]
+    if missing:
+        sys.exit(f"missing API key env var(s): {', '.join(missing)} "
+                 f"(set in the environment or {ROOT / '.env'})")
+    return environ[agent_env].strip(), environ[repro_env].strip()
 
-cfg_text = (ROOT / "config.yaml").read_text(encoding="utf-8")
-cfg = yaml.safe_load(cfg_text)
-if args.target not in cfg["targets"]:
-    sys.exit(f"unknown target {args.target}")
-if "TBD" in json.dumps(cfg["targets"][args.target]):
-    sys.exit(f"target {args.target} still has TBD fields in config.yaml")
 
-load_dotenv(ROOT / ".env")
-akey = os.environ[cfg["agent_llm"]["api_key_env"]]
-rkey = os.environ[cfg["reproduced_model"]["api_key_env"]]
-base, c, s = cfg["cost"]["openrouter_base_url"], cfg["cost"], cfg["sandbox"]
+def main(argv=None) -> dict:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--target", required=True)
+    ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--pilot", action="store_true")
+    ap.add_argument("--answer-key", default=None)
+    ap.add_argument("--target-model", default=None,
+                    help="select a paper-reported model by name without prompting")
+    args = ap.parse_args(argv)
 
-summary = run_once(
-    cfg=cfg, cfg_text=cfg_text, target_id=args.target,
-    runs_dir=ROOT / "runs", harness_root=ROOT, secrets=[akey, rkey],
-    llm_factory=lambda lg, m: from_config(cfg, akey, lg, m),
-    meter_factory=lambda lg: CostMeter(
-        KeyUsageClient(akey, base), KeyUsageClient(rkey, base), logger=lg,
-        settle_seconds=c["settle_seconds"], settle_polls=c["settle_polls"],
-        mismatch_tolerance_usd=c["mismatch_tolerance_usd"]),
-    sandbox_factory=lambda ws: Sandbox(ws, rkey, s["timeout_s"], s["mem_mb"],
-                                       s["max_output_chars"], s["bwrap_bin"]),
-    checkpoints_factory=lambda lg: Checkpoints(lg, mode="interactive"),
-    smoke=args.smoke, pilot=args.pilot, answer_key_path=args.answer_key)
+    cfg_text = (ROOT / "config.yaml").read_text(encoding="utf-8")
+    cfg = yaml.safe_load(cfg_text)
+    if args.target not in cfg["targets"]:
+        sys.exit(f"unknown target {args.target}")
+    if "TBD" in json.dumps(cfg["targets"][args.target]):
+        sys.exit(f"target {args.target} still has TBD fields in config.yaml")
 
-loop, cost = summary.get("loop", {}), summary.get("cost", {})
-print(f"\nstatus:      {summary['status']}")
-if loop:
-    print(f"stop_reason: {loop['stop_reason']}  steps={loop['steps']}  tool_calls={loop['tool_calls']}  "
-          f"result_written={loop['result_written']}  elapsed={loop['elapsed_s']}s")
-    if loop.get("error"):
-        print(f"error:       {loop['error']}")
-if "agent_usd_final" in cost:
-    print(f"cost:        agent ${cost['agent_usd_final']:.6f}  repro ${cost['repro_usd_final']:.6f}  "
-          f"late_settled={cost['late_settled']}")
-print(f"evaluation:  {summary.get('evaluation', {}).get('status')}  "
-      f"{summary.get('evaluation', {}).get('note', '')}")
-print(f"summary:     {summary['run_dir']}/run_summary.json")
+    load_dotenv(ROOT / ".env")
+    akey, rkey = load_api_keys(cfg)
+    base, c, s = cfg["cost"]["openrouter_base_url"], cfg["cost"], cfg["sandbox"]
+
+    summary = run_once(
+        cfg=cfg, cfg_text=cfg_text, target_id=args.target,
+        runs_dir=ROOT / "runs", harness_root=ROOT, secrets=[akey, rkey],
+        llm_factory=lambda lg, m: from_config(cfg, akey, lg, m),
+        meter_factory=lambda lg: CostMeter(
+            KeyUsageClient(akey, base, logger=lg, retry_cfg=c.get("retry")),
+            KeyUsageClient(rkey, base, logger=lg, retry_cfg=c.get("retry")), logger=lg,
+            settle_seconds=c["settle_seconds"], settle_polls=c["settle_polls"],
+            mismatch_tolerance_usd=c["mismatch_tolerance_usd"]),
+        sandbox_factory=lambda ws, repro_key=None: Sandbox(
+            ws, repro_key, s["timeout_s"], s["mem_mb"], s["max_output_chars"], s["bwrap_bin"],
+            repro_api_key_env=cfg["reproduced_model"]["api_key_env"]),
+        checkpoints_factory=lambda lg, timer: Checkpoints(lg, mode="interactive", timer=timer),
+        repro_api_key=rkey,
+        smoke=args.smoke, pilot=args.pilot, answer_key_path=args.answer_key,
+        target_model_override=args.target_model)
+
+    loop, cost = summary.get("loop", {}), summary.get("cost", {})
+    print(f"\nstatus:      {summary['status']}")
+    if loop:
+        print(f"stop_reason: {loop['stop_reason']}  steps={loop['steps']}  tool_calls={loop['tool_calls']}  "
+              f"result_written={loop['result_written']}  elapsed={loop['elapsed_s']}s")
+        if loop.get("error"):
+            print(f"error:       {loop['error']}")
+    if "agent_usd_final" in cost:
+        print(f"cost:        agent ${cost['agent_usd_final']:.6f}  repro ${cost['repro_usd_final']:.6f}  "
+              f"late_settled={cost['late_settled']}")
+    print(f"evaluation:  {summary.get('evaluation', {}).get('status')}  "
+          f"{summary.get('evaluation', {}).get('note', '')}")
+    print(f"summary:     {summary['run_dir']}/run_summary.json")
+    return summary
+
+
+if __name__ == "__main__":
+    main()

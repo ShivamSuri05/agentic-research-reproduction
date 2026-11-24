@@ -12,18 +12,26 @@ import hashlib
 import json
 import re
 import time
+import random
 from typing import Any, Callable
 
 import httpx
 
 from .cost_meter import CostMeter
 from .logger import TraceLogger
-
-RETRY_STATUS = {408, 409, 425, 429, 500, 502, 503, 504, 520, 522, 524, 529}
+from .retry import provider_from_error, retry_delay, retryable_status
 
 
 class LLMError(RuntimeError):
     pass
+
+
+class InfraError(LLMError):
+    """Transient provider/network errors exhausted the configured attempts."""
+
+    def __init__(self, message: str, last_status: int | None = None):
+        super().__init__(message)
+        self.last_status = last_status
 
 
 class ProviderMismatch(LLMError):
@@ -55,12 +63,11 @@ class OpenRouterChat:
         temperature: float = 0.0,
         max_tokens: int = 8192,
         timeout_s: float = 300.0,
-        max_retries: int = 5,
-        backoff_base_s: float = 2.0,
-        backoff_max_s: float = 60.0,
+        retry_cfg: dict[str, Any] | None = None,
         strict_provider: bool = True,
         client: httpx.Client | None = None,
         sleep: Callable[[float], None] = time.sleep,
+        random_fn: Callable[[float, float], float] = random.uniform,
     ) -> None:
         if not api_key:
             raise LLMError("agent API key is empty")
@@ -74,22 +81,30 @@ class OpenRouterChat:
         self.base_url = base_url.rstrip("/")
         self.temperature = temperature
         self.max_tokens = max_tokens
-        self.max_retries = max_retries
-        self.backoff_base_s = backoff_base_s
-        self.backoff_max_s = backoff_max_s
+        if not retry_cfg or not all(k in retry_cfg for k in ("max_attempts", "base_s", "max_s")):
+            raise LLMError("agent_llm.retry must define max_attempts, base_s and max_s")
+        self.max_attempts = max(1, int(retry_cfg["max_attempts"]))
+        self.retry_base_s = float(retry_cfg["base_s"])
+        self.retry_max_s = float(retry_cfg["max_s"])
+        self.honor_retry_after = bool(retry_cfg.get("honor_retry_after", True))
         self.strict_provider = strict_provider
         self._client = client or httpx.Client(timeout=timeout_s)
         self._sleep = sleep
+        self._random = random_fn
         self.provider: dict[str, Any] = {
             "order": order,
             "allow_fallbacks": bool(provider_cfg.get("allow_fallbacks", False)),
             "require_parameters": bool(provider_cfg.get("require_parameters", True)),
         }
+        if strict_provider:
+            self.provider["allow_fallbacks"] = False
+            self.provider["require_parameters"] = True
         if provider_cfg.get("quantizations"):
             self.provider["quantizations"] = list(provider_cfg["quantizations"])
         self._allowed = {norm_provider(p) for p in order}
         self.calls = 0
         self.retries = 0
+        self.retry_wait_s = 0.0
 
     # ------------------------------------------------------------ request
     def build_body(self, messages: list[dict], tools: list[dict] | None = None,
@@ -121,14 +136,23 @@ class OpenRouterChat:
             "max_tokens": self.max_tokens})
         headers = {"Authorization": f"Bearer {self._key}", "Content-Type": "application/json"}
         last = ""
-        for attempt in range(1, self.max_retries + 2):
+        last_status: int | None = None
+        for attempt in range(1, self.max_attempts + 1):
             t0 = time.monotonic()
             data: dict[str, Any] | None = None
+            retry_after: str | None = None
+            status: int | None = None
+            provider: str | None = None
             try:
                 r = self._client.post(f"{self.base_url}/chat/completions", json=body, headers=headers)
-            except httpx.TransportError as exc:          # includes timeouts
+            except httpx.TransportError as exc:          # includes timeouts and connection failures
                 last = f"{type(exc).__name__}: {exc}"
+                last_status = None
+                retryable = True
             else:
+                status = r.status_code
+                last_status = status
+                retry_after = r.headers.get("Retry-After")
                 try:
                     payload = r.json()
                 except ValueError:
@@ -139,23 +163,39 @@ class OpenRouterChat:
                         err.get("code") if isinstance(err, dict) else None)
                     msg = err.get("message") if isinstance(err, dict) else (err or r.text[:300])
                     last = f"HTTP {code}: {msg}"
-                    if code not in RETRY_STATUS:
+                    status = code
+                    provider = provider_from_error(payload)
+                    retryable = retryable_status(code)
+                    if not retryable:
                         self.logger.error("llm_client", last, n=n, attempt=attempt)
                         raise LLMError(last)
                 elif not isinstance(payload, dict) or not payload.get("choices"):
                     last = "response has no choices"
+                    retryable = True
                 else:
                     data = payload
+                    retryable = False
             if data is not None:
                 return self._accept(data, n, attempt, time.monotonic() - t0, phase)
-            if attempt > self.max_retries:
+            if not retryable:
+                self.logger.error("llm_client", last, n=n, attempt=attempt)
+                raise LLMError(last)
+            if attempt >= self.max_attempts:
                 break
-            delay = min(self.backoff_base_s * 2 ** (attempt - 1), self.backoff_max_s)
+            delay = retry_delay(attempt=attempt, base_s=self.retry_base_s, max_s=self.retry_max_s,
+                                retry_after=retry_after, honor_retry_after=self.honor_retry_after,
+                                random_fn=self._random)
             self.retries += 1
-            self.logger.log("llm_retry", {"n": n, "attempt": attempt, "reason": last, "sleep_s": delay})
+            self.retry_wait_s += delay
+            self.logger.log("llm_retry", {
+                "n": n, "attempt": attempt, "status_code": status, "reason": last,
+                "sleep_s": round(delay, 3), "retry_after": retry_after, "provider": provider,
+            })
             self._sleep(delay)
-        self.logger.error("llm_client", f"gave up: {last}", n=n, attempts=self.max_retries + 1)
-        raise LLMError(f"gave up after {self.max_retries + 1} attempts: {last}")
+        message = f"gave up after {self.max_attempts} attempts: {last}"
+        self.logger.error("llm_client", message, n=n, attempts=self.max_attempts,
+                          last_status=last_status)
+        raise InfraError(message, last_status=last_status)
 
     # ------------------------------------------------------------ response
     def _accept(self, data: dict[str, Any], n: int, attempt: int, latency: float,
@@ -173,7 +213,8 @@ class OpenRouterChat:
             "tool_calls": msg.get("tool_calls"), "usage": data.get("usage")})
         if norm_provider(served or "") not in self._allowed:
             text = f"served by '{served}', pinned {self.provider['order']}"
-            self.logger.error("llm_client", "provider mismatch: " + text, n=n)
+            self.logger.error("provider_mismatch", text, n=n, served_provider=served,
+                              allowed_providers=self.provider["order"])
             if self.strict_provider:
                 raise ProviderMismatch(text)
         return data
@@ -182,10 +223,14 @@ class OpenRouterChat:
 def from_config(cfg: dict[str, Any], api_key: str, logger: TraceLogger,
                 meter: CostMeter | None = None) -> OpenRouterChat:
     a = cfg["agent_llm"]
+    provider_cfg = dict(a["provider"])
+    if a.get("strict_provider", False):
+        provider_cfg["allow_fallbacks"] = False
+        provider_cfg["require_parameters"] = True
     return OpenRouterChat(
-        api_key=api_key, model=a["model"], provider_cfg=a["provider"], logger=logger, meter=meter,
+        api_key=api_key, model=a["model"], provider_cfg=provider_cfg, logger=logger, meter=meter,
         base_url=cfg["cost"]["openrouter_base_url"],
         temperature=a.get("temperature", 0.0), max_tokens=a.get("max_tokens", 8192),
-        timeout_s=a.get("request_timeout_s", 300), max_retries=a.get("max_retries", 5),
-        backoff_base_s=a.get("backoff_base_s", 2), backoff_max_s=a.get("backoff_max_s", 60),
+        timeout_s=a.get("request_timeout_s", 300),
+        retry_cfg=a.get("retry"),
         strict_provider=a.get("strict_provider", True))

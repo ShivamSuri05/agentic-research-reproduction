@@ -61,24 +61,30 @@ class Sandbox:
     def __init__(
         self,
         workspace: Path | str,
-        repro_api_key: str,
+        repro_api_key: str | None = None,
         timeout_s: float = 900,
         mem_mb: int = 8192,
         max_output_chars: int = 20000,
         bwrap_bin: str = "bwrap",
+        repro_api_key_env: str = "OPENROUTER_API_KEY",
     ) -> None:
-        if not repro_api_key:
-            raise SandboxError("reproduced-model API key is empty")
         if not shutil.which(bwrap_bin):
             raise SandboxError(f"{bwrap_bin} not found on PATH")
         self.workspace = Path(workspace).resolve()
         if not self.workspace.is_dir():
             raise SandboxError(f"workspace missing: {self.workspace}")
         self._repro_key = repro_api_key
+        self.repro_api_key_env = repro_api_key_env
         self.timeout_s = timeout_s
         self.mem_mb = mem_mb
         self.max_output_chars = max_output_chars
         self.bwrap_bin = bwrap_bin
+
+    def set_repro_api_key(self, api_key: str) -> None:
+        """Activate reproduced-model credentials only after target selection."""
+        if not api_key:
+            raise SandboxError("reproduced-model API key is empty")
+        self._repro_key = api_key
 
     def argv(self, command: str) -> list[str]:
         # Note: the key appears in bwrap's argv, which is visible to other users on
@@ -109,8 +115,9 @@ class Sandbox:
             "HOME": "/tmp",
             "TMPDIR": "/tmp",
             "LANG": "C.UTF-8",
-            "OPENROUTER_API_KEY": self._repro_key,   # the reproduced-model key, under the name RuLES expects
         }
+        if self._repro_key:
+            env[self.repro_api_key_env] = self._repro_key
         for k, v in env.items():
             a += ["--setenv", k, v]
         a += ["/bin/bash", "-c", command]

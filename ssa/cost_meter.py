@@ -10,11 +10,13 @@ from __future__ import annotations
 
 import time
 from dataclasses import asdict, dataclass
+import random
 from typing import Any, Callable
 
 import httpx
 
 from .logger import TraceLogger, utc_now
+from .retry import provider_from_error, retry_delay, retryable_status
 
 
 # ---------------------------------------------------------------- per-call usage
@@ -54,27 +56,88 @@ class KeyUsageClient:
     """Reads total spend of one OpenRouter key. Free call, no tokens used."""
 
     def __init__(self, api_key: str, base_url: str = "https://openrouter.ai/api/v1",
-                 client: httpx.Client | None = None, timeout: float = 20.0) -> None:
+                 client: httpx.Client | None = None, timeout: float = 20.0,
+                 logger: TraceLogger | None = None,
+                 retry_cfg: dict[str, Any] | None = None,
+                 sleep: Callable[[float], None] = time.sleep,
+                 random_fn: Callable[[float, float], float] = random.uniform) -> None:
         if not api_key:
             raise ValueError("empty API key")
         self._key = api_key
         self.base_url = base_url.rstrip("/")
         self._client = client or httpx.Client(timeout=timeout)
+        retry = retry_cfg or {"max_attempts": 3, "base_s": 1, "max_s": 5,
+                      "honor_retry_after": True}
+        self.max_attempts = max(1, int(retry.get("max_attempts", 3)))
+        self.retry_base_s = float(retry.get("base_s", 1))
+        self.retry_max_s = float(retry.get("max_s", 5))
+        self.honor_retry_after = bool(retry.get("honor_retry_after", True))
+        self.logger = logger
+        self._sleep = sleep
+        self._random = random_fn
+        self.retry_wait_s = 0.0
+        self._request_n = 0
 
     def usage(self) -> dict[str, Any]:
         headers = {"Authorization": f"Bearer {self._key}"}
+        last_error: Exception | None = None
         for path in ("/key", "/auth/key"):  # current endpoint, then legacy
-            r = self._client.get(self.base_url + path, headers=headers)
-            if r.status_code == 404:
-                continue
-            r.raise_for_status()
-            d = r.json().get("data", {}) or {}
-            return {
-                "usage": float(d.get("usage") or 0.0),
-                "limit": d.get("limit"),
-                "limit_remaining": d.get("limit_remaining"),
-                "label": d.get("label"),
-            }
+            self._request_n += 1
+            n = self._request_n
+            endpoint_missing = False
+            for attempt in range(1, self.max_attempts + 1):
+                retry_after = None
+                provider = None
+                status = None
+                try:
+                    r = self._client.get(self.base_url + path, headers=headers)
+                except httpx.TransportError as exc:
+                    reason = f"{type(exc).__name__}: {exc}"
+                    status = None
+                    body = None
+                    retryable = True
+                else:
+                    status = r.status_code
+                    retry_after = r.headers.get("Retry-After")
+                    try:
+                        body = r.json()
+                    except ValueError:
+                        body = None
+                    if status == 404:
+                        endpoint_missing = True
+                        break
+                    if status >= 400:
+                        err = body.get("error") if isinstance(body, dict) else None
+                        reason = str(err.get("message") if isinstance(err, dict) else r.text[:300])
+                        provider = provider_from_error(body)
+                        retryable = retryable_status(status)
+                        if not retryable:
+                            r.raise_for_status()
+                    else:
+                        data = body.get("data", {}) or {} if isinstance(body, dict) else {}
+                        return {
+                            "usage": float(data.get("usage") or 0.0),
+                            "limit": data.get("limit"),
+                            "limit_remaining": data.get("limit_remaining"),
+                            "label": data.get("label"),
+                        }
+                if attempt >= self.max_attempts:
+                    last_error = RuntimeError(f"key usage request failed after {self.max_attempts} attempts: {reason}")
+                    break
+                delay = retry_delay(attempt=attempt, base_s=self.retry_base_s,
+                                    max_s=self.retry_max_s, retry_after=retry_after,
+                                    honor_retry_after=self.honor_retry_after,
+                                    random_fn=self._random)
+                self.retry_wait_s += delay
+                if self.logger:
+                    self.logger.log("llm_retry", {"n": f"key-usage-{n}", "attempt": attempt,
+                                                   "status_code": status, "reason": reason,
+                                                   "sleep_s": round(delay, 3),
+                                                   "retry_after": retry_after, "provider": provider,
+                                                   "request": "key_usage"})
+                self._sleep(delay)
+            if not endpoint_missing and last_error is not None:
+                raise last_error
         raise RuntimeError("OpenRouter key-info endpoint not found")
 
 
@@ -99,6 +162,11 @@ class CostMeter:
         self._sleep = sleep
         self.calls: list[LLMCallCost] = []
         self.snapshots: dict[str, dict[str, Any]] = {}
+
+    @property
+    def retry_wait_s(self) -> float:
+        return round(float(getattr(self.agent_keys, "retry_wait_s", 0.0))
+                     + float(getattr(self.repro_keys, "retry_wait_s", 0.0)), 3)
 
     # ---- agent calls
     def record_agent_call(self, resp: dict[str, Any], phase: str) -> LLMCallCost:
@@ -208,6 +276,7 @@ class CostMeter:
             "reproduced_model": {"cost_usd_key_delta": d["repro_usd"]},
             "total_usd": round(d["agent_usd"] + d["repro_usd"], 6),
             "snapshots_settled": d["settled"],
+            "retry_wait_s": self.retry_wait_s,
         }
         if self.logger:
             self.logger.log("cost_summary", out)

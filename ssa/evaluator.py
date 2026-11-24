@@ -55,6 +55,15 @@ def classify(rel_err: float, tol: float, drift: float) -> str:
     return "failed"
 
 
+def relative_tolerance_bands(paper_value: float, tol: float, drift: float) -> dict[str, tuple[float, float]]:
+    """Return inclusive reproduced and drifted value bands for a positive paper value."""
+    value = abs(float(paper_value))
+    return {
+        "reproduced": (value * (1 - tol), value * (1 + tol)),
+        "drifted": (value * (1 - drift), value * (1 + drift)),
+    }
+
+
 def _is_num(x: Any) -> bool:
     return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 
@@ -71,6 +80,10 @@ def _has_tbd(obj: Any) -> bool:
 
 def load_answer_key(path: Path | str) -> dict[str, Any]:
     key = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    return validate_answer_key(key)
+
+
+def validate_answer_key(key: Any) -> dict[str, Any]:
     if not isinstance(key, dict):
         raise EvaluationError("answer key must be a YAML mapping")
     missing = [f for f in KEY_FIELDS if f not in key]
@@ -176,14 +189,24 @@ def _finish(v: Verdict, run_dir: Path, logger: TraceLogger | None) -> Verdict:
     return v
 
 
-def evaluate(*, workspace: Path | str, run_dir: Path | str, answer_key: dict[str, Any],
+def evaluate(*, workspace: Path | str, run_dir: Path | str, answer_key: dict[str, Any] | None,
              target: dict[str, Any], candidates_root: Path | str, work_root: Path | str,
              eval_cfg: dict[str, Any], sandbox_cfg: dict[str, Any],
+             selected_model: str | None = None,
              run_started_epoch: float | None = None,
              logger: TraceLogger | None = None) -> Verdict:
     ws = Path(workspace)
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
+    if not selected_model:
+        v = Verdict(paper_id=target.get("name", ""), status="no_target_selected")
+        v.notes.append("select_target_model was not called during this run")
+        return _finish(v, run_dir, logger)
+    if answer_key is None:
+        v = Verdict(paper_id=target.get("name", ""), status="no_answer_key")
+        v.notes.append(f"no answer key configured for selected model {selected_model!r}")
+        return _finish(v, run_dir, logger)
+    answer_key = validate_answer_key(answer_key)
     paper_value = float(answer_key["paper_value"])
     v = Verdict(paper_id=answer_key["paper_id"], paper_value=paper_value)
     tol, drift = eval_cfg["tolerance_relative"], eval_cfg["drifted_relative"]
