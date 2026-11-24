@@ -47,17 +47,19 @@ agent_llm:
   temperature: 0.0            # fixed for SA and MAS; lowers variance, does not make runs deterministic
   max_tokens: 8192
   request_timeout_s: 300
-  max_retries: 5
-  backoff_base_s: 2
-  backoff_max_s: 60
+  retry:
+    max_attempts: 10
+    base_s: 10
+    max_s: 120
+    honor_retry_after: true
   strict_provider: true
 
 agent_loop:
-  max_steps: 60
+  max_steps: 120
   max_tool_calls: 200
   wall_clock_s: 18000
   long_command_timeout_s: 10800   # full runs only, and only if you approve it at the checkpoint
-  max_agent_cost_usd: 5.0      # agent LLM spend per run (the key cap is the hard backstop)
+  max_agent_cost_usd: 10.0      # agent LLM spend per run (the key cap is the hard backstop)
 
 agent_task:
   env_notes:
