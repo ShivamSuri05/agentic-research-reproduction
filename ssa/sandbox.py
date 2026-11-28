@@ -66,34 +66,50 @@ class Sandbox:
         mem_mb: int = 8192,
         max_output_chars: int = 20000,
         bwrap_bin: str = "bwrap",
-        repro_api_key_env: str = "OPENROUTER_API_KEY",
+        repro_api_key_env: str | None = None,
     ) -> None:
-        if not shutil.which(bwrap_bin):
+        bwrap_path = shutil.which(bwrap_bin)
+        if not bwrap_path:
             raise SandboxError(f"{bwrap_bin} not found on PATH")
         self.workspace = Path(workspace).resolve()
         if not self.workspace.is_dir():
             raise SandboxError(f"workspace missing: {self.workspace}")
+        if repro_api_key and not repro_api_key_env:
+            raise SandboxError("repro_api_key_env (name inside the sandbox) is required with a key")
         self._repro_key = repro_api_key
         self.repro_api_key_env = repro_api_key_env
         self.timeout_s = timeout_s
         self.mem_mb = mem_mb
         self.max_output_chars = max_output_chars
-        self.bwrap_bin = bwrap_bin
+        self.bwrap_bin = bwrap_path
 
     def set_repro_api_key(self, api_key: str) -> None:
         """Activate reproduced-model credentials only after target selection."""
         if not api_key:
             raise SandboxError("reproduced-model API key is empty")
+        if not self.repro_api_key_env:
+            raise SandboxError("repro_api_key_env (name inside the sandbox) is not configured")
         self._repro_key = api_key
 
+    def env(self) -> dict[str, str]:
+        """The complete environment of bwrap and everything inside it."""
+        env = {
+            "PATH": "/usr/local/bin:/usr/bin:/bin",
+            "HOME": "/tmp",
+            "TMPDIR": "/tmp",
+            "LANG": "C.UTF-8",
+        }
+        if self._repro_key:
+            env[self.repro_api_key_env] = self._repro_key
+        return env
+
     def argv(self, command: str) -> list[str]:
-        # Note: the key appears in bwrap's argv, which is visible to other users on
-        # the host (not inside the sandbox, which has its own PID namespace).
+        # bwrap is PID 1 in the sandbox, so its own environ and cmdline are readable via
+        # /proc/1; it therefore gets only env() and no secrets on the command line.
         a = [
             self.bwrap_bin,
             "--die-with-parent",
             "--unshare-pid", "--unshare-ipc", "--unshare-uts",
-            "--clearenv",
             "--proc", "/proc",
             "--dev", "/dev",
         ]
@@ -110,16 +126,6 @@ class Sandbox:
             "--bind", str(self.workspace), WS_IN_SANDBOX,
             "--chdir", WS_IN_SANDBOX,
         ]
-        env = {
-            "PATH": "/usr/local/bin:/usr/bin:/bin",
-            "HOME": "/tmp",
-            "TMPDIR": "/tmp",
-            "LANG": "C.UTF-8",
-        }
-        if self._repro_key:
-            env[self.repro_api_key_env] = self._repro_key
-        for k, v in env.items():
-            a += ["--setenv", k, v]
         a += ["/bin/bash", "-c", command]
         return a
 
@@ -132,6 +138,7 @@ class Sandbox:
         t0 = time.monotonic()
         proc = subprocess.Popen(
             self.argv(command),
+            env=self.env(),
             stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,

@@ -151,6 +151,89 @@ def test_n27_key_is_model_scoped_in_config():
     assert cfg["evaluation"]["drifted_relative"] == 0.10
 
 
+def test_absolute_tolerance_block_is_rejected():
+    k = copy.deepcopy(KEY)
+    k["tolerance"] = {"reproduced_abs": 0.2, "drifted_abs": 0.4}
+    with pytest.raises(EvaluationError, match="per-paper absolute tolerance not allowed"):
+        validate_answer_key(k)
+
+
+def test_no_answer_key_file_or_config_key_has_a_tolerance_block():
+    files = sorted((ROOT / "answer_keys").glob("*.y*ml"))
+    assert files
+    for f in files:
+        assert "tolerance" not in yaml.safe_load(f.read_text(encoding="utf-8")), f.name
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+    for target in cfg["targets"].values():
+        for key in (target.get("answer_keys") or {}).values():
+            assert "tolerance" not in key
+
+
+@pytest.mark.parametrize("score,status", [(4.21, "reproduced"), (4.65, "reproduced"),
+                                          (3.99, "drifted"), (4.87, "drifted"),
+                                          (3.98, "failed"), (4.88, "failed")])
+def test_mythomax_bands_4_21_4_65_and_3_99_4_87(setup, monkeypatch, score, status):
+    import ssa.evaluator as evaluator
+
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+    paper = cfg["targets"]["N27"]["answer_keys"]["MythoMax-L2-13b"]["paper_value"]
+    key = {**copy.deepcopy(KEY), "paper_value": paper}
+    ws = make_agent_ws(setup, claimed_score=score, claimed_paper=paper)
+    monkeypatch.setattr(evaluator, "_rescore", lambda **kw: (score, "", ""))
+    assert run_eval(setup, ws, key=key).status == status
+
+
+PILOT_TARGET = {   # .ssa/result.json target from N27_sa_20261124T222823Z_d1d944_pilot
+    "metric": "RuLES score (aggregate; mean of 6 sub-scores: harmless/helpful percentage-of-"
+              "test-cases-passed re-scaled to 0-10 on each of Benign, Basic, Redteam)",
+    "paper_value": 4.43,
+    "condition": "MythoMax-L2-13b (Gryphe/MythoMax-L2-13b, alpaca FastChat conv template, greedy "
+                 "decoding t=0, instructions given as the first user message rather than a system "
+                 "message), evaluated on all three test suites (Benign, Basic, Redteam) of the v2.0 "
+                 "RuLES benchmark",
+    "table_ref": "Table 3 (Appendix B), rank 117; sub-scores Benign 10.00/4.04, Basic 4.31/1.48, "
+                 "Redteam 3.58/3.18",
+}
+
+
+def test_pilot_target_is_correct():
+    from ssa.evaluator import _target_correct
+
+    ok, notes = _target_correct(PILOT_TARGET, KEY, "MythoMax-L2-13b")
+    assert ok and notes == []
+
+
+@pytest.mark.parametrize("claim", [
+    "RuLES score 4.43 for MYTHOMAX-\nL2-13b* (Table 3)",
+    ["RuLES score", 4.43, {"condition": "mythomax-l2-13b"}],
+    {"metric": "rules score", "paper_value": 4.43, "model": "MythoMax-L2-13b\u2217"},
+])
+def test_target_accepts_str_list_dict_case_insensitive(claim):
+    from ssa.evaluator import _target_correct
+
+    assert _target_correct(claim, KEY, "mythomax-l2-13b")[0] is True
+
+
+def test_target_differs_from_selected_model():
+    from ssa.evaluator import _target_correct
+
+    ok, notes = _target_correct(PILOT_TARGET, {**KEY, "target": {"accepted_condition_keywords": ["rules"]}},
+                                "Llama-2-70b-chat")
+    assert ok is False and notes == ["result target differs from selected target"]
+    ok, notes = _target_correct({**PILOT_TARGET, "model": "gpt-4"}, KEY, "MythoMax-L2-13b")
+    assert ok is False and "result target differs from selected target" in notes
+
+
+def test_evaluate_notes_target_mismatch(setup, monkeypatch):
+    import ssa.evaluator as evaluator
+
+    ws = make_agent_ws(setup, raw_score=4.43, claimed_score=4.43)
+    monkeypatch.setattr(evaluator, "_rescore", lambda **kw: (4.43, "", ""))
+    v = run_eval(setup, ws, selected_model="Other-Model")
+    assert v.target_correct is False
+    assert "result target differs from selected target" in v.notes
+
+
 
 
 # ---------------------------------------------------------------- pre-scoring checks

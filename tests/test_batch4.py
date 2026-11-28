@@ -25,7 +25,7 @@ def env(tmp_path):
     os.symlink(outside, ws / "repo" / "link")
     run_dir = tmp_path / "run"
     lg = TraceLogger(run_dir, "t")
-    sb = Sandbox(ws, "DUMMY-REPRO-KEY-123") if HAS_BWRAP else None
+    sb = Sandbox(ws, "DUMMY-REPRO-KEY-123", repro_api_key_env="OPENROUTER_API_KEY") if HAS_BWRAP else None
     reg = ToolRegistry(ws, sb, lg, default_timeout_s=30, max_timeout_s=30,
                        output_dir=run_dir / "tool_outputs")
     yield reg, ws, run_dir

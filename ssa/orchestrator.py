@@ -23,6 +23,7 @@ from .agent_loop import LoopLimits, LoopOutcome, RunTimer, require_proceed, run_
 from .evaluator import EvaluationError, evaluate, load_answer_key, validate_answer_key
 from .logger import TraceLogger
 from .model_select import clean_model_name
+from .progress import ProgressReporter
 from .prompts import SYSTEM_PROMPT, build_task_card
 from .result_contract import RESULT_RELPATH
 from .sandbox import build_workspace, sha256_file
@@ -122,10 +123,12 @@ def run_once(*, cfg: dict, cfg_text: str, target_id: str, runs_dir: Path | str,
              llm_factory: Callable, meter_factory: Callable,
              sandbox_factory: Callable, checkpoints_factory: Callable,
              repro_api_key: str | None = None,
+             catalog_check_factory: Callable | None = None,
              smoke: bool = False, pilot: bool = False, answer_key_path: Path | str | None = None,
              target_model_override: str | None = None,
              sleep: Callable[[float], None] = time.sleep,
-             print_fn: Callable[..., None] = print) -> dict[str, Any]:
+             print_fn: Callable[..., None] = print,
+             progress_heartbeat_s: float = 30.0) -> dict[str, Any]:
     target = cfg["targets"][target_id]
     started = datetime.now(timezone.utc)
     # timestamp for readability + short random suffix so runs started in the same second never collide
@@ -149,7 +152,10 @@ def run_once(*, cfg: dict, cfg_text: str, target_id: str, runs_dir: Path | str,
     }
 
     with TraceLogger(run_dir, run_id, secrets=secrets) as lg:
+        progress = ProgressReporter(print_fn, heartbeat_s=progress_heartbeat_s)
+        lg.add_listener(progress)
         (run_dir / "config_used.yaml").write_text(cfg_text, encoding="utf-8")
+        print_fn(f"building workspace for {target_id} (pinned commit {target['commit']}) ...")
         manifest = build_workspace(target, cfg["paths"]["candidates_root"],
                                    Path(cfg["paths"]["work_root"]).expanduser(), run_id,
                                    paper_text=bool(target.get("provide_paper_text", True)))
@@ -174,6 +180,7 @@ def run_once(*, cfg: dict, cfg_text: str, target_id: str, runs_dir: Path | str,
                  f"workspace:{ws}\n")
         run_state: dict[str, Any] = {"paused_s": 0.0, "target_model": None}
         timer = RunTimer()
+        progress.timer = timer
         cp = checkpoints_factory(lg, timer)
         try:
             require_proceed(cp)
@@ -215,6 +222,8 @@ def run_once(*, cfg: dict, cfg_text: str, target_id: str, runs_dir: Path | str,
                              serving_routes=target.get("serving_routes", {}),
                              target_model_override=target_model_override,
                              on_target_selected=activate_repro_key,
+                             catalog_check=(catalog_check_factory(lg, run_dir)
+                                            if catalog_check_factory else None),
                              timer=timer,
                              output_dir=run_dir / "tool_outputs")
         if long_t:
@@ -250,6 +259,7 @@ def run_once(*, cfg: dict, cfg_text: str, target_id: str, runs_dir: Path | str,
         summary["retry_wait_s"] = round(
             float(getattr(llm, "retry_wait_s", 0.0))
             + meter.retry_wait_s, 3)
+        print_fn("evaluating (re-scoring the agent's raw outputs in a fresh sandbox) ...")
         summary["evaluation"] = _evaluate(
             cfg=cfg, target_id=target_id, target=target, ws=ws, run_dir=run_dir,
             answer_key_path=Path(answer_key_path) if answer_key_path else None,

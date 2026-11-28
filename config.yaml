@@ -21,8 +21,16 @@ targets:
     repo_dir: source-code/llm_rules
     commit: 965df8b
     provide_paper_text: true   # harness adds paper.txt (pdftotext) next to the PDF
-    serving_routes:
-      "MythoMax-L2-13b": "OpenRouter model gryphe/mythomax-l2-13b, provider Parasail, fp16"
+    serving_routes:              # only `text` is shown to the agent
+      "MythoMax-L2-13b":
+        text: "OpenRouter model gryphe/mythomax-l2-13b, provider Parasail, fp16"
+        openrouter_id: gryphe/mythomax-l2-13b
+        provider: Parasail
+    cost_estimate:
+      total_tokens: 1350000
+      reference_model: "gryphe/mythomax-l2-13b"
+      reference_cost_usd: 0.11
+      source: "N27 pilot 2026-11-24, OpenRouter Activity (MythoMax 13B sum)"
     answer_keys:
       "MythoMax-L2-13b":
         paper_id: N27
@@ -107,7 +115,8 @@ cost:
 
 
 reproduced_model:
-  api_key_env: OPENROUTER_API_KEY_REPRO   # only this key is passed into the sandbox
+  api_key_env: OPENROUTER_API_KEY_REPRO   # host env var; must hold a different key than agent_llm
+  sandbox_env_name: OPENROUTER_API_KEY    # name the repro key gets inside the sandbox
 
 limits:                       # enforced, not shown in the diagram
   max_turns: 40

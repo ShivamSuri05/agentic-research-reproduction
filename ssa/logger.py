@@ -13,7 +13,7 @@ import os
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Callable, Iterator
 
 
 def utc_now() -> str:
@@ -44,9 +44,13 @@ class TraceLogger:
         self._seq = 0
         self._phase = "init"
         self.interventions = 0
+        self._listeners: list[Callable[[str, dict[str, Any]], None]] = []
         self._fh = self.path.open("a", encoding="utf-8")
 
     # ---------- core ----------
+    def redact(self, obj: Any) -> Any:
+        return self._redact(obj)
+
     def _redact(self, obj: Any) -> Any:
         if isinstance(obj, str):
             for s in self._secrets:
@@ -83,7 +87,16 @@ class TraceLogger:
             self._fh.write(json.dumps(record, ensure_ascii=False, default=str) + "\n")
             self._fh.flush()
             os.fsync(self._fh.fileno())
-            return self._seq
+            seq = self._seq
+        for listener in self._listeners:   # receives the redacted payload only
+            try:
+                listener(event_type, record["payload"])
+            except Exception:  # noqa: BLE001 - display must never break the run
+                pass
+        return seq
+
+    def add_listener(self, listener: Callable[[str, dict[str, Any]], None]) -> None:
+        self._listeners.append(listener)
 
     # ---------- convenience ----------
     def set_phase(self, phase: str) -> None:

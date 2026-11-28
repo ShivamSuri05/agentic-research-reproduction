@@ -61,13 +61,12 @@ def test_repro_key_is_absent_until_model_selected(tmp_path):
 
 def test_sandbox_never_receives_agent_key_and_delays_repro_env(tmp_path, monkeypatch):
     monkeypatch.setattr("ssa.sandbox.shutil.which", lambda _: "/usr/bin/bwrap")
-    sandbox = Sandbox(tmp_path, None, repro_api_key_env="OPENROUTER_API_KEY_REPRO")
-    before = " ".join(sandbox.argv("true"))
-    assert "OPENROUTER_API_KEY_REPRO" not in before
+    sandbox = Sandbox(tmp_path, None, repro_api_key_env="OPENROUTER_API_KEY")
+    assert "OPENROUTER_API_KEY" not in sandbox.env()
     sandbox.set_repro_api_key("REPRO-ONLY-KEY")
-    after = " ".join(sandbox.argv("true"))
-    assert "OPENROUTER_API_KEY_REPRO" in after and "REPRO-ONLY-KEY" in after
-    assert "AGENT-ONLY-KEY" not in before + after
+    assert sandbox.env()["OPENROUTER_API_KEY"] == "REPRO-ONLY-KEY"
+    assert "REPRO-ONLY-KEY" not in " ".join(sandbox.argv("true"))
+    assert "AGENT-ONLY-KEY" not in json.dumps(sandbox.env())
 
 
 def test_run_timer_excludes_pause_and_checkpoint_wait(tmp_path):

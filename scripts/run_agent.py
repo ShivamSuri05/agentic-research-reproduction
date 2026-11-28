@@ -17,11 +17,13 @@ sys.path.insert(0, str(ROOT))
 from ssa.agent_loop import Checkpoints  # noqa: E402
 from ssa.cost_meter import CostMeter, KeyUsageClient  # noqa: E402
 from ssa.llm_client import from_config  # noqa: E402
+from ssa.openrouter_catalog import AvailabilityChecker  # noqa: E402
 from ssa.orchestrator import run_once  # noqa: E402
 from ssa.sandbox import Sandbox  # noqa: E402
 
+
 def load_api_keys(cfg: dict, environ=os.environ) -> tuple[str, str]:
-    """Return (agent_key, repro_key), each from its own env var; exit if either is missing."""
+    """Return (agent_key, repro_key), each from its own host env var. Never prints a key."""
     agent_env = cfg["agent_llm"]["api_key_env"]
     repro_env = cfg["reproduced_model"]["api_key_env"]
     if agent_env == repro_env:
@@ -31,7 +33,11 @@ def load_api_keys(cfg: dict, environ=os.environ) -> tuple[str, str]:
     if missing:
         sys.exit(f"missing API key env var(s): {', '.join(missing)} "
                  f"(set in the environment or {ROOT / '.env'})")
-    return environ[agent_env].strip(), environ[repro_env].strip()
+    akey, rkey = environ[agent_env].strip(), environ[repro_env].strip()
+    if akey == rkey:
+        sys.exit(f"{repro_env} has the same value as {agent_env}; the reproduced model "
+                 f"needs its own key so its spend is metered separately")
+    return akey, rkey
 
 
 def main(argv=None) -> dict:
@@ -54,6 +60,7 @@ def main(argv=None) -> dict:
     load_dotenv(ROOT / ".env")
     akey, rkey = load_api_keys(cfg)
     base, c, s = cfg["cost"]["openrouter_base_url"], cfg["cost"], cfg["sandbox"]
+    target = cfg["targets"][args.target]
 
     summary = run_once(
         cfg=cfg, cfg_text=cfg_text, target_id=args.target,
@@ -66,8 +73,12 @@ def main(argv=None) -> dict:
             mismatch_tolerance_usd=c["mismatch_tolerance_usd"]),
         sandbox_factory=lambda ws, repro_key=None: Sandbox(
             ws, repro_key, s["timeout_s"], s["mem_mb"], s["max_output_chars"], s["bwrap_bin"],
-            repro_api_key_env=cfg["reproduced_model"]["api_key_env"]),
+            repro_api_key_env=cfg["reproduced_model"]["sandbox_env_name"]),
         checkpoints_factory=lambda lg, timer: Checkpoints(lg, mode="interactive", timer=timer),
+        catalog_check_factory=lambda lg, run_dir: AvailabilityChecker(
+            base_url=base, routes=target.get("serving_routes"),
+            cost_estimate=target.get("cost_estimate"),
+            snapshot_path=run_dir / "openrouter_models_snapshot.json", logger=lg),
         repro_api_key=rkey,
         smoke=args.smoke, pilot=args.pilot, answer_key_path=args.answer_key,
         target_model_override=args.target_model)

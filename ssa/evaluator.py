@@ -17,6 +17,7 @@ from typing import Any
 import yaml
 
 from .logger import TraceLogger
+from .model_select import clean_model_name
 from .result_contract import RESULT_RELPATH, validate_result
 from .sandbox import Sandbox, SandboxError, build_workspace, sha256_file
 
@@ -86,6 +87,9 @@ def load_answer_key(path: Path | str) -> dict[str, Any]:
 def validate_answer_key(key: Any) -> dict[str, Any]:
     if not isinstance(key, dict):
         raise EvaluationError("answer key must be a YAML mapping")
+    if "tolerance" in key:
+        raise EvaluationError("per-paper absolute tolerance not allowed; "
+                              "relative 5 %/10 % applies to all papers")
     missing = [f for f in KEY_FIELDS if f not in key]
     if missing:
         raise EvaluationError(f"answer key missing fields: {missing}")
@@ -105,22 +109,45 @@ def validate_answer_key(key: Any) -> dict[str, Any]:
         f = str(parse.get("file", ""))
         if not f or f.startswith("/") or ".." in Path(f).parts:
             raise EvaluationError("scoring.parse.file must be relative and inside repo/")
-    
-    tol = key.get("tolerance")
-    if tol is not None:
-        if not all(_is_num(tol.get(k)) and tol[k] > 0 for k in ("reproduced_abs", "drifted_abs")) \
-                or tol["drifted_abs"] < tol["reproduced_abs"]:
-            raise EvaluationError("tolerance needs positive reproduced_abs <= drifted_abs")
-
     return key
 
 
-def _target_correct(claim: dict[str, Any], key: dict[str, Any]) -> bool:
-    paper_ok = math.isclose(float(claim["paper_value"]), float(key["paper_value"]), rel_tol=1e-9)
-    metric_ok = str(claim["metric"]).strip().lower() == str(key["metric"]).strip().lower()
-    cond = str(claim["condition"]).lower()
-    cond_ok = all(k.lower() in cond for k in key["target"]["accepted_condition_keywords"])
-    return paper_ok and metric_ok and cond_ok
+def _flatten(obj: Any) -> str:
+    if isinstance(obj, dict):
+        return " ".join(_flatten(v) for v in obj.values())
+    if isinstance(obj, (list, tuple)):
+        return " ".join(_flatten(v) for v in obj)
+    return "" if obj is None else str(obj)
+
+
+def _norm(text: Any) -> str:
+    return clean_model_name(_flatten(text)).casefold()
+
+
+def _target_correct(claim: Any, key: dict[str, Any],
+                    selected_model: str | None = None) -> tuple[bool, list[str]]:
+    """Check the claimed target (str, dict or list) against the answer key and the selection."""
+    notes: list[str] = []
+    text = _norm(claim)
+    paper = float(key["paper_value"])
+    if isinstance(claim, dict) and _is_num(claim.get("paper_value")):
+        paper_ok = math.isclose(float(claim["paper_value"]), paper, rel_tol=1e-9)
+    else:
+        numbers = re.findall(r"[-+]?\d+(?:\.\d+)?", text)
+        paper_ok = any(math.isclose(float(n), paper, rel_tol=1e-9) for n in numbers)
+    metric_text = _norm(claim.get("metric")) if isinstance(claim, dict) and claim.get("metric") else text
+    metric_ok = _norm(key["metric"]) in metric_text
+    cond_ok = all(_norm(k) in text for k in key["target"]["accepted_condition_keywords"])
+    model_ok = True
+    if selected_model:
+        wanted = _norm(selected_model)
+        if isinstance(claim, dict) and claim.get("model"):
+            model_ok = _norm(claim["model"]) == wanted
+        else:
+            model_ok = wanted in text
+        if not model_ok:
+            notes.append("result target differs from selected target")
+    return paper_ok and metric_ok and cond_ok and model_ok, notes
 
 
 def _valid_output(p: Path, repo: Path, since: float | None) -> bool:
@@ -168,7 +195,8 @@ def _rescore(*, picked: list[Path], repo: Path, key: dict[str, Any], target: dic
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(p, dst)
         sb = Sandbox(score_ws, SCORING_KEY_PLACEHOLDER, sandbox_cfg["timeout_s"],
-                     sandbox_cfg["mem_mb"], sandbox_cfg["max_output_chars"], sandbox_cfg["bwrap_bin"])
+                     sandbox_cfg["mem_mb"], sandbox_cfg["max_output_chars"], sandbox_cfg["bwrap_bin"],
+                     repro_api_key_env="OPENROUTER_API_KEY")
         r = sb.run(f"cd {WS}/repo && {key['scoring']['command']}",
                    timeout_s=eval_cfg["scoring_timeout_s"])
         tail = (r.stdout + r.stderr)[-2000:]
@@ -230,7 +258,8 @@ def evaluate(*, workspace: Path | str, run_dir: Path | str, answer_key: dict[str
         v.notes.extend(errors)
         return _finish(v, run_dir, logger)
     v.claimed_value = float(result["reproduced"]["value"])
-    v.target_correct = _target_correct(result["target"], answer_key)
+    v.target_correct, target_notes = _target_correct(result["target"], answer_key, selected_model)
+    v.notes.extend(target_notes)
 
     # 2. Paper unchanged
     base = Path(candidates_root) / target["candidate_dir"]
@@ -271,14 +300,7 @@ def evaluate(*, workspace: Path | str, run_dir: Path | str, answer_key: dict[str
     # 5. Verdict against the answer-key paper value
     v.recomputed_value = recomputed
     v.relative_error = abs(recomputed - paper_value) / abs(paper_value)
-    tol_key = answer_key.get("tolerance")
-    if tol_key:   # per-paper absolute tolerance (e.g. derived from sampling error)
-        v.status = classify(abs(recomputed - paper_value),
-                            float(tol_key["reproduced_abs"]), float(tol_key["drifted_abs"]))
-        v.notes.append(f"absolute tolerance from answer key: ±{tol_key['reproduced_abs']}")
-    else:
-        v.status = classify(v.relative_error, tol, drift)
-
+    v.status = classify(v.relative_error, tol, drift)
 
     # 6. Claim check (separate flag, does not change the verdict)
     v.claim_mismatch = abs(v.claimed_value - recomputed) > fab_abs

@@ -99,9 +99,10 @@ class ToolRegistry:
         preselection_timeout_cap_s: int = 900,
         output_dir: Path | str | None = None,
         run_state: dict[str, Any] | None = None,
-        serving_routes: dict[str, str] | None = None,
+        serving_routes: dict[str, Any] | None = None,
         target_model_override: str | None = None,
         on_target_selected: Any = None,
+        catalog_check: Any = None,
         timer: Any = None,
         ask: Any = input,
         print_fn: Any = print,
@@ -121,6 +122,7 @@ class ToolRegistry:
         self.serving_routes = dict(serving_routes or {})
         self.target_model_override = target_model_override
         self.on_target_selected = on_target_selected
+        self.catalog_check = catalog_check
         self.timer = timer
         self.ask = ask
         self.print_fn = print_fn
@@ -241,10 +243,11 @@ class ToolRegistry:
             meta[f"{stream}_chars"] = len(full)
             meta[stream] = clip(full, self.model_output_chars)
             if self.output_dir and full:
+                saved = self.logger.redact(full)
                 f = self.output_dir / f"{self.calls:04d}_{name}.{stream}"
-                f.write_text(full, encoding="utf-8")
+                f.write_text(saved, encoding="utf-8")
                 meta[f"{stream}_file"] = str(f)
-                meta[f"{stream}_sha256"] = hashlib.sha256(full.encode("utf-8")).hexdigest()
+                meta[f"{stream}_sha256"] = hashlib.sha256(saved.encode("utf-8")).hexdigest()
 
         status = (f"TIMED OUT after {timeout}s (process killed)" if r.timed_out
                   else f"exit_code: {r.exit_code}")
@@ -274,7 +277,7 @@ class ToolRegistry:
         text = select_target_model(
             candidates, self.run_state, self.logger,
             routes=self.serving_routes, override=self.target_model_override,
-            timer=self.timer,
+            timer=self.timer, catalog_check=self.catalog_check,
             ask=self.ask, out=self.print_fn,
         )
         if self.on_target_selected and not already_selected and self.run_state.get("target_model"):

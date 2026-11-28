@@ -60,14 +60,14 @@ def test_workspace_refuses_overwrite(tmp_path, fake_candidate):
 def test_argv_hides_host_paths_and_network(tmp_path):
     if not shutil.which("bwrap"):
         pytest.skip("bwrap not installed")
-    sb = Sandbox(tmp_path, REPRO)
+    sb = Sandbox(tmp_path, REPRO, repro_api_key_env="OPENROUTER_API_KEY")
     argv = sb.argv("echo hi")
     joined = " ".join(argv)
     assert "/mnt/d" not in joined
     assert "/home" not in joined
     assert "--unshare-net" not in argv
-    assert "--clearenv" in argv
-    assert "OPENROUTER_API_KEY" in argv and REPRO in argv
+    assert REPRO not in joined and "--setenv" not in argv
+    assert sb.env()["OPENROUTER_API_KEY"] == REPRO
 
 
 def test_clip_keeps_head_and_tail():
