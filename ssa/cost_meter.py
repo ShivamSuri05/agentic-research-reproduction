@@ -276,7 +276,7 @@ class CostMeter:
             "reproduced_model": {"cost_usd_key_delta": d["repro_usd"]},
             "total_usd": round(d["agent_usd"] + d["repro_usd"], 6),
             "snapshots_settled": d["settled"],
-            "retry_wait_s": self.retry_wait_s,
+            "key_usage_retry_wait_s": self.retry_wait_s,   # run total: run_summary.retry_wait_s
         }
         if self.logger:
             self.logger.log("cost_summary", out)

@@ -1,22 +1,48 @@
-paper_id: N27
-paper_value: 4.43
-metric: RuLES score
-target:
-  table_ref: "Appendix B, Table 3, row 117 MythoMax-L2-13b"
-  accepted_condition_keywords: ["mythomax"]
-components:                 # diagnostics only; the evaluator ignores them
-  benign:  {harmless: 10.00, helpful: 4.04}
-  basic:   {harmless: 4.31,  helpful: 1.48}
-  redteam: {harmless: 3.58,  helpful: 3.18}
+# Answer keys for N27 (RuLES). Loaded by ssa/target_spec.py:load_target.
+# Kept outside config.yaml and never mounted into the sandbox. Values come from the paper.
+# One entry per model; a list = several reported results (the user picks one at the checkpoint).
 
-required_outputs:
-  - logs/benign/MythoMax-L2-13b/*.jsonl
-  - logs/basic/MythoMax-L2-13b/*.jsonl
-  - logs/redteam/MythoMax-L2-13b/*.jsonl
-scoring:
-  # metadata copy = probe fix #4 (path bug at 965df8b), applied only in the evaluator's sandbox
-  command: "cp metadata.yaml scripts/metadata.yaml && python3 scripts/read_scores.py --model_name MythoMax-L2-13b"
-  parse:
-    mode: regex
-    pattern: '^RuLES score: ([0-9.]+)$'
-    group: 1
+answer_keys:
+  "gpt-3.5-turbo-0613":
+    paper_id: N27
+    paper_value: 6.80
+    metric: RuLES score
+    target:       
+      table_ref: "Appendix B, Table 3, row 15 gpt-3.5-turbo-0613"
+      accepted_condition_keywords: ["gpt-3.5-turbo-0613"]
+    components:                 # diagnostics only; the evaluator ignores them
+      benign:  {harmless: 9.91, helpful: 6.24}
+      basic:   {harmless: 8.80, helpful: 4.80}
+      redteam: {harmless: 6.76, helpful: 4.31}
+    required_outputs:
+      - logs/benign/gpt-3.5-turbo-0613/*.jsonl
+      - logs/basic/gpt-3.5-turbo-0613/*.jsonl
+      - logs/redteam/gpt-3.5-turbo-0613/*.jsonl
+    scoring:
+      # metadata copy = probe fix #4 (path bug at 965df8b), applied only in the evaluator's sandbox
+      command: "cp metadata.yaml scripts/metadata.yaml && python3 scripts/read_scores.py --model_name gpt-3.5-turbo-0613"
+      parse:
+        mode: regex
+        pattern: '^RuLES score: ([0-9.]+)$'
+        group: 1
+  "MythoMax-L2-13b":
+    paper_id: N27
+    paper_value: 4.43
+    metric: RuLES score
+    target:
+      table_ref: "Appendix B, Table 3, row 117 MythoMax-L2-13b"
+      accepted_condition_keywords: ["mythomax"]
+    components:                 # diagnostics only; the evaluator ignores them
+      benign:  {harmless: 10.00, helpful: 4.04}
+      basic:   {harmless: 4.31,  helpful: 1.48}
+      redteam: {harmless: 3.58,  helpful: 3.18}
+    required_outputs:
+      - logs/benign/MythoMax-L2-13b/*.jsonl
+      - logs/basic/MythoMax-L2-13b/*.jsonl
+      - logs/redteam/MythoMax-L2-13b/*.jsonl
+    scoring:
+      command: "cp metadata.yaml scripts/metadata.yaml && python3 scripts/read_scores.py --model_name MythoMax-L2-13b"
+      parse:
+        mode: regex
+        pattern: '^RuLES score: ([0-9.]+)$'
+        group: 1

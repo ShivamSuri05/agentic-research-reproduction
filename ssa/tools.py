@@ -103,6 +103,7 @@ class ToolRegistry:
         target_model_override: str | None = None,
         on_target_selected: Any = None,
         catalog_check: Any = None,
+        target_followup: Any = None,
         timer: Any = None,
         ask: Any = input,
         print_fn: Any = print,
@@ -123,6 +124,7 @@ class ToolRegistry:
         self.target_model_override = target_model_override
         self.on_target_selected = on_target_selected
         self.catalog_check = catalog_check
+        self.target_followup = target_followup
         self.timer = timer
         self.ask = ask
         self.print_fn = print_fn
@@ -278,6 +280,7 @@ class ToolRegistry:
             candidates, self.run_state, self.logger,
             routes=self.serving_routes, override=self.target_model_override,
             timer=self.timer, catalog_check=self.catalog_check,
+            followup=self.target_followup,
             ask=self.ask, out=self.print_fn,
         )
         if self.on_target_selected and not already_selected and self.run_state.get("target_model"):

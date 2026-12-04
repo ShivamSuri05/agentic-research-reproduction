@@ -143,12 +143,34 @@ def test_answer_key_rejects_tbd_and_missing(tmp_path):
     assert load_answer_key(p)["paper_value"] == 4.43
 
 
-def test_n27_key_is_model_scoped_in_config():
+def _all_keys(target):
+    for value in (target.get("answer_keys") or {}).values():
+        yield from (value if isinstance(value, list) else [value])
+
+
+def test_n27_key_is_model_scoped_in_answer_key_file():
+    from ssa.target_spec import load_target
+
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
-    key = validate_answer_key(cfg["targets"]["N27"]["answer_keys"]["MythoMax-L2-13b"])
+    target = load_target(cfg, "N27")
+    key = validate_answer_key(target["answer_keys"]["MythoMax-L2-13b"])
     assert key["paper_value"] == 4.43 and "tolerance" not in key
+    assert target["answer_keys_file"].endswith("N27.yaml") and len(target["answer_keys_sha256"]) == 64
     assert cfg["evaluation"]["tolerance_relative"] == 0.05
     assert cfg["evaluation"]["drifted_relative"] == 0.10
+
+
+def test_answer_keys_load_from_folder_and_not_from_both_places(tmp_path):
+    from ssa.target_spec import load_target
+
+    (tmp_path / "X1.yaml").write_text(yaml.safe_dump({"answer_keys": {"M": KEY}}))
+    cfg = {"paths": {"answer_keys_dir": str(tmp_path)}, "targets": {"X1": {"name": "x"}, "X2": {"name": "y"}}}
+    assert load_target(cfg, "X1")["answer_keys"]["M"]["paper_value"] == 4.43
+    assert cfg["targets"]["X1"] == {"name": "x"}                       # config dict not mutated
+    assert "answer_keys" not in load_target(cfg, "X2")                 # no file, no inline keys
+    cfg["targets"]["X1"]["answer_keys"] = {"M": KEY}
+    with pytest.raises(ValueError, match="both config.yaml and"):
+        load_target(cfg, "X1")
 
 
 def test_absolute_tolerance_block_is_rejected():
@@ -158,15 +180,51 @@ def test_absolute_tolerance_block_is_rejected():
         validate_answer_key(k)
 
 
-def test_no_answer_key_file_or_config_key_has_a_tolerance_block():
-    files = sorted((ROOT / "answer_keys").glob("*.y*ml"))
-    assert files
-    for f in files:
-        assert "tolerance" not in yaml.safe_load(f.read_text(encoding="utf-8")), f.name
+def test_no_answer_key_has_a_tolerance_block_and_none_are_left_in_config():
+    from ssa.target_spec import load_target
+
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
-    for target in cfg["targets"].values():
-        for key in (target.get("answer_keys") or {}).values():
+    files = sorted((ROOT / "answer_keys").glob("*.y*ml"))
+    assert {f.stem for f in files} >= {"N27", "N32"}
+    for tid in cfg["targets"]:
+        assert "answer_keys" not in cfg["targets"][tid]                   # keys live in answer_keys/
+        for key in _all_keys(load_target(cfg, tid)):
             assert "tolerance" not in key
+
+
+def test_every_configured_key_validates_and_n32_conditions_are_unique():
+    from ssa.target_spec import load_target
+
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+    for tid in cfg["targets"]:
+        target = load_target(cfg, tid)
+        for value in (target.get("answer_keys") or {}).values():
+            entries = value if isinstance(value, list) else [value]
+            for key in entries:
+                assert validate_answer_key(copy.deepcopy(key))["paper_id"] == tid
+            labels = [k.get("condition") for k in entries]
+            assert len(labels) == len(set(labels))
+    n32 = load_target(cfg, "N32")["answer_keys"]["GPT-3.5-Turbo (16K)"]
+    t6_i9 = next(k for k in n32 if k["condition"] == "Table 6 (20 total retrieved documents), Index 9")
+    assert t6_i9["paper_value"] == 54.1 and t6_i9["scoring"]["parse"]["scale"] == 100
+    assert t6_i9["predictions"]["reference"].endswith("gold_at_9.jsonl.gz")
+
+
+def test_target_correct_accepts_alias_and_either_unit():
+    from ssa.evaluator import _target_correct
+
+    key = {**KEY, "paper_value": 54.1, "metric": "accuracy",
+           "target": {"accepted_condition_keywords": ["table 6"],
+                      "accepted_metric_keywords": ["accuracy", "best_subspan_em"]},
+           "scoring": {**KEY["scoring"], "parse": {**KEY["scoring"]["parse"], "scale": 100}}}
+    claim = {"metric": "best_subspan_em", "paper_value": 0.541,
+             "condition": "gpt-3.5-turbo-16k, 20 documents", "table_ref": "Table 6"}
+    aliases = ["gpt-3.5-turbo-16k"]
+    assert _target_correct(claim, key, "GPT-3.5-Turbo (16K)", aliases)[0] is True
+    assert _target_correct({**claim, "paper_value": 54.1}, key, "GPT-3.5-Turbo (16K)", aliases)[0]
+    ok, notes = _target_correct({**claim, "condition": "gpt-3.5-turbo-0613"}, key,
+                                "GPT-3.5-Turbo (16K)", aliases)
+    assert ok is False and notes == ["result target differs from selected target"]
 
 
 @pytest.mark.parametrize("score,status", [(4.21, "reproduced"), (4.65, "reproduced"),
@@ -176,7 +234,9 @@ def test_mythomax_bands_4_21_4_65_and_3_99_4_87(setup, monkeypatch, score, statu
     import ssa.evaluator as evaluator
 
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
-    paper = cfg["targets"]["N27"]["answer_keys"]["MythoMax-L2-13b"]["paper_value"]
+    from ssa.target_spec import load_target
+
+    paper = load_target(cfg, "N27")["answer_keys"]["MythoMax-L2-13b"]["paper_value"]
     key = {**copy.deepcopy(KEY), "paper_value": paper}
     ws = make_agent_ws(setup, claimed_score=score, claimed_paper=paper)
     monkeypatch.setattr(evaluator, "_rescore", lambda **kw: (score, "", ""))

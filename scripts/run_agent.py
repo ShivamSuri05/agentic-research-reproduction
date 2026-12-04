@@ -2,6 +2,8 @@
 
 python scripts/run_agent.py --target N27 --smoke    # 5 steps, $0.25 cap, excluded from baseline
 python scripts/run_agent.py --target N27            # full run with config limits
+python scripts/run_agent.py --target N32 --pilot --target-model "GPT-3.5-Turbo (16K)" \
+    --target-condition 5 --subset-percent 30        # skips the three selection prompts
 """
 import argparse
 import json
@@ -20,6 +22,7 @@ from ssa.llm_client import from_config  # noqa: E402
 from ssa.openrouter_catalog import AvailabilityChecker  # noqa: E402
 from ssa.orchestrator import run_once  # noqa: E402
 from ssa.sandbox import Sandbox  # noqa: E402
+from ssa.target_spec import TargetSpec, load_target  # noqa: E402
 
 
 def load_api_keys(cfg: dict, environ=os.environ) -> tuple[str, str]:
@@ -48,19 +51,23 @@ def main(argv=None) -> dict:
     ap.add_argument("--answer-key", default=None)
     ap.add_argument("--target-model", default=None,
                     help="select a paper-reported model by name without prompting")
+    ap.add_argument("--target-condition", default=None,
+                    help="configured result of that model (1-based number or exact label)")
+    ap.add_argument("--subset-percent", type=float, default=None,
+                    help="percent of examples to run (targets with a subset block); 100 = full")
     args = ap.parse_args(argv)
 
     cfg_text = (ROOT / "config.yaml").read_text(encoding="utf-8")
     cfg = yaml.safe_load(cfg_text)
     if args.target not in cfg["targets"]:
         sys.exit(f"unknown target {args.target}")
-    if "TBD" in json.dumps(cfg["targets"][args.target]):
-        sys.exit(f"target {args.target} still has TBD fields in config.yaml")
+    target = load_target(cfg, args.target)
+    if "TBD" in json.dumps(target):
+        sys.exit(f"target {args.target} still has TBD fields in config.yaml or its answer-key file")
 
     load_dotenv(ROOT / ".env")
     akey, rkey = load_api_keys(cfg)
     base, c, s = cfg["cost"]["openrouter_base_url"], cfg["cost"], cfg["sandbox"]
-    target = cfg["targets"][args.target]
 
     summary = run_once(
         cfg=cfg, cfg_text=cfg_text, target_id=args.target,
@@ -76,12 +83,14 @@ def main(argv=None) -> dict:
             repro_api_key_env=cfg["reproduced_model"]["sandbox_env_name"]),
         checkpoints_factory=lambda lg, timer: Checkpoints(lg, mode="interactive", timer=timer),
         catalog_check_factory=lambda lg, run_dir: AvailabilityChecker(
-            base_url=base, routes=target.get("serving_routes"),
+            base_url=base, routes=TargetSpec(args.target, target).routes(),
             cost_estimate=target.get("cost_estimate"),
             snapshot_path=run_dir / "openrouter_models_snapshot.json", logger=lg),
         repro_api_key=rkey,
         smoke=args.smoke, pilot=args.pilot, answer_key_path=args.answer_key,
-        target_model_override=args.target_model)
+        target_model_override=args.target_model,
+        target_condition_override=args.target_condition,
+        subset_percent_override=args.subset_percent)
 
     loop, cost = summary.get("loop", {}), summary.get("cost", {})
     print(f"\nstatus:      {summary['status']}")
@@ -95,6 +104,12 @@ def main(argv=None) -> dict:
               f"late_settled={cost['late_settled']}")
     print(f"evaluation:  {summary.get('evaluation', {}).get('status')}  "
           f"{summary.get('evaluation', {}).get('note', '')}")
+    verdict = summary.get("evaluation", {}).get("verdict") or {}
+    if verdict:
+        ci = verdict.get("ci") or {}
+        print(f"verdict:     {verdict.get('status')}  recomputed={verdict.get('recomputed_value')}  "
+              f"paper={verdict.get('paper_value')}  rel_err={verdict.get('relative_error')}"
+              + (f"  CI=[{ci['low']:.2f}, {ci['high']:.2f}] n={ci['n']}" if ci else ""))
     print(f"summary:     {summary['run_dir']}/run_summary.json")
     return summary
 

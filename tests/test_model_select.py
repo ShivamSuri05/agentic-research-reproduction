@@ -111,3 +111,72 @@ def test_agent_facing_text_is_model_and_mode_neutral_and_has_seven_tools():
         for banned in ("mythomax", "gpt-", "completions", "template", "stop string", "parasail"):
             assert banned not in low, banned
     assert len(TOOL_SCHEMAS) == 7
+
+COND_TARGET = {
+    "model_aliases": {"Model A (16K)": ["model-a-16k"]},
+    "serving_routes": {"Model A (16K)": {"text": "route-a"}},
+    "subset": {"n_examples": 100, "seed": 3},
+    "answer_keys": {"Model A (16K)": [
+        {"condition": "Table 2, Index 0", "reported_value": "70.0%", "paper_value": 70.0},
+        {"condition": "Table 2, Index 1", "reported_value": "50.0%", "paper_value": 50.0}]},
+}
+
+
+def test_condition_and_scope_prompts_after_model_choice(tmp_path):
+    import json
+
+    from ssa.target_spec import TargetSpec, load_subset_indices, sample_indices
+
+    spec = TargetSpec("X1", COND_TARGET, workspace=tmp_path / "ws", run_dir=tmp_path / "run")
+    state, shown = {}, []
+    answers = iter(["1", "9", "2", "abc", "0", "25"])      # model, bad/ok condition, bad/bad/ok percent
+    text = select_target_model([{"model": "model-a-16k", "source": "Table 2"}], state, Recorder(),
+                               routes=spec.routes(), followup=spec.followup,
+                               ask=lambda _: next(answers), out=shown.append)
+    assert "Target result: Table 2, Index 1, reported 50.0%." in text
+    assert "random subset of 25 of 100 examples (25%, seed 3)" in text
+    assert "/workspace/.ssa/subset.json" in text
+    assert text.endswith("Serving route (use only this): route-a")     # found via the alias
+    assert sum("invalid input" in line for line in shown) == 3
+    ws_idx = json.loads((tmp_path / "ws" / ".ssa" / "subset.json").read_text())["indices"]
+    assert ws_idx == load_subset_indices(tmp_path / "run") == sample_indices(100, 25, 3)
+    assert len(ws_idx) == 25 and ws_idx == sorted(set(ws_idx))
+    assert state["target_model"]["condition"]["label"] == "Table 2, Index 1"
+    assert state["target_model"]["scope"]["n_selected"] == 25
+    assert spec.answer_key_for("MODEL-A-16K", "Table 2, Index 1")["paper_value"] == 50.0
+
+
+def test_full_scope_writes_no_subset_and_single_key_target_asks_nothing(tmp_path):
+    from ssa.target_spec import TargetSpec
+
+    spec = TargetSpec("X1", COND_TARGET, workspace=tmp_path, run_dir=tmp_path,
+                      condition_override="1", percent_override=100)
+    extra = spec.followup({"model": "Model A (16K)"}, None, input, print)
+    assert extra["scope"]["type"] == "full" and not (tmp_path / "subset.json").exists()
+    assert extra["agent_text"].endswith("Run scope (chosen by the user): all examples.")
+
+    n27 = TargetSpec("N27", {"answer_keys": {"MythoMax-L2-13b": {"paper_value": 4.43}}})
+    never = lambda _: (_ for _ in ()).throw(AssertionError("prompted"))  # noqa: E731
+    assert n27.followup({"model": "mythomax-l2-13b"}, None, never, print)["agent_text"] == ""
+    assert n27.answer_key_for("MythoMax-L2-13b")["paper_value"] == 4.43
+
+
+def test_combined_agent_name_resolves_and_unknown_name_is_never_skipped(tmp_path):
+    from ssa.target_spec import TargetSpec
+
+    target = {**COND_TARGET, "model_aliases": {
+        "Model A (16K)": ["model-a-16k", "model-a-16k-0613", "vendor/model-a-16k"], "Model A": ["model-a-0613"]},
+        "answer_keys": {**COND_TARGET["answer_keys"], "Model A": [{"condition": "T", "paper_value": 1.0}]}}
+    spec = TargetSpec("X1", target)
+    # the N32 pilot name: two names in one string; must not fall back to the shorter 'Model A'
+    assert spec.resolve("Model A (16K) (model-a-16k-0613)") == "Model A (16K)"
+    assert spec.resolve("Model A (16K, June)") is None
+    assert spec.resolve("Model A (16K, June)", "vendor/model-a-16k") == "Model A (16K)"
+
+    spec = TargetSpec("X1", target, run_dir=tmp_path, percent_override=100)
+    shown, answers = [], iter(["x", "1", "2"])           # bad, map to model 1, condition 2
+    extra = spec.followup({"model": "Model A (16K, June)"}, None, lambda _: next(answers), shown.append)
+    assert any("does not match a configured model" in s for s in shown)
+    assert extra["canonical_model"] == "Model A (16K)"
+    assert extra["condition"]["label"] == "Table 2, Index 1"
+    assert "Generate outputs only for this result's condition." in extra["agent_text"]

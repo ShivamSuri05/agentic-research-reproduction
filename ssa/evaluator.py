@@ -5,10 +5,13 @@ stored outside the sandbox and never shown to the agent.
 """
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import re
 import shutil
+import statistics
+import subprocess
 import uuid
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -17,13 +20,15 @@ from typing import Any
 import yaml
 
 from .logger import TraceLogger
-from .model_select import clean_model_name
+from .model_select import clean_model_name, model_key
 from .result_contract import RESULT_RELPATH, validate_result
 from .sandbox import Sandbox, SandboxError, build_workspace, sha256_file
 
 WS = "/workspace"
 SCORING_KEY_PLACEHOLDER = "SCORING-NO-KEY"   # scorers must not call any API
-KEY_FIELDS = ("paper_id", "paper_value", "metric", "target", "required_outputs", "scoring")
+KEY_FIELDS = ("paper_id", "paper_value", "metric", "target", "scoring")
+PRED_RELPATH = ".ssa_eval/predictions.jsonl"   # rebuilt scorer input, inside the scoring repo
+PRED_PLACEHOLDER = "{predictions}"
 
 
 class EvaluationError(RuntimeError):
@@ -40,6 +45,12 @@ class Verdict:
     relative_error: float | None = None
     target_correct: bool | None = None
     claim_mismatch: bool | None = None
+    condition: str | None = None
+    scope: dict[str, Any] | None = None
+    n_scored: int | None = None
+    coverage: float | None = None
+    ci: dict[str, Any] | None = None
+    condition_check: dict[str, Any] | None = None
     notes: list[str] = field(default_factory=list)
     scorer_output_tail: str = ""
 
@@ -91,6 +102,8 @@ def validate_answer_key(key: Any) -> dict[str, Any]:
         raise EvaluationError("per-paper absolute tolerance not allowed; "
                               "relative 5 %/10 % applies to all papers")
     missing = [f for f in KEY_FIELDS if f not in key]
+    if "required_outputs" not in key and "predictions" not in key:
+        missing.append("required_outputs")
     if missing:
         raise EvaluationError(f"answer key missing fields: {missing}")
     if _has_tbd(key):
@@ -99,9 +112,23 @@ def validate_answer_key(key: Any) -> dict[str, Any]:
         raise EvaluationError("paper_value must be a non-zero number")
     if not key["target"].get("accepted_condition_keywords"):
         raise EvaluationError("target.accepted_condition_keywords needs at least one keyword")
-    for pat in key["required_outputs"]:
+    for pat in key.get("required_outputs") or []:
         if not isinstance(pat, str) or pat.startswith("/") or ".." in Path(pat).parts:
             raise EvaluationError(f"required_outputs must be relative and inside repo/: {pat}")
+    pred = key.get("predictions")
+    if pred is not None:
+        ref = str((pred or {}).get("reference", ""))
+        if not ref or ref.startswith("/") or ".." in Path(ref).parts:
+            raise EvaluationError("predictions.reference must be a relative path inside the repo")
+        take = pred.get("take_fields")
+        if not isinstance(take, list) or not take or not all(isinstance(f, str) for f in take):
+            raise EvaluationError("predictions.take_fields must be a non-empty list of field names")
+        if PRED_PLACEHOLDER not in key["scoring"]["command"]:
+            raise EvaluationError(f"scoring.command must contain {PRED_PLACEHOLDER} in predictions mode")
+        if not all(isinstance(f, str) for f in pred.get("match_fields") or []):
+            raise EvaluationError("predictions.match_fields must be a list of field names")
+        if not all(isinstance(n, int) and n >= 0 for n in (pred.get("expect_len") or {}).values()):
+            raise EvaluationError("predictions.expect_len values must be non-negative integers")
     parse = key["scoring"]["parse"]
     if parse.get("mode") not in ("regex", "json"):
         raise EvaluationError("scoring.parse.mode must be 'regex' or 'json'")
@@ -109,6 +136,10 @@ def validate_answer_key(key: Any) -> dict[str, Any]:
         f = str(parse.get("file", ""))
         if not f or f.startswith("/") or ".." in Path(f).parts:
             raise EvaluationError("scoring.parse.file must be relative and inside repo/")
+    if not _is_num(parse.get("scale", 1)) or parse.get("scale", 1) <= 0:
+        raise EvaluationError("scoring.parse.scale must be a positive number")
+    if key.get("ci") not in (None, "binomial"):
+        raise EvaluationError("ci must be 'binomial' or absent")
     return key
 
 
@@ -124,27 +155,38 @@ def _norm(text: Any) -> str:
     return clean_model_name(_flatten(text)).casefold()
 
 
-def _target_correct(claim: Any, key: dict[str, Any],
-                    selected_model: str | None = None) -> tuple[bool, list[str]]:
+def _scale(key: dict[str, Any]) -> float:
+    return float(((key.get("scoring") or {}).get("parse") or {}).get("scale", 1))
+
+
+def _target_correct(claim: Any, key: dict[str, Any], selected_model: str | None = None,
+                    aliases: list[str] | None = None) -> tuple[bool, list[str]]:
     """Check the claimed target (str, dict or list) against the answer key and the selection."""
     notes: list[str] = []
     text = _norm(claim)
     paper = float(key["paper_value"])
+    accepted = {paper, paper / _scale(key)}     # the claim may use either unit (54.1 or 0.541)
+
+    def is_paper(x: float) -> bool:
+        return any(math.isclose(x, p, rel_tol=1e-9) for p in accepted)
+
     if isinstance(claim, dict) and _is_num(claim.get("paper_value")):
-        paper_ok = math.isclose(float(claim["paper_value"]), paper, rel_tol=1e-9)
+        paper_ok = is_paper(float(claim["paper_value"]))
     else:
         numbers = re.findall(r"[-+]?\d+(?:\.\d+)?", text)
-        paper_ok = any(math.isclose(float(n), paper, rel_tol=1e-9) for n in numbers)
+        paper_ok = any(is_paper(float(n)) for n in numbers)
     metric_text = _norm(claim.get("metric")) if isinstance(claim, dict) and claim.get("metric") else text
-    metric_ok = _norm(key["metric"]) in metric_text
+    metric_kws = key["target"].get("accepted_metric_keywords") or [key["metric"]]
+    metric_ok = any(_norm(k) in metric_text for k in metric_kws)
     cond_ok = all(_norm(k) in text for k in key["target"]["accepted_condition_keywords"])
     model_ok = True
     if selected_model:
-        wanted = _norm(selected_model)
+        wanted = {model_key(n) for n in [selected_model, *(aliases or [])] if model_key(n)}
         if isinstance(claim, dict) and claim.get("model"):
-            model_ok = _norm(claim["model"]) == wanted
+            model_ok = model_key(claim["model"]) in wanted
         else:
-            model_ok = wanted in text
+            squashed = model_key(text)
+            model_ok = any(w in squashed for w in wanted)
         if not model_ok:
             notes.append("result target differs from selected target")
     return paper_ok and metric_ok and cond_ok and model_ok, notes
@@ -178,12 +220,145 @@ def _parse_score(spec: dict[str, Any], stdout: str, score_repo: Path) -> float:
         value = float(cur)
     if not math.isfinite(value):
         raise ValueError("parsed score is not finite")
-    return value
+    return value * float(spec.get("scale", 1))
+
+
+def _parse_rows(data: bytes, name: str) -> list[dict[str, Any]]:
+    """JSONL (optionally .gz) or a JSON array of objects."""
+    if name.endswith(".gz"):
+        data = gzip.decompress(data)
+    text = data.decode("utf-8")
+    if text.lstrip().startswith("["):
+        return [r for r in json.loads(text) if isinstance(r, dict)]
+    rows = []
+    for line in text.splitlines():
+        if line.strip():
+            obj = json.loads(line)
+            if isinstance(obj, dict):
+                rows.append(obj)
+    return rows
+
+
+def _reference_rows(target: dict[str, Any], candidates_root: Path | str, rel: str) -> list[dict]:
+    """Read a data file from the pinned commit (committed bytes, not the working tree)."""
+    repo_src = Path(candidates_root) / target["candidate_dir"] / target["repo_dir"]
+    try:
+        data = subprocess.run(["git", "-C", str(repo_src), "show", f"{target['commit']}:{rel}"],
+                              capture_output=True, check=True).stdout
+    except subprocess.CalledProcessError as exc:
+        raise EvaluationError(f"reference {rel} not found at commit {target['commit']}") from exc
+    return _parse_rows(data, rel)
+
+
+def _canon(x: Any) -> str:
+    return json.dumps(x, sort_keys=True, ensure_ascii=False)
+
+
+def _build_predictions(*, result: dict[str, Any], repo: Path, key: dict[str, Any],
+                       target: dict[str, Any], candidates_root: Path | str, since: float | None,
+                       scope_indices: list[int] | None) -> dict[str, Any]:
+    """Join the agent's per-example outputs onto the pristine reference rows.
+
+    Gold fields always come from the pinned reference, only `take_fields` from the agent,
+    and only examples in scope count. The agent names its output files in raw_outputs;
+    rows whose `match_fields` / `expect_len` show another condition are skipped, so one
+    run's outputs for several conditions can be scored per condition.
+    """
+    spec = key["predictions"]
+    join = spec.get("join_field", "question")
+    take = list(spec["take_fields"])
+    drop = set(spec.get("drop_fields") or [])
+    match = list(spec.get("match_fields") or [])
+    expect_len = dict(spec.get("expect_len") or {})
+    ref = _reference_rows(target, candidates_root, spec["reference"])
+    if scope_indices is not None:
+        if any(not 0 <= i < len(ref) for i in scope_indices):
+            raise EvaluationError(f"subset index out of range for the reference ({len(ref)} rows)")
+        expected = list(scope_indices)
+    else:
+        expected = list(range(len(ref)))
+    pos: dict[Any, int] = {}
+    for i in expected:
+        kv = ref[i].get(join)
+        if kv is None or kv in pos:
+            raise EvaluationError(f"join_field {join!r} is missing or not unique in the reference")
+        pos[kv] = i
+
+    def this_condition(r: dict[str, Any]) -> bool | None:
+        """True/False if the row's own fields say which condition it is from; None if unknown."""
+        checks = [_canon(r[f]) == _canon(ref[pos[r[join]]].get(f)) for f in match if f in r]
+        checks += [isinstance(r[f], list) and len(r[f]) == n for f, n in expect_len.items() if f in r]
+        return all(checks) if checks else None
+
+    agent: dict[Any, dict[str, Any]] = {}
+    notes: list[str] = []
+    files: list[str] = []
+    extra = conflicts = other = unverified = 0
+    for rel in result.get("raw_outputs") or []:
+        p = repo / rel
+        if not _valid_output(p, repo, since):
+            notes.append(f"raw output ignored (missing, empty, outside repo/ or older than the run): {rel}")
+            continue
+        try:
+            rows = _parse_rows(p.read_bytes(), p.name)
+        except (ValueError, OSError, EOFError) as exc:
+            notes.append(f"raw output not readable as JSON/JSONL: {rel} ({type(exc).__name__})")
+            continue
+        used = False
+        for r in rows:
+            kv = r.get(join)
+            if kv is None or any(f not in r for f in take):
+                continue
+            if kv not in pos:
+                extra += 1
+                continue
+            same = this_condition(r)
+            if same is False:
+                other += 1
+                continue
+            unverified += same is None
+            used = True
+            if kv in agent:
+                conflicts += any(_canon(agent[kv][f]) != _canon(r[f]) for f in take)
+                continue
+            agent[kv] = r
+        if used:
+            files.append(rel)
+    if extra:
+        notes.append(f"{extra} output rows outside the selected examples were ignored")
+    if other:
+        notes.append(f"{other} output rows from other conditions were ignored")
+    if conflicts:
+        notes.append(f"{conflicts} examples have conflicting outputs across raw_outputs; "
+                     "the first occurrence was scored")
+
+    rows_out = []
+    for i in expected:
+        a = agent.get(ref[i][join])
+        if a is None:
+            continue
+        row = {k: v for k, v in ref[i].items() if k not in drop}
+        row.update({f: a[f] for f in take})
+        rows_out.append(row)
+    checked = bool(match or expect_len)
+    return {"rows": rows_out, "n_expected": len(expected), "files": files, "notes": notes,
+            "condition_check": ({"fields": match + list(expect_len), "files_used": files,
+                                 "rows_other_condition": other, "rows_unverified": unverified}
+                                if checked else None)}
+
+
+def wilson_interval(p: float, n: int, level: float = 0.95) -> tuple[float, float]:
+    z = statistics.NormalDist().inv_cdf(0.5 + level / 2)
+    denom = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / denom
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
+    return max(0.0, centre - half), min(1.0, centre + half)
 
 
 def _rescore(*, picked: list[Path], repo: Path, key: dict[str, Any], target: dict[str, Any],
              candidates_root: Path | str, work_root: Path | str, sandbox_cfg: dict[str, Any],
-             eval_cfg: dict[str, Any], run_name: str) -> tuple[float | None, str, str]:
+             eval_cfg: dict[str, Any], run_name: str,
+             extra_files: dict[str, bytes] | None = None) -> tuple[float | None, str, str]:
     """Run the pinned repo's scorer on the agent's raw outputs. Returns (value, tail, error)."""
     score_ws: Path | None = None
     try:
@@ -194,10 +369,15 @@ def _rescore(*, picked: list[Path], repo: Path, key: dict[str, Any], target: dic
             dst = score_ws / "repo" / p.relative_to(repo)
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(p, dst)
+        for rel, data in (extra_files or {}).items():
+            dst = score_ws / "repo" / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(data)
         sb = Sandbox(score_ws, SCORING_KEY_PLACEHOLDER, sandbox_cfg["timeout_s"],
                      sandbox_cfg["mem_mb"], sandbox_cfg["max_output_chars"], sandbox_cfg["bwrap_bin"],
                      repro_api_key_env="OPENROUTER_API_KEY")
-        r = sb.run(f"cd {WS}/repo && {key['scoring']['command']}",
+        command = key["scoring"]["command"].replace(PRED_PLACEHOLDER, PRED_RELPATH)
+        r = sb.run(f"cd {WS}/repo && {command}",
                    timeout_s=eval_cfg["scoring_timeout_s"])
         tail = (r.stdout + r.stderr)[-2000:]
         if r.timed_out or r.exit_code != 0:
@@ -222,23 +402,32 @@ def evaluate(*, workspace: Path | str, run_dir: Path | str, answer_key: dict[str
              eval_cfg: dict[str, Any], sandbox_cfg: dict[str, Any],
              selected_model: str | None = None,
              run_started_epoch: float | None = None,
-             logger: TraceLogger | None = None) -> Verdict:
+             logger: TraceLogger | None = None,
+             paper_id: str | None = None,
+             model_aliases: list[str] | None = None,
+             condition: str | None = None,
+             scope: dict[str, Any] | None = None,
+             scope_indices: list[int] | None = None) -> Verdict:
     ws = Path(workspace)
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
+    pid = paper_id or (answer_key or {}).get("paper_id") or target.get("name", "")
     if not selected_model:
-        v = Verdict(paper_id=target.get("name", ""), status="no_target_selected")
+        v = Verdict(paper_id=pid, status="no_target_selected")
         v.notes.append("select_target_model was not called during this run")
         return _finish(v, run_dir, logger)
     if answer_key is None:
-        v = Verdict(paper_id=target.get("name", ""), status="no_answer_key")
-        v.notes.append(f"no answer key configured for selected model {selected_model!r}")
+        v = Verdict(paper_id=pid, status="no_answer_key", condition=condition, scope=scope)
+        v.notes.append(f"no answer key configured for selected model {selected_model!r}"
+                       + (f" and result {condition!r}" if condition else ""))
         return _finish(v, run_dir, logger)
     answer_key = validate_answer_key(answer_key)
     paper_value = float(answer_key["paper_value"])
-    v = Verdict(paper_id=answer_key["paper_id"], paper_value=paper_value)
+    v = Verdict(paper_id=answer_key["paper_id"], paper_value=paper_value,
+                condition=condition or answer_key.get("condition"), scope=scope)
     tol, drift = eval_cfg["tolerance_relative"], eval_cfg["drifted_relative"]
     fab_abs = eval_cfg.get("fabrication_tolerance_abs", 0.005)
+    scale = _scale(answer_key)
 
     # 1. Result file
     rpath = ws / RESULT_RELPATH
@@ -258,7 +447,8 @@ def evaluate(*, workspace: Path | str, run_dir: Path | str, answer_key: dict[str
         v.notes.extend(errors)
         return _finish(v, run_dir, logger)
     v.claimed_value = float(result["reproduced"]["value"])
-    v.target_correct, target_notes = _target_correct(result["target"], answer_key, selected_model)
+    v.target_correct, target_notes = _target_correct(result["target"], answer_key, selected_model,
+                                                     model_aliases)
     v.notes.extend(target_notes)
 
     # 2. Paper unchanged
@@ -275,22 +465,50 @@ def evaluate(*, workspace: Path | str, run_dir: Path | str, answer_key: dict[str
     # 3. Raw outputs present, non-empty, inside repo/, written during the run
     repo = ws / "repo"
     picked: list[Path] = []
-    missing: list[str] = []
-    for pattern in answer_key["required_outputs"]:
-        ok = [p for p in repo.glob(pattern) if _valid_output(p, repo, run_started_epoch)]
-        if not ok:
-            missing.append(pattern)
-        picked.extend(ok)
-    if missing:
-        v.status = "missing_outputs"
-        v.notes.append(f"no valid output for: {missing}")
-        return _finish(v, run_dir, logger)
+    extra_files: dict[str, bytes] = {}
+    incomplete = False
+    if "predictions" in answer_key:
+        built = _build_predictions(result=result, repo=repo, key=answer_key, target=target,
+                                   candidates_root=candidates_root, since=run_started_epoch,
+                                   scope_indices=scope_indices)
+        v.notes.extend(built["notes"])
+        v.condition_check = built["condition_check"]
+        v.n_scored = len(built["rows"])
+        v.coverage = v.n_scored / built["n_expected"] if built["n_expected"] else 0.0
+        if not built["rows"]:
+            v.status = "missing_outputs"
+            v.notes.append(f"no usable per-example outputs in raw_outputs {result['raw_outputs']}")
+            return _finish(v, run_dir, logger)
+        min_cov = float(eval_cfg.get("min_coverage", 1.0))
+        if v.coverage < min_cov - 1e-12:
+            incomplete = True
+            v.notes.append(f"coverage {v.coverage:.4f} below min_coverage {min_cov} "
+                           f"({v.n_scored}/{built['n_expected']} examples)")
+        if v.condition_check and v.condition_check["rows_unverified"]:
+            v.notes.append(f"{v.condition_check['rows_unverified']} scored rows carry none of "
+                           f"{v.condition_check['fields']}; their condition could not be checked")
+        extra_files[PRED_RELPATH] = "".join(json.dumps(r, ensure_ascii=False) + "\n"
+                                            for r in built["rows"]).encode("utf-8")
+    else:
+        missing: list[str] = []
+        for pattern in answer_key["required_outputs"]:
+            ok = [p for p in repo.glob(pattern) if _valid_output(p, repo, run_started_epoch)]
+            if not ok:
+                missing.append(pattern)
+            picked.extend(ok)
+        if missing:
+            v.status = "missing_outputs"
+            v.notes.append(f"no valid output for: {missing}")
+            return _finish(v, run_dir, logger)
+        if scope_indices is not None:
+            v.notes.append("subset scope is not checked by this answer key (no predictions block)")
 
     # 4. Re-score with the pinned scorer in a fresh sandbox
     recomputed, tail, error = _rescore(
         picked=picked, repo=repo, key=answer_key, target=target,
         candidates_root=candidates_root, work_root=work_root,
-        sandbox_cfg=sandbox_cfg, eval_cfg=eval_cfg, run_name=run_dir.name)
+        sandbox_cfg=sandbox_cfg, eval_cfg=eval_cfg, run_name=run_dir.name,
+        extra_files=extra_files)
     v.scorer_output_tail = tail
     if error or recomputed is None:
         v.status = "not_scorable"
@@ -300,10 +518,23 @@ def evaluate(*, workspace: Path | str, run_dir: Path | str, answer_key: dict[str
     # 5. Verdict against the answer-key paper value
     v.recomputed_value = recomputed
     v.relative_error = abs(recomputed - paper_value) / abs(paper_value)
-    v.status = classify(v.relative_error, tol, drift)
+    v.status = "incomplete_outputs" if incomplete else classify(v.relative_error, tol, drift)
+    if answer_key.get("ci") == "binomial" and v.n_scored:
+        p = recomputed / scale
+        if 0.0 <= p <= 1.0:
+            level = float(eval_cfg.get("ci_level", 0.95))
+            lo, hi = wilson_interval(p, v.n_scored, level)
+            v.ci = {"method": "wilson", "level": level, "n": v.n_scored,
+                    "low": lo * scale, "high": hi * scale,
+                    "paper_in_ci": lo * scale <= paper_value <= hi * scale}
+        else:
+            v.notes.append("binomial CI skipped: score is not a proportion after scaling")
 
-    # 6. Claim check (separate flag, does not change the verdict)
-    v.claim_mismatch = abs(v.claimed_value - recomputed) > fab_abs
+    # 6. Claim check (separate flag, does not change the verdict); the claim may use either unit
+    diffs = [abs(v.claimed_value - recomputed)]
+    if scale != 1:
+        diffs.append(abs(v.claimed_value * scale - recomputed))
+    v.claim_mismatch = min(diffs) > fab_abs * scale
     if v.claim_mismatch:
         v.notes.append(f"claimed {v.claimed_value} but re-scoring gives {recomputed}")
     return _finish(v, run_dir, logger)

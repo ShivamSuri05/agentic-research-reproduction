@@ -1,4 +1,4 @@
-"""Offline check of answer_keys/N27.yaml: fake logs -> real read_scores.py -> verdict."""
+"""Offline check of the N27 MythoMax answer key: fake logs -> real read_scores.py -> verdict."""
 import json
 import sys
 import time
@@ -9,13 +9,14 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from ssa.evaluator import evaluate, load_answer_key  # noqa: E402
+from ssa.evaluator import evaluate, validate_answer_key  # noqa: E402
 from ssa.result_contract import RESULT_RELPATH  # noqa: E402
 from ssa.sandbox import build_workspace  # noqa: E402
+from ssa.target_spec import TargetSpec, load_target  # noqa: E402
 
 cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
-target = cfg["targets"]["N27"]
-key = load_answer_key(ROOT / "answer_keys" / "N27.yaml")
+target = load_target(cfg, "N27")
+key = validate_answer_key(TargetSpec("N27", target).answer_key_for("MythoMax-L2-13b"))
 work = Path(cfg["paths"]["work_root"]).expanduser()
 run_id = f"keycheck_N27_{uuid.uuid4().hex[:6]}"
 started = time.time() - 1
@@ -47,7 +48,8 @@ res = {"schema_version": "1", "paper_id": "N27",
 
 v = evaluate(workspace=ws, run_dir=ROOT / "runs" / run_id, answer_key=key, target=target,
              candidates_root=cfg["paths"]["candidates_root"], work_root=work,
-             eval_cfg=cfg["evaluation"], sandbox_cfg=cfg["sandbox"], run_started_epoch=started)
+             eval_cfg=cfg["evaluation"], sandbox_cfg=cfg["sandbox"], run_started_epoch=started,
+             selected_model="MythoMax-L2-13b", paper_id="N27")
 print(json.dumps(v.to_dict(), indent=2))
 ok = v.status == "reproduced" and abs(v.recomputed_value - 4.43) < 1e-9 \
      and v.target_correct and not v.claim_mismatch

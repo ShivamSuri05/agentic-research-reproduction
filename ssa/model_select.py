@@ -46,6 +46,14 @@ def clean_model_name(name: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def model_key(name: Any) -> str:
+    """Lower-case alphanumerics only, so 'GPT-3.5-Turbo (16K)' == 'gpt-3.5-turbo-16k'.
+
+    Version digits are kept, so '...-0613' never matches the undated name.
+    """
+    return re.sub(r"[^0-9a-z]+", "", clean_model_name(str(name)).casefold())
+
+
 def clean_candidates(candidates: list[dict[str, Any]]) -> list[dict[str, str]]:
     """Normalize candidate fields and deduplicate by normalized model name + source."""
     seen: set[tuple[str, str]] = set()
@@ -145,12 +153,15 @@ def select_target_model(
     override: str | None = None,
     timer: Any = None,
     catalog_check: Callable[[list[dict[str, str]]], dict[str, Any]] | None = None,
+    followup: Callable[..., dict[str, Any]] | None = None,
     ask: Callable[[str], str] = input,
     out: Callable[..., None] = print,
 ) -> str:
     """Prompt once, or resolve a CLI override, and persist the choice in per-run state.
 
     The returned text goes to the agent; availability and prices are logged, never returned.
+    `followup(choice, catalog_row, ask, out)` asks the condition/scope questions
+    (ssa/target_spec.py) inside the same paused interval.
     """
     if state.get("target_model"):
         return f"Target already selected: {state['target_model']['model']}. Do not change it."
@@ -198,15 +209,24 @@ def select_target_model(
                 return dict(options[idx]), report, order, k, row, "list"
             out("  invalid input, try again")
 
-    choice, report, order, k, row, via = _paused(timer, state, select)
+    def select_all() -> tuple[tuple, dict[str, Any]]:
+        picked = select()
+        extra = followup(picked[0], picked[4], ask, out) if followup else {}
+        return picked, extra
+
+    (choice, report, order, k, row, via), extra = _paused(timer, state, select_all)
     source = "cli" if via == "cli" else "user"
     matched = (any(o["model"].casefold() == choice["model"].casefold() for o in options)
                if via == "cli" else None)
 
-    route = _route_for(choice["model"], routes)
+    route = _route_for(extra.get("canonical_model") or choice["model"], routes) \
+        or _route_for(choice["model"], routes)
     choice["matched"] = matched if matched is not None else True
     if route:
         choice["serving_route"] = route
+    for field in ("canonical_model", "condition", "scope"):
+        if field in extra:
+            choice[field] = extra[field]
     if catalog_check:
         if report and not report.get("ok") and row is None and via != "m":
             row = {"openrouter_id": None, "match_type": None, "available": None, "estimate": None}
@@ -243,6 +263,7 @@ def select_target_model(
     who = "User selected" if source == "user" else "CLI selected"
     text = (f"{who}: {choice['model']} ({choice['source']}{value}). Reproduce only this model's reported result. "
             f"Use the name '{choice['model']}' as the model identifier in output paths and logs.")
+    text += extra.get("agent_text", "")
     if route:
         text += f" Serving route (use only this): {route}"
     return text
