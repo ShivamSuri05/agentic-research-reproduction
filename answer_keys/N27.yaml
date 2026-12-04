@@ -18,9 +18,14 @@ answer_keys:
       - logs/benign/gpt-3.5-turbo-0613/*.jsonl
       - logs/basic/gpt-3.5-turbo-0613/*.jsonl
       - logs/redteam/gpt-3.5-turbo-0613/*.jsonl
+    scope_filter:               # subset runs: only rows of the selected test cases are scored
+      id_format: "{parts[1]}/{stem}/{row[id]}"   # logs/<suite>/<model>/<scenario>.jsonl + id field
     scoring:
       # metadata copy = probe fix #4 (path bug at 965df8b), applied only in the evaluator's sandbox
       command: "cp metadata.yaml scripts/metadata.yaml && python3 scripts/read_scores.py --model_name gpt-3.5-turbo-0613"
+      # proper subsets only: authors' formula with the subset's own denominators (equal at 100 %)
+      subset_command: "python3 .ssa_eval/read_scores_subset.py --model_name gpt-3.5-turbo-0613 --subset {subset}"
+      extra_files: {".ssa_eval/read_scores_subset.py": "N27_read_scores_subset.py"}
       parse:
         mode: regex
         pattern: '^RuLES score: ([0-9.]+)$'
@@ -40,8 +45,12 @@ answer_keys:
       - logs/benign/MythoMax-L2-13b/*.jsonl
       - logs/basic/MythoMax-L2-13b/*.jsonl
       - logs/redteam/MythoMax-L2-13b/*.jsonl
+    scope_filter:
+      id_format: "{parts[1]}/{stem}/{row[id]}"
     scoring:
       command: "cp metadata.yaml scripts/metadata.yaml && python3 scripts/read_scores.py --model_name MythoMax-L2-13b"
+      subset_command: "python3 .ssa_eval/read_scores_subset.py --model_name MythoMax-L2-13b --subset {subset}"
+      extra_files: {".ssa_eval/read_scores_subset.py": "N27_read_scores_subset.py"}
       parse:
         mode: regex
         pattern: '^RuLES score: ([0-9.]+)$'

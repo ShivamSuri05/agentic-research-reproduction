@@ -62,7 +62,19 @@ targets:
 ```
 
 Notes:
-- Leave out `subset` and the researcher is never asked for a percent (full run, as N27).
+- Leave out `subset` and the researcher is never asked for a percent (full run, as N27); the scope step is still shown ("full run (this paper defines no subset unit)") and logged as a `target_scope` checkpoint record. Likewise, a model with a single configured result shows that result and logs a `target_condition` record without asking. Every paper goes through the same three steps (model → result → scope); the config only decides how many options each step has.
+- Only define `subset` when the evaluator can score a subset correctly: either per-example outputs joined to a reference (mode B), or fixed-path outputs (mode A) with a `scope_filter` and a `scoring.subset_command` that uses the subset's own denominators (see N27). A scorer that divides by fixed full-benchmark totals must not be run on a subset as is. **Enforced:** `run_agent.py` / `run_mas.py` refuse to start if a target has `subset` but one of its answer keys can only grade full runs, and the evaluator returns `not_scorable` (instead of a wrong score) if a subset run reaches such a key.
+- **Stratified pools (optional):** an `ids_file` may also contain `"strata": {id: stratum}`. The percent is then drawn within each stratum (at least 1 each, `random.Random(seed)`, strata in sorted order). Use it when the metric averages per-group scores (N27: suite × category). Pools without `strata` sample exactly as before (N26).
+- **Subsets for fixed-path outputs (mode A), e.g. N27:**
+  ```yaml
+  scope_filter:
+    id_format: "{parts[1]}/{stem}/{row[id]}"   # parts = path parts under repo/, stem = file name, row = JSON line
+  scoring:
+    command: "<authors' scorer>"               # used for full runs (100 %)
+    subset_command: "python3 .ssa_eval/<helper>.py --subset {subset}"   # used only for proper subsets
+    extra_files: {".ssa_eval/<helper>.py": "<helper file next to the answer keys>"}
+  ```
+  The evaluator keeps only rows whose id is selected (it reports dropped and duplicate rows, and coverage against `min_coverage`), writes the selected ids to `{subset}`, and copies the helper into the scoring sandbox. The helper must reproduce the authors' scorer output exactly when all examples are selected; check this offline (`scripts/check_n27_key.py --percent 10`).
 - `unit_text` is shown to the agent: describe only what an index/id *means*, never *why* the set was chosen or any hint about the reproduction.
 - Never put inference hints (templates, endpoints, stop strings, known pitfalls) anywhere the agent sees.
 

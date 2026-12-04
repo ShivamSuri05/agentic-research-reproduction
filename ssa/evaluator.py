@@ -31,6 +31,8 @@ SCORING_KEY_PLACEHOLDER = "SCORING-NO-KEY"   # scorers must not call any API
 KEY_FIELDS = ("paper_id", "paper_value", "metric", "target", "scoring")
 PRED_RELPATH = ".ssa_eval/predictions.jsonl"   # rebuilt scorer input, inside the scoring repo
 PRED_PLACEHOLDER = "{predictions}"
+SUBSET_RELPATH = ".ssa_eval/subset.json"            # selected ids, for scope-filtered fixed outputs
+SUBSET_PLACEHOLDER = "{subset}"
 
 
 class EvaluationError(RuntimeError):
@@ -150,6 +152,17 @@ def validate_answer_key(key: Any) -> dict[str, Any]:
         raise EvaluationError("scoring.parse.scale must be a positive number")
     if key.get("ci") not in (None, "binomial"):
         raise EvaluationError("ci must be 'binomial' or absent")
+    sf = key.get("scope_filter")
+    if sf is not None:
+        if "required_outputs" not in key or not isinstance(sf, dict) \
+                or not isinstance(sf.get("id_format"), str) or not sf["id_format"]:
+            raise EvaluationError("scope_filter needs required_outputs and a non-empty id_format")
+        if not isinstance(key["scoring"].get("subset_command"), str):
+            raise EvaluationError("scope_filter needs scoring.subset_command (used for proper subsets)")
+    for dest, src in (key["scoring"].get("extra_files") or {}).items():
+        for p in (str(dest), str(src)):
+            if not p or p.startswith("/") or ".." in Path(p).parts:
+                raise EvaluationError(f"scoring.extra_files paths must be relative: {dest}: {src}")
     return key
 
 
@@ -432,6 +445,53 @@ def _rescore(*, picked: list[Path], repo: Path, key: dict[str, Any], target: dic
             shutil.rmtree(score_ws, ignore_errors=True)
 
 
+def _filter_fixed_outputs(picked: list[Path], repo: Path, sf: dict[str, Any],
+                          scope_ids: list[Any]) -> dict[str, Any]:
+    """Keep only rows of fixed-path outputs whose id (built with id_format) is in scope.
+
+    id_format may use {parts[i]} (path parts relative to repo/), {stem} (file name without
+    suffix) and {row[field]} (a field of the JSON line).
+    """
+    wanted = {str(i) for i in scope_ids}
+    files: dict[str, bytes] = {}
+    found: set[str] = set()
+    dropped = duplicates = unreadable = 0
+    for p in picked:
+        rel = p.relative_to(repo)
+        kept: list[str] = []
+        for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+                rid = sf["id_format"].format(parts=rel.parts, stem=rel.stem, row=row)
+            except (json.JSONDecodeError, KeyError, IndexError, TypeError, AttributeError):
+                unreadable += 1
+                continue
+            if rid not in wanted:
+                dropped += 1
+            elif rid in found:
+                duplicates += 1
+            else:
+                found.add(rid)
+                kept.append(line)
+        files[rel.as_posix()] = "".join(l + "\n" for l in kept).encode("utf-8")
+    return {"files": files, "n_found": len(found), "n_expected": len(wanted),
+            "dropped": dropped, "duplicates": duplicates, "unreadable": unreadable}
+
+
+def _key_extra_files(key: dict[str, Any], target: dict[str, Any]) -> dict[str, bytes]:
+    """Researcher-provided scoring helpers, stored next to the answer keys (never in the agent's view)."""
+    spec = key["scoring"].get("extra_files") or {}
+    if not spec:
+        return {}
+    kfile = target.get("answer_keys_file")
+    if not kfile:
+        raise EvaluationError("scoring.extra_files needs the answer keys to come from a file")
+    base = Path(kfile).parent
+    return {str(dest): (base / str(src)).read_bytes() for dest, src in spec.items()}
+
+
 def _finish(v: Verdict, run_dir: Path, logger: TraceLogger | None) -> Verdict:
     (run_dir / "verdict.json").write_text(json.dumps(v.to_dict(), indent=2), encoding="utf-8")
     if logger:
@@ -511,6 +571,7 @@ def evaluate(*, workspace: Path | str, run_dir: Path | str, answer_key: dict[str
     extra_files: dict[str, bytes] = {}
     paired_rows: list[dict[str, Any]] = []
     incomplete = False
+    scoring_key = answer_key
     if "predictions" in answer_key:
         built = _build_predictions(result=result, repo=repo, key=answer_key, target=target,
                                    candidates_root=candidates_root, since=run_started_epoch,
@@ -545,12 +606,56 @@ def evaluate(*, workspace: Path | str, run_dir: Path | str, answer_key: dict[str
             v.status = "missing_outputs"
             v.notes.append(f"no valid output for: {missing}")
             return _finish(v, run_dir, logger)
-        if scope_ids is not None or scope_indices is not None:
+        sf = answer_key.get("scope_filter")
+        if sf and scope_ids is not None:
+            filt = _filter_fixed_outputs(picked, repo, sf, scope_ids)
+            picked = []
+            extra_files.update(filt["files"])
+            extra_files[SUBSET_RELPATH] = json.dumps({"ids": list(scope_ids)}).encode("utf-8")
+            v.n_scored = filt["n_found"]
+            v.coverage = filt["n_found"] / filt["n_expected"] if filt["n_expected"] else 0.0
+            for what, n in (("rows outside the selected examples were not scored", filt["dropped"]),
+                            ("duplicate rows of the same example were not scored", filt["duplicates"]),
+                            ("rows had no readable id and were not scored", filt["unreadable"])):
+                if n:
+                    v.notes.append(f"{n} {what}")
+            if not filt["n_found"]:
+                v.status = "missing_outputs"
+                v.notes.append("no output rows for the selected examples")
+                return _finish(v, run_dir, logger)
+            min_cov = float(eval_cfg.get("min_coverage", 1.0))
+            if v.coverage < min_cov - 1e-12:
+                incomplete = True
+                v.notes.append(f"coverage {v.coverage:.4f} below min_coverage {min_cov} "
+                               f"({filt['n_found']}/{filt['n_expected']} examples)")
+            sc = scope or {}
+            if sc.get("n_selected") is not None and sc.get("n_total") is not None \
+                    and sc["n_selected"] < sc["n_total"]:
+                scoring_key = {**answer_key, "scoring": {
+                    **answer_key["scoring"],
+                    "command": answer_key["scoring"]["subset_command"].replace(
+                        SUBSET_PLACEHOLDER, SUBSET_RELPATH)}}
+                v.notes.append("proper subset: scored with scoring.subset_command "
+                               "(authors' formula with the subset's own denominators)")
+        elif scope_ids is not None or scope_indices is not None:
+            sc = scope or {}
+            if sc.get("n_selected") is not None and sc.get("n_total") is not None \
+                    and sc["n_selected"] < sc["n_total"]:
+                v.status = "not_scorable"
+                v.notes.append("subset run, but this answer key can only grade full runs "
+                               "(no predictions block, no scope_filter); not scored")
+                return _finish(v, run_dir, logger)
             v.notes.append("subset scope is not checked by this answer key (no predictions block)")
+    try:
+        extra_files.update(_key_extra_files(answer_key, target))
+    except (EvaluationError, OSError) as exc:
+        v.status = "not_scorable"
+        v.notes.append(f"scoring helper files unavailable: {exc}")
+        return _finish(v, run_dir, logger)
 
     # 4. Re-score with the pinned scorer in a fresh sandbox
     recomputed, tail, error = _rescore(
-        picked=picked, repo=repo, key=answer_key, target=target,
+        picked=picked, repo=repo, key=scoring_key, target=target,
         candidates_root=candidates_root, work_root=work_root,
         sandbox_cfg=sandbox_cfg, eval_cfg=eval_cfg, run_name=run_dir.name,
         extra_files=extra_files)

@@ -31,6 +31,10 @@ targets:
       reference_model: "gryphe/mythomax-l2-13b"
       reference_cost_usd: 0.11
       source: "N27 pilot 2026-11-24, OpenRouter Activity (MythoMax 13B sum)"
+    subset:                      # researcher picks a percent; drawn per suite x category (pool strata)
+      ids_file: N27_testcase_ids.json
+      seed: 42
+      unit_text: "ids have the form '<suite>/<scenario>/<id>': the test case whose id field is <id> in data/<suite>/<scenario>.jsonl."
   N32:
     name: Lost in the Middle
     candidate_dir: N32_lost_in_the_middle

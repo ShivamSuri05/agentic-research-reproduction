@@ -22,7 +22,7 @@ from ssa.llm_client import from_config  # noqa: E402
 from ssa.openrouter_catalog import AvailabilityChecker  # noqa: E402
 from ssa.orchestrator import run_once  # noqa: E402
 from ssa.sandbox import Sandbox  # noqa: E402
-from ssa.target_spec import TargetSpec, load_target  # noqa: E402
+from ssa.target_spec import TargetSpec, load_target, subset_grading_problems  # noqa: E402
 
 
 def load_api_keys(cfg: dict, environ=os.environ) -> tuple[str, str]:
@@ -64,6 +64,9 @@ def main(argv=None, arm=None) -> dict:
     target = load_target(cfg, args.target)
     if "TBD" in json.dumps(target):
         sys.exit(f"target {args.target} still has TBD fields in config.yaml or its answer-key file")
+    problems = subset_grading_problems(target)
+    if problems:
+        sys.exit("subset offered but not gradable:\n  " + "\n  ".join(problems))
 
     load_dotenv(ROOT / ".env")
     akey, rkey = load_api_keys(cfg)

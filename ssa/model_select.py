@@ -258,6 +258,12 @@ def select_target_model(
         payload["chosen_price"] = (row or {}).get("price")
         payload["chosen_estimate"] = (row or {}).get("estimate")
     logger.log("checkpoint", payload)
+    # Result and scope steps are logged for every paper, also when there was nothing to choose.
+    for step in extra.get("checkpoint_steps", []):
+        via = step.get("via")
+        step_source = ("cli" if via == "cli" else "user" if via in ("list", "other", "user")
+                       else "harness")
+        logger.log("checkpoint", {**step, "source": step_source})
 
     value = f", {choice['reported_value']}" if choice.get("reported_value") else ""
     who = "User selected" if source == "user" else "CLI selected"

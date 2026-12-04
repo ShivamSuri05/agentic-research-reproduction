@@ -161,6 +161,50 @@ def test_full_scope_writes_no_subset_and_single_key_target_asks_nothing(tmp_path
     assert n27.answer_key_for("MythoMax-L2-13b")["paper_value"] == 4.43
 
 
+def test_every_paper_shows_and_logs_the_result_and_scope_steps():
+    from ssa.target_spec import TargetSpec
+
+    single = {"answer_keys": {"Model B": {"paper_value": 4.43, "target": {"table_ref": "Table 3, row 117"}}},
+              "serving_routes": {"Model B": {"text": "route-b"}}}
+    never = lambda _: (_ for _ in ()).throw(AssertionError("prompted"))  # noqa: E731
+    shown, logger, state = [], Recorder(), {}
+    text = select_target_model([{"model": "Model B", "source": "Table 3"}], state, logger,
+                               routes=single["serving_routes"],
+                               followup=TargetSpec("X1", single).followup,
+                               ask=lambda _: "1", out=shown.append)
+    assert any("only configured result for Model B: Table 3, row 117, paper value 4.43" in s for s in shown)
+    assert any("Run scope: full run (this paper defines no subset unit)" in s for s in shown)
+    cps = [p for t, p in logger.records if t == "checkpoint"]
+    assert [c["name"] for c in cps] == ["target_model", "target_condition", "target_scope"]
+    assert (cps[1]["via"], cps[1]["source"], cps[1]["n_options"]) == ("single_configured", "harness", 1)
+    assert (cps[2]["via"], cps[2]["answer"], cps[2]["source"]) == ("not_configured", 100.0, "harness")
+    # agent-facing text and the stored choice are unchanged by the extra steps
+    assert "Target result" not in text and "Run scope" not in text
+    assert "checkpoint_steps" not in state["target_model"] and "scope" not in state["target_model"]
+    assert TargetSpec("X1", single).followup({"model": "Model B"}, None, never, print)["agent_text"] == ""
+
+    # unconfigured model: the step is still shown and logged
+    shown, logger = [], Recorder()
+    select_target_model([{"model": "Other", "source": "T"}], {}, logger, override="Other",
+                        followup=TargetSpec("X1", {}).followup, out=shown.append)
+    assert any("no configured result for this model" in s for s in shown)
+    assert [p.get("via") for t, p in logger.records if t == "checkpoint"][1:] == ["none_configured", "not_configured"]
+
+
+def test_chosen_result_and_scope_are_logged_with_their_source(tmp_path):
+    from ssa.target_spec import TargetSpec
+
+    spec = TargetSpec("X1", COND_TARGET, workspace=tmp_path / "ws", run_dir=tmp_path / "run")
+    answers, logger = iter(["1", "2", "25"]), Recorder()
+    select_target_model([{"model": "model-a-16k", "source": "Table 2"}], {}, logger,
+                        followup=spec.followup, ask=lambda _: next(answers), out=lambda *_: None)
+    cps = [p for t, p in logger.records if t == "checkpoint"]
+    assert [c["name"] for c in cps] == ["target_model", "target_condition", "target_scope"]
+    assert (cps[1]["answer"], cps[1]["via"], cps[1]["source"], cps[1]["n_options"]) == (
+        "Table 2, Index 1", "list", "user", 2)
+    assert (cps[2]["answer"], cps[2]["via"], cps[2]["n_selected"]) == (25.0, "user", 25)
+
+
 def test_combined_agent_name_resolves_and_unknown_name_is_never_skipped(tmp_path):
     from ssa.target_spec import TargetSpec
 

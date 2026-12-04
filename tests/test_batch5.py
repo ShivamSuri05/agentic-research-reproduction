@@ -192,6 +192,19 @@ def test_no_answer_key_has_a_tolerance_block_and_none_are_left_in_config():
             assert "tolerance" not in key
 
 
+def test_every_configured_subset_is_gradable_and_misconfiguration_is_caught():
+    from ssa.target_spec import load_target, subset_grading_problems
+
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+    for tid in cfg["targets"]:
+        assert subset_grading_problems(load_target(cfg, tid)) == [], tid
+    full_only = {"subset": {"n_examples": 10}, "answer_keys": {"M": {
+        "required_outputs": ["logs/*.jsonl"], "scoring": {"command": "score"}}}}
+    problems = subset_grading_problems(full_only)
+    assert len(problems) == 1 and problems[0].startswith("M: the target has a subset block")
+    assert subset_grading_problems({**full_only, "subset": None}) == []
+
+
 def test_every_configured_key_validates_and_n32_conditions_are_unique():
     from ssa.target_spec import load_target
 
