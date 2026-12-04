@@ -3,7 +3,7 @@
 mas:
   orchestrator_mode: llm
   turn_caps:                       # max LLM steps per role turn
-    planner: 25
+    planner: 40                    # 25 until 4 Dec: raised after MAS pilot M1 (planner hit the cap; handover §6)
     coder: 70
     evaluator: 30
     orchestrator: 4

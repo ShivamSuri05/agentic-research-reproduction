@@ -102,6 +102,16 @@ class MasEngine:
         except (ValueError, UnicodeDecodeError) as exc:
             return sha, [f"result.json is not valid JSON ({exc})"]
 
+    def _result_stamp(self, role: str) -> tuple[Any, ...]:
+        """Changes whenever result.json is (re)written, even with identical content: content hash,
+        modification time and the role's file-tool writes to it (shell writes show in the first two)."""
+        p = self.ctx.workspace / RESULT_RELPATH
+        sha = mtime = None
+        if p.is_file():
+            sha = hashlib.sha256(p.read_bytes()).hexdigest()
+            mtime = p.stat().st_mtime_ns
+        return sha, mtime, self.views[role].result_tool_writes
+
     def _budget(self) -> dict[str, Any]:
         sync_clock(self.out, self.ctx.timer)
         lim, out, meter = self.ctx.limits, self.out, self.ctx.meter
@@ -203,7 +213,7 @@ class MasEngine:
 
     # ------------------------------------------------------------ hand-off tools
     def _terminal(self, role: str, name: str, raw_args: Any, executed_cmds: int, call_id: str,
-                  result_sha_before: str | None) -> tuple[bool, str, Any]:
+                  stamp_before: tuple[Any, ...]) -> tuple[bool, str, Any]:
         """Returns (turn_ends, text for the role, Message or decision dict)."""
         args, err = _args(raw_args)
         if err:
@@ -235,12 +245,12 @@ class MasEngine:
             return True, f"report accepted as message {msg.id} and sent to the orchestrator. Your turn is over.", msg
         if name == "submit_review":
             verdict = args["verdict"]
-            sha, result_problems = self._result_state()
+            _, result_problems = self._result_state()
             if verdict in ("accept", "revise") and result_problems:
                 self._guard("result_missing", role, "; ".join(result_problems)[:300])
                 return False, ("ERROR: write a valid /workspace/.ssa/result.json from your recomputed value "
                                "before submitting this verdict: " + "; ".join(result_problems)), None
-            if verdict in ("accept", "revise") and sha == result_sha_before:
+            if verdict in ("accept", "revise") and self._result_stamp(role) == stamp_before:
                 self._guard("stale_result", role, "result.json was not written in this turn")
                 return False, ("ERROR: write /workspace/.ssa/result.json from the value you recomputed in this "
                                "turn before submitting this verdict"), None
@@ -308,7 +318,7 @@ class MasEngine:
         self.lg.log("mas_turn_start", {
             "role": role, "turn": self.turn_n, "reason": reason, "turn_cap": cap,
             "brief_chars": len(brief), "budget": self._budget(), "tools": view.tool_names})
-        sha_before = self._result_state()[0]
+        stamp_before = self._result_stamp(role)
         calls_before = len(ctx.meter.calls) if ctx.meter is not None else 0
         active_before = ctx.timer.active_elapsed
         steps = misses = executed_cmds = env_calls = handoff_calls = 0
@@ -378,7 +388,7 @@ class MasEngine:
                     self.lg.log("tool_call", {"id": cid, "name": name, "arguments": fn.get("arguments"),
                                               "handoff": True, "role": role})
                     ok, text, res = self._terminal(role, name, fn.get("arguments"), executed_cmds, cid,
-                                                   sha_before)
+                                                   stamp_before)
                     self.lg.log("tool_result", {"id": cid, "name": name, "ok": ok, "text": text,
                                                 "handoff": True, "role": role})
                     hist.append({"role": "tool", "tool_call_id": cid, "content": text})
@@ -417,8 +427,7 @@ class MasEngine:
                 self._guard("synthetic_message", role, end_reason)
 
         stats.active_s += max(0.0, ctx.timer.active_elapsed - active_before)
-        sha_after = self._result_state()[0]
-        if sha_after != sha_before:
+        if self._result_stamp(role) != stamp_before:
             self.result_writes.append({"turn": self.turn_n, "role": role, "step": out.steps})
             if role != "evaluator":
                 self._guard("result_written_outside_evaluator", role, "result.json changed in a non-evaluator turn")

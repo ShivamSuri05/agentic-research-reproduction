@@ -149,7 +149,7 @@ def test_run_mas_exposes_the_same_argument_parser(capsys):
 
 def test_mas_parameters_are_the_approved_defaults():
     p = parse_params(yaml.safe_load((ROOT / "mas" / "mas_config.yaml").read_text()))
-    assert p.turn_caps == {"planner": 25, "coder": 70, "evaluator": 30, "orchestrator": 4}
+    assert p.turn_caps == {"planner": 40, "coder": 70, "evaluator": 30, "orchestrator": 4}
     assert (p.reserve_steps, p.reserve_active_s) == (20, 1200)
     assert (p.max_revision_cycles, p.max_replans, p.missed_terminal_nudges) == (3, 1, 2)
     with pytest.raises(ValueError):

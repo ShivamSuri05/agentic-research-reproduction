@@ -56,6 +56,7 @@ class RoleToolView:
         self.guard = guard
         self.on_target_text = on_target_text
         self.allowed = set(ENV_TOOLS[role])
+        self.result_tool_writes = 0       # successful file-tool writes to .ssa/result.json
 
     # ------------------------------------------------------------ schemas
     @property
@@ -90,6 +91,7 @@ class RoleToolView:
             return None                                   # the registry reports the real error
 
     def call(self, name: str, arguments: Any, call_id: str) -> ToolOutcome:
+        rel: str | None = None
         if name not in self.allowed:
             return self._blocked(name, arguments, call_id, "tool_not_allowed",
                                  f"the {self.role} role cannot use '{name}'. "
@@ -113,6 +115,8 @@ class RoleToolView:
                     return self._blocked(name, arguments, call_id, "write_outside_scope",
                                          f"the {self.role} role may only write {allowed}")
         outcome = self.registry.call(name, arguments, call_id=call_id)
+        if name in WRITE_TOOLS and outcome.ok and rel == RESULT_RELPATH:
+            self.result_tool_writes += 1
         if name == "select_target_model" and outcome.ok and self.on_target_text:
             self.on_target_text(outcome.text)
         return outcome

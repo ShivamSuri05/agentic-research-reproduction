@@ -31,6 +31,35 @@ def test_review_must_come_with_a_result_written_in_the_same_turn(roomy):
     assert guards(summary) == ["stale_result"] and summary["mas"]["finish"]["outcome"] == "accepted"
 
 
+def test_rewriting_identical_result_content_counts_as_written_in_the_turn(roomy):
+    s = happy_scripts()
+    s["orchestrator"] = [msg("", [call("dispatch", DISPATCH_CODER, "o1")]),
+                         msg("", [call("dispatch", DISPATCH_EVAL, "o2")]),
+                         msg("", [call("dispatch", DISPATCH_CODER, "o3")]),
+                         msg("", [call("dispatch", DISPATCH_EVAL, "o4")]),
+                         msg("", [call("finish", FINISH_OK, "o5")])]
+    revise = {**REVIEW_OK, "verdict": "revise", "required_fixes": ["x"]}
+    same = call("write_file", {"path": ".ssa/result.json", "content": result_json()}, "e")
+    s["evaluator"] = [msg("", [call("run_shell", {"command": "ls"}, "e1")]), msg("", [same]),
+                      msg("", [call("submit_review", revise, "e3")]),
+                      msg("", [call("run_shell", {"command": "ls"}, "e4")]), msg("", [same]),   # same bytes
+                      msg("", [call("submit_review", REVIEW_OK, "e6")])]
+    s["coder"] = s["coder"] + [msg("", [call("submit_work_report", REPORT, "c3")])]
+    summary, _, _ = go_mas(roomy, s)
+    assert guards(summary) == [] and summary["mas"]["finish"]["outcome"] == "accepted"
+    assert [w["role"] for w in summary["mas"]["result_writes"]] == ["evaluator", "evaluator"]
+
+
+def test_budget_line_states_used_and_left_unambiguously():
+    from mas.prompts import budget_text
+    text = budget_text({"steps_total": 120, "steps_used": 25, "steps_left": 95,
+                        "tool_calls_total": 200, "tool_calls_used": 37, "tool_calls_left": 163,
+                        "active_total_s": 18000, "active_s": 600, "active_left_s": 17400,
+                        "cost_total_usd": 10.0, "cost_usd": 0.02, "cost_left_usd": 9.98})
+    assert "steps 25/120 (95 left)" in text and "$0.02/$10.00 ($9.98 left)" in text
+    assert "10/300 min (290 min left)" in text
+
+
 def test_accept_needs_recomputed_value_checks_and_result_written_flag(roomy):
     s = happy_scripts()
     bad = {**REVIEW_OK, "recomputed_value": None, "checks": [], "result_written": False}

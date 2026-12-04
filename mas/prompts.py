@@ -27,7 +27,7 @@ TEAM_INTRO = (
     "You are one role in a team of four roles (planner, coder, evaluator, orchestrator) that together "
     "reproduce one quantitative result from a research paper. The roles share one workspace "
     "(/workspace) and one budget of steps, tool calls, time and cost: every model call of every role "
-    "draws on it, so be economical. Roles communicate only through structured messages. The harness "
+    "draws on it. Roles communicate only through structured messages. The harness "
     "forwards them unchanged and stores them under /workspace/.ssa/mas/messages/ (read-only). "
     "The task description below is shared by the whole team; your own part is described here."
 )
@@ -107,10 +107,13 @@ ASSIGNMENTS: dict[str, str] = {
 
 
 def budget_text(b: dict[str, Any]) -> str:
-    return (f"Team budget remaining: steps {b['steps_left']} of {b['steps_total']}, "
-            f"tool calls {b['tool_calls_left']} of {b['tool_calls_total']}, "
-            f"active time {b['active_left_s'] / 60:.0f} of {b['active_total_s'] / 60:.0f} min, "
-            f"agent cost ${b['cost_left_usd']:.2f} of ${b['cost_total_usd']:.2f}.")
+    return (f"Team budget shared by all roles (used so far / total, then what is left): "
+            f"steps {b['steps_used']}/{b['steps_total']} ({b['steps_left']} left); "
+            f"tool calls {b['tool_calls_used']}/{b['tool_calls_total']} ({b['tool_calls_left']} left); "
+            f"active time {b['active_s'] / 60:.0f}/{b['active_total_s'] / 60:.0f} min "
+            f"({b['active_left_s'] / 60:.0f} min left); "
+            f"agent model cost ${b['cost_usd']:.2f}/${b['cost_total_usd']:.2f} "
+            f"(${b['cost_left_usd']:.2f} left).")
 
 
 def section(title: str, text: str) -> str:
