@@ -101,6 +101,27 @@ def require_proceed(cp: Checkpoints, question: str = "Start the agent run now?")
         raise RuntimeError("run not started: checkpoint 'proceed' was not confirmed")
 
 
+def sync_clock(out: LoopOutcome, timer: RunTimer) -> None:
+    out.elapsed_s = round(timer.elapsed, 3)
+    out.elapsed_active_s = round(timer.active_elapsed, 3)
+    out.paused_s = round(timer.paused_s, 3)
+
+
+def limit_stop_reason(out: LoopOutcome, limits: LoopLimits, meter: CostMeter | None) -> str | None:
+    """Stop reason if a run-level limit is hit before the next LLM call (shared by SA and MAS)."""
+    if out.steps >= limits.max_steps:
+        return "max_steps"
+    if out.elapsed_active_s > limits.wall_clock_s:
+        return "wall_clock"
+    if meter is not None and meter.agent_cost_from_calls() >= limits.max_agent_cost_usd:
+        return "cost_limit"
+    return None
+
+
+def llm_failure_reason(exc: LLMError) -> str:
+    return "infra_error" if isinstance(exc, InfraError) else "llm_error"
+
+
 def run_agent(*, llm: Any, tools: ToolRegistry, logger: TraceLogger, task_card: str,
               limits: LoopLimits, meter: CostMeter | None = None,
               clock: Callable[[], float] = time.monotonic,
@@ -115,29 +136,18 @@ def run_agent(*, llm: Any, tools: ToolRegistry, logger: TraceLogger, task_card: 
     timer = timer or RunTimer(clock)
 
     while True:
-        out.elapsed_s = round(timer.elapsed, 3)
-        out.elapsed_active_s = round(timer.active_elapsed, 3)
-        out.paused_s = round(timer.paused_s, 3)
-        if out.steps >= limits.max_steps:
-            out.stop_reason = "max_steps"
-            break
-        if out.elapsed_active_s > limits.wall_clock_s:
-            out.stop_reason = "wall_clock"
-            break
-        if meter is not None and meter.agent_cost_from_calls() >= limits.max_agent_cost_usd:
-            out.stop_reason = "cost_limit"
+        sync_clock(out, timer)
+        reason = limit_stop_reason(out, limits, meter)
+        if reason:
+            out.stop_reason = reason
             break
 
         out.steps += 1
         logger.log("agent_step", {"step": out.steps, "tool_calls_so_far": out.tool_calls})
         try:
             resp = llm.chat(messages, tools=tools.schemas, tool_choice="auto", phase="agent")
-        except InfraError as exc:
-            out.stop_reason = "infra_error"
-            out.error = str(exc)
-            break
-        except LLMError as exc:
-            out.stop_reason = "llm_error"
+        except LLMError as exc:             # InfraError is a subclass
+            out.stop_reason = llm_failure_reason(exc)
             out.error = str(exc)
             break
 
@@ -166,9 +176,7 @@ def run_agent(*, llm: Any, tools: ToolRegistry, logger: TraceLogger, task_card: 
         if out.stop_reason == "max_tool_calls":
             break
 
-    out.elapsed_s = round(timer.elapsed, 3)
-    out.elapsed_active_s = round(timer.active_elapsed, 3)
-    out.paused_s = round(timer.paused_s, 3)
+    sync_clock(out, timer)
     out.result_written = (tools.ws / RESULT_RELPATH).is_file()
     logger.log("agent_end", out.to_dict())
     return out

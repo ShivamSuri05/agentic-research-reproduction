@@ -55,6 +55,7 @@ class ProgressReporter:
         self.clock = clock
         self.max_steps: int | None = None
         self.step = 0
+        self.role: str | None = None
         self.cost = 0.0
         self._started = clock()
         self._last_usage: dict[str, Any] = {}
@@ -66,7 +67,8 @@ class ProgressReporter:
 
     def _prefix(self) -> str:
         steps = f"{self.step}/{self.max_steps}" if self.max_steps else str(self.step)
-        return f"[step {steps} | {_dur(self._elapsed())} | ${self.cost:.3f}]"
+        who = f" | {self.role}" if self.role else ""
+        return f"[step {steps} | {_dur(self._elapsed())} | ${self.cost:.3f}{who}]"
 
     def _start_heartbeat(self, name: str) -> None:
         self._stop_heartbeat()
@@ -98,7 +100,19 @@ class ProgressReporter:
 
     def _on_agent_step(self, p: dict[str, Any]) -> None:
         self.step = int(p.get("step") or self.step + 1)
+        self.role = p.get("role")
         self.print(f"{self._prefix()} thinking ...", flush=True)
+
+    def _on_mas_handoff(self, p: dict[str, Any]) -> None:
+        self.print(f"      hand-off: {p.get('from')} -> {p.get('to') or 'end'} "
+                   f"({p.get('decision')}: {_short(p.get('reason'), 80)})", flush=True)
+
+    def _on_mas_guard(self, p: dict[str, Any]) -> None:
+        self.print(f"      guard [{p.get('rule')}] {p.get('role')}: {_short(p.get('detail'), 100)}", flush=True)
+
+    def _on_mas_turn_end(self, p: dict[str, Any]) -> None:
+        self.print(f"      turn {p.get('turn')} ({p.get('role')}) ended: {p.get('end_reason')} "
+                   f"after {p.get('steps')} steps, ${float(p.get('cost_usd') or 0):.4f}", flush=True)
 
     def _on_agent_llm_usage(self, p: dict[str, Any]) -> None:
         self._last_usage = p

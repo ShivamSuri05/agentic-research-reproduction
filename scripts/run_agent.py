@@ -43,7 +43,7 @@ def load_api_keys(cfg: dict, environ=os.environ) -> tuple[str, str]:
     return akey, rkey
 
 
-def main(argv=None) -> dict:
+def main(argv=None, arm=None) -> dict:
     ap = argparse.ArgumentParser()
     ap.add_argument("--target", required=True)
     ap.add_argument("--smoke", action="store_true")
@@ -69,6 +69,7 @@ def main(argv=None) -> dict:
     akey, rkey = load_api_keys(cfg)
     base, c, s = cfg["cost"]["openrouter_base_url"], cfg["cost"], cfg["sandbox"]
 
+    run_kwargs = {"arm": arm} if arm is not None else {}
     summary = run_once(
         cfg=cfg, cfg_text=cfg_text, target_id=args.target,
         runs_dir=ROOT / "runs", harness_root=ROOT, secrets=[akey, rkey],
@@ -90,7 +91,7 @@ def main(argv=None) -> dict:
         smoke=args.smoke, pilot=args.pilot, answer_key_path=args.answer_key,
         target_model_override=args.target_model,
         target_condition_override=args.target_condition,
-        subset_percent_override=args.subset_percent)
+        subset_percent_override=args.subset_percent, **run_kwargs)
 
     loop, cost = summary.get("loop", {}), summary.get("cost", {})
     print(f"\nstatus:      {summary['status']}")
@@ -99,6 +100,9 @@ def main(argv=None) -> dict:
               f"result_written={loop['result_written']}  elapsed={loop['elapsed_s']}s")
         if loop.get("error"):
             print(f"error:       {loop['error']}")
+    for role, u in ((summary.get("mas") or {}).get("roles") or {}).items():
+        print(f"  {role:<12} turns={u['turns']} steps={u['steps']} env_tool_calls={u['env_tool_calls']} "
+              f"cost=${u['cost_usd']:.4f} cached={u['cached_tokens']}/{u['prompt_tokens']}")
     if "agent_usd_final" in cost:
         print(f"cost:        agent ${cost['agent_usd_final']:.6f}  repro ${cost['repro_usd_final']:.6f}  "
               f"late_settled={cost['late_settled']}")

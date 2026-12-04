@@ -13,7 +13,7 @@ import shutil
 import subprocess
 import sys
 import time
-from dataclasses import asdict
+from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -31,6 +31,33 @@ from .tools import ToolRegistry
 
 LIMIT_KEYS = ("max_steps", "max_tool_calls", "wall_clock_s", "max_agent_cost_usd")
 SMOKE_LIMITS = LoopLimits(max_steps=5, max_tool_calls=15, wall_clock_s=900, max_agent_cost_usd=0.25)
+
+
+@dataclass
+class ArmContext:
+    """Everything an agent architecture needs to run inside run_once."""
+    llm: Any
+    tools: ToolRegistry
+    logger: TraceLogger
+    card: str
+    limits: LoopLimits
+    meter: Any
+    timer: RunTimer
+    workspace: Path
+    run_dir: Path
+    run_state: dict[str, Any]
+    extra: dict[str, Any] = field(default_factory=dict)   # merged into run_summary even if the run crashes
+
+
+@dataclass
+class Arm:
+    """Architecture plug-in. run_once(arm=None) is the single-agent baseline, unchanged."""
+    system: str                                    # run_summary["system"]
+    run_tag: str                                   # run-id infix, e.g. "mas"
+    prompt_text: str                               # hashed into system_prompt_sha256
+    run: Callable[[ArmContext], LoopOutcome]
+    summary_fields: dict[str, Any] = field(default_factory=dict)   # merged into run_summary at start
+    run_files: dict[str, str] = field(default_factory=dict)        # name -> text, copied into run_dir
 
 
 def _sha(text: str) -> str:
@@ -133,25 +160,29 @@ def run_once(*, cfg: dict, cfg_text: str, target_id: str, runs_dir: Path | str,
              target_model_override: str | None = None,
              target_condition_override: str | None = None,
              subset_percent_override: float | None = None,
+             arm: Arm | None = None,
              sleep: Callable[[float], None] = time.sleep,
              print_fn: Callable[..., None] = print,
              progress_heartbeat_s: float = 30.0) -> dict[str, Any]:
     target = load_target(cfg, target_id)
     started = datetime.now(timezone.utc)
     # timestamp for readability + short random suffix so runs started in the same second never collide
-    run_id = (f"{target_id}_sa_{started.strftime('%Y%m%dT%H%M%SZ')}_{uuid.uuid4().hex[:6]}"
+    tag = arm.run_tag if arm else "sa"
+    run_id = (f"{target_id}_{tag}_{started.strftime('%Y%m%dT%H%M%SZ')}_{uuid.uuid4().hex[:6]}"
               + ("_smoke" if smoke else "_pilot" if pilot else ""))
     run_dir = Path(runs_dir) / run_id
     loop_cfg = cfg["agent_loop"]
     limits = SMOKE_LIMITS if smoke else LoopLimits(**{k: loop_cfg[k] for k in LIMIT_KEYS})
 
     summary: dict[str, Any] = {
-        "run_id": run_id, "run_dir": str(run_dir), "paper_id": target_id, "system": "single_agent",
+        "run_id": run_id, "run_dir": str(run_dir), "paper_id": target_id,
+        "system": arm.system if arm else "single_agent",
         "smoke": smoke, "pilot": pilot, "excluded_from_baseline": smoke or pilot, "status": "started",
         "started_utc": started.isoformat(),
         "harness_commit": _harness_commit(Path(harness_root)),
         "python": sys.version.split()[0], "platform": platform.platform(),
-        "config_sha256": _sha(cfg_text), "system_prompt_sha256": _sha(SYSTEM_PROMPT),
+        "config_sha256": _sha(cfg_text),
+        "system_prompt_sha256": _sha(arm.prompt_text if arm else SYSTEM_PROMPT),
         "answer_keys_file": target.get("answer_keys_file"),
         "answer_keys_sha256": target.get("answer_keys_sha256"),
         "agent_model": cfg["agent_llm"]["model"], "agent_provider": cfg["agent_llm"]["provider"],
@@ -159,11 +190,15 @@ def run_once(*, cfg: dict, cfg_text: str, target_id: str, runs_dir: Path | str,
         "target_commit": target["commit"], "limits": asdict(limits),
         "target_model": None,
     }
+    if arm:
+        summary.update(arm.summary_fields)
 
     with TraceLogger(run_dir, run_id, secrets=secrets) as lg:
         progress = ProgressReporter(print_fn, heartbeat_s=progress_heartbeat_s)
         lg.add_listener(progress)
         (run_dir / "config_used.yaml").write_text(cfg_text, encoding="utf-8")
+        for name, text in (arm.run_files if arm else {}).items():
+            (run_dir / name).write_text(text, encoding="utf-8")
         if target.get("answer_keys_file"):
             shutil.copy2(target["answer_keys_file"], run_dir / "answer_keys_used.yaml")
         print_fn(f"building workspace for {target_id} (pinned commit {target['commit']}) ...")
@@ -250,10 +285,17 @@ def run_once(*, cfg: dict, cfg_text: str, target_id: str, runs_dir: Path | str,
         summary["run_started_epoch"] = run_started_epoch
         print_fn("agent running ... (Ctrl-C stops it; costs are still settled)")
         llm = None
+        arm_ctx: ArmContext | None = None
         try:
             llm = llm_factory(lg, meter)
-            outcome = run_agent(llm=llm, tools=tools, logger=lg, task_card=card,
-                                limits=limits, meter=meter, timer=timer)
+            if arm is None:
+                outcome = run_agent(llm=llm, tools=tools, logger=lg, task_card=card,
+                                    limits=limits, meter=meter, timer=timer)
+            else:
+                arm_ctx = ArmContext(
+                    llm=llm, tools=tools, logger=lg, card=card, limits=limits, meter=meter,
+                    timer=timer, workspace=ws, run_dir=run_dir, run_state=run_state)
+                outcome = arm.run(arm_ctx)
         except KeyboardInterrupt:
             outcome = LoopOutcome(stop_reason="interrupted", error="KeyboardInterrupt")
             lg.error("orchestrator", "run interrupted by user")
@@ -261,6 +303,8 @@ def run_once(*, cfg: dict, cfg_text: str, target_id: str, runs_dir: Path | str,
             outcome = LoopOutcome(stop_reason="harness_error", error=f"{type(exc).__name__}: {exc}")
             lg.error("orchestrator", "agent run crashed", exception=repr(exc))
         summary["loop"] = outcome.to_dict()
+        if arm_ctx is not None:
+            summary.update(arm_ctx.extra)
         summary["target_model"] = run_state.get("target_model")
         summary["target_condition"] = (run_state.get("target_model") or {}).get("condition")
         summary["scope"] = (run_state.get("target_model") or {}).get("scope")
