@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from ssa.evaluator import evaluate, load_answer_key, validate_answer_key  # noqa: E402
 from ssa.logger import TraceLogger  # noqa: E402
-from ssa.target_spec import TargetSpec, load_subset_indices, load_target  # noqa: E402
+from ssa.target_spec import TargetSpec, load_subset_ids, load_subset_indices, load_target  # noqa: E402
 
 
 def main(argv=None) -> dict:
@@ -82,6 +82,7 @@ def main(argv=None) -> dict:
             condition=condition,
             scope=summary.get("scope") or selected.get("scope"),
             scope_indices=load_subset_indices(run_dir),
+            scope_ids=load_subset_ids(run_dir),
             run_started_epoch=started,
             logger=lg,
         )

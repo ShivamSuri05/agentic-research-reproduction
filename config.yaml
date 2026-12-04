@@ -58,13 +58,28 @@ targets:
       n_examples: 2655
       seed: 42
       unit_text: "an example's index is its 0-based line position in the dataset file (every condition's file lists the same examples in the same order)."
-  #N26:
-  #  name: TBD
-  #  candidate_dir: TBD
-  #  paper_dir: paper
-  #  repo_dir: TBD
-  #  commit: TBD
-  #  provide_paper_text: true
+  N26:
+    name: MMLU-Pro
+    candidate_dir: N26_MMLU_PRO
+    paper_dir: paper
+    repo_dir: source-code/MMLU-Pro
+    commit: f418b11
+    provide_paper_text: true
+    model_aliases:               # the paper's GPT-4o is the 2024-05-13 snapshot (authors' cached run)
+      "GPT-4o": ["gpt-4o-2024-05-13", "openai/gpt-4o-2024-05-13"]
+    serving_routes:              # only `text` is shown to the agent
+      "GPT-4o":
+        text: "OpenRouter model openai/gpt-4o-2024-05-13, provider Azure"
+        openrouter_id: openai/gpt-4o-2024-05-13
+        provider: Azure
+    cost_estimate:               # whole 11,329-question pool (shown at model selection)
+      prompt_tokens: 14886000    # 11,329 x ~1,314 (Stage 2 smoke, 56 questions, HEAD pipeline)
+      completion_tokens: 3671000 # 11,329 x ~324
+      source: "Stage 2 smoke 2026-11-22 ($0.0114/question); excludes the agent's own test calls"
+    subset:                      # pool = id list next to the answer keys (never mounted)
+      ids_file: N26_unchanged_question_ids.json
+      seed: 42
+      unit_text: "ids are the dataset's question_id values (test split)."
 
 agent_llm:
   model: deepseek/deepseek-v4.1-flash-1017
@@ -143,6 +158,7 @@ evaluation:
 
   # N27: paper 4.43 -> reproduced [4.21, 4.65], drifted [3.99, 4.87]
   # N32: paper 54.1 (Table 6, 16K, Index 9) -> reproduced [51.40, 56.81], drifted [48.69, 59.51]
+  # N26: paper 72.6 (Table 2, GPT-4o, CoT overall) -> reproduced [68.97, 76.23], drifted [65.34, 79.86]
 
 logging:
   trace_format: jsonl

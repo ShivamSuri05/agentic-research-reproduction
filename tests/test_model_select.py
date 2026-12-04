@@ -180,3 +180,21 @@ def test_combined_agent_name_resolves_and_unknown_name_is_never_skipped(tmp_path
     assert extra["canonical_model"] == "Model A (16K)"
     assert extra["condition"]["label"] == "Table 2, Index 1"
     assert "Generate outputs only for this result's condition." in extra["agent_text"]
+
+
+def test_id_pool_subset_gives_ids_and_writes_file_even_at_100_percent(tmp_path):
+    import json
+
+    from ssa.target_spec import TargetSpec, load_subset_ids, load_subset_indices, load_target
+
+    (tmp_path / "pool.json").write_text(json.dumps({"ids": [10, 20, 30, 40]}))
+    cfg = {"paths": {"answer_keys_dir": str(tmp_path)},
+           "targets": {"X1": {"subset": {"ids_file": "pool.json", "seed": 1}}}}
+    target = load_target(cfg, "X1")
+    for pct, n in ((50, 2), (100, 4)):
+        run = tmp_path / f"run{pct}"
+        extra = TargetSpec("X1", target, run_dir=run, percent_override=pct).followup(
+            {"model": "m"}, None, input, print)
+        ids = load_subset_ids(run)
+        assert len(ids) == n and set(ids) <= {10, 20, 30, 40} and load_subset_indices(run) is None
+        assert 'field "ids"' in extra["agent_text"] and extra["scope"]["pool_file"] == "pool.json"

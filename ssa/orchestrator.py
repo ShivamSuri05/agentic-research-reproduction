@@ -26,7 +26,7 @@ from .progress import ProgressReporter
 from .prompts import SYSTEM_PROMPT, build_task_card
 from .result_contract import RESULT_RELPATH
 from .sandbox import build_workspace, sha256_file
-from .target_spec import TargetSpec, load_subset_indices, load_target
+from .target_spec import TargetSpec, load_subset_ids, load_subset_indices, load_target
 from .tools import ToolRegistry
 
 LIMIT_KEYS = ("max_steps", "max_tool_calls", "wall_clock_s", "max_agent_cost_usd")
@@ -115,6 +115,7 @@ def _evaluate(*, cfg: dict, target_id: str, target: dict, ws: Path, run_dir: Pat
                      model_aliases=spec.aliases(canon) if model else None,
                      condition=condition, scope=selected.get("scope"),
                      scope_indices=load_subset_indices(run_dir),
+                     scope_ids=load_subset_ids(run_dir),
                      run_started_epoch=run_started_epoch, logger=lg)
         return {"status": "done", "verdict": v.to_dict()}
     except Exception as exc:  # noqa: BLE001

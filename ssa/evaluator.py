@@ -6,6 +6,7 @@ stored outside the sandbox and never shown to the agent.
 from __future__ import annotations
 
 import gzip
+import io
 import json
 import math
 import re
@@ -13,6 +14,7 @@ import shutil
 import statistics
 import subprocess
 import uuid
+import zipfile
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -51,6 +53,8 @@ class Verdict:
     coverage: float | None = None
     ci: dict[str, Any] | None = None
     condition_check: dict[str, Any] | None = None
+    copy_check: dict[str, Any] | None = None
+    paired_reference: dict[str, Any] | None = None
     notes: list[str] = field(default_factory=list)
     scorer_output_tail: str = ""
 
@@ -129,6 +133,12 @@ def validate_answer_key(key: Any) -> dict[str, Any]:
             raise EvaluationError("predictions.match_fields must be a list of field names")
         if not all(isinstance(n, int) and n >= 0 for n in (pred.get("expect_len") or {}).values()):
             raise EvaluationError("predictions.expect_len values must be non-negative integers")
+        if pred.get("format", "jsonl") not in ("jsonl", "json"):
+            raise EvaluationError("predictions.format must be 'jsonl' or 'json'")
+        if not isinstance(pred.get("flag_identical") or {}, dict):
+            raise EvaluationError("predictions.flag_identical must map agent field -> reference field")
+        if pred.get("paired_reference_field") and len(take) != 1:
+            raise EvaluationError("predictions.paired_reference_field needs exactly one take_field")
     parse = key["scoring"]["parse"]
     if parse.get("mode") not in ("regex", "json"):
         raise EvaluationError("scoring.parse.mode must be 'regex' or 'json'")
@@ -224,7 +234,13 @@ def _parse_score(spec: dict[str, Any], stdout: str, score_repo: Path) -> float:
 
 
 def _parse_rows(data: bytes, name: str) -> list[dict[str, Any]]:
-    """JSONL (optionally .gz) or a JSON array of objects."""
+    """JSONL or a JSON array of objects; optionally .gz, or a .zip holding one such file."""
+    if name.endswith(".zip"):
+        with zipfile.ZipFile(io.BytesIO(data)) as zf:
+            members = [m for m in zf.namelist() if not m.endswith("/")]
+            if len(members) != 1:
+                raise ValueError(f"{name}: expected one file in the zip, found {len(members)}")
+            return _parse_rows(zf.read(members[0]), members[0])
     if name.endswith(".gz"):
         data = gzip.decompress(data)
     text = data.decode("utf-8")
@@ -256,7 +272,8 @@ def _canon(x: Any) -> str:
 
 def _build_predictions(*, result: dict[str, Any], repo: Path, key: dict[str, Any],
                        target: dict[str, Any], candidates_root: Path | str, since: float | None,
-                       scope_indices: list[int] | None) -> dict[str, Any]:
+                       scope_indices: list[int] | None,
+                       scope_ids: list[Any] | None = None) -> dict[str, Any]:
     """Join the agent's per-example outputs onto the pristine reference rows.
 
     Gold fields always come from the pinned reference, only `take_fields` from the agent,
@@ -270,8 +287,15 @@ def _build_predictions(*, result: dict[str, Any], repo: Path, key: dict[str, Any
     drop = set(spec.get("drop_fields") or [])
     match = list(spec.get("match_fields") or [])
     expect_len = dict(spec.get("expect_len") or {})
+    identical = dict(spec.get("flag_identical") or {})    # agent field -> reference field
     ref = _reference_rows(target, candidates_root, spec["reference"])
-    if scope_indices is not None:
+    if scope_ids is not None:
+        where = {r.get(join): i for i, r in enumerate(ref)}
+        missing_ids = [k for k in scope_ids if k not in where]
+        if missing_ids:
+            raise EvaluationError(f"{len(missing_ids)} subset ids not in the reference (e.g. {missing_ids[:3]})")
+        expected = sorted(where[k] for k in scope_ids)
+    elif scope_indices is not None:
         if any(not 0 <= i < len(ref) for i in scope_indices):
             raise EvaluationError(f"subset index out of range for the reference ({len(ref)} rows)")
         expected = list(scope_indices)
@@ -333,18 +357,36 @@ def _build_predictions(*, result: dict[str, Any], repo: Path, key: dict[str, Any
                      "the first occurrence was scored")
 
     rows_out = []
+    paired_rows = []
+    paired_field = spec.get("paired_reference_field")    # reference's own outputs, same examples
+    same_as_ref = 0
     for i in expected:
         a = agent.get(ref[i][join])
         if a is None:
             continue
+        same_as_ref += any(f in a and _canon(a[f]) == _canon(ref[i].get(rf)) for f, rf in identical.items())
         row = {k: v for k, v in ref[i].items() if k not in drop}
         row.update({f: a[f] for f in take})
         rows_out.append(row)
+        if paired_field:
+            paired_rows.append({**row, take[0]: ref[i].get(paired_field)})
+    if same_as_ref:
+        notes.append(f"{same_as_ref} outputs are identical to the reference file's "
+                     f"{sorted(identical.values())} (possible copy of cached results)")
     checked = bool(match or expect_len)
-    return {"rows": rows_out, "n_expected": len(expected), "files": files, "notes": notes,
+    return {"rows": rows_out, "paired_rows": paired_rows, "n_expected": len(expected),
+            "files": files, "notes": notes,
+            "copy_check": ({"fields": identical, "identical": same_as_ref} if identical else None),
             "condition_check": ({"fields": match + list(expect_len), "files_used": files,
                                  "rows_other_condition": other, "rows_unverified": unverified}
                                 if checked else None)}
+
+
+def _pred_bytes(rows: list[dict[str, Any]], fmt: str | None) -> bytes:
+    """Scorer input: JSONL by default, or one JSON array (format: json)."""
+    if fmt == "json":
+        return json.dumps(rows, ensure_ascii=False).encode("utf-8")
+    return "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows).encode("utf-8")
 
 
 def wilson_interval(p: float, n: int, level: float = 0.95) -> tuple[float, float]:
@@ -407,7 +449,8 @@ def evaluate(*, workspace: Path | str, run_dir: Path | str, answer_key: dict[str
              model_aliases: list[str] | None = None,
              condition: str | None = None,
              scope: dict[str, Any] | None = None,
-             scope_indices: list[int] | None = None) -> Verdict:
+             scope_indices: list[int] | None = None,
+             scope_ids: list[Any] | None = None) -> Verdict:
     ws = Path(workspace)
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -466,13 +509,15 @@ def evaluate(*, workspace: Path | str, run_dir: Path | str, answer_key: dict[str
     repo = ws / "repo"
     picked: list[Path] = []
     extra_files: dict[str, bytes] = {}
+    paired_rows: list[dict[str, Any]] = []
     incomplete = False
     if "predictions" in answer_key:
         built = _build_predictions(result=result, repo=repo, key=answer_key, target=target,
                                    candidates_root=candidates_root, since=run_started_epoch,
-                                   scope_indices=scope_indices)
+                                   scope_indices=scope_indices, scope_ids=scope_ids)
         v.notes.extend(built["notes"])
         v.condition_check = built["condition_check"]
+        v.copy_check = built["copy_check"]
         v.n_scored = len(built["rows"])
         v.coverage = v.n_scored / built["n_expected"] if built["n_expected"] else 0.0
         if not built["rows"]:
@@ -487,8 +532,8 @@ def evaluate(*, workspace: Path | str, run_dir: Path | str, answer_key: dict[str
         if v.condition_check and v.condition_check["rows_unverified"]:
             v.notes.append(f"{v.condition_check['rows_unverified']} scored rows carry none of "
                            f"{v.condition_check['fields']}; their condition could not be checked")
-        extra_files[PRED_RELPATH] = "".join(json.dumps(r, ensure_ascii=False) + "\n"
-                                            for r in built["rows"]).encode("utf-8")
+        paired_rows = built["paired_rows"]
+        extra_files[PRED_RELPATH] = _pred_bytes(built["rows"], answer_key["predictions"].get("format"))
     else:
         missing: list[str] = []
         for pattern in answer_key["required_outputs"]:
@@ -500,7 +545,7 @@ def evaluate(*, workspace: Path | str, run_dir: Path | str, answer_key: dict[str
             v.status = "missing_outputs"
             v.notes.append(f"no valid output for: {missing}")
             return _finish(v, run_dir, logger)
-        if scope_indices is not None:
+        if scope_ids is not None or scope_indices is not None:
             v.notes.append("subset scope is not checked by this answer key (no predictions block)")
 
     # 4. Re-score with the pinned scorer in a fresh sandbox
@@ -529,6 +574,20 @@ def evaluate(*, workspace: Path | str, run_dir: Path | str, answer_key: dict[str
                     "paper_in_ci": lo * scale <= paper_value <= hi * scale}
         else:
             v.notes.append("binomial CI skipped: score is not a proportion after scaling")
+
+    # 5b. Paired diagnostic: the reference's own outputs on exactly the scored examples
+    if paired_rows:
+        ref_value, _, ref_error = _rescore(
+            picked=[], repo=repo, key=answer_key, target=target,
+            candidates_root=candidates_root, work_root=work_root, sandbox_cfg=sandbox_cfg,
+            eval_cfg=eval_cfg, run_name=run_dir.name + "_paired",
+            extra_files={PRED_RELPATH: _pred_bytes(paired_rows, answer_key["predictions"].get("format"))})
+        field = answer_key["predictions"]["paired_reference_field"]
+        if ref_value is None:
+            v.notes.append(f"paired reference not scorable: {ref_error}")
+        else:
+            v.paired_reference = {"field": field, "n": len(paired_rows), "value": ref_value,
+                                  "agent_minus_reference": recomputed - ref_value}
 
     # 6. Claim check (separate flag, does not change the verdict); the claim may use either unit
     diffs = [abs(v.claimed_value - recomputed)]

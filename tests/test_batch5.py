@@ -415,3 +415,41 @@ def test_not_scorable(setup):
     k["scoring"]["parse"]["pattern"] = r"NO SUCH LINE ([0-9.]+)"
     v = run_eval(setup, make_agent_ws(setup), key=k)
     assert v.status == "not_scorable" and v.notes
+
+
+def test_predictions_zip_reference_id_scope_copy_flag_and_paired_rows(setup):
+    import io
+    import zipfile
+
+    from ssa.evaluator import _build_predictions
+
+    cand, target, work, tmp = setup
+    repo_src = cand / "X" / "src"
+    ref = [{"qid": i, "question": f"q{i}", "answer": "A", "response": f"r{i}"} for i in range(6)]
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr("cached.json", json.dumps(ref))
+    (repo_src / "cached.zip").write_bytes(buf.getvalue())
+    _git(repo_src, "add", ".")
+    _git(repo_src, "commit", "-q", "-m", "ref")
+    target = {**target, "commit": _git(repo_src, "rev-parse", "HEAD")}
+    ws = Path(build_workspace(target, cand, work, f"agent_{uuid.uuid4().hex[:8]}", paper_text=False)["workspace"])
+    rows = [{"qid": 4, "question": "q4", "answer": "Z", "model_outputs": "r4"},      # copy of cached
+            {"qid": 1, "question": "q1", "answer": "Z", "model_outputs": "mine"},
+            {"qid": 2, "question": "CHANGED", "model_outputs": "x"},                  # other question text
+            {"qid": 5, "question": "q5", "model_outputs": "y"}]                       # not in scope
+    (ws / "repo" / "out.json").write_text(json.dumps(rows))
+    key = {"predictions": {"reference": "cached.zip", "join_field": "qid", "take_fields": ["model_outputs"],
+                           "drop_fields": ["response"], "match_fields": ["question"],
+                           "flag_identical": {"model_outputs": "response"},
+                           "paired_reference_field": "response"}}
+    b = _build_predictions(result={"raw_outputs": ["out.json"]}, repo=ws / "repo", key=key, target=target,
+                           candidates_root=cand, since=None, scope_indices=None, scope_ids=[4, 1, 2])
+    assert [r["qid"] for r in b["rows"]] == [1, 4]                       # reference order, in scope only
+    assert all(r["answer"] == "A" and "response" not in r for r in b["rows"])   # gold from the zip
+    assert b["n_expected"] == 3 and b["copy_check"]["identical"] == 1
+    assert b["condition_check"]["rows_other_condition"] == 1
+    assert [r["model_outputs"] for r in b["paired_rows"]] == ["r1", "r4"]
+    with pytest.raises(EvaluationError, match="subset ids not in the reference"):
+        _build_predictions(result={"raw_outputs": ["out.json"]}, repo=ws / "repo", key=key, target=target,
+                           candidates_root=cand, since=None, scope_indices=None, scope_ids=[99])

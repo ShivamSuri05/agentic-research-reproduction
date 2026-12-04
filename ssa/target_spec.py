@@ -42,6 +42,14 @@ def load_target(cfg: dict[str, Any], target_id: str) -> dict[str, Any]:
         target["answer_keys"] = (yaml.safe_load(raw) or {}).get("answer_keys") or {}
         target["answer_keys_file"] = str(path)
         target["answer_keys_sha256"] = hashlib.sha256(raw).hexdigest()
+    sub = target.get("subset") or {}
+    if sub.get("ids_file"):         # sampling pool = an explicit id list, kept next to the answer keys
+        ids_path = Path(kdir).expanduser() / sub["ids_file"] if kdir else Path(sub["ids_file"])
+        raw = ids_path.read_bytes()
+        sub["_ids"] = list(json.loads(raw)["ids"])
+        sub["_ids_sha256"] = hashlib.sha256(raw).hexdigest()
+        if len(set(map(json.dumps, sub["_ids"]))) != len(sub["_ids"]):
+            raise ValueError(f"{ids_path}: ids are not unique")
     return target
 
 
@@ -203,7 +211,8 @@ class TargetSpec:
     def _pick_scope(self, est: dict[str, Any] | None, ask: Callable[[str], str],
                     out: Callable[..., None]) -> tuple[dict[str, Any], list[int] | None]:
         sub = self.target["subset"]
-        n = int(sub["n_examples"])
+        pool = sub.get("_ids")
+        n = len(pool) if pool is not None else int(sub["n_examples"])
         seed = int(sub.get("seed", self.default_seed))
         full = _scale_estimate(est, 1.0)
         if self.percent_override is not None:
@@ -212,6 +221,7 @@ class TargetSpec:
                 raise ValueError("--subset-percent must be in (0, 100]")
         else:
             out(f"\n── Run scope: {n} examples per condition"
+                + (" (pool: " + sub["ids_file"] + ")" if pool is not None else "")
                 + (f", full run {full} (est.)" if full else "") + " ──")
             while True:
                 ans = ask("Percent of examples to run (1-100) [100]: ").strip() or "100"
@@ -223,13 +233,15 @@ class TargetSpec:
                     via = "user"
                     break
                 out("  invalid input, try again")
-        if percent >= 100:
+        if percent >= 100 and pool is None:
             return {"type": "full", "percent": 100.0, "n_total": n, "n_selected": n, "via": via}, None
-        idx = sample_indices(n, percent, seed)
+        idx = sample_indices(n, percent, seed) if percent < 100 else list(range(n))
         scope = {"type": "subset", "percent": percent, "seed": seed, "n_total": n,
                  "n_selected": len(idx), "fraction": len(idx) / n, "via": via,
                  "sampling": "uniform random without replacement (random.Random(seed).sample)",
                  "est_cost": _scale_estimate(est, len(idx) / n)}
+        if pool is not None:
+            scope.update(pool_file=sub["ids_file"], pool_sha256=sub["_ids_sha256"])
         if self.percent_override is None:
             out(f"  subset: {len(idx)} of {n} examples, seed {seed}"
                 + (f", est. {scope['est_cost']}" if scope["est_cost"] else ""))
@@ -237,7 +249,12 @@ class TargetSpec:
 
     def _write_subset(self, scope: dict[str, Any], idx: list[int]) -> None:
         payload = {"n_total": scope["n_total"], "n_selected": scope["n_selected"],
-                   "percent": scope["percent"], "seed": scope["seed"], "indices": idx}
+                   "percent": scope["percent"], "seed": scope["seed"]}
+        pool = self.target["subset"].get("_ids")
+        if pool is not None:        # positions in the pool are meaningless to the agent; give ids
+            payload["ids"] = sorted((pool[i] for i in idx), key=lambda x: (str(type(x)), x))
+        else:
+            payload["indices"] = idx
         data = json.dumps(payload, indent=1).encode("utf-8")
         scope["sha256"] = hashlib.sha256(data).hexdigest()
         if self.run_dir:            # harness copy: the evaluator reads this one, never the agent's
@@ -272,20 +289,31 @@ class TargetSpec:
             if idx is not None:
                 self._write_subset(scope, idx)
                 unit = self.target["subset"].get("unit_text") or DEFAULT_UNIT_TEXT
+                field = "ids" if self.target["subset"].get("_ids") is not None else "indices"
+                what = ("example ids" if field == "ids" else "0-based example indices")
+                share = (f"a random subset of {scope['n_selected']} of {scope['n_total']} examples "
+                         f"({scope['percent']:g}%, seed {scope['seed']})" if scope["percent"] < 100
+                         else f"a fixed set of {scope['n_selected']} examples")
                 result["agent_text"] += (
-                    f" Run scope (chosen by the user): a random subset of {scope['n_selected']} of "
-                    f"{scope['n_total']} examples ({scope['percent']:g}%, seed {scope['seed']}). "
-                    f"The 0-based example indices are in /workspace/{SUBSET_WS_RELPATH} (field "
-                    f"\"indices\"); {unit} Generate outputs for exactly these examples and report "
-                    f"the metric over them.")
+                    f" Run scope (chosen by the user): {share}. The {what} are in "
+                    f"/workspace/{SUBSET_WS_RELPATH} (field \"{field}\"); {unit} Generate outputs "
+                    f"for exactly these examples and report the metric over them.")
             else:
                 result["agent_text"] += " Run scope (chosen by the user): all examples."
             result["scope"] = scope
         return result
 
 
-def load_subset_indices(run_dir: Path | str) -> list[int] | None:
+def _load_subset(run_dir: Path | str) -> dict[str, Any] | None:
     p = Path(run_dir) / SUBSET_FILE
-    if not p.is_file():
-        return None
-    return [int(i) for i in json.loads(p.read_text(encoding="utf-8"))["indices"]]
+    return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
+
+
+def load_subset_indices(run_dir: Path | str) -> list[int] | None:
+    s = _load_subset(run_dir)
+    return [int(i) for i in s["indices"]] if s and "indices" in s else None
+
+
+def load_subset_ids(run_dir: Path | str) -> list[Any] | None:
+    s = _load_subset(run_dir)
+    return list(s["ids"]) if s and "ids" in s else None
