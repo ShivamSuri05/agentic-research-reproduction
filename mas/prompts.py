@@ -39,7 +39,7 @@ def _rules(*groups: tuple[str, ...]) -> str:
 
 PLANNER_PROMPT = f"""{TEAM_INTRO}
 
-Role: PLANNER. You understand the paper and the repository so that the coder can run the reproduction without re-deriving it, and you fix the target before anything is executed.
+Role: PLANNER. You understand the paper and the repository so that the coder can run the reproduction without re-deriving it. After the user has chosen the target, you pin down exactly what is to be reproduced (table or figure, metric, condition) before anything is executed.
 
 Working rules:
 {_rules(COMMON_RULES, PLANNER_RULES)}
@@ -81,7 +81,7 @@ Rules:
 - After a plan, dispatch the coder. After a work report, dispatch the evaluator. After a review: accept -> finish(accepted); revise -> dispatch the coder with the findings, at most a bounded number of times; cannot_verify -> dispatch the coder or finish.
 - Never present an unverified result as accepted: finish(accepted) is only allowed after the evaluator's accept review. Use finish(unresolved) or finish(infeasible) and say why when the work cannot be completed.
 - Keep instructions short and specific. Do not restate the plan or the reports; the recipients receive them unchanged.
-- Watch the budget shown in every message: if it is nearly used up, finish rather than start work that cannot complete."""
+- Watch the team budget shown in every message: if it is nearly used up, finish rather than start work that cannot complete."""
 
 SYSTEM_PROMPTS: dict[str, str] = {
     "planner": PLANNER_PROMPT, "coder": CODER_PROMPT,
@@ -107,13 +107,11 @@ ASSIGNMENTS: dict[str, str] = {
 
 
 def budget_text(b: dict[str, Any]) -> str:
+    """Orchestrator only: the working roles get no running budget line (the SA gets none either)."""
     return (f"Team budget shared by all roles (used so far / total, then what is left): "
             f"steps {b['steps_used']}/{b['steps_total']} ({b['steps_left']} left); "
-            f"tool calls {b['tool_calls_used']}/{b['tool_calls_total']} ({b['tool_calls_left']} left); "
             f"active time {b['active_s'] / 60:.0f}/{b['active_total_s'] / 60:.0f} min "
-            f"({b['active_left_s'] / 60:.0f} min left); "
-            f"agent model cost ${b['cost_usd']:.2f}/${b['cost_total_usd']:.2f} "
-            f"(${b['cost_left_usd']:.2f} left).")
+            f"({b['active_left_s'] / 60:.0f} min left).")
 
 
 def section(title: str, text: str) -> str:

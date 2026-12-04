@@ -24,6 +24,12 @@ from .messages import Message, MessageStore, render, validate_body
 from .params import ROLES, MasParams
 from .tool_view import (EXEC_TOOLS, TERMINAL_MESSAGE_TYPE, TERMINAL_TOOLS, RoleToolView)
 
+# After select_target_model the planner always gets at least this many further steps in that turn
+# to write its plan, even if its turn cap is already used up.
+PLANNER_STEPS_AFTER_SELECTION = 5
+# Length of the verbatim excerpt of a role's last reasoning/reply carried by a harness-written message.
+LAST_WORDS_CHARS = 2000
+
 
 @dataclass
 class RoleStats:
@@ -41,6 +47,7 @@ class TurnResult:
     message: Message | None = None
     decision: dict[str, Any] | None = None
     steps: int = 0
+    last_words: str = ""
 
 
 def _args(raw: Any) -> tuple[dict[str, Any] | None, str | None]:
@@ -161,7 +168,8 @@ class MasEngine:
             parts.append(P.section("Instruction from the orchestrator", instruction))
         for n in notices or []:
             parts.append(P.section("Notice from the harness", n))
-        parts.append(P.budget_text(self._budget()))
+        if role == "orchestrator":
+            parts.append(P.budget_text(self._budget()))
         self.started.add(role)
         return "\n\n".join(parts)
 
@@ -177,7 +185,23 @@ class MasEngine:
         return self._brief("evaluator", instruction=instruction, messages=msgs)
 
     # ------------------------------------------------------------ synthetic messages
-    def _synthetic(self, role: str, reason: str, commands: list[dict[str, Any]] | None = None) -> Message | None:
+    @staticmethod
+    def _last_words(reasoning: str, content: str, limit: int = LAST_WORDS_CHARS) -> str:
+        """Verbatim tail of what the role last thought and said, for a turn the harness had to close."""
+        parts = []
+        if reasoning.strip():
+            parts.append("final reasoning: " + reasoning.strip())
+        if content.strip():
+            parts.append("final reply: " + content.strip())
+        text = "\n".join(parts)
+        if not text:
+            return ""
+        tail = text if len(text) <= limit else "..." + text[-limit:]
+        return ("Role's last words (verbatim excerpt, extracted by the harness because the turn was "
+                "closed before a hand-off): " + tail)
+
+    def _synthetic(self, role: str, reason: str, commands: list[dict[str, Any]] | None = None,
+                   last_words: str = "") -> Message | None:
         body: dict[str, Any]
         if role == "coder":
             n = len(commands or [])
@@ -187,11 +211,14 @@ class MasEngine:
                                 f"are somewhere under /workspace/repo."),
                     "commands": (commands or [])[-40:], "raw_outputs": [], "scoring_command": "",
                     "measured_value": None, "deviations": [],
-                    "issues": [f"synthetic: {reason}; {n} command(s) executed in the closed turn"]}
+                    "issues": [f"synthetic: {reason}; {n} command(s) executed in the closed turn"]
+                              + ([last_words] if last_words else [])}
             mtype, refs = "work_report", [m.id for m in (self.ctrl.s.plan,) if m]
         elif role == "evaluator":
             body = {"verdict": "cannot_verify", "recomputed_value": None, "claimed_value": None,
-                    "checks": [], "executed_settings": "", "findings": [f"synthetic: turn closed by the harness ({reason})"],
+                    "checks": [], "executed_settings": "",
+                    "findings": [f"synthetic: turn closed by the harness ({reason})"]
+                                + ([last_words] if last_words else []),
                     "required_fixes": [], "result_written": self._result_state()[0] is not None}
             mtype = "review"
             refs = [m.id for m in (self.ctrl.s.report, self.ctrl.s.plan) if m]
@@ -317,6 +344,7 @@ class MasEngine:
         cap, cap_reason = self.ctrl.turn_cap(role, out)
         self.lg.log("mas_turn_start", {
             "role": role, "turn": self.turn_n, "reason": reason, "turn_cap": cap,
+            "cap_waived_until_selection": role == "planner" and not self._selected(),
             "brief_chars": len(brief), "budget": self._budget(), "tools": view.tool_names})
         stamp_before = self._result_stamp(role)
         calls_before = len(ctx.meter.calls) if ctx.meter is not None else 0
@@ -326,6 +354,16 @@ class MasEngine:
         message: Message | None = None
         decision: dict[str, Any] | None = None
         end_reason = "turn_cap"
+        selected_at: int | None = None       # planner: turn step at which the target was selected
+        last_reasoning = last_content = ""
+
+        def effective_cap() -> float:
+            # The checkpoint stage is not turn-capped (the SA has no turn cap); global limits still apply.
+            if role != "planner" or (self._selected() and selected_at is None):
+                return cap
+            if not self._selected():
+                return float("inf")
+            return max(cap, selected_at + PLANNER_STEPS_AFTER_SELECTION)
 
         while True:
             sync_clock(out, ctx.timer)
@@ -333,7 +371,7 @@ class MasEngine:
             if stop:
                 self.stopped, end_reason = stop, "global_limit"
                 break
-            if steps >= cap:
+            if steps >= effective_cap():
                 end_reason = cap_reason
                 break
             if role == "coder" and self.ctrl.time_reserve_hit(out):
@@ -351,6 +389,10 @@ class MasEngine:
                 break
             msg = resp["choices"][0]["message"]
             content = msg.get("content") or ""
+            if (msg.get("reasoning") or "").strip():
+                last_reasoning = msg["reasoning"]
+            if content.strip():
+                last_content = content
             calls = msg.get("tool_calls") or []
             assistant: dict[str, Any] = {"role": "assistant", "content": content}
             if calls:
@@ -402,6 +444,8 @@ class MasEngine:
                 if name == "select_target_model":
                     self.target_calls += 1
                 res = view.call(name, fn.get("arguments"), cid)
+                if name == "select_target_model" and selected_at is None and self._selected():
+                    selected_at = steps
                 out.tool_calls += 1
                 env_calls += 1
                 stats.env_tool_calls += 1
@@ -417,12 +461,14 @@ class MasEngine:
             if ended:
                 end_reason = "submitted"
                 break
-            left = cap - steps
+            left = effective_cap() - steps
             if left == 2:
                 hist.append({"role": "user", "content": P.reminder_text(left, terminals)})
 
+        last_words = ""
         if message is None and decision is None and self.stopped is None:
-            message = self._synthetic(role, end_reason, turn_commands)
+            last_words = self._last_words(last_reasoning, last_content)
+            message = self._synthetic(role, end_reason, turn_commands, last_words)
             if message is not None:
                 self._guard("synthetic_message", role, end_reason)
 
@@ -437,7 +483,7 @@ class MasEngine:
             "env_tool_calls": env_calls, "handoff_calls": handoff_calls, **{k: usage[k] for k in (
                 "cost_usd", "prompt_tokens", "completion_tokens", "cached_tokens")},
             "active_s": round(ctx.timer.active_elapsed - active_before, 3)})
-        return TurnResult(role, end_reason, message, decision, steps)
+        return TurnResult(role, end_reason, message, decision, steps, last_words)
 
     # ------------------------------------------------------------ flow
     def _force_finish(self, reason: str) -> None:
@@ -456,7 +502,9 @@ class MasEngine:
         """Next (role, reason, brief), or None when the run is over."""
         s = self.ctrl.s
         if res.role == "planner":
-            notices = [] if res.message else [f"The planner's turn ended without a valid plan ({res.end_reason})."]
+            notices = [] if res.message else (
+                [f"The planner's turn ended without a valid plan ({res.end_reason})."]
+                + ([res.last_words] if res.last_words else []))
             self._handoff("planner", "orchestrator", "plan" if res.message else "no_plan", res.end_reason, res.message)
             return "orchestrator", "after_planner", self._brief(
                 "orchestrator", messages=[res.message] if res.message else [], notices=notices)

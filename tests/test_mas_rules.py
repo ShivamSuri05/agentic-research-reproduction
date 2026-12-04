@@ -50,14 +50,68 @@ def test_rewriting_identical_result_content_counts_as_written_in_the_turn(roomy)
     assert [w["role"] for w in summary["mas"]["result_writes"]] == ["evaluator", "evaluator"]
 
 
-def test_budget_line_states_used_and_left_unambiguously():
+def test_budget_line_is_for_the_orchestrator_only_and_shows_steps_and_minutes(roomy):
     from mas.prompts import budget_text
     text = budget_text({"steps_total": 120, "steps_used": 25, "steps_left": 95,
-                        "tool_calls_total": 200, "tool_calls_used": 37, "tool_calls_left": 163,
-                        "active_total_s": 18000, "active_s": 600, "active_left_s": 17400,
-                        "cost_total_usd": 10.0, "cost_usd": 0.02, "cost_left_usd": 9.98})
-    assert "steps 25/120 (95 left)" in text and "$0.02/$10.00 ($9.98 left)" in text
-    assert "10/300 min (290 min left)" in text
+                        "active_total_s": 18000, "active_s": 600, "active_left_s": 17400})
+    assert "steps 25/120 (95 left)" in text and "10/300 min (290 min left)" in text
+    assert "$" not in text and "tool calls" not in text
+    _, llm, _ = go_mas(roomy, happy_scripts())
+    for role in ("planner", "coder", "evaluator"):
+        assert not any("Team budget" in m["content"] for r, _, mm in llm.seen if r == role
+                       for m in mm if m["role"] == "user"), role
+    assert "Team budget" in llm.first_message("orchestrator")[1]["content"]
+
+
+def test_planner_turn_cap_does_not_bind_before_the_checkpoint(roomy):
+    s = happy_scripts()
+    s["planner"] = ([msg("", [call("list_files", {}, f"p{i}")]) for i in range(6)]
+                    + [msg("", [call("select_target_model", SELECT, "ps")]),
+                       msg("", [call("list_files", {}, "pa")]),
+                       msg("", [call("submit_plan", PLAN, "pp")])])
+    summary, llm, _ = go_mas(roomy, s, params=write_params(roomy[1], turn_caps={"planner": 3}))
+    planner_end = [e for e in events(summary, "mas_turn_end") if e["role"] == "planner"][0]
+    assert planner_end["end_reason"] == "submitted" and planner_end["steps"] == 9
+    planner_msgs = [m for r, _, mm in llm.seen if r == "planner" for m in mm]
+    reminders = [m for m in planner_msgs if m["role"] == "user" and "Turn budget" in m["content"]]
+    # no reminder before selection; after selection at step 7 the cap becomes 12, and the plan comes at step 9
+    assert not reminders and summary["mas"]["finish"]["outcome"] == "accepted"
+
+
+def test_planner_gets_a_bounded_tail_after_a_late_selection(roomy):
+    s = happy_scripts()
+    s["planner"] = ([msg("", [call("list_files", {}, f"p{i}")]) for i in range(4)]
+                    + [msg("", [call("select_target_model", SELECT, "ps")])]
+                    + [msg("", [call("list_files", {}, f"q{i}")]) for i in range(10)])
+    s["orchestrator"] = [msg("", [call("finish", {"outcome": "infeasible", "summary": "no plan"}, "o1")])]
+    summary, _, _ = go_mas(roomy, s, params=write_params(roomy[1], turn_caps={"planner": 3}))
+    planner_end = [e for e in events(summary, "mas_turn_end") if e["role"] == "planner"][0]
+    assert planner_end["end_reason"] == "turn_cap" and planner_end["steps"] == 5 + 5
+
+
+def test_cap_closed_turn_hands_on_the_roles_last_words(roomy):
+    s = happy_scripts()
+    concluded = {"role": "assistant", "content": "",
+                 "reasoning": "Check 6 FAIL: provider not pinned. Verdict: revise. Required fixes: pin provider.",
+                 "tool_calls": [call("run_shell", {"command": "ls"}, "e2")]}
+    s["evaluator"] = [msg("", [call("run_shell", {"command": "ls"}, "e1")]), concluded,
+                      msg("", [call("run_shell", {"command": "ls"}, "e3")])]
+    s["orchestrator"] = s["orchestrator"][:2] + [
+        msg("", [call("finish", {"outcome": "unresolved", "summary": "evaluator did not report"}, "o3")])]
+    summary, llm, _ = go_mas(roomy, s, params=write_params(roomy[1], turn_caps={"evaluator": 3}))
+    review = next(m for m in events(summary, "mas_message") if m["type"] == "review")
+    assert review["synthetic"] and review["body"]["verdict"] == "cannot_verify"
+    words = [f for f in review["body"]["findings"] if f.startswith("Role's last words")]
+    assert words and "Required fixes: pin provider." in words[0]
+    orch_last = [mm for r, _, mm in llm.seen if r == "orchestrator"][-1][-1]["content"]
+    assert "Required fixes: pin provider." in orch_last              # forwarded verbatim
+
+
+def test_last_words_are_bounded():
+    from mas.engine import LAST_WORDS_CHARS, MasEngine
+    text = MasEngine._last_words("x" * 10_000, "")
+    assert len(text) < LAST_WORDS_CHARS + 200 and text.endswith("x" * 50)
+    assert MasEngine._last_words("", "") == ""
 
 
 def test_accept_needs_recomputed_value_checks_and_result_written_flag(roomy):
