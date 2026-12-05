@@ -1,0 +1,14 @@
+/mnt:
+total 0
+drwx------ 3 shivam shivam   60 Dec  5 23:08 .
+drwxr-xr-x 9 shivam shivam  260 Dec  5 23:08 ..
+drwxrwxrwt 2 nobody nogroup  60 Dec  4 00:51 wsl
+
+/mnt/wsl:
+total 4
+drwxrwxrwt 2 nobody nogroup  60 Dec  4 00:51 .
+drwx------ 3 shivam shivam   60 Dec  5 23:08 ..
+-rw-r--r-- 1 nobody nogroup 225 Dec  4 15:22 resolv.conf
+---
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
+---

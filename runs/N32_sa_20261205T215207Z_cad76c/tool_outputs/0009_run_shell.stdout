@@ -1,0 +1,442 @@
+ing of retrieved documents (pushing relevant infor-             tokens, an empirical finding consistent with the
+mation closer to the start of the input context) or             theory of Sharan et al. (2018), who showed that
+ranked list truncation (retrieving fewer documents              sequence distributions with bounded mutual infor-
+when appropriate; Arampatzis et al., 2009) may be               mation necessarily lead to marginal average predic-
+promising directions for improving how language-                tion benefits from increasingly long context. Qin
+model-based readers use retrieved context.                      et al. (2023) analyze how efficient Transformers
+                                                                perform on a variety of long-context downstream
+6     Related Work                                              NLP tasks, finding that long-context transformers
+                                                                are recency-biased and do not effectively use long-
+6.1      Long-Context Language Models
+                                                                range context.
+There is much prior work in designing performant
+language models with cheaper scaling than Trans-                6.3   The Serial-Position Effect
+formers in the context length. Many lines of work               The U-shaped curve we observe in this work has
+pursue Transformer variants with attention modi-                a connection in psychology known as the serial-
+fications like recurrence (Dai et al., 2019), factor-           position effect (Ebbinghaus, 1913; Murdock Jr,
+izing attention into computationally less intensive             1962), that states that in free-association recall
+approximations (Beltagy et al., 2020; Zaheer et al.,            of elements from a list, humans tend to best re-
+2020), or low-rank approximations (Wang et al.,                 member the first and last elements of the list. The
+2020; Peng et al., 2021). Dao et al. (2022) in-                 serial-position effect plays a role in understanding
+stead provide a faster exact attention by a carefully-          how humans develop short- and long-term mem-
+ory. Observing a serial-position-like effect in lan-     Iz Beltagy, Matthew E. Peters, and Arman Cohan.
+guage models is perhaps surprising, since the self-         2020. Longformer: The long-document trans-
+attention mechanisms underlying Transformer lan-            former. ArXiv:2004.05150.
+guage models is technically equally capable of re-
+trieving any token from their contexts.                  Hyung Won Chung, Le Hou, Shayne Longpre, Bar-
+                                                           ret Zoph, Yi Tay, William Fedus, Yunxuan Li,
+7   Conclusion                                             Xuezhi Wang, Mostafa Dehghani, Siddhartha
+                                                           Brahma, Albert Webson, Shixiang Shane Gu,
+We empirically study how language models use               Zhuyun Dai, Mirac Suzgun, Xinyun Chen,
+long input contexts via a series of controlled ex-         Aakanksha Chowdhery, Alex Castro-Ros, Marie
+periments. We show that language model perfor-             Pellat, Kevin Robinson, Dasha Valter, Sharan
+mance degrades significantly when changing the             Narang, Gaurav Mishra, Adams Yu, Vincent
+position of relevant information, indicating that          Zhao, Yanping Huang, Andrew Dai, Hongkun
+models struggle to robustly access and use infor-         Yu, Slav Petrov, Ed H. Chi, Jeff Dean, Jacob
+mation in long input contexts. In particular, per-         Devlin, Adam Roberts, Denny Zhou, Quoc V.
+formance is often lowest when models must use              Le, and Jason Wei. 2022. Scaling instruction-
+information in the middle of long input contexts.          finetuned language models. ArXiv:2210.11416.
+We conduct a preliminary investigation of the role
+of (i) model architecture, (ii) query-aware contextu-    Zihang Dai, Zhilin Yang, Yiming Yang, Jaime
+alization, and (iii) instruction fine-tuning to better     Carbonell, Quoc Le, and Ruslan Salakhutdinov.
+understand how they affect how language models             2019. Transformer-XL: Attentive language mod-
+use context. Finally, we conclude with a practi-           els beyond a fixed-length context. In Proc. of
+cal case study of open-domain question answering,          ACL.
+finding that the performance of language model
+readers saturates far before retriever recall. Our       Michał Daniluk, Tim Rocktäschel, Johannes Welbl,
+results and analysis provide a better understanding       and Sebastian Riedel. 2017. Frustratingly short
+of how language models use their input context            attention spans in neural language modeling. In
+and provides new evaluation protocols for future          Proc. of ICLR.
+long-context models.                                     Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra,
+                                                           and Christopher Ré. 2022. FlashAttention: Fast
+Acknowledgments
+                                                           and memory-efficient exact attention with IO-
+We would like to thank Luke Zettlemoyer, who               awareness. ArXiv:2205.14135.
+served as our TACL action editor, and the the
+anonymous reviewers for their comments and feed-         Hermann Ebbinghaus. 1913. Memory: A contribu-
+back. We also thank Claudiu Leoveanu-Condrei,              tion to experimental psychology. H. A. Ruger &
+Megan Leszczynski, Dmytro Okhonko, Maithra                 C. E. Bussenius, Trans.
+Raghu, Eric Wallace and Sang Michael Xie for             Albert Gu, Karan Goel, and Christopher Ré. 2022.
+feedback and discussions that helped improve this          Efficiently modeling long sequences with struc-
+work. Further, we are grateful to Sewon Min for            tured state spaces. In Proc. of ICLR.
+her help with the AmbigQA dataset. This work
+was supported by the Stanford Center for Research        Maor Ivgi, Uri Shaham, and Jonathan Berant. 2023.
+on Foundation Models (CRFM), by OpenAI via                Efficient long-text understanding with short-text
+an API credits grant to the Stanford CRFM, and            models. Transactions of the Association for
+by Anthropic via the Claude academic access pro-          Computational Linguistics, 11:284–299.
+gram.
+                                                         Gautier Izacard, Mathilde Caron, Lucas Hosseini,
+                                                           Sebastian Riedel, Piotr Bojanowski, Armand
+References                                                 Joulin, and Edouard Grave. 2021. Unsupervised
+                                                           dense information retrieval with contrastive
+Avi Arampatzis, Jaap Kamps, and Stephen Robert-            learning. ArXiv:2112.09118.
+  son. 2009. Where to stop reading a ranked list?
+  threshold optimization using truncated score dis-      Gautier Izacard and Edouard Grave. 2021. Lever-
+  tributions. In Proc. of SIGIR.                           aging passage retrieval with generative models
+  for open domain question answering. In Proc.         Bennet B. Murdock Jr. 1962. The serial position
+  of EACL.                                               effect of free recall. Journal of experimental
+                                                         psychology, 64(5):482.
+Nikhil Kandpal, Haikang Deng, Adam Roberts,
+  Eric Wallace, and Colin Raffel. 2022. Large lan-     Joe O’Connor and Jacob Andreas. 2021. What con-
+  guage models struggle to learn long-tail knowl-        text features can Transformer language models
+  edge. ArXiv:2211.08411.                                use? In Proc. of ACL.
+Urvashi Khandelwal, He He, Peng Qi, and Dan
+  Jurafsky. 2018. Sharp nearby, fuzzy far away:        Dimitris Papailiopoulos, Kangwook Lee, and Jy-
+  How neural language models use context. In             yong Sohn. 2023. A little retrieval test for
+  Proc. of ACL.                                          large language models. https://github.com/
+                                                         anadim/the-little-retrieval-test.
+Kalpesh Krishna, Yapei Chang, John Wieting, and
+  Mohit Iyyer. 2022. RankGen: Improving text           Bo Peng. 2023. RWKV-LM. https://github.
+  generation with large ranking models. In Proc.         com/BlinkDL/RWKV-LM.
+  of EMNLP.
+                                                       Hao Peng, Nikolaos Pappas, Dani Yogatama, Roy
+Tom Kwiatkowski, Jennimaria Palomaki, Olivia             Schwartz, Noah Smith, and Lingpeng Kong.
+  Redfield, Michael Collins, Ankur Parikh, Chris         2021. Random feature attention. In Proc. of
+  Alberti, Danielle Epstein, Illia Polosukhin, Jacob     ICLR.
+  Devlin, Kenton Lee, Kristina Toutanova, Llion
+  Jones, Matthew Kelcey, Ming-Wei Chang, An-           Fabio Petroni, Patrick Lewis, Aleksandra Piktus,
+  drew M. Dai, Jakob Uszkoreit, Quoc Le, and             Tim Rocktäschel, Yuxiang Wu, Alexander H
+  Slav Petrov. 2019. Natural Questions: A bench-         Miller, and Sebastian Riedel. 2020. How context
+  mark for question answering research. Trans-           affects language models’ factual predictions. In
+  actions of the Association for Computational           Proc. of AKBC.
+  Linguistics, 7:452–466.
+
+Kenton Lee, Ming-Wei Chang, and Kristina               Michael Poli, Stefano Massaroli, Eric Nguyen,
+  Toutanova. 2019. Latent retrieval for weakly          Daniel Y. Fu, Tri Dao, Stephen Baccus, Yoshua
+  supervised open domain question answering. In         Bengio, Stefano Ermon, and Christopher Ré.
+  Proc. of ACL.                                         2023. Hyena hierarchy: Towards larger con-
+                                                        volutional language models. In Proc. of ICML.
+Mina Lee, Percy Liang, and Qian Yang. 2022.
+ CoAuthor: Designing a human-AI collaborative          Ofir Press, Noah A. Smith, and Mike Lewis. 2021.
+ writing dataset for exploring language model ca-        Shortformer: Better language modeling using
+ pabilities. In Proc. of CHI.                            shorter inputs. In Proc. of ACL.
+
+Dacheng Li, Rulin Shao, Anze Xie, Ying Sheng,          Ofir Press, Noah A. Smith, and Mike Lewis. 2022.
+  Lianmin Zheng, Joseph E. Gonzalez, Ion Stoica,         Train short, test long: Attention with linear bi-
+  Xuezhe Ma, , and Hao Zhang. 2023. How long             ases enables input length extrapolation. In Proc.
+  can open-source LLMs truly promise on context          of ICLR.
+  length?
+
+Alex Mallen, Akari Asai, Victor Zhong, Rajarshi        Guanghui Qin, Yukun Feng, and Benjamin
+  Das, Daniel Khashabi, and Hannaneh Hajishirzi.        Van Durme. 2023. The NLP task effectiveness
+  2023. When not to trust language models: In-           of long-range transformers. In Proc. of EACL.
+  vestigating effectiveness of parametric and non-
+  parametric memories. In Proc. of ACL.                Colin Raffel, Noam Shazeer, Adam Roberts,
+                                                         Katherine Lee, Sharan Narang, Michael Matena,
+Sewon Min, Julian Michael, Hannaneh Hajishirzi,          Yanqi Zhou, Wei Li, and Peter J. Liu. 2020. Ex-
+  and Luke Zettlemoyer. 2020. AmbigQA: An-               ploring the limits of transfer learning with a uni-
+  swering ambiguous open-domain questions. In            fied text-to-text Transformer. Journal of Ma-
+  Proc. of EMNLP.                                        chine Learning Research, 21(140):1–67.
+Ori Ram, Yoav Levine, Itay Dalmedigos, Dor              Schuster, Huaixiu Steven Zheng, Denny Zhou,
+  Muhlgay, Amnon Shashua, Kevin Leyton-                 Neil Houlsby, and Donald Metzler. 2023.
+  Brown, and Yoav Shoham. 2023.           In-           UL2: Unifying language learning paradigms.
+  context retrieval-augmented language models.          ArXiv:2205.05131.
+  ArXiv:2302.00083.
+                                                      Romal Thoppilan, Daniel De Freitas, Jamie Hall,
+Ohad Rubin and Jonathan Berant. 2023. Long-             Noam Shazeer, Apoorv Kulshreshtha, Heng-
+  range language modeling with self-retrieval.          Tze Cheng, Alicia Jin, Taylor Bos, Leslie
+ ArXiv:2306.13421.                                      Baker, Yu Du, YaGuang Li, Hongrae Lee,
+                                                        Huaixiu Steven Zheng, Amin Ghafouri, Marcelo
+Chinnadhurai Sankar, Sandeep Subramanian, Chris         Menegali, Yanping Huang, Maxim Krikun,
+  Pal, Sarath Chandar, and Yoshua Bengio. 2019.         Dmitry Lepikhin, James Qin, Dehao Chen,
+  Do neural dialog systems use the conversation         Yuanzhong Xu, Zhifeng Chen, Adam Roberts,
+  history effectively? an empirical study. In Proc.     Maarten Bosma, Vincent Zhao, Yanqi Zhou,
+  of ACL.                                               Chung-Ching Chang, Igor Krivokon, Will Rusch,
+Timo Schick, Jane Dwivedi-Yu, Roberto Dessì,            Marc Pickett, Pranesh Srinivasan, Laichee Man,
+  Roberta Raileanu, Maria Lomeli, Luke Zettle-          Kathleen Meier-Hellstern, Meredith Ringel Mor-
+  moyer, Nicola Cancedda, and Thomas Scialom.           ris, Tulsee Doshi, Renelito Delos Santos, Toju
+  2023. Toolformer: Language models can teach           Duke, Johnny Soraker, Ben Zevenbergen, Vin-
+  themselves to use tools.                              odkumar Prabhakaran, Mark Diaz, Ben Hutchin-
+                                                        son, Kristen Olson, Alejandra Molina, Erin
+Uri Shaham, Maor Ivgi, Avia Efrat, Jonathan Be-         Hoffman-John, Josh Lee, Lora Aroyo, Ravi
+  rant, and Omer Levy. 2023. ZeroSCROLLS: A             Rajakumar, Alena Butryna, Matthew Lamm,
+  zero-shot benchmark for long text understanding.      Viktoriya Kuzmina, Joe Fenton, Aaron Cohen,
+  ArXiv:2305.14196.                                     Rachel Bernstein, Ray Kurzweil, Blaise Aguera-
+                                                        Arcas, Claire Cui, Marian Croak, Ed Chi, and
+Vatsal Sharan, Sham Kakade, Percy Liang, and            Quoc Le. 2022. LaMDA: Language models for
+  Gregory Valiant. 2018. Prediction with a short        dialog applications. ArXiv:2201.08239.
+  memory. In Proc. of STOC.
+                                                      Hugo Touvron, Thibaut Lavril, Gautier Izac-
+Weijia Shi, Sewon Min, Michihiro Yasunaga, Min-         ard, Xavier Martinet, Marie-Anne Lachaux,
+ joon Seo, Rich James, Mike Lewis, Luke Zettle-        Timothée Lacroix, Baptiste Rozière, Naman
+ moyer, and Wen tau Yih. 2023. REPLUG:                  Goyal, Eric Hambro, Faisal Azhar, Aurelien
+ Retrieval-augmented black-box language mod-            Rodriguez, Armand Joulin, Edouard Grave,
+ els. ArXiv:2301.12652.                                 and Guillaume Lample. 2023a.         LLaMA:
+Kurt Shuster, Jing Xu, Mojtaba Komeili, Da Ju,          Open and efficient foundation language models.
+  Eric Michael Smith, Stephen Roller, Megan            ArXiv:2302.13971.
+  Ung, Moya Chen, Kushal Arora, Joshua Lane,          Hugo Touvron, Louis Martin, Kevin Stone, Pe-
+  Morteza Behrooz, William Ngan, Spencer Poff,          ter Albert, Amjad Almahairi, Yasmine Babaei,
+  Naman Goyal, Arthur Szlam, Y-Lan Boureau,             Nikolay Bashlykov, Soumya Batra, Prajjwal
+  Melanie Kambadur, and Jason Weston. 2022.             Bhargava, Shruti Bhosale, Dan Bikel, Lukas
+  BlenderBot 3: a deployed conversational agent         Blecher, Cristian Canton Ferrer, Moya Chen,
+  that continually learns to responsibly engage.        Guillem Cucurull, David Esiobu, Jude Fernan-
+ ArXiv:2208.03188.                                      des, Jeremy Fu, Wenyin Fu, Brian Fuller, Cyn-
+Simeng Sun, Kalpesh Krishna, Andrew Mattarella-         thia Gao, Vedanuj Goswami, Naman Goyal, An-
+  Micke, and Mohit Iyyer. 2021. Do long-range           thony Hartshorn, Saghar Hosseini, Rui Hou,
+  language models actually use long-range con-          Hakan Inan, Marcin Kardas, Viktor Kerkez,
+  text? In Proc. of EMNLP.                              Madian Khabsa, Isabel Kloumann, Artem Ko-
+                                                        renev, Punit Singh Koura, Marie-Anne Lachaux,
+Yi Tay, Mostafa Dehghani, Vinh Q. Tran, Xavier         Thibaut Lavril, Jenya Lee, Diana Liskovich,
+  Garcia, Jason Wei, Xuezhi Wang, Hyung Won            Yinghai Lu, Yuning Mao, Xavier Martinet, Todor
+  Chung, Siamak Shakeri, Dara Bahri, Tal                Mihaylov, Pushkar Mishra, Igor Molybog, Yixin
+    Nie, Andrew Poulton, Jeremy Reizenstein, Rashi                           20 Total Retrieved Documents
+                                                                          (~4K tokens, unambiguous questions)
+    Rungta, Kalyan Saladi, Alan Schelten, Ruan
+    Silva, Eric Michael Smith, Ranjan Subramanian,                   75
+    Xiaoqing Ellen Tan, Binh Tang, Ross Taylor,
+    Adina Williams, Jian Xiang Kuan, Puxin Xu,                       70
+
+
+
+
+                                                          Accuracy
+    Zheng Yan, Iliyan Zarov, Yuchen Zhang, An-
+    gela Fan, Melanie Kambadur, Sharan Narang,                       65
+    Aurelien Rodriguez, Robert Stojnic, Sergey
+                                                                     60
+    Edunov, and Thomas Scialom. 2023b. Llama
+    2: Open foundation and fine-tuned chat models.
+    ArXiv:2307.09288.                                                     1st   5th        10th     15th     20th
+                                                                          Position of Document with the Answer
+Ashish Vaswani, Noam Shazeer, Niki Parmar,                            claude-1.3                  gpt-3.5-turbo-16k-0613
+  Jakob Uszkoreit, Llion Jones, Aidan N. Gomez,                       claude-1.3-100k             mpt-30b-instruct
+                                                                      gpt-3.5-turbo-0613          longchat-13b-16k
+  Łukasz Kaiser, and Illia Polosukhin. 2017. At-
+  tention is all you need. In Proc. of NeurIPS.
+                                                         Figure 12: Language model performance on a unam-
+                                                         biguous subset of questions.
+Sinong Wang, Belinda Z. Li, Madian Khabsa,
+  Han Fang, and Hao Ma. 2020.              Lin-
+  former: Self-attention with linear complexity.         B           Random Distractors in
+  ArXiv:2006.04768.                                                  Multi-Document QA
+
+Manzil Zaheer, Guru Guruganesh, Kumar Avinava            We also run multi-document question answering
+ Dubey, Joshua Ainslie, Chris Alberti, Santiago          experiments with random Wikipedia documents as
+ Ontanon, Philip Pham, Anirudh Ravula, Qifan             distractors, which allows us to ablate the impact
+ Wang, Li Yang, and Amr Ahmed. 2020. Big                 of retrieved distractors (hard negatives). Note that
+ Bird: Transformers for longer sequences. In             in this setting, the the document containing the an-
+ Proc. of NeurIPS.                                       swer can often be identified with simple heuristics
+                                                         (e.g., lexical overlap with the query). Figure 13
+                                                         presents the results of this experiment. Although
+A     Ambiguity in Multi-Document QA
+                                                         all models have higher absolute accuracy in this
+      Distractor Documents
+                                                         setting, they surprisingly still struggle to reason
+Following past work on NaturalQuestions-Open             over their entire input context, indicating that their
+(Izacard et al., 2021; Izacard and Grave, 2021, inter    performance degradation is not solely due to an
+alia), we use a Wikipedia dump from late 2018            inability to identify relevant documents.
+as our retrieval corpus. However, this standard
+                                                         C           Randomizing Distractor Order in
+Wikipedia dump has a small amount of temporal
+mismatch with the NaturalQuestions annotations.
+                                                                     Multi-Document QA
+   For example, consider the question “what nfl          Our prompt instructs the language model to use
+team does robert griffin iii play for”. The Natu-        the provided search results to answer the question.
+ralQuestions annotated answer is “currently a free       There may be a prior in the pre-training or instruc-
+agent”. However, the Wikipedia retrieval corpus          tion fine-tuning data to treat search results as sorted
+contains the information that he plays for the “Balti-   by decreasing relevance (i.e., the documents near
+more Ravens”, since he was released from the team        the beginning of the input context are more likely to
+between the Wikipedia dump’s timestamp and the           be useful than those at the end). To validate that our
+NaturalQuestions annotation process.                     conclusions are not simply a byproduct of this bias,
+   We use the ambiguity annotations of Min et al.        we run experiments with the modified instruction
+(2020) to create a subset unambiguous questions.         “Write a high-quality answer for the given ques-
+Experiments on this unambiguous subset of the            tion using only the provided search results (some
+data show similar results and conclusions as the         of which might be irrelevant). The search results
+experiments on the full questions collection (Fig-       are ordered randomly.” In addition, we randomly
+ure 12).                                                 shuffle the k − 1 distractor documents.
+                     20 Total Retrieved Documents
+                   (~4K tokens, random distractors)
+
+            80                                                                            20 Total Retrieved Documents
+                                                                                         (~4K tokens, randomly ordered)
+            75                                                                75
+ Accuracy
+
+
+
+
+            70                                                                70
+
+
+
+
+                                                                   Accuracy
+            65                                                                65
+
+                                                                              60
+                 1st   5th        10th     15th     20th
+                 Position of Document with the Answer                         55
+             claude-1.3                  gpt-3.5-turbo-16k-0613
+             claude-1.3-100k             mpt-30b-instruct                          1st      5th      10th     15th     20th
+             gpt-3.5-turbo-0613          longchat-13b-16k                          Position of Document with the Answer
+                                                                               claude-1.3                   gpt-3.5-turbo-16k-0613
+Figure 13: Language model performance on multi-                                claude-1.3-100k              mpt-30b-instruct
+document QA when using random distractors, rather                              gpt-3.5-turbo-0613           longchat-13b-16k
+than retrieved distractors.
+                                                                  Figure 14: Language model performance when random-
+                                                                  izing the order of the distractors (rather than presenting
+   Figure 14 presents the results of this experiment.
+                                                                  them in order of decreasing relevance) and mentioning
+We continue to see a U-shaped performance curve,                  as such in the prompt.
+with performance degrading when language mod-
+els must use information in the middle of their
+input contexts. Comparing the results in §2.3 with
+those when randomizing the distractor order and
+mentioning such in the prompt, we see that ran-
+domization slightly decreases performance when
+the relevant information is at the very beginning
+                                                                                      20 Total Retrieved Documents
+of the context, and slightly increases performance
+                                                                             90     (~4K tokens, 500 question sample)
+when using information in the middle and end of
+the context.
+                                                                             80
+D           GPT-4 Performance
+                                                                  Accuracy
+
+
+
+
+                                                                             70
+We evaluate GPT-4 (8K) on a subset of 500 ran-
+dom multi-document QA examples with 20 total                                 60
+documents in each input context (Figure 15). GPT-
+4 achieves higher absolute performance than any
+                                                                             50
+other language model, but still shows a U-shaped                                   1st      5th      10th     15th        20th
+performance curve—its performance is highest                                       Position of Document with the Answer
+when relevant information occurs at the very start                             claude-1.3                        mpt-30b-instruct
+or end of the context, and performance degrades                                claude-1.3-100k                   longchat-13b-16k
+when it must use information in the middle of its                              gpt-3.5-turbo-0613                gpt-4-0613
+input context.                                                                 gpt-3.5-turbo-16k-0613
+
+E           Llama-2 Performance                                   Figure 15: Although GPT-4 has higher absolute perfor-
+                                                                  mance than other models, its performance still degrades
+We evaluate Llama-2 (Touvron et al., 2023b) on                    when relevant information occurs in the middle of the
+multi-document QA with 20 total documents in                      input context.
+each input context. The Llama tokenizer pro-
+duces longer sequences than the tokenizers for our
+previously-studied models, so we discard 20 exam-
+ples (out of 2655) that exceed Llama-2’s maximum
+context length of 4096 tokens. We experiment with
+models of varying sizes (7B, 13B, and 70B pa-
+rameters), with and without additional supervised
+fine-tuning and reinforcement learning from hu-
+man feedback (“-chat-” models). The results are
+presented in Figure 16.
+   Comparing Llama-2 models of varying sizes, we
+find that only the larger models (13B and 70B)
+exhibit the U-shaped performance curve (i.e., both
+primacy and recency bias)—the smallest Llama-
+2 models (7B) are solely recency-biased. Given
+these results, we hypothesize that prior work (e.g.,
+Khandelwal et al., 2018; Sun et al., 2021) did not
+previously observe any primacy bias in language
+models because the models they studied were too                    20 Total Retrieved Documents (~4K tokens)
+small (less than 1B parameters).                                  70
+   Comparing between Llama-2 models with and
+without additional supervised fine-tuning and re-                 60
+inforcement learning from human feedback, we
+                                                       Accuracy
+see that additional fine-tuning dramatically im-                  50
+proves performance on the multi-document QA
+                                                                  40
+task. The 7B models with and without additional
+fine-tuning show minimal primacy bias, and are                    30
+largely recency-biased. The 13B base model has
+a dramatic primacy and recency bias—there is a                    20
+20-point accuracy disparity between the best- and                      1st   5th       10th    15th     20th
+worst-case performance. Applying additional fine-
+                                                                       Position of Document with the Answer
+tuning to the 13B seems to slightly reduce this                        Llama-2-7b-chat-hf        Llama-2-7b-hf
+bias (10-point worst-case degradation), but the bias                   Llama-2-13b-chat-hf       Llama-2-13b-hf
+remains significant. However, the 70B models
+                                                                       Llama-2-70b-chat-hf       Llama-2-70b-hf
+with and without additional fine-tuning have largely
+similar trends (showing both primacy and recency        Figure 16: Multi-document QA performance (20 total
+bias), and additional fine-tuning minimally changes     documents) of Llama-2 models of varying sizes (7B,
+                                                        13B, 70B parameters), with and without additional su-
+the positional bias severity.
+                                                        pervised fine-tuning and reinforcement learning from
+                                                        human feedback (“-chat-” models).
+F     Token Counts
+Table 2, Table 3, and Table 4 present the average and maximum number of tokens in each of the input
+contexts for all experimental settings. Note that MPT-30B and MPT-30B-Instruct use the same tokenizer,
+GPT-3.5-Turbo and GPT-3.5-Turbo (16K) use the same tokenizer, and Claude-1.3 and Claude-1.3 (100K)
+use the same tokenizer. Furthermore, the Claude-1.3 tokenizer is the same as the GPT-3.5-Turbo tokenizer,
+modulo some additional special tokens that do not appear in our data. As a result, the token counts for
+these two model families is the same in our experimental settings.
+
+                                                  Closed-Book                 Oracle
+                                               avg ± stdev     max      avg ± stdev      max
+                    LongChat-13B (16K)         55.6 ± 2.7       70     219.7 ± 48.5      588
+                    MPT-30B                    43.5 ± 2.2       58     187.9 ± 41.8      482
+                    GPT-3.5-Turbo              15.3 ± 2.2       29     156.0 ± 41.8      449
+                    Claude-1.3                 15.3 ± 2.2       29     156.0 ± 41.8      449
+
+Table 2: Token count statistics for each of the evaluated models on the closed-book and oracle multi-document
+question answering settings.
+
+
+                                     10 docs                      20 docs                      30 docs
+                              avg ± stdev        max       avg ± stdev        max        avg ± stdev       max
+    LongChat-13B (16K)      1749.9 ± 112.4      2511     3464.6 ± 202.3       4955     5181.9 ± 294.7      7729
+    MPT-30B                  1499.7 ± 88.5      1907     2962.4 ± 158.4       3730     4426.9 ± 230.5      5475
+    GPT-3.5-Turbo            1475.6 ± 86.5      1960     2946.2 ± 155.1       3920     4419.2 ± 226.5      6101
+    Claude-1.3               1475.6 ± 86.5      1960     2946.2 ± 155.1       3920     4419.2 ± 226.5      6101
+
+Table 3: Token count statistics for each of the evaluated models on each of the document question answering
+settings.
+
+
+                                 75 KV pairs                 140 KV pairs                  300 KV pairs
+                             avg ± stdev       max       avg ± stdev         max        avg ± stdev        max
+ LongChat-13B (16K)        5444.5 ± 19.1       5500    10072.4 ± 24.1       10139      21467.3 ± 35.9     21582
+ MPT-30B                   4110.5 ± 23.8       4187     7600.9 ± 31.1        7687      16192.4 ± 46.6     16319
+ GPT-3.5-Turbo             3768.7 ± 25.6       3844     6992.8 ± 34.1        7088      14929.4 ± 50.7     15048
+ Claude-1.3                3768.7 ± 25.6       3844     6992.8 ± 34.1        7088      14929.4 ± 50.7     15048
+
+Table 4: Token count statistics for each of the evaluated models on each of the key-value (KV) retrieval settings.
+G     Full Multi-Document Question Answering Results
+This section tabulates model performance when evaluated on the multi-document QA task with varying
+numbers of documents (Figure 5). “Index n” indicates performance when the document with the answer
+occurs at position n + 1, where lower indices are closer to the start of the input context. For example,
+index 0 refers to performance when the document with the answer is placed at the very start of the context
+(i.e., first amongst all documents).
+
+G.1    10 Total Retrieved Documents
+
+                          Model                     Index 0     Index 4    Index 9
+                          Claude-1.3                 62.9%       58.3%      59.7%
+                          Claude-1.3 (100K)          63.1%       58.3%      59.7%
+                          GPT-3.5-Turbo              76.8%       61.2%      62.4%
+                          GPT-3.5-Turbo (16K)        76.9%       61.0%      62.5%
+                          MPT-30B-Instruct           60.2%       56.2%      59.7%
+                          LongChat-13B (16K)         72.1%       58.9%      58.5%
+
+ Table 5: Model performance when evaluated on the multi-document QA task with 10 total retrieved documents.
+
+
+G.2    20 Total Retrieved Documents
+
+              Model                     Index 0    Index 4     Index 9    Index 14   Index 19
+              Claude-1.3                 59.9%      55.9%       56.8%       57.2%      60.1%
+              Claude-1.3 (100K)          59.8%      55.9%       57.0%       57.4%      60.0%
+              GPT-3.5-Turbo              75.8%      57.2%       53.8%       55.4%      63.2%
+              GPT-3.5-Turbo (16K)        75.7%      57.3%       54.1%       55.4%      63.1%
+              MPT-30B-Instruct           53.7%      51.8%       52.2%       52.7%      56.3%
+              LongChat-13B (16K)         68.6%      57.4%       55.3%       52.5%      55.0%
+
+ Table 6: Model performance when evaluated on the multi-document QA task with 20 total retrieved documents.
+
+
+G.3    30 Total Retrieved Documents
+
+    Model                   Index 0   Index 4     Index 9     Index 14    Index 19   Index 24   Index 29
+    Claude-1.3               59.1%      55.1%     54.8%         55.7%       56.4%      56.2%      59.9%
+    Claude-1.3 (100K)        59.1%      55.1%     54.9%         55.7%       56.6%      56.1%      60.0%
+    GPT-3.5-Turbo (16K)      73.4%      55.1%     50.5%         50.9%       51.8%      54.9%      63.7%
+    MPT-30B-Instruct         51.6%      51.3%     51.2%         49.0%       49.6%      51.3%      54.1%
+    LongChat-13B (16K)       66.9%      54.8%     52.5%         52.9%       52.2%      51.3%      55.1%
+
+ Table 7: Model performance when evaluated on the multi-document QA task with 30 total retrieved documents.

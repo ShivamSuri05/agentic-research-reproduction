@@ -1,0 +1,141 @@
+
+
+Figure 6: Example of the key-value retrieval task, with an input context and the desired model output. Given a key,
+the goal is to return the associated value. All keys and values are 128-bit UUIDs. The relevant key-value pair for
+answering the query is bolded here within the input context for clarity.
+
+
+indicate that extended-context models are not nec-         much natural language semantics as possible (using
+essarily better than their non-extended counterparts       random UUIDs instead), since language features
+at using their input context.                              may present potential confounders. For example,
+                                                           Transformer language models may have varying
+3     How Well Can Language Models                         sensitivity to different linguistic features in their
+      Retrieve From Input Contexts?                        input (O’Connor and Andreas, 2021).
+                                                              To modulate the position of relevant information
+Given that language models struggle to retrieve            within the input context, we change the position
+and use information from the middle of their input         of the key to retrieve within the serialized JSON
+contexts in the multi-document question answering          object. To modulate the input context length, we
+task, to what extent can they simply retrieve from         change the number of input JSON key-value pairs
+input contexts? We study this question with a syn-         k by adding or removing random keys, changing
+thetic key-value retrieval task, which is designed to      the number of distractor key-value pairs.
+provide a minimal testbed for the basic ability to
+retrieve matching tokens from an input context.            3.2   Results and Discussion
+                                                           We experiment with input contexts containing
+3.1    Experimental Setup
+                                                           75, 140, and 300 key-value pairs (500 examples
+In our synthetic key-value retrieval task, the inputs      each). We use the same set of models as the multi-
+are (i) a string-serialized JSON object with k key-        document question answering experiments, see
+value pairs, where each of the keys and values are         §2.2 for more details.
+unique, randomly-generated UUIDs and (ii) a key               Figure 7 presents key-value retrieval perfor-
+within the aforementioned JSON object. The goal            mance. Claude-1.3 and Claude-1.3 (100K) do
+is to return the value associated with the specified       nearly perfectly on all evaluated input context
+key. Thus, each JSON object contains one relevant          lengths, but other models struggle, especially
+key-value pair (where the value is to be returned),        when contexts have 140 or 300 key-value pairs—
+and k − 1 irrelevant “distractor” key-value pairs.         although the synthetic key-value retrieval task only
+Figure 6 provides an example input context and its         requires identifying exact match within the input
+corresponding desired output. We again measure             context, not all models achieve high performance.
+accuracy by evaluating whether the correct value              Similar to our multi-document QA results, GPT-
+appears in the predicted output.                           3.5-Turbo, GPT-3.5-Turbo (16K), and MPT-30B-
+   Our synthetic key-value retrieval task shares sim-      Instruct have the lowest performance when they
+ilar goals with the Little Retrieval Test of Papail-       must access key-value pairs in the middle of their
+iopoulos et al. (2023) and the fine-grained line re-       input context. LongChat-13B (16K) exhibits a dif-
+trieval task of Li et al. (2023), but we explicitly        ferent trend in the 140 key-value setting; we quali-
+seek to distill and simplify the task by removing as       tatively observe that when relevant information is
+                       75 Key-Value Pairs (~4K tokens)                             140 Key-Value Pairs (~8K tokens)                           300 Key-Value Pairs (~16K tokens)
+           100                                                         100                                                           100
+            90                                                          90                                                            90
+            80                                                          80                                                            80
+Accuracy
+
+
+
+
+                                                            Accuracy
+
+
+
+
+                                                                                                                          Accuracy
+            70                                                          70                                                            70
+            60                                                          60                                                            60
+            50                                                          50                                                            50
+            40                                                          40                                                            40
+                 1st           25th       50th           75th                1st       35th      70th     105th     140th                  1st 50th 100th 150th 200th 250th 300th
+                         Position of Key to Retrieve                                  Position of Key to Retrieve                                Position of Key to Retrieve
+                  claude-1.3          claude-1.3-100k           gpt-3.5-turbo-0613               gpt-3.5-turbo-16k-0613                mpt-30b-instruct         longchat-13b-16k
+
+
+ Figure 7: The effect of changing the input context length and the position of relevant information on key-value
+ retrieval performance. Lower positions are closer to the start of the input context. Although some models show
+ perfect accuracy on this synthetic task (e.g., Claude-1.3 and Claude-1.3 (100K)), we see again that performance is
+ often highest when relevant information is occurs at the very start or end of the context, and rapidly degrades when
+ models must retrieve from the middle of the input context.
+
+
+placed at the start of the input context, LongChat-                                                relative positional embeddings, they can (in prin-
+13B (16K) tends to generate code to retrieve the                                                   ciple) extrapolate beyond these maximum context
+key, rather than outputting the value directly.                                                    lengths; Shaham et al. (2023) find that both mod-
+                                                                                                   els can perform well with sequences of up to 8K
+ 4           Why Are Language Models Not Robust                                                    tokens.
+             to Changes in the Position of Relevant                                                   Figure 8 compares the performance of decoder-
+             Information?                                                                          only and encoder-decoder models. When Flan-UL2
+ Our multi-document question answering and key-                                                    is evaluated on sequences within its 2048-token
+ value retrieval results show that language models                                                 training-time context window (Figure 8; left sub-
+ struggle to robustly access and use information in                                                plot), its performance is relatively robust to changes
+ long input contexts, since performance degrades                                                   in the position of relevant information within the
+ significantly when changing the position of rele-                                                 input context (1.9% absolute difference between
+ vant information. To better understand why, we per-                                               best- and worst-case performance). When evalu-
+ form some preliminary investigations into the role                                                ated on settings with sequences longer than 2048
+ of model architecture (decoder-only vs. encoder-                                                  tokens (Figure 8; center and right), Flan-UL2 per-
+ decoder), query-aware contextualization, and in-                                                  formance begins to degrade when relevant informa-
+ struction fine-tuning.                                                                            tion is placed in the middle. Flan-T5-XXL shows
+                                                                                                   a similar trend, where longer input contexts result
+ 4.1             Effect of Model Architecture                                                      in a greater performance degradation when placing
+ The open models we evaluated are all decoder-only                                                 relevant information in the middle of the input con-
+ models—at each timestep, they may only attend                                                     text. We hypothesize that encoder-decoder models
+ to prior tokens. To better understand the poten-                                                  may make better use of their context windows be-
+ tial effects of model architecture on how language                                                cause their bidirectional encoder allows processing
+ model use context, we compare decoder-only and                                                    each document in the context of future documents,
+ encoder-decoder language models.                                                                  potentially improving relative importance estima-
+    We experiment with Flan-T5-XXL (Raffel et al.,                                                 tion between documents.
+ 2020; Chung et al., 2022) and Flan-UL2 (Tay et al.,
+ 2023). Flan-T5-XXL is trained with a sequences                                                    4.2      Effect of Query-Aware Contextualization
+ of 512 tokens (encoder and decoder). Flan-UL2 is                                                  Our multi-document QA and key-value retrieval
+ initially trained with sequences of 512 tokens (en-                                               experiments place the query (i.e., question to an-
+ coder and decoder), but is then pre-trained for an                                                swer or key to retrieve) after the data to process
+ extra 100K steps with 1024 tokens (encoder and de-                                                (i.e., the documents or the key-value pairs). As a
+ coder) before instruction fine-tuning on sequences                                                result, decoder-only models cannot attend to query
+ with 2048 tokens in the encoder and 512 tokens                                                    tokens when contextualizing documents or key-
+ in the decoder. However, since these models use                                                   value pairs, since the query only appears at the end
+                10 Total Retrieved Documents (~2K tokens)                      20 Total Retrieved Documents (~4K tokens)                       30 Total Retrieved Documents (~6K tokens)
+           70                                                            70                                                               70
+           65                                                            65                                                               65
+Accuracy
+
+
+
+
+                                                              Accuracy
+
+
+
+
+                                                                                                                               Accuracy
+           60                                                            60                                                               60
+           55                                                            55                                                               55
+           50                                                            50                                                               50
+
+                1st                  5th                 10th                  1st     5th       10th     15th          20th                   1st 5th    10th 15th 20th 25th 30th
+                       Position of Document with the Answer                      Position of Document with the Answer                            Position of Document with the Answer
+                                                     mpt-30b-instruct                  longchat-13b-16k          flan-t5-xxl                   flan-ul2
+
+
+ Figure 8: When encoder-decoder models (Flan-UL2 and Flan-T5-XXL) evaluated on sequences that are shorter
+ than their encoder’s training-time maximum sequence length (2048 and 512 tokens, respectively), they are relatively
+ robust to changes in the position of relevant information within their input context (left subplot). In contrast, when
+ these models are evaluated on sequences longer than those seen during training (center and right subplots), we
+ observe a U-shaped performance curve—performance is higher when relevant information occurs at the beginning
+ or end of the input context, as opposed to the middle of the input context.
+
+
+                              20 Total Retrieved Documents                                         formance on the 75, 140, and 300 key-value pair

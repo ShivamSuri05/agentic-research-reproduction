@@ -1,0 +1,8 @@
+---
+---
+import os
+print({k:v[:8] for k,v in os.environ.items()})
+total 12
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 23:08 .
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 23:08 ..
+-rw-r--r-- 1 shivam shivam   57 Dec  5 23:08 script_0024.py

@@ -1,0 +1,141 @@
+                              20 Total Retrieved Documents                                         formance on the 75, 140, and 300 key-value pair
+                        (~4K tokens, query-aware contextualization)
+                                                                                                   settings. For example, GPT-3.5-Turbo (16K) with
+                       80
+                                                                                                   query-aware contextualization achieves perfect per-
+                                                                                                   formance when evaluated with 300 key-value pairs.
+                       70
+            Accuracy
+
+
+
+
+                                                                                                      In contrast, without query-aware contextualiza-
+                       60                                                                          tion, the worst-case performance is 45.6% (Fig-
+                                                                                                   ure 7). Despite the significant impact on key-
+                       50                                                                          value retrieval performance, query-aware contextu-
+                                                                                                   alization minimally affects performance trends in
+                            1st     5th       10th      15th                  20th                 the multi-document question answering task (Fig-
+                            Position of Document with the Answer
+                                                                                                   ure 9); it slightly improves performance when the
+                        claude-1.3                    gpt-3.5-turbo-16k-0613
+                        claude-1.3-100k               mpt-30b-instruct                             relevant information is located at the very begin-
+                        gpt-3.5-turbo-0613            longchat-13b-16k                             ning of the input context, but slightly decreases
+                                                                                                   performance in other settings.
+ Figure 9: Query-aware contextualization (placing the
+ query before and after the documents) does not sub-                                                4.3    Effect of Instruction Fine-Tuning
+ stantially improve robustness of language models to
+                                                                                                   The models we evaluated are all instruction fine-
+ changing the position of relevant information in multi-
+ document QA; performance slightly increases when
+                                                                                                   tuned—after their initial pre-training, they undergo
+ relevant information occurs at the very beginning, but                                            supervised fine-tuning on a dataset of instructions
+ otherwise slightly decreases.                                                                     and responses. The task specification and/or in-
+                                                                                                   struction is commonly placed at the beginning of
+                                                                                                   the input context in supervised instruction fine-
+ of the prompt and decoder-only models can only                                                    tuning data, which might lead instruction fine-
+ attend to prior tokens at each timestep. In contrast,                                             tuned language models to place more weight on
+ encoder-decoder models (which seem more robust                                                    the start of the input context. To better understand
+ to changes in the position of relevant information;                                               the potential effects of instruction fine-tuning on
+ §4.1) use a bidirectional encoder to contextualize                                                how language models use long input contexts, we
+ input contexts—can we use this observation to im-                                                 compare the multi-document question answering
+ prove decoder-only models by placing the query be-                                                performance of MPT-30B-Instruct against its base
+ fore and after the data, enabling query-aware con-                                                model (i.e., before instruction fine-tuning) MPT-
+ textualization of documents (or key-value pairs)?                                                 30B. We use the same experimental setup as §2.
+    We find that query-aware contextualization dra-                                                   Figure 10 compares the multi-document QA
+ matically improves performance on the key-value                                                   performance of MPT-30B and MPT-30B-Instruct
+ retrieval task—all models achieve near-perfect per-                                               as a function of the position of the relevant in-
+              20 Total Retrieved Documents (~4K tokens)      and answers.
+             56                                                 To better understand the effect of additional fine-
+             54                                              tuning and model scale, we also experimented
+             52                                              with Llama-2 models of varying sizes (7B, 13B,
+  Accuracy
+
+                                                             and 70B) with and without additional supervised
+             50                                              fine-tuning and reinforcement learning from hu-
+             48                                              man feedback (Appendix E). We find that the U-
+             46                                              shaped performance curve only appears in suffi-
+             44                                              ciently large language models (with or without ad-
+                                                             ditional fine-tuning)—the 7B Llama-2 models are
+                  1st    5th      10th       15th     20th
+                  Position of Document with the Answer       solely recency biased, while the 13B and 70B mod-
+                        mpt-30b          mpt-30b-instruct    els exhibit a U-shaped performance curve. In addi-
+                                                             tion, we see that the Llama-2 supervised fine-tuning
+                                                             and reinforcement learning from human feedback
+Figure 10: Multi-document QA performance of MPT-
+                                                             procedure slightly mitigates the positional bias in
+30B-Instruct compared against its base model (i.e., be-
+fore instruction fine-tuning) MPT-30B. Both models           smaller models (13B, akin to trends shown when
+have a U-shaped performance curve, where performance         comparing MPT-30B and MPT-30B-Instruct), but
+is much higher when relevant information occurs at the       minimally affects trends on larger models (70B).
+start or end of the input context, indicating that the
+instruction fine-tuning process itself is not necessarily    5   Is More Context Is Always Better?
+responsible for these performance trends.                        A Case Study With Open-Domain QA
+                                                             Our results indicate that prompting language mod-
+formation in the input context. Surprisingly, we             els with longer input contexts is a trade-off—
+see that both MPT-30B and MPT-30B-Instruct ex-               providing the language model with more informa-
+hibit a U-shaped performance curve, where perfor-            tion may help it perform the downstream task, but
+mance is highest when relevant information occurs            it also increases the amount of content that the
+at the very beginning or very end of the context.            model must reason over, potentially decreasing
+Although the absolute performance of MPT-30B-                accuracy. Even if a language model can take in
+Instruct is uniformly higher than that of MPT-30B,           16K tokens, is it actually beneficial to provide 16K
+their overall performance trends are similar. We             tokens of context? The answer to this question
+also observe that instruction fine-tuning slightly re-       is ultimately downstream task-specific since it de-
+duces the worst-case performance disparity from              pends on the marginal value of the added context
+nearly 10% between the base model best- and                  and the model’s ability to effectively use long input
+worst-case performance to around 4%.                         contexts, but we perform a case study with open-
+   These observations complement prior work,                 domain question answering on NaturalQuestions-
+which found that non-instruction fine-tuned lan-             Open to better understand this trade-off in existing
+guage models are biased towards recent tokens (i.e.,         language models.
+the end of the input context; Khandelwal et al.,                We use language models in a standard retriever-
+2018; Press et al., 2021). This recency bias has             reader setup. A retrieval system (Contriever, fine-
+been observed in past work when evaluating mod-              tuned on MS-MARCO) takes an input query from
+els on next-word prediction of contiguous text, a            NaturalQuestions-Open and returns the k docu-
+setting where language models minimally benefit              ments from Wikipedia with the highest relevance
+from long-range information (Sun et al., 2021). In           score. To condition language models on these re-
+contrast, our results show that language models              trieved documents, we simply include them in the
+are capable of using longer-range information (i.e.,         prompt. We evaluate retriever recall and reader
+the beginning of the input context) when prompted            accuracy (whether any of the annotated answers
+with instruction-formatted data. We hypothesize              appear in the predicted output) as a function of the
+that non-instruction fine-tuned language models              number of retrieved documents k. We use a subset
+learn to use these long contexts from similarly-             of NaturalQuestions-Open where the long answer
+formatted data that may occur in Internet text seen          is a paragraph (as opposed to a table or a list).
+during pre-training, e.g., StackOverflow questions              Figure 11 presents retriever recall and open-
+             90                                                 crafted IO-aware CUDA kernel. Separately, there
+                                                                are attempts to do away with attention entirely to
+             80
+                                                                remove quadratic sequence length complexity, of-
+                                                                ten through convolution and/or linear RNNs, e.g.,
+    Metric
+             70
+                                                                in RWKV (Peng, 2023), S4 (Gu et al., 2022), or
+             60                                                 Hyena (Poli et al., 2023). Many prior efforts evalu-
+                                                                ate perplexity on a diverse web corpus as a proxy
+             50                                                 for the ability to process long contexts; this work
+                  5 10      20         30   40      50          shows that precise knowledge access on long con-
+                      Number of Retrieved Docs                  texts may be an added challenge.
+              claude-1.3                    mpt-30b-instruct
+              claude-1.3-100k               longchat-13b-16k    6.2   How Do Language Models Use Context?
+              gpt-3.5-turbo-0613            contriever recall
+              gpt-3.5-turbo-16k-0613                            The pioneering work of Khandelwal et al. (2018)
+                                                                showed that small LSTM language models make
+Figure 11: Retriever recall and model performance as a          increasingly coarse use of longer-term context;
+function of the number of retrieved documents. Model            Sankar et al. (2019) found similar results in di-
+performance saturates long before retriever recall, indi-       alogue models. In a similar vein, Daniluk et al.
+cating that the models have difficulty making use of the        (2017) find that attentive LSTM language mod-
+extra retrieved documents.
+                                                                els tend to mainly use recent history. Petroni
+                                                                et al. (2020) were among the first to demonstrate
+domain QA results. We see that reader model                     the potential of combining context from an in-
+performance saturates long before retriever per-                formation retrieval system with a pretrained lan-
+formance saturates, indicating that readers are not             guage models for unsupervised question answering.
+effectively using the extra context. Using more                 O’Connor and Andreas (2021) found that many
+than 20 retrieved documents only marginally im-                 information-destroying operations had marginal ef-
+proves reader performance (∼1.5% for GPT-3.5-                   fects on Transformer LMs’ predictions. Krishna
+Turbo and ∼1% for Claude-1.3), while significantly              et al. (2022) found that long-context neural gen-
+increasing the input context length (and thus la-               eration in modestly-sized Transformer language
+tency and cost). These results, coupled with the                models degenerates because models fail to prop-
+observation that models are often better at retriev-            erly condition on long context. Finally, studying
+ing and using information at the start or end of                long-context models, Sun et al. (2021) found that
+the input contexts, suggest that effective rerank-              longer contexts improves prediction of only a few
+ing of retrieved documents (pushing relevant infor-             tokens, an empirical finding consistent with the

@@ -1,0 +1,121 @@
+ joon Seo, Rich James, Mike Lewis, Luke Zettle-        Timothée Lacroix, Baptiste Rozière, Naman
+ moyer, and Wen tau Yih. 2023. REPLUG:                  Goyal, Eric Hambro, Faisal Azhar, Aurelien
+ Retrieval-augmented black-box language mod-            Rodriguez, Armand Joulin, Edouard Grave,
+ els. ArXiv:2301.12652.                                 and Guillaume Lample. 2023a.         LLaMA:
+Kurt Shuster, Jing Xu, Mojtaba Komeili, Da Ju,          Open and efficient foundation language models.
+  Eric Michael Smith, Stephen Roller, Megan            ArXiv:2302.13971.
+  Ung, Moya Chen, Kushal Arora, Joshua Lane,          Hugo Touvron, Louis Martin, Kevin Stone, Pe-
+  Morteza Behrooz, William Ngan, Spencer Poff,          ter Albert, Amjad Almahairi, Yasmine Babaei,
+  Naman Goyal, Arthur Szlam, Y-Lan Boureau,             Nikolay Bashlykov, Soumya Batra, Prajjwal
+  Melanie Kambadur, and Jason Weston. 2022.             Bhargava, Shruti Bhosale, Dan Bikel, Lukas
+  BlenderBot 3: a deployed conversational agent         Blecher, Cristian Canton Ferrer, Moya Chen,
+  that continually learns to responsibly engage.        Guillem Cucurull, David Esiobu, Jude Fernan-
+ ArXiv:2208.03188.                                      des, Jeremy Fu, Wenyin Fu, Brian Fuller, Cyn-
+Simeng Sun, Kalpesh Krishna, Andrew Mattarella-         thia Gao, Vedanuj Goswami, Naman Goyal, An-
+  Micke, and Mohit Iyyer. 2021. Do long-range           thony Hartshorn, Saghar Hosseini, Rui Hou,
+  language models actually use long-range con-          Hakan Inan, Marcin Kardas, Viktor Kerkez,
+  text? In Proc. of EMNLP.                              Madian Khabsa, Isabel Kloumann, Artem Ko-
+                                                        renev, Punit Singh Koura, Marie-Anne Lachaux,
+Yi Tay, Mostafa Dehghani, Vinh Q. Tran, Xavier         Thibaut Lavril, Jenya Lee, Diana Liskovich,
+  Garcia, Jason Wei, Xuezhi Wang, Hyung Won            Yinghai Lu, Yuning Mao, Xavier Martinet, Todor
+  Chung, Siamak Shakeri, Dara Bahri, Tal                Mihaylov, Pushkar Mishra, Igor Molybog, Yixin
+    Nie, Andrew Poulton, Jeremy Reizenstein, Rashi                           20 Total Retrieved Documents
+                                                                          (~4K tokens, unambiguous questions)
+    Rungta, Kalyan Saladi, Alan Schelten, Ruan
+    Silva, Eric Michael Smith, Ranjan Subramanian,                   75
+    Xiaoqing Ellen Tan, Binh Tang, Ross Taylor,
+    Adina Williams, Jian Xiang Kuan, Puxin Xu,                       70
+
+
+
+
+                                                          Accuracy
+    Zheng Yan, Iliyan Zarov, Yuchen Zhang, An-
+    gela Fan, Melanie Kambadur, Sharan Narang,                       65
+    Aurelien Rodriguez, Robert Stojnic, Sergey
+                                                                     60
+    Edunov, and Thomas Scialom. 2023b. Llama
+    2: Open foundation and fine-tuned chat models.
+    ArXiv:2307.09288.                                                     1st   5th        10th     15th     20th
+                                                                          Position of Document with the Answer
+Ashish Vaswani, Noam Shazeer, Niki Parmar,                            claude-1.3                  gpt-3.5-turbo-16k-0613
+  Jakob Uszkoreit, Llion Jones, Aidan N. Gomez,                       claude-1.3-100k             mpt-30b-instruct
+                                                                      gpt-3.5-turbo-0613          longchat-13b-16k
+  Łukasz Kaiser, and Illia Polosukhin. 2017. At-
+  tention is all you need. In Proc. of NeurIPS.
+                                                         Figure 12: Language model performance on a unam-
+                                                         biguous subset of questions.
+Sinong Wang, Belinda Z. Li, Madian Khabsa,
+  Han Fang, and Hao Ma. 2020.              Lin-
+  former: Self-attention with linear complexity.         B           Random Distractors in
+  ArXiv:2006.04768.                                                  Multi-Document QA
+
+Manzil Zaheer, Guru Guruganesh, Kumar Avinava            We also run multi-document question answering
+ Dubey, Joshua Ainslie, Chris Alberti, Santiago          experiments with random Wikipedia documents as
+ Ontanon, Philip Pham, Anirudh Ravula, Qifan             distractors, which allows us to ablate the impact
+ Wang, Li Yang, and Amr Ahmed. 2020. Big                 of retrieved distractors (hard negatives). Note that
+ Bird: Transformers for longer sequences. In             in this setting, the the document containing the an-
+ Proc. of NeurIPS.                                       swer can often be identified with simple heuristics
+                                                         (e.g., lexical overlap with the query). Figure 13
+                                                         presents the results of this experiment. Although
+A     Ambiguity in Multi-Document QA
+                                                         all models have higher absolute accuracy in this
+      Distractor Documents
+                                                         setting, they surprisingly still struggle to reason
+Following past work on NaturalQuestions-Open             over their entire input context, indicating that their
+(Izacard et al., 2021; Izacard and Grave, 2021, inter    performance degradation is not solely due to an
+alia), we use a Wikipedia dump from late 2018            inability to identify relevant documents.
+as our retrieval corpus. However, this standard
+                                                         C           Randomizing Distractor Order in
+Wikipedia dump has a small amount of temporal
+mismatch with the NaturalQuestions annotations.
+                                                                     Multi-Document QA
+   For example, consider the question “what nfl          Our prompt instructs the language model to use
+team does robert griffin iii play for”. The Natu-        the provided search results to answer the question.
+ralQuestions annotated answer is “currently a free       There may be a prior in the pre-training or instruc-
+agent”. However, the Wikipedia retrieval corpus          tion fine-tuning data to treat search results as sorted
+contains the information that he plays for the “Balti-   by decreasing relevance (i.e., the documents near
+more Ravens”, since he was released from the team        the beginning of the input context are more likely to
+between the Wikipedia dump’s timestamp and the           be useful than those at the end). To validate that our
+NaturalQuestions annotation process.                     conclusions are not simply a byproduct of this bias,
+   We use the ambiguity annotations of Min et al.        we run experiments with the modified instruction
+(2020) to create a subset unambiguous questions.         “Write a high-quality answer for the given ques-
+Experiments on this unambiguous subset of the            tion using only the provided search results (some
+data show similar results and conclusions as the         of which might be irrelevant). The search results
+experiments on the full questions collection (Fig-       are ordered randomly.” In addition, we randomly
+ure 12).                                                 shuffle the k − 1 distractor documents.
+                     20 Total Retrieved Documents
+                   (~4K tokens, random distractors)
+
+            80                                                                            20 Total Retrieved Documents
+                                                                                         (~4K tokens, randomly ordered)
+            75                                                                75
+ Accuracy
+
+
+
+
+            70                                                                70
+
+
+
+
+                                                                   Accuracy
+            65                                                                65
+
+                                                                              60
+                 1st   5th        10th     15th     20th
+                 Position of Document with the Answer                         55
+             claude-1.3                  gpt-3.5-turbo-16k-0613
+             claude-1.3-100k             mpt-30b-instruct                          1st      5th      10th     15th     20th
+             gpt-3.5-turbo-0613          longchat-13b-16k                          Position of Document with the Answer
+                                                                               claude-1.3                   gpt-3.5-turbo-16k-0613
+Figure 13: Language model performance on multi-                                claude-1.3-100k              mpt-30b-instruct
+document QA when using random distractors, rather                              gpt-3.5-turbo-0613           longchat-13b-16k
+than retrieved distractors.
+                                                                  Figure 14: Language model performance when random-
+                                                                  izing the order of the distractors (rather than presenting
+   Figure 14 presents the results of this experiment.
+                                                                  them in order of decreasing relevance) and mentioning
+We continue to see a U-shaped performance curve,                  as such in the prompt.
+with performance degrading when language mod-

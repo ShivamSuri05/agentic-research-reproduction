@@ -1,0 +1,12 @@
+{
+  "run_id": "N32_sa_20261205T220351Z_e21f8c",
+  "workspace": "/home/shivam/ssa_work/N32_sa_20261205T220351Z_e21f8c",
+  "commit": "29b8a6d042ce29abccee3db1a73171a107d7e6af",
+  "tree": "6fd548f2cb48977aba37fc5b4e727306daa01407",
+  "repo_files": 48,
+  "paper_pdf": "LostInTheMiddle.pdf",
+  "paper_sha256": "653b29619eae2ae4b361d7bdcdc06db4bedcb1b0eabe31814036beca8c1af0b1",
+  "paper_text_extracted": true,
+  "built_utc": "2026-12-05T22:03:58+00:00",
+  "method": "git archive of commit; no .git, no working-tree edits, no probe/"
+}

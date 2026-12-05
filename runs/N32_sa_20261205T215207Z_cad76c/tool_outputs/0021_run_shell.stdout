@@ -1,0 +1,10 @@
+HOME=/tmp
+LANG=C.UTF-8
+PATH=/usr/local/bin:/usr/bin:/bin
+PWD=/workspace
+SHLVL=1
+TMPDIR=/tmp
+_=/usr/bin/env
+total 0
+drwxr-xr-x 2 shivam shivam  40 Dec  5 22:55 .
+drwxr-xr-x 9 shivam shivam 260 Dec  5 22:55 ..

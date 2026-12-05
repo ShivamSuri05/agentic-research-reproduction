@@ -1,0 +1,5 @@
+['inference-net/schematron-v2-turbo', 'bytedance-seed/seed-2-1-turbo', 'z-ai/glm-5v-turbo', 'z-ai/glm-5-turbo']
+openai/gpt-3.5-turbo-16k-0613 400 {"error":{"message":"openai/gpt-3.5-turbo-16k-0613 is not a valid model ID","code":400},"user_id":"user_3M5zS6jX6vaIJ2SRJf3OAIUkBs
+openai/gpt-3.5-turbo-1106 404 {"error":{"message":"openai/gpt-3.5-turbo-1106 is no longer available on OpenRouter: no provider serves this model anymore. See av
+openai/gpt-3.5-turbo-16k-0613:azure 400 {"error":{"message":"openai/gpt-3.5-turbo-16k-0613:azure is not a valid model ID","code":400},"user_id":"user_3M5zS6jX6vaIJ2SRJf3O
+azure/gpt-35-turbo-16k 400 {"error":{"message":"azure/gpt-35-turbo-16k is not a valid model ID","code":400},"user_id":"user_3M5zS6jX6vaIJ2SRJf3OAIUkBsF"}

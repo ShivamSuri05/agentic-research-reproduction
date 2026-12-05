@@ -1,0 +1,9 @@
+openai/gpt-3.5-turbo-16k None 404 {"error":{"message":"openai/gpt-3.5-turbo-16k is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://openr
+openai/gpt-3.5-turbo-16k:free None 404 {"error":{"message":"openai/gpt-3.5-turbo-16k:free is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://
+openai/gpt-3.5-turbo-16k:nitro None 404 {"error":{"message":"openai/gpt-3.5-turbo-16k:nitro is no longer available on OpenRouter: no provider serves this model anymore. See available models at https:/
+openai/gpt-3.5-turbo-16k:floor None 404 {"error":{"message":"openai/gpt-3.5-turbo-16k:floor is no longer available on OpenRouter: no provider serves this model anymore. See available models at https:/
+openai/gpt-3.5-turbo-16k:online None 404 {"error":{"message":"openai/gpt-3.5-turbo-16k:online is no longer available on OpenRouter: no provider serves this model anymore. See available models at https:
+openai/gpt-3.5-turbo-16k:extended None 404 {"error":{"message":"openai/gpt-3.5-turbo-16k:extended is no longer available on OpenRouter: no provider serves this model anymore. See available models at http
+openai/gpt-3.5-turbo-16k:exacto None 404 {"error":{"message":"openai/gpt-3.5-turbo-16k:exacto is no longer available on OpenRouter: no provider serves this model anymore. See available models at https:
+openai/gpt-3.5-turbo-16k {'provider': {'only': ['Azure'], 'allow_fallbacks': False}} 404 {"error":{"message":"openai/gpt-3.5-turbo-16k is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://openr
+openai/gpt-4o-mini None 200            {"id":"gen-1796508078-xkRf5cSyvKYc6KkhMu7a","object":"chat.completion","created":1796508078,"model":"openai/gpt-4o-mini","provider":"OpenAI","system_

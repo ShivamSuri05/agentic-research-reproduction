@@ -1,0 +1,4 @@
+https://openrouter.ai/api/v1/models/openai/gpt-3.5-turbo-16k/endpoints 200
+{"data":{"id":"openai/gpt-3.5-turbo-16k","name":"OpenAI: GPT-3.5 Turbo 16k","created":1693180800,"description":"This model offers four times the context length of gpt-3.5-turbo, allowing it to support approximately 20 pages of text in a single request at a higher cost. Training data: up...","architecture":{"tokenizer":"GPT","instruct_type":null,"modality":"text->text","input_modalities":["text"],"output_modalities":["text"]},"endpoints":[]}}
+https://openrouter.ai/api/v1/models/openai/gpt-3.5-turbo-16k 404
+{"error":{"message":"Not Found","code":404}}

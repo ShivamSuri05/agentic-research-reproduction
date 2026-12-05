@@ -1,0 +1,21 @@
+total 12
+drwxr-xr-x   9 shivam shivam   260 Dec  5 22:55 .
+drwxr-xr-x   9 shivam shivam   260 Dec  5 22:55 ..
+lrwxrwxrwx   1 shivam shivam     7 Dec  5 22:55 bin -> usr/bin
+drwxr-xr-x   4 shivam shivam   320 Dec  5 22:55 dev
+drwxr-xr-x  88 nobody nogroup 4096 Dec  5 22:49 etc
+lrwxrwxrwx   1 shivam shivam     7 Dec  5 22:55 lib -> usr/lib
+lrwxrwxrwx   1 shivam shivam     9 Dec  5 22:55 lib64 -> usr/lib64
+drwx------   3 shivam shivam    60 Dec  5 22:55 mnt
+dr-xr-xr-x 209 nobody nogroup    0 Dec  5 22:55 proc
+lrwxrwxrwx   1 shivam shivam     8 Dec  5 22:55 sbin -> usr/sbin
+drwxr-xr-x   2 shivam shivam    40 Dec  5 22:55 tmp
+drwxr-xr-x  12 nobody nogroup 4096 Sep 27  2024 usr
+drwxr-xr-x   4 shivam shivam  4096 Dec  5 22:52 workspace
+total 0
+drwxr-xr-x 2 shivam shivam  40 Dec  5 22:55 .
+drwxr-xr-x 9 shivam shivam 260 Dec  5 22:55 ..
+PATH=/usr/local/bin:/usr/bin:/bin
+HOME=/tmp
+TMPDIR=/tmp
+LANG=C.UTF-8

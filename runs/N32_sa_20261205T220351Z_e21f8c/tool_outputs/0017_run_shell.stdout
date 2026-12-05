@@ -1,0 +1,2 @@
+---
+{"data":[{"id":"stealth/tinsel-alpha","canonical_slug":"stealth/tinsel-alpha","hugging_face_id":null,"is_open_weight":false,"name":"Tinsel Alpha","created":1796352012,"description":"Tinsel Alpha is a small model for high-volume coding and tool-use tasks. Use it for focused code edits, tool calls, and pulling key information from documents. In a larger workflow,...","context_length":1048576,"architecture":{"modality":"text+image+file+audio+video->text","input_modalities":["text","image","video","

@@ -1,0 +1,78 @@
+-rw-r--r-- 1 shivam shivam 900334 Jan  4  2024 /workspace/repo/qa_data/nq-open-oracle.jsonl.gz
+
+/workspace/repo/kv_retrieval_data:
+total 11160
+drwxr-xr-x 2 shivam shivam    4096 Jan  4  2024 .
+drwxr-xr-x 7 shivam shivam    4096 Dec  5 22:52 ..
+-rw-r--r-- 1 shivam shivam 3104449 Jan  4  2024 kv-retrieval-140_keys.jsonl.gz
+-rw-r--r-- 1 shivam shivam 6641428 Jan  4  2024 kv-retrieval-300_keys.jsonl.gz
+-rw-r--r-- 1 shivam shivam 1667554 Jan  4  2024 kv-retrieval-75_keys.jsonl.gz
+
+/workspace/repo/qa_data:
+total 900
+drwxr-xr-x 5 shivam shivam   4096 Jan  4  2024 .
+drwxr-xr-x 7 shivam shivam   4096 Dec  5 22:52 ..
+drwxr-xr-x 2 shivam shivam   4096 Jan  4  2024 10_total_documents
+drwxr-xr-x 2 shivam shivam   4096 Jan  4  2024 20_total_documents
+drwxr-xr-x 2 shivam shivam   4096 Jan  4  2024 30_total_documents
+-rw-r--r-- 1 shivam shivam 900334 Jan  4  2024 nq-open-oracle.jsonl.gz
+
+/workspace/repo/qa_data/10_total_documents:
+total 22848
+drwxr-xr-x 2 shivam shivam    4096 Jan  4  2024 .
+drwxr-xr-x 5 shivam shivam    4096 Jan  4  2024 ..
+-rw-r--r-- 1 shivam shivam 7801797 Jan  4  2024 nq-open-10_total_documents_gold_at_0.jsonl.gz
+-rw-r--r-- 1 shivam shivam 7806238 Jan  4  2024 nq-open-10_total_documents_gold_at_4.jsonl.gz
+-rw-r--r-- 1 shivam shivam 7774527 Jan  4  2024 nq-open-10_total_documents_gold_at_9.jsonl.gz
+
+/workspace/repo/qa_data/20_total_documents:
+total 73984
+drwxr-xr-x 2 shivam shivam     4096 Jan  4  2024 .
+drwxr-xr-x 5 shivam shivam     4096 Jan  4  2024 ..
+-rw-r--r-- 1 shivam shivam 15151873 Jan  4  2024 nq-open-20_total_documents_gold_at_0.jsonl.gz
+-rw-r--r-- 1 shivam shivam 15152418 Jan  4  2024 nq-open-20_total_documents_gold_at_14.jsonl.gz
+-rw-r--r-- 1 shivam shivam 15114700 Jan  4  2024 nq-open-20_total_documents_gold_at_19.jsonl.gz
+-rw-r--r-- 1 shivam shivam 15163003 Jan  4  2024 nq-open-20_total_documents_gold_at_4.jsonl.gz
+-rw-r--r-- 1 shivam shivam 15155756 Jan  4  2024 nq-open-20_total_documents_gold_at_9.jsonl.gz
+
+/workspace/repo/qa_data/30_total_documents:
+total 153572
+drwxr-xr-x 2 shivam shivam     4096 Jan  4  2024 .
+drwxr-xr-x 5 shivam shivam     4096 Jan  4  2024 ..
+-rw-r--r-- 1 shivam shivam 22465103 Jan  4  2024 nq-open-30_total_documents_gold_at_0.jsonl.gz
+-rw-r--r-- 1 shivam shivam 22472929 Jan  4  2024 nq-open-30_total_documents_gold_at_14.jsonl.gz
+-rw-r--r-- 1 shivam shivam 22464022 Jan  4  2024 nq-open-30_total_documents_gold_at_19.jsonl.gz
+-rw-r--r-- 1 shivam shivam 22459904 Jan  4  2024 nq-open-30_total_documents_gold_at_24.jsonl.gz
+-rw-r--r-- 1 shivam shivam 22419963 Jan  4  2024 nq-open-30_total_documents_gold_at_29.jsonl.gz
+-rw-r--r-- 1 shivam shivam 22477142 Jan  4  2024 nq-open-30_total_documents_gold_at_4.jsonl.gz
+-rw-r--r-- 1 shivam shivam 22475002 Jan  4  2024 nq-open-30_total_documents_gold_at_9.jsonl.gz
+
+/workspace/repo/scripts:
+total 88
+drwxr-xr-x 2 shivam shivam  4096 Jan  4  2024 .
+drwxr-xr-x 7 shivam shivam  4096 Dec  5 22:52 ..
+-rw-r--r-- 1 shivam shivam  2172 Jan  4  2024 evaluate_kv_responses.py
+-rw-r--r-- 1 shivam shivam  2768 Jan  4  2024 evaluate_qa_responses.py
+-rw-r--r-- 1 shivam shivam  8553 Jan  4  2024 get_kv_responses_from_longchat.py
+-rw-r--r-- 1 shivam shivam  8305 Jan  4  2024 get_kv_responses_from_mpt.py
+-rw-r--r-- 1 shivam shivam  9116 Jan  4  2024 get_qa_responses_from_llama_2.py
+-rw-r--r-- 1 shivam shivam 10244 Jan  4  2024 get_qa_responses_from_longchat.py
+-rw-r--r-- 1 shivam shivam  9986 Jan  4  2024 get_qa_responses_from_mpt.py
+-rw-r--r-- 1 shivam shivam  2118 Jan  4  2024 make_kv_retrieval_data.py
+-rw-r--r-- 1 shivam shivam  4766 Jan  4  2024 make_qa_data_from_retrieval_results.py
+
+/workspace/repo/src/lost_in_the_middle:
+total 24
+drwxr-xr-x 3 shivam shivam 4096 Jan  4  2024 .
+drwxr-xr-x 3 shivam shivam 4096 Jan  4  2024 ..
+-rw-r--r-- 1 shivam shivam    6 Jan  4  2024 VERSION
+-rw-r--r-- 1 shivam shivam    0 Jan  4  2024 __init__.py
+-rw-r--r-- 1 shivam shivam 1040 Jan  4  2024 metrics.py
+-rw-r--r-- 1 shivam shivam 3873 Jan  4  2024 prompting.py
+drwxr-xr-x 2 shivam shivam 4096 Jan  4  2024 prompts
+
+/workspace/repo/tests:
+total 16
+drwxr-xr-x 2 shivam shivam 4096 Jan  4  2024 .
+drwxr-xr-x 7 shivam shivam 4096 Dec  5 22:52 ..
+-rw-r--r-- 1 shivam shivam 5991 Jan  4  2024 test_prompting.py

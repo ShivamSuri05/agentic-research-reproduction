@@ -1,0 +1,101 @@
+1061 /workspace/paper/paper.txt
+                                                      Lost in the Middle: How Language Models Use Long Contexts
+
+                                                          Nelson F. Liu1∗     Kevin Lin2      John Hewitt1      Ashwin Paranjape3
+                                                                   Michele Bevilacqua3      Fabio Petroni3       Percy Liang1
+                                                        1                        2                                       3
+                                                          Stanford University      University of California, Berkeley      Samaya AI
+                                                                                 nfliu@cs.stanford.edu
+
+
+
+                                                                    Abstract                                       20 Total Retrieved Documents (~4K tokens)
+                                                                                                                  75
+                                                  While recent language models have the abil-
+                                                  ity to take long contexts as input, relatively
+                                                  little is known about how well they use                         70
+arXiv:2307.03172v3 [cs.CL] 20 Nov 2023
+
+
+
+
+                                                                                                       Accuracy
+                                                  longer context. We analyze the performance
+                                                  of language models on two tasks that require                    65
+                                                  identifying relevant information in their in-
+                                                  put contexts: multi-document question an-                       60
+                                                  swering and key-value retrieval. We find that
+                                                  performance can degrade significantly when                      55
+                                                  changing the position of relevant informa-
+                                                  tion, indicating that current language models                        1st    5th      10th      15th      20th
+                                                  do not robustly make use of information in                           Position of Document with the Answer
+                                                  long input contexts. In particular, we observe
+                                                  that performance is often highest when rele-
+                                                                                                                             gpt-3.5-turbo-0613
+                                                  vant information occurs at the beginning or
+                                                                                                                             gpt-3.5-turbo-0613 (closed-book)
+                                                  end of the input context, and significantly
+                                                  degrades when models must access relevant             Figure 1: Changing the location of relevant information
+                                                  information in the middle of long contexts,           (in this case, the position of the passage that answers an
+                                                  even for explicitly long-context models. Our          input question) within the language model’s input con-
+                                                  analysis provides a better understanding of           text results in a U-shaped performance curve—models
+                                                  how language models use their input context           are better at using relevant information that occurs at the
+                                                  and provides new evaluation protocols for             very beginning (primacy bias) or end of its input context
+                                                  future long-context language models.                  (recency bias), and performance degrades significantly
+                                                                                                        when models must access and use information located
+                                                                                                        in the middle of its input context.
+                                         1       Introduction
+                                         Language models have become an important and
+                                         flexible building block in a variety of user-facing            relevant documents from a search engine, database
+                                         language technologies, including conversational                query results, etc; Petroni et al., 2020; Ram et al.,
+                                         interfaces, search and summarization, and collabo-             2023; Shi et al., 2023; Mallen et al., 2023; Schick
+                                         rative writing (Shuster et al., 2022; Thoppilan et al.,        et al., 2023, inter alia).
+                                         2022; Lee et al., 2022, inter alia). These models                 Handling these use-cases requires language mod-
+                                         perform downstream tasks primarily via prompting:              els to successfully operate over long sequences. Ex-
+                                         all relevant task specification and data to process is         isting language models are generally implemented
+                                         formatted as a textual input context, and the model            with Transformers (Vaswani et al., 2017), which re-
+                                         returns a generated text completion. These input               quire memory and compute that increases quadrat-
+                                         contexts can contain thousands of tokens, espe-                ically in sequence length. As a result, Trans-
+                                         cially when language models are used to process                former language models were often trained with
+                                         long documents (e.g., legal or scientific documents,           relatively small context windows (between 512-
+                                         conversation histories, etc.) or when language mod-            2048 tokens). Recent improvements in hardware
+                                         els are augmented with external information (e.g.,             (e.g., faster GPUs with more memory) and algo-
+                                             *
+                                                 Work partially completed as an intern at Samaya AI.    rithms (Dai et al., 2019; Dao et al., 2022; Poli et al.,
+2023; Rubin and Berant, 2023, inter alia) have          document question task is lower than its perfor-
+resulted in language models with larger context         mance when predicting without any documents (i.e.,
+windows (e.g., 4096, 32K, and even 100K tokens),        the closed-book setting; 56.1%). Furthermore, we
+but it remains unclear how these extended-context       find that models often have identical performance
+language models make use of their input contexts        to their extended-context counterparts, indicating
+when performing downstream tasks.                       that extended-context models are not necessarily
+   We empirically investigate this question via         better at using their input context (§2.3).
+controlled experiments with a variety of state-of-         Given that language models struggle to retrieve
+the-art open (MPT-30B-Instruct, LongChat-13B            and use relevant information in the multi-document
+(16K)) and closed (OpenAI’s GPT-3.5-Turbo and           question answering task, to what extent can lan-
+Anthropic’s Claude-1.3) language models in set-         guage models even retrieve from their input con-
+tings that require accessing and using information      texts? We study this question with a synthetic key-
+within an input context. In particular, our experi-     value retrieval task, which is designed to be a mini-
+ments make controlled changes to the input context      mal testbed for the basic ability to retrieve matching
+size and the position of the relevant information       tokens from the input context. In this task, models
+within the input context and study their effects on     are given a collection of JSON-formatted key-value
+language model performance. If language models          pairs and must return the value associated with a
+can robustly use information within long input con-     specific key. Similar to the multi-document QA
+texts, then their performance should be minimally       task, the key-value retrieval task admits controlled
+affected by the position of the relevant information    changes to the input context length (adding more
+in the input context.                                   key-value pairs) and the position of relevant in-
+                                                        formation. Although some models perform the
+   We first experiment with multi-document ques-
+                                                        synthetic key-value retrieval task perfectly, other
+tion answering, which requires models to reason
+                                                        models struggle to simply retrieve matching tokens
+over provided documents to find relevant informa-
+                                                        that occur in the middle of their input context and
+tion and use it to answer a given question; this task
+                                                        continue to exhibit a U-shaped performance curve.
+mimics the retrieval-augmented generation setup
+                                                           To better understand why language models strug-
+underlying many commercial generative search and
+                                                        gle to robustly access and use information in their
+question answering applications (e.g., Bing Chat).
+                                                        input contexts, we study the role of model archi-
+In this setting, we control (i) the input context

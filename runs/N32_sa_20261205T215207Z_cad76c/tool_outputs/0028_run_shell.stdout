@@ -1,0 +1,6 @@
+dict_keys(['question', 'answers', 'ctxs', 'nq_annotated_gold'])
+who got the first nobel prize in physics
+20
+[False, False, False, False, False, False, False, False, False, True, False, False, False, False, False, False, False, False, False, False]
+['Wilhelm Conrad Röntgen']
+total lines 2655
