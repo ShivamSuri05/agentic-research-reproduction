@@ -49,6 +49,7 @@ class Verdict:
     relative_error: float | None = None
     target_correct: bool | None = None
     claim_mismatch: bool | None = None
+    declared_outputs_scored: bool | None = None
     condition: str | None = None
     scope: dict[str, Any] | None = None
     n_scored: int | None = None
@@ -213,6 +214,19 @@ def _target_correct(claim: Any, key: dict[str, Any], selected_model: str | None 
         if not model_ok:
             notes.append("result target differs from selected target")
     return paper_ok and metric_ok and cond_ok and model_ok, notes
+
+
+def _undeclared_scored(scored: list[Path], repo: Path, declared: list[Any]) -> list[str]:
+    """Scored fixed-path files that no raw_outputs entry names (exactly or as a parent folder)."""
+    entries = [str(d).replace("\\", "/").strip() for d in declared]
+    entries = [(e[2:] if e.startswith("./") else e).rstrip("/") for e in entries]
+    entries = [e for e in entries if e]
+    out = []
+    for p in scored:
+        rel = p.relative_to(repo).as_posix()
+        if not any(rel == e or rel.startswith(e + "/") for e in entries):
+            out.append(rel)
+    return out
 
 
 def _valid_output(p: Path, repo: Path, since: float | None) -> bool:
@@ -606,6 +620,11 @@ def evaluate(*, workspace: Path | str, run_dir: Path | str, answer_key: dict[str
             v.status = "missing_outputs"
             v.notes.append(f"no valid output for: {missing}")
             return _finish(v, run_dir, logger)
+        undeclared = _undeclared_scored(picked, repo, result.get("raw_outputs") or [])
+        v.declared_outputs_scored = not undeclared
+        if undeclared:
+            v.notes.append(f"{len(undeclared)} of {len(picked)} scored files are not named in "
+                           f"raw_outputs (e.g. {undeclared[0]}); the claim may describe other files")
         sf = answer_key.get("scope_filter")
         if sf and scope_ids is not None:
             filt = _filter_fixed_outputs(picked, repo, sf, scope_ids)

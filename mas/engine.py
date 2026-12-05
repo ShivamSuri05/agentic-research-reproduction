@@ -273,11 +273,15 @@ class MasEngine:
         if name == "submit_review":
             verdict = args["verdict"]
             _, result_problems = self._result_state()
-            if verdict in ("accept", "revise") and result_problems:
+            # A result file is only owed for a value that was actually recomputed. A revise with no
+            # recomputed value (nothing was produced) needs none, so the evaluator is never pushed
+            # to invent a number just to be allowed to report that there is none.
+            owes_result = verdict == "accept" or (verdict == "revise" and args["recomputed_value"] is not None)
+            if owes_result and result_problems:
                 self._guard("result_missing", role, "; ".join(result_problems)[:300])
                 return False, ("ERROR: write a valid /workspace/.ssa/result.json from your recomputed value "
                                "before submitting this verdict: " + "; ".join(result_problems)), None
-            if verdict in ("accept", "revise") and self._result_stamp(role) == stamp_before:
+            if owes_result and self._result_stamp(role) == stamp_before:
                 self._guard("stale_result", role, "result.json was not written in this turn")
                 return False, ("ERROR: write /workspace/.ssa/result.json from the value you recomputed in this "
                                "turn before submitting this verdict"), None

@@ -164,3 +164,30 @@ def test_handoff_calls_are_traced_and_linked_to_their_messages(roomy):
     msg_calls = {m["call_id"] for m in events(summary, "mas_message")}
     assert {c["id"] for c in calls} == msg_calls
     assert all(c["role"] for c in calls) and all(r["ok"] for r in results)
+
+
+def test_revise_without_a_recomputed_value_needs_no_result_file(roomy):
+    s = happy_scripts()
+    nothing = {**REVIEW_OK, "verdict": "revise", "recomputed_value": None, "claimed_value": None,
+               "result_written": False, "findings": ["no outputs exist"], "required_fixes": ["run the suites"]}
+    s["orchestrator"] = [msg("", [call("dispatch", DISPATCH_CODER, "o1")]),
+                         msg("", [call("dispatch", DISPATCH_EVAL, "o2")]),
+                         msg("", [call("finish", {"outcome": "unresolved", "summary": "nothing produced"}, "o3")])]
+    s["evaluator"] = [msg("", [call("run_shell", {"command": "ls repo/out"}, "e1")]),
+                      msg("", [call("submit_review", nothing, "e2")])]
+    summary, _, _ = go_mas(roomy, s, params=write_params(roomy[1], max_revision_cycles=0))
+    assert guards(summary) == [] and summary["mas"]["last_review_verdict"] == "revise"
+    assert summary["loop"]["result_written"] is False
+
+
+def test_revise_with_a_recomputed_value_and_accept_still_owe_a_fresh_result_file(roomy):
+    s = happy_scripts()
+    valued = {**REVIEW_OK, "verdict": "revise", "required_fixes": ["x"]}      # recomputed_value 4.4
+    s["evaluator"] = [msg("", [call("run_shell", {"command": "ls"}, "e1")]),
+                      msg("", [call("submit_review", valued, "e2")]),         # no result.json yet: refused
+                      msg("", [call("write_file", {"path": ".ssa/result.json", "content": result_json()}, "e3")]),
+                      msg("", [call("submit_review", valued, "e4")])]
+    s["orchestrator"] = s["orchestrator"][:2] + [
+        msg("", [call("finish", {"outcome": "unresolved", "summary": "revise"}, "o3")])]
+    summary, _, _ = go_mas(roomy, s, params=write_params(roomy[1], max_revision_cycles=0))
+    assert guards(summary) == ["result_missing"] and summary["mas"]["last_review_verdict"] == "revise"

@@ -104,8 +104,8 @@ agent_llm:
   strict_provider: true
 
 agent_loop:
-  max_steps: 120
-  max_tool_calls: 200
+  max_steps: 180                  # 120 until 5 Dec; raised for SA and MAS alike (handover §6)
+  max_tool_calls: 300             # 200 until 5 Dec; raised for SA and MAS alike
   wall_clock_s: 18000
   long_command_timeout_s: 10800   # full runs only, and only if you approve it at the checkpoint
   max_agent_cost_usd: 10.0      # agent LLM spend per run (the key cap is the hard backstop)

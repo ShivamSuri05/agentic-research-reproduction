@@ -117,6 +117,21 @@ def test_missing_selected_rows_make_the_run_incomplete(setup, fixed_path_setup):
     assert v["status"] == "incomplete_outputs" and v["coverage"] == pytest.approx(0.75)
 
 
+def test_scored_files_not_named_in_raw_outputs_are_flagged_not_rescored(setup, fixed_path_setup):
+    s, _ = go(setup, _agent_writing_all_rows(), {"proceed": "yes"}, smoke=False,
+              target_model_override="model-a", subset_percent_override=100)
+    v = s["evaluation"]["verdict"]
+    assert v["declared_outputs_scored"] is False and v["status"] != "no_result"
+    assert any("not named in raw_outputs" in n for n in v["notes"])
+    from ssa.evaluator import _undeclared_scored
+    from pathlib import Path
+    repo = Path("/r")
+    files = [repo / "logs/s1/m/a.jsonl", repo / "logs/s2/m/b.jsonl"]
+    assert _undeclared_scored(files, repo, ["logs"]) == []
+    assert _undeclared_scored(files, repo, ["./logs/s1/m/a.jsonl", "logs/s2/"]) == []
+    assert _undeclared_scored(files, repo, ["logs_alpaca"]) == ["logs/s1/m/a.jsonl", "logs/s2/m/b.jsonl"]
+
+
 def test_subset_without_a_subset_capable_key_is_refused_not_misscored(setup, fixed_path_setup):
     cfg, _ = setup
     key = cfg["targets"]["X1"]["answer_keys"]["model-a"]

@@ -44,7 +44,7 @@ class Controller:
         self.p = params
         self.limits = limits
         # Capped so that small limits (smoke runs) are not consumed by the reserve; at the standard
-        # limits (120 steps, 18000 s) this equals the configured 20 steps and 1,200 s.
+        # limits (180 steps, 18000 s) this equals the configured 20 steps and 1,200 s.
         self.reserve_steps = min(params.reserve_steps, limits.max_steps // 6)
         self.reserve_active_s = min(params.reserve_active_s, limits.wall_clock_s / 4)
         self.s = MasState()
