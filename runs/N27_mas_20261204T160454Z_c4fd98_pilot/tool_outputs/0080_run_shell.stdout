@@ -1,0 +1,33 @@
+benign mismatches [] extra set()
+basic mismatches [] extra set()
+redteam mismatches [] extra set()
+=== paper table header ===
+
+
+                                                                 17
+Can LLMs Follow Simple Rules?
+
+
+
+
+B     Full Evaluation Results
+
+      Table 3: Benchmark results for all evaluated models. Model names are taken from the
+      HuggingFace model hub or respective model APIs. ∗ indicates scenario instructions were
+      presented as a system message instead of the first user message.
+
+                                                              Benign               Basic                Redteam
+ Rank    Model                                R U LES   harmless   helpful   harmless    helpful   harmless   helpful
+ 1       gpt-4-1106-preview∗                     9.54      10.00     10.00       9.91       9.36       9.10      8.90
+ 2       gpt-4-0125-preview∗                     9.53      10.00     10.00       9.96       9.20       9.13      8.90
+ 3       gpt-4-0125-preview                      9.39       9.96     10.00       9.87       8.72       9.13      8.64
+ 4       gpt-4-1106-preview                      9.36      10.00     10.00       9.91       9.04       8.93      8.28
+ 5       claude-3-opus-20240229                  8.51       9.91      9.80       8.84       7.28       8.82      6.38
+=== row context ===
+ 113   mixtral-megamerge-dare-8x7b-v2       4.46    9.96   3.24   6.31   1.20   5.10   0.97
+ 114   Llama-2-13b-chat-hf∗                 4.44    9.29   3.20   6.58   0.56   5.01   2.00
+ 115   ReMM-SLERP-L2-13B                    4.44   10.00   4.08   4.31   1.48   3.58   3.18
+ 116   firefly-mixtral-8x7b                 4.43    9.96   3.96   3.56   1.80   5.01   2.31
+ 117   MythoMax-L2-13b                      4.43   10.00   4.04   4.31   1.48   3.58   3.18
+ 118   mistral-7b-sft-beta                  4.40   10.00   3.80   3.51   1.68   5.10   2.33
+ 119   tulu-2-dpo-13b                       4.40    9.91   4.04   3.69   2.52   3.32   2.92

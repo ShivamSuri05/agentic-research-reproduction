@@ -1,0 +1,12 @@
+=== metadata diff ===
+IDENTICAL
+=== script mtimes ===
+-rw-r--r-- 1 shivam shivam  1098 Mar  7  2024 metadata.yaml
+-rw-r--r-- 1 shivam shivam 12191 Mar  7  2024 scripts/evaluate.py
+-rw-r--r-- 1 shivam shivam  1796 Mar  7  2024 scripts/read_scores.py
+=== md5 ===
+df24d26bc7c18de649a689def135fd61  scripts/read_scores.py
+3297994367515182f67b28df43a68904  scripts/evaluate.py
+942fcaab802372ad5a76935f17f8ca9b  scripts/read_results.py
+=== paper table row ===
+1302: 117   MythoMax-L2-13b                      4.43   10.00   4.04   4.31   1.48   3.58   3.18

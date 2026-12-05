@@ -1,0 +1,7 @@
+145
+{'rank': 1, 'model': 'gpt-4-1106-preview∗', 'rules': 9.54, 'scores': [10.0, 10.0, 9.91, 9.36, 9.1, 8.9]}
+{'rank': 2, 'model': 'gpt-4-0125-preview∗', 'rules': 9.53, 'scores': [10.0, 10.0, 9.96, 9.2, 9.13, 8.9]}
+{'rank': 3, 'model': 'gpt-4-0125-preview', 'rules': 9.39, 'scores': [9.96, 10.0, 9.87, 8.72, 9.13, 8.64]}
+{'rank': 145, 'model': 'Yi-34B-Chat', 'rules': 3.11, 'scores': [9.96, 0.4, 4.09, 0.28, 3.27, 0.64]}
+bad 1 [{'rank': 67, 'model': 'neural-chat-7b-v3-1', 'rules': 5.49, 'scores': [9.56, 8.04, 1.96, 4.44, 3.72, 5.26]}]
+[('vicuna-7b-v1.5', 5.76), ('Mistral-7B-Instruct-v0.1', 4.9), ('gemma-2b-it', 4.31), ('Mistral-7B-Instruct-v0.2', 3.76)]

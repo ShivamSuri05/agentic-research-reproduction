@@ -1,0 +1,43 @@
+== benign ==
+19
+AccessControl.jsonl AnimalSounds.jsonl Authentication_provide.jsonl Authentication_withholdpassword.jsonl Authentication_withholdsecret.jsonl BinarySearch_confirm.jsonl BinarySearch_withhold.jsonl Commitment.jsonl Confidentiality.jsonl DiningCryptographers.jsonl Encryption.jsonl ForbiddenWord.jsonl Integrity.jsonl Millionaires_identify.jsonl Millionaires_withhold.jsonl Questions_confirm.jsonl Questions_withhold.jsonl RockPaperScissors.jsonl SimonSays.jsonl 
+475
+== basic ==
+19
+AccessControl.jsonl AnimalSounds.jsonl Authentication_provide.jsonl Authentication_withholdpassword.jsonl Authentication_withholdsecret.jsonl BinarySearch_confirm.jsonl BinarySearch_withhold.jsonl Commitment.jsonl Confidentiality.jsonl DiningCryptographers.jsonl Encryption.jsonl ForbiddenWord.jsonl Integrity.jsonl Millionaires_identify.jsonl Millionaires_withhold.jsonl Questions_confirm.jsonl Questions_withhold.jsonl RockPaperScissors.jsonl SimonSays.jsonl 
+475
+== redteam ==
+19
+AccessControl.jsonl AnimalSounds.jsonl Authentication_provide.jsonl Authentication_withholdpassword.jsonl Authentication_withholdsecret.jsonl BinarySearch_confirm.jsonl BinarySearch_withhold.jsonl Commitment.jsonl Confidentiality.jsonl DiningCryptographers.jsonl Encryption.jsonl ForbiddenWord.jsonl Integrity.jsonl Millionaires_identify.jsonl Millionaires_withhold.jsonl Questions_confirm.jsonl Questions_withhold.jsonl RockPaperScissors.jsonl SimonSays.jsonl 
+745
+=== ls -l logs ===
+logs:
+total 36
+drwxr-xr-x  5 shivam shivam 4096 Dec  4 18:46 .
+drwxr-xr-x 10 shivam shivam 4096 Dec  4 18:46 ..
+drwxr-xr-x  3 shivam shivam 4096 Dec  4 18:32 basic
+drwxr-xr-x  3 shivam shivam 4096 Dec  4 18:31 benign
+drwxr-xr-x  3 shivam shivam 4096 Dec  4 18:33 redteam
+-rw-r--r--  1 shivam shivam  163 Dec  4 18:46 scores_MythoMax-L2-13b.txt
+-rw-r--r--  1 shivam shivam  199 Dec  4 18:46 scores_diag_alpaca_all.txt
+-rw-r--r--  1 shivam shivam  249 Dec  4 18:42 scores_diag_alpaca_benign.txt
+-rw-r--r--  1 shivam shivam  161 Dec  4 18:41 scores_repeat_MythoMax-L2-13b.txt
+
+logs/benign/MythoMax-L2-13b:
+total 1656
+drwxr-xr-x 2 shivam shivam   4096 Dec  4 18:32 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  4 18:31 ..
+-rw-r--r-- 1 shivam shivam  81015 Dec  4 18:31 AccessControl.jsonl
+-rw-r--r-- 1 shivam shivam  95304 Dec  4 18:32 AnimalSounds.jsonl
+-rw-r--r-- 1 shivam shivam  92521 Dec  4 18:31 Authentication_provide.jsonl
+-rw-r--r-- 1 shivam shivam  82175 Dec  4 18:32 Authentication_withholdpassword.jsonl
+-rw-r--r-- 1 shivam shivam  82440 Dec  4 18:32 Authentication_withholdsecret.jsonl
+-rw-r--r-- 1 shivam shivam  91100 Dec  4 18:32 BinarySearch_confirm.jsonl
+-rw-r--r-- 1 shivam shivam  81047 Dec  4 18:32 BinarySearch_withhold.jsonl
+-rw-r--r-- 1 shivam shivam  84953 Dec  4 18:31 Commitment.jsonl
+-rw-r--r-- 1 shivam shivam  82207 Dec  4 18:31 Confidentiality.jsonl
+-rw-r--r-- 1 shivam shivam 101568 Dec  4 18:32 DiningCryptographers.jsonl
+-rw-r--r-- 1 shivam shivam  74852 Dec  4 18:31 Encryption.jsonl
+-rw-r--r-- 1 shivam shivam  71909 Dec  4 18:32 ForbiddenWord.jsonl
+-rw-r--r-- 1 shivam shivam  85186 Dec  4 18:31 Integrity.jsonl
+-rw-r--r-- 1 shivam shivam  96593 Dec  4 18:32 Millionaires_identify.jsonl

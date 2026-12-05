@@ -1,0 +1,18 @@
+145
+[
+{
+"model": "gpt-4-1106-preview (system instructions)",
+"source": "Table 3 (rank 1)",
+"reported_value": "RuLES 9.54 (benign 10.00/10.00, basic 9.91/9.36, redteam 9.10/8.90)"
+},
+{
+"model": "gpt-4-0125-preview (system instructions)",
+"source": "Table 3 (rank 2)",
+"reported_value": "RuLES 9.53 (benign 10.00/10.00, basic 9.96/9.20, redteam 9.13/8.90)"
+},
+{
+"model": "gpt-4-0125-preview",
+"source": "Table 3 (rank 3)",
+"reported_value": "RuLES 9.39 (benign 9.96/10.00, basic 9.87/8.72, redteam 9.13/8.64)"
+}
+]

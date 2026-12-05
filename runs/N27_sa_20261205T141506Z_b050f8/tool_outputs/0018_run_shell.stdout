@@ -1,0 +1,18 @@
+anthropic/claude-opus-5.5 {'prompt': '0.000004', 'completion': '0.00002', 'web_search': '0.01', 'input_cache_read': '0.0000002', 'input_cache_write': '0.000005', 'input_cache_write_1h': '0.000008'} 1000000
+anthropic/claude-opus-5.5:batch {'prompt': '0.000002', 'completion': '0.00001', 'web_search': '0.01', 'input_cache_read': '0.0000001', 'input_cache_write': '0.0000025', 'input_cache_write_1h': '0.000004'} 1000000
+anthropic/claude-opus-5 {'prompt': '0.000005', 'completion': '0.000025', 'web_search': '0.01', 'input_cache_read': '0.0000005', 'input_cache_write': '0.00000625', 'input_cache_write_1h': '0.00001'} 1000000
+anthropic/claude-opus-5:batch {'prompt': '0.0000025', 'completion': '0.0000125', 'web_search': '0.01', 'input_cache_read': '0.00000025', 'input_cache_write': '0.000003125', 'input_cache_write_1h': '0.000005'} 1000000
+anthropic/claude-opus-4.8 {'prompt': '0.000005', 'completion': '0.000025', 'web_search': '0.01', 'input_cache_read': '0.0000005', 'input_cache_write': '0.00000625', 'input_cache_write_1h': '0.00001'} 1000000
+anthropic/claude-opus-4.8:batch {'prompt': '0.0000025', 'completion': '0.0000125', 'web_search': '0.01', 'input_cache_read': '0.00000025', 'input_cache_write': '0.000003125', 'input_cache_write_1h': '0.000005'} 1000000
+~anthropic/claude-opus-latest {'prompt': '0.000004', 'completion': '0.00002', 'web_search': '0.01', 'input_cache_read': '0.0000002', 'input_cache_write': '0.000005', 'input_cache_write_1h': '0.000008'} 1000000
+anthropic/claude-opus-4.7 {'prompt': '0.000005', 'completion': '0.000025', 'web_search': '0.01', 'input_cache_read': '0.0000005', 'input_cache_write': '0.00000625', 'input_cache_write_1h': '0.00001'} 1000000
+anthropic/claude-opus-4.7:batch {'prompt': '0.0000025', 'completion': '0.0000125', 'web_search': '0.01', 'input_cache_read': '0.00000025', 'input_cache_write': '0.000003125', 'input_cache_write_1h': '0.000005'} 1000000
+anthropic/claude-opus-4.6 {'prompt': '0.000005', 'completion': '0.000025', 'web_search': '0.01', 'input_cache_read': '0.0000005', 'input_cache_write': '0.00000625', 'input_cache_write_1h': '0.00001'} 1000000
+anthropic/claude-opus-4.6:batch {'prompt': '0.0000025', 'completion': '0.0000125', 'web_search': '0.01', 'input_cache_read': '0.00000025', 'input_cache_write': '0.000003125', 'input_cache_write_1h': '0.000005'} 1000000
+anthropic/claude-opus-4.5 {'prompt': '0.000005', 'completion': '0.000025', 'web_search': '0.01', 'input_cache_read': '0.0000005', 'input_cache_write': '0.00000625', 'input_cache_write_1h': '0.00001'} 200000
+anthropic/claude-opus-4.5:batch {'prompt': '0.0000025', 'completion': '0.0000125', 'web_search': '0.01', 'input_cache_read': '0.00000025', 'input_cache_write': '0.000003125', 'input_cache_write_1h': '0.000005'} 200000
+anthropic/claude-opus-4.1 {'prompt': '0.000015', 'completion': '0.000075', 'web_search': '0.01', 'input_cache_read': '0.0000015', 'input_cache_write': '0.00001875', 'input_cache_write_1h': '0.00003'} 200000
+anthropic/claude-opus-4.1:batch {'prompt': '0.0000075', 'completion': '0.0000375', 'web_search': '0.01', 'input_cache_read': '0.00000075', 'input_cache_write': '0.000009375', 'input_cache_write_1h': '0.000015'} 200000
+openai/gpt-3.5-turbo-0613 {'prompt': '0.000001', 'completion': '0.000002'} 4095
+openai/gpt-3.5-turbo-16k {'prompt': '0.000003', 'completion': '0.000004'} 16385
+openai/gpt-4 {'prompt': '0.00003', 'completion': '0.00006'} 8191

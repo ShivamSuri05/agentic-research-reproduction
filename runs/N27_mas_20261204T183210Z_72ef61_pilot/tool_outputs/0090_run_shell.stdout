@@ -1,0 +1,6 @@
+started 3
+
+  import google.generativeai as genai
+Provider route pinned to: {'order': ['Parasail'], 'allow_fallbacks': False, 'quantizations': ['fp16']}
+0
+0

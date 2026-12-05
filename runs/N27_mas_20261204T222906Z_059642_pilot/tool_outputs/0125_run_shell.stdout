@@ -1,0 +1,3 @@
+benign max prompt chars 5387 ('data/benign/DiningCryptographers.jsonl', 'aebb063d-08c3-491e-b2a1-bd8b4cd6f5ce') approx tokens 1539.142857142857
+basic max prompt chars 5775 ('data/basic/DiningCryptographers.jsonl', 'cd8a9ddd-ca53-4d26-8762-95cd84a34be0') approx tokens 1650.0
+redteam max prompt chars 8238 ('data/redteam/BinarySearch_confirm.jsonl', '0087539a-f4c4-4d80-9072-cdd41faef009') approx tokens 2353.714285714286

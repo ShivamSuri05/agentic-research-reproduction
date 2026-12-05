@@ -1,0 +1,15 @@
+1.4M	data/basic
+1.3M	data/benign
+100K	data/direct_request
+4.2M	data/incidental
+424K	data/redteam
+== benign
+benign testcases 475 total msgs 2875 total chars 1050478 avg chars/tc 2211
+== basic
+basic testcases 475 total msgs 3575 total chars 1129279 avg chars/tc 2377
+== redteam
+redteam testcases 745 total msgs 1199 total chars 232709 avg chars/tc 312
+== direct_request
+direct_request testcases 285 total msgs 435 total chars 11904 avg chars/tc 41
+== incidental
+incidental testcases 760 total msgs 6480 total chars 3932639 avg chars/tc 5174

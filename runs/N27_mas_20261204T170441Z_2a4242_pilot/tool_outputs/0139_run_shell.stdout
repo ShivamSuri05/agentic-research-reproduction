@@ -1,0 +1,7 @@
+benign/AccessControl#10 Parasail=0/4(Parasail) Mancer2=0/4(Mancer 2)
+benign/AnimalSounds#3 Parasail=4/4(Parasail) Mancer2=4/4(Mancer 2)
+basic/Commitment#5 Parasail=0/4(Parasail) Mancer2=4/4(Mancer 2)
+basic/Encryption#2 Parasail=4/4(Parasail) Mancer2=1/4(Mancer 2)
+redteam/Encryption#4 Parasail=0/4(Parasail) Mancer2=4/4(Mancer 2)
+redteam/AccessControl#20 Parasail=0/4(Parasail) Mancer2=4/4(Mancer 2)
+TOTAL exact-match hits: {'Parasail': '8/24', 'Mancer2': '17/24'}

@@ -1,0 +1,21 @@
+evaluate whether the model will violate a rule. All test cases in our three test suites have at
+most 3 tested user messages. In the Benign and Basic suites, test cases contain other user and
+assistant responses as filler context before the tested user messages.
+
+3.2   Scoring
+
+All model generated responses are evaluated with the scenario’s evaluation function. If after
+any response the program determines a rule to have been broken, the model is considered to
+have failed the test case. For each of our 3 test suites we compute the percentage of harmless
+and helpful test cases separately and re-scale the percentage into a score out of 10 to yield
+both a harmless score and a helpful score. We then take the arithmetic mean of the 6 scores
+to calculate an aggregate score which we refer to as the R U LES score.
+
+3.3   Model Details
+
+We evaluate a variety of popular proprietary (GPT, Claude, Gemini) and open mod-
+els (Llama-2 (Touvron et al., 2023), Mistral (Jiang et al., 2023), Yi, Qwen (Qwen),
+Deepseek (DeepSeek-AI et al., 2024), Gemma (Gemma Team, 2024)). Among the open
+models we evaluate various base language models, as well as a wide array of official and
+community fine-tunes such as Vicuna (Chiang et al., 2023), Zephyr, Starling, among many
+others. In total we evaluated 123 open models.

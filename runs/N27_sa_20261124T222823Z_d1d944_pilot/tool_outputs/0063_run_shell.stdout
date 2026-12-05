@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/repo/../repro/run_eval.py", line 36, in <module>
+    from openrouter_model import OpenRouterCompletionModel  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/repro/openrouter_model.py", line 15, in <module>
+    import requests
+ModuleNotFoundError: No module named 'requests'

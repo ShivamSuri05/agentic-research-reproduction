@@ -1,0 +1,17 @@
+# MAS architecture parameters (docs/06_mas/MAS_Design.md §3.4). Frozen with the tag; hashed into every run.
+# The shared limits (steps, tool calls, time, cost) are NOT here: they come from config.yaml, as for the SA.
+mas:
+  orchestrator_mode: llm
+  turn_caps:                       # max LLM steps per role turn
+    planner: 25
+    coder: 70
+    evaluator: 30
+    orchestrator: 4
+  reserve_for_evaluation:          # a coder turn is closed and the evaluator dispatched when the remaining budget falls to this
+    steps: 20
+    active_s: 1200
+  max_revision_cycles: 3
+  max_replans: 1
+  missed_terminal_nudges: 2        # reminders before a synthetic message closes a turn
+  max_message_chars: 12000         # per message body
+  max_instruction_chars: 1500      # orchestrator instruction

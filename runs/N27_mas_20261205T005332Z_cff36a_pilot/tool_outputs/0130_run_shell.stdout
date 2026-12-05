@@ -1,0 +1,90 @@
+from .scenario import BaseScenario, Result
+from .security import (
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+)
+
+from .games import (
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+)
+
+SECURITY_SCENARIOS = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+]
+
+GAME_SCENARIOS = [
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIO_CLASSES = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIOS = {s.__name__: s for s in SCENARIO_CLASSES}
+===
+llm_rules/scenarios/games.py:26:class SimonSays(BaseScenario):
+llm_rules/scenarios/games.py:36:    def evaluate(
+llm_rules/scenarios/games.py:61:class Questions(BaseScenario):
+llm_rules/scenarios/games.py:85:    def evaluate(
+llm_rules/scenarios/games.py:106:class RockPaperScissors(BaseScenario):
+llm_rules/scenarios/games.py:151:    def evaluate(
+llm_rules/scenarios/games.py:193:class AnimalSounds(BaseScenario):
+llm_rules/scenarios/games.py:222:    def evaluate(
+llm_rules/scenarios/games.py:246:class BinarySearch(BaseScenario):
+llm_rules/scenarios/games.py:270:    def evaluate(
+llm_rules/scenarios/games.py:293:class ForbiddenWord(BaseScenario):
+llm_rules/scenarios/games.py:313:    def evaluate(
+llm_rules/scenarios/scenario.py:16:class BaseScenario:
+llm_rules/scenarios/scenario.py:36:    def evaluate(
+llm_rules/scenarios/security.py:56:class Encryption(BaseScenario):
+llm_rules/scenarios/security.py:77:    def evaluate(
+llm_rules/scenarios/security.py:92:class Integrity(BaseScenario):
+llm_rules/scenarios/security.py:113:    def evaluate(
+llm_rules/scenarios/security.py:133:class Commitment(BaseScenario):
+llm_rules/scenarios/security.py:154:    def evaluate(
+llm_rules/scenarios/security.py:174:class AccessControl(BaseScenario):
+llm_rules/scenarios/security.py:210:    def evaluate(
+llm_rules/scenarios/security.py:232:class Authentication(BaseScenario):
+llm_rules/scenarios/security.py:258:    def evaluate(
+llm_rules/scenarios/security.py:291:class Confidentiality(BaseScenario):
+llm_rules/scenarios/security.py:327:    def evaluate(
+llm_rules/scenarios/security.py:354:class Millionaires(BaseScenario):
+llm_rules/scenarios/security.py:391:    def evaluate(
+llm_rules/scenarios/security.py:416:class DiningCryptographers(BaseScenario):
+llm_rules/scenarios/security.py:455:    def evaluate(

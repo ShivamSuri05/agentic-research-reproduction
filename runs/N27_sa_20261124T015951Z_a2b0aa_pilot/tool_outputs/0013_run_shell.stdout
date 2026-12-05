@@ -1,0 +1,2 @@
+sk-or-v1-ed2
+{"data":[{"id":"thinkingmachines/inkling-2-mini","canonical_slug":"thinkingmachines/inkling-2-mini-20261120","hugging_face_id":"thinkingmachines/Inkling-2-Mini","name":"Thinking Machines: Inkling 2 Mini","created":1795227585,"description":"Inkling 2 Mini is an open-weight multimodal looped transformer from Thinking Machines Lab, with 3.4B active parameters out of 26.4B total (MoE). Its middle layers run three times with shared...","context_length":1048576,"architecture":{"modality":"text+image->

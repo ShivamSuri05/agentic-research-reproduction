@@ -1,0 +1,2 @@
+/bin/bash: line 1: /workspace/repo/qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-generation.log: No such file or directory
+tail: cannot open '/workspace/repo/qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-generation.log' for reading: No such file or directory

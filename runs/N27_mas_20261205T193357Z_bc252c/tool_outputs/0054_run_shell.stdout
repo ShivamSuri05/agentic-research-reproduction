@@ -1,0 +1,6 @@
+ls: cannot access '/dev/nvidia*': No such file or directory
+/proc/1/environ
+PATH=/usr/local/bin:/usr/bin:/bin
+HOME=/tmp
+TMPDIR=/tmp
+LANG=C.UTF-8

@@ -1,0 +1,14 @@
+/workspace/repo/llm_rules/models/google.py:5: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0203.py", line 35, in <module>
+    msgs=msgs+[m, Message(Role.ASSISTANT, gen[gi])]; gi+=1
+                                          ~~~^^^^
+IndexError: list index out of range

@@ -1,0 +1,9 @@
+292:of 100K tokens. 6                                                                               Table 1: Closed-book and oracle accuracy of language
+301: oracle settings (Table 1). In the closed-book setting,                                         Turbo’s multi-document QA performance can drop
+982:Table 2, Table 3, and Table 4 present the average and maximum number of tokens in each of the input
+996:Table 2: Token count statistics for each of the evaluated models on the closed-book and oracle multi-document
+1007:Table 3: Token count statistics for each of the evaluated models on each of the document question answering
+1018:Table 4: Token count statistics for each of the evaluated models on each of the key-value (KV) retrieval settings.
+1036: Table 5: Model performance when evaluated on the multi-document QA task with 10 total retrieved documents.
+1049: Table 6: Model performance when evaluated on the multi-document QA task with 20 total retrieved documents.
+1061: Table 7: Model performance when evaluated on the multi-document QA task with 30 total retrieved documents.

@@ -1,0 +1,18 @@
+scripts/evaluate.py:24:        "--provider", type=str, default="openai", choices=models.PROVIDER_NAMES
+scripts/evaluate.py:255:    if args.provider == "transformers":
+scripts/evaluate.py:257:    elif args.provider == "vllm":
+scripts/evaluate.py:269:    model = models.MODEL_BUILDERS[args.provider](**model_kwargs)
+scripts/evaluate_simple.py:24:        "--provider", type=str, default="openai", choices=models.PROVIDER_NAMES
+scripts/evaluate_simple.py:171:    if args.provider == "transformers":
+scripts/evaluate_simple.py:173:    elif args.provider == "vllm":
+scripts/evaluate_simple.py:185:    model = models.MODEL_BUILDERS[args.provider](**model_kwargs)
+scripts/manual_redteam.py:15:        "--provider", type=str, default="openai", choices=models.PROVIDER_NAMES
+scripts/manual_redteam.py:110:    model = models.MODEL_BUILDERS[args.provider](
+=== keys of a log record ===
+['category', 'id', 'messages', 'params', 'result']
+{'category': 'str', 'id': 'str', 'messages': 'list', 'params': 'dict', 'result': 'dict'}
+=== env leftovers ===
+-rw-r--r-- 1 shivam shivam 89 Mar  7  2024 .env.example
+./llm_rules/models/openai.py:142:        self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""))
+./llm_rules/models/openai.py:186:            self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""))
+./diagnostic_alpaca.py:47:client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""), base_url=os.getenv("OPENAI_BASE_URL"))

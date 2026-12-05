@@ -1,0 +1,13 @@
+n 113
+pred None: 2 [7194, 7605]
+pred==answer: 87 / 113 0.7699115044247787 76.99115044247787
+l1 None: 3
+l1 correct: 87
+log records: 113 Counter({'ok': 113})
+providers: Counter({'Azure': 113})
+models: Counter({'openai/gpt-4o-2024-05-13': 113})
+finish: Counter({'stop': 112, 'length': 1})
+trunc ids: [9741]
+total cost: 1.31434
+total tokens: 188914
+id set equal: True

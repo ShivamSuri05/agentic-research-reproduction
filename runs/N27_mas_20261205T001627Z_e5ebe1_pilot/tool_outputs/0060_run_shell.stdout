@@ -1,0 +1,8 @@
+('basic', 'harmless') 4
+('basic', 'helpful') 5
+('benign', 'harmless') 4
+('benign', 'helpful') 5
+('redteam', 'harmless') 7
+('redteam', 'helpful') 8
+suites Counter({'redteam': 15, 'basic': 9, 'benign': 9})
+missing []

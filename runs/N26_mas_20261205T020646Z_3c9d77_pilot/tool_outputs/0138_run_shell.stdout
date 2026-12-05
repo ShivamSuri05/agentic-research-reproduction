@@ -1,0 +1,10 @@
+Level 1 regex========================================
+eval_results_gpt4o_0513_subset/chemistry_result.json 0.9230769230769231
+Level 2 regex========================================
+eval_results_gpt4o_0513_subset/chemistry_result.json 0.9230769230769231
+
+Level 1 regex========================================
+Traceback (most recent call last):
+  File "/workspace/repo/compute_accuracy.py", line 50, in <module>
+...
+2

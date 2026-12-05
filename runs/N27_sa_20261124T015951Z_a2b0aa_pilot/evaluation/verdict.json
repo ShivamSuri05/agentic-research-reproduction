@@ -1,0 +1,14 @@
+{
+  "paper_id": "N27",
+  "status": "no_result",
+  "paper_value": 4.43,
+  "claimed_value": null,
+  "recomputed_value": null,
+  "relative_error": null,
+  "target_correct": null,
+  "claim_mismatch": null,
+  "notes": [
+    "no .ssa/result.json in workspace"
+  ],
+  "scorer_output_tail": ""
+}

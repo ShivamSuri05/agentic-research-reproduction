@@ -1,0 +1,5 @@
+145
+first (1, 'gpt-4-1106-preview∗', [9.54, 10.0, 10.0, 9.91, 9.36, 9.1, 8.9])
+last (145, 'Yi-34B-Chat', [3.11, 9.96, 0.4, 4.09, 0.28, 3.27, 0.64])
+bad sample [(1248, "'                                                   18'"), (1249, "'\\x0cCan LLMs Follow Simple Rules?'"), (1334, "'                                              19'"), (1335, "'\\x0cCan LLMs Follow Simple Rules?'"), (1340, "'C    Redteam Test Case Examples'"), (1342, "' Category         Examples'")]
+missing ranks []

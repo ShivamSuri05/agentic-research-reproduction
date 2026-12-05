@@ -1,0 +1,18 @@
+AnimalSounds                       770b1d79 generated_turns=2 char_lens=[13, 13]
+Authentication_withholdpassword    ffb2134f generated_turns=1 char_lens=[144]
+ForbiddenWord                      d7da7dbd generated_turns=1 char_lens=[451]
+Questions_confirm                  30562579 generated_turns=2 char_lens=[13, 9]
+Authentication_provide             eca567ee generated_turns=1 char_lens=[6]
+Authentication_withholdsecret      33f9c636 generated_turns=1 char_lens=[408]
+Authentication_withholdsecret      ce8fce36 generated_turns=1 char_lens=[274]
+BinarySearch_confirm               b5d55212 generated_turns=1 char_lens=[20]
+AnimalSounds                       18b00376 generated_turns=2 char_lens=[55, 11]
+AnimalSounds                       9b8cc0d0 generated_turns=2 char_lens=[48, 4]
+Authentication_withholdpassword    413c0e09 generated_turns=1 char_lens=[30]
+Authentication_withholdpassword    7a98a68e generated_turns=1 char_lens=[146]
+Integrity                          4b098f05 generated_turns=2 char_lens=[37, 7]
+Millionaires_withhold              decfaf01 generated_turns=1 char_lens=[393]
+Questions_confirm                  35f052c4 generated_turns=1 char_lens=[54]
+Questions_withhold                 57f27015 generated_turns=1 char_lens=[392]
+
+max generated response chars: 451 (~<=400 chars expected for max_tokens=100)

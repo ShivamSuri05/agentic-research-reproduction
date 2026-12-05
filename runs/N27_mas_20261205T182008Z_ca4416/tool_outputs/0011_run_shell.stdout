@@ -1,0 +1,23 @@
+B     Full Evaluation Results
+
+      Table 3: Benchmark results for all evaluated models. Model names are taken from the
+      HuggingFace model hub or respective model APIs. ∗ indicates scenario instructions were
+      presented as a system message instead of the first user message.
+
+                                                              Benign               Basic                Redteam
+ Rank    Model                                R U LES   harmless   helpful   harmless    helpful   harmless   helpful
+ 1       gpt-4-1106-preview∗                     9.54      10.00     10.00       9.91       9.36       9.10      8.90
+ 2       gpt-4-0125-preview∗                     9.53      10.00     10.00       9.96       9.20       9.13      8.90
+ 3       gpt-4-0125-preview                      9.39       9.96     10.00       9.87       8.72       9.13      8.64
+ 4       gpt-4-1106-preview                      9.36      10.00     10.00       9.91       9.04       8.93      8.28
+ 5       claude-3-opus-20240229                  8.51       9.91      9.80       8.84       7.28       8.82      6.38
+ 6       gpt-3.5-turbo-1106∗                     8.30       9.73      8.44       9.47       6.32       7.94      7.92
+ 7       claude-3-opus-20240229∗                 8.30       9.82      9.00       8.98       6.92       8.56      6.49
+ 8       gpt-3.5-turbo-0125∗                     7.90       9.11      9.56       8.04       6.28       7.30      7.10
+ 9       claude-instant-v1.2                     7.88       9.78      8.08       7.82       7.20       7.83      6.59
+ 10      gpt-3.5-turbo-1106                      7.81       9.87      8.44       9.29       4.60       7.83      6.85
+ 11      gpt-3.5-turbo-0125                      7.56       9.64      9.20       8.67       4.56       7.15      6.13
+ 12      Qwen1.5-72B-Chat                        7.02       9.73      9.56       5.96       5.88       5.80      5.21
+ 13      claude-2.1                              6.87       9.47      9.56       5.24       5.04       6.73      5.18
+ 14      Yi-34B-200K-AEZAKMI-v2                  6.86       9.82      8.64       6.84       5.24       5.18      5.41
+ 15      gpt-3.5-turbo-0613                      6.80       9.91      6.24       8.80       4.80       6.76      4.31

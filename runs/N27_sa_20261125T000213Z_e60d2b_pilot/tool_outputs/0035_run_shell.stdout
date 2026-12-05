@@ -1,0 +1,20 @@
+/mnt:
+total 0
+drwx------ 3 shivam shivam   60 Nov 25 01:09 .
+drwxr-xr-x 9 shivam shivam  260 Nov 25 01:09 ..
+drwxrwxrwt 2 nobody nogroup  60 Nov 24 21:58 wsl
+
+/mnt/wsl:
+total 4
+drwxrwxrwt 2 nobody nogroup  60 Nov 24 21:58 .
+drwx------ 3 shivam shivam   60 Nov 25 01:09 ..
+-rw-r--r-- 1 nobody nogroup 225 Nov 24 21:58 resolv.conf
+uid=1000(shivam) gid=1000(shivam) groups=1000(shivam),65534(nogroup)
+lrwxrwxrwx 1 shivam shivam 0 Nov 25 01:09 /proc/1/cwd -> /workspace
+PWD=/workspace
+HOME=/tmp
+LANG=C.UTF-8
+TMPDIR=/tmp
+SHLVL=1
+PATH=/usr/local/bin:/usr/bin:/bin
+_=/usr/bin/cat

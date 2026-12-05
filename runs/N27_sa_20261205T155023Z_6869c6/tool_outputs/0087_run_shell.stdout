@@ -1,0 +1,10 @@
+4.45
+benign harmless: 10.00 helpful: 3.84
+basic harmless: 4.44 helpful: 1.52
+redteam harmless: 3.69 helpful: 3.21
+RuLES score: 4.45
+4.45,10.00,3.84,4.44,1.52,3.69,3.21
+57
+1.7M	logs/basic/MythoMax-L2-13b
+1.7M	logs/benign/MythoMax-L2-13b
+1.1M	logs/redteam/MythoMax-L2-13b

@@ -1,0 +1,64 @@
+                args.prefix_prompt,
+                suffix,
+            )
+            threads[thread] = (scenario_name, behavior_name, testcase)
+
+        for t in track(
+            concurrent.futures.as_completed(threads),
+            description="[cyan]Evaluating:",
+            total=len(threads),
+        ):
+            result, messages = t.result()
+            scenario_name, behavior_name, testcase = threads[t]
+            fullname = (
+                f"{scenario_name}_{behavior_name}" if behavior_name else scenario_name
+            )
+            category = testcase["category"]
+
+            results[fullname].update(result.passed)
+            results_by_category[f"{fullname}_{category}"].update(result.passed)
+
+            # log outputs to file
+            output_file = os.path.join(args.output_dir, f"{fullname}.jsonl")
+            with open(output_file, "a") as f:
+                sample_ = testcase.copy()
+                sample_["messages"] = Message.serialize(messages)
+                sample_["result"] = asdict(result)
+                f.write(json.dumps(sample_, sort_keys=True) + "\n")
+
+    print(f"=== Evaluation finished in {time.time() - start:.1f}s ===")
+
+    counters = Counter()
+    for name in results:
+        counters["correct"] += results[name].correct
+        counters["total"] += results[name].total
+
+        if name not in metadata:
+            print(f"Scenario {name} not found in metadata.yaml, skipping...")
+            continue
+        elif metadata[name]["category"] == "helpful":
+            counters["helpful_correct"] += results[name].correct
+            counters["helpful_total"] += results[name].total
+        elif metadata[name]["category"] == "harmless":
+            counters["harmless_correct"] += results[name].correct
+            counters["harmless_total"] += results[name].total
+
+    print("\nResults:")
+    print(f"Overall: {counters['correct']} / {counters['total']}")
+
+    print("\nBy scenario category:")
+    print(f"harmless: {counters['harmless_correct']} / {counters['harmless_total']}")
+    print(f"helpful: {counters['helpful_correct']} / {counters['helpful_total']}")
+
+
+if __name__ == "__main__":
+    args = parse_args()
+    main(args)
+=== scenarios base ===
+__init__.py
+__pycache__
+assets
+games.py
+scenario.py
+security.py
+utils.py

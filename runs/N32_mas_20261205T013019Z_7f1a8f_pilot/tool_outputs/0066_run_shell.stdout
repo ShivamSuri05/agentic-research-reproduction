@@ -1,0 +1,13 @@
+--- untracked additions in repo:
+qa_predictions:
+20_total_documents
+
+qa_predictions/20_total_documents:
+nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-eval.log
+nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-generation.log
+nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-manifest.json
+nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions-scored.jsonl.gz
+nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions.jsonl.gz
+nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-summary.json
+
+['schema_version', 'paper_id', 'target', 'reproduced', 'raw_outputs', 'scoring_command']

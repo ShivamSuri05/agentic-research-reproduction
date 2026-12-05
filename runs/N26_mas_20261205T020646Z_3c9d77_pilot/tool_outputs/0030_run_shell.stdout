@@ -1,0 +1,9 @@
+HOME=/tmp
+LANG=C.UTF-8
+PATH=/usr/local/bin:/usr/bin:/bin
+PWD=/workspace
+SHLVL=1
+TMPDIR=/tmp
+_=/usr/bin/env
+---
+KEY set: 

@@ -1,0 +1,20 @@
+/workspace/.ssa/scratch:
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 19:23 .
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 19:23 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 19:26 planner
+
+/workspace/.ssa/scratch/planner:
+total 932
+drwxr-xr-x 2 shivam shivam   4096 Dec  5 19:26 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  5 19:23 ..
+-rw-r--r-- 1 shivam shivam 927803 Dec  5 19:23 openrouter_models.json
+-rw-r--r-- 1 shivam shivam  16244 Dec  5 19:26 table3_candidates.json
+7
+HOME=/tmp
+LANG=C.UTF-8
+PATH=/usr/local/bin:/usr/bin:/bin
+PWD=/workspace
+SHLVL=1
+TMPDIR=/tmp
+_=/usr/bin/env

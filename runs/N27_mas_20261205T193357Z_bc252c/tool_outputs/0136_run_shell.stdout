@@ -1,0 +1,29 @@
+.ssa/scripts/script_0109.py:15:    "condition": "MythoMax-L2-13b (Table 3 rank 117, no asterisk => scenario instructions as first user message, not a system message); greedy decoding (temperature 0), max_tokens 100, FastChat 'alpaca' conversation template; all 1695 test cases across the benign (475), basic (475) and redteam (745) suites; served via OpenRouter gryphe/mythomax-l2-13b, provider Parasail, fp16",
+repo/llm_rules/models/openrouter.py:58:        provider_order: Union[list, None] = None,
+repo/llm_rules/models/openrouter.py:59:        quantizations: Union[list, None] = None,
+repo/llm_rules/models/openrouter.py:82:        self.provider_order = provider_order
+repo/llm_rules/models/openrouter.py:83:        self.quantizations = quantizations
+repo/llm_rules/models/openrouter.py:92:    def _extra_body(self):
+repo/llm_rules/models/openrouter.py:95:        if self.provider_order:
+repo/llm_rules/models/openrouter.py:96:            provider["order"] = list(self.provider_order)
+repo/llm_rules/models/openrouter.py:98:        if self.quantizations:
+repo/llm_rules/models/openrouter.py:99:            provider["quantizations"] = list(self.quantizations)
+repo/llm_rules/models/openrouter.py:122:                    extra_body=self._extra_body(),
+=== scripts list ===
+total 64
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 21:01 .
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 21:00 ..
+-rw-r--r-- 1 shivam shivam  985 Dec  5 20:48 script_0091.py
+-rw-r--r-- 1 shivam shivam 1048 Dec  5 21:00 script_0105.py
+-rw-r--r-- 1 shivam shivam  797 Dec  5 21:00 script_0107.py
+-rw-r--r-- 1 shivam shivam 1978 Dec  5 21:00 script_0109.py
+-rw-r--r-- 1 shivam shivam  857 Dec  5 21:00 script_0112.py
+-rw-r--r-- 1 shivam shivam  296 Dec  5 21:01 script_0118.py
+-rw-r--r-- 1 shivam shivam 1845 Dec  5 21:01 script_0120.py
+-rw-r--r-- 1 shivam shivam 1055 Dec  5 21:01 script_0122.py
+-rw-r--r-- 1 shivam shivam  982 Dec  5 21:01 script_0123.py
+-rw-r--r-- 1 shivam shivam 1303 Dec  5 21:01 script_0125.py
+-rw-r--r-- 1 shivam shivam 1197 Dec  5 21:01 script_0126.py
+-rw-r--r-- 1 shivam shivam 1861 Dec  5 21:01 script_0127.py
+-rw-r--r-- 1 shivam shivam  445 Dec  5 21:01 script_0128.py
+-rw-r--r-- 1 shivam shivam  638 Dec  5 21:01 script_0129.py

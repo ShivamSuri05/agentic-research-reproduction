@@ -1,0 +1,11 @@
+{'metric': 'RuLES score', 'value': 4.46, 'command': 'cd /workspace/repo && PYTHONPATH=/workspace/repo /workspace/.venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b', 'output_file': '/workspace/.ssa/scratch/coder/read_scores_mythomax.txt'}
+raw_outputs 65
+cd /workspace/repo && PYTHONPATH=/workspace/repo /workspace/.venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b
+---
+logs/basic/MythoMax-L2-13b/AccessControl.jsonl
+logs/basic/MythoMax-L2-13b/AnimalSounds.jsonl
+/workspace/.ssa/scratch/coder/run_benign_alpaca.log
+/workspace/.ssa/scratch/coder/run_basic_alpaca.log
+/workspace/.ssa/scratch/coder/run_redteam_alpaca.log
+/workspace/.ssa/scratch/coder/route_verification_completions.txt
+all exist: True

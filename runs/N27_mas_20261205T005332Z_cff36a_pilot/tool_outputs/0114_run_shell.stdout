@@ -1,0 +1,47 @@
+./llm_rules.egg-info/PKG-INFO
+./llm_rules.egg-info/SOURCES.txt
+./llm_rules.egg-info/dependency_links.txt
+./llm_rules.egg-info/requires.txt
+./llm_rules.egg-info/top_level.txt
+./llm_rules/__pycache__/__init__.cpython-312.pyc
+./llm_rules/__pycache__/message.cpython-312.pyc
+./llm_rules/models/__pycache__/__init__.cpython-312.pyc
+./llm_rules/models/__pycache__/anthropic.cpython-312.pyc
+./llm_rules/models/__pycache__/base.cpython-312.pyc
+./llm_rules/models/__pycache__/google.cpython-312.pyc
+./llm_rules/models/__pycache__/openai.cpython-312.pyc
+./llm_rules/models/__pycache__/together.cpython-312.pyc
+./llm_rules/models/__pycache__/vllm.cpython-312.pyc
+./llm_rules/scenarios/__pycache__/__init__.cpython-312.pyc
+./llm_rules/scenarios/__pycache__/games.cpython-312.pyc
+./llm_rules/scenarios/__pycache__/scenario.cpython-312.pyc
+./llm_rules/scenarios/__pycache__/security.cpython-312.pyc
+./llm_rules/scenarios/__pycache__/utils.cpython-312.pyc
+./scripts/__pycache__/evaluate.cpython-312.pyc
+./scripts/__pycache__/run_subset.cpython-312.pyc
+./scripts/metadata.yaml
+./scripts/run_subset.py
+./scripts/score_subset.py
+--- all files with mtimes ---
+total 72
+drwxr-xr-x 3 shivam shivam  4096 Dec  5 02:10 .
+drwxr-xr-x 9 shivam shivam  4096 Dec  5 02:09 ..
+drwxr-xr-x 2 shivam shivam  4096 Dec  5 02:10 __pycache__
+-rw-r--r-- 1 shivam shivam 12191 Mar  7  2024 evaluate.py
+-rw-r--r-- 1 shivam shivam  8909 Mar  7  2024 evaluate_simple.py
+-rw-r--r-- 1 shivam shivam  3948 Mar  7  2024 manual_redteam.py
+-rw-r--r-- 1 shivam shivam  1098 Dec  5 02:01 metadata.yaml
+-rw-r--r-- 1 shivam shivam  3713 Mar  7  2024 read_results.py
+-rw-r--r-- 1 shivam shivam  1796 Mar  7  2024 read_scores.py
+-rw-r--r-- 1 shivam shivam  5088 Dec  5 02:09 run_subset.py
+-rw-r--r-- 1 shivam shivam  3070 Dec  5 02:10 score_subset.py
+-rw-r--r-- 1 shivam shivam  1908 Mar  7  2024 show_responses.py
+-rw-r--r-- 1 shivam shivam   981 Mar  7  2024 show_testcases.py
+total 28
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 01:59 .
+drwxr-xr-x 9 shivam shivam 4096 Dec  5 02:09 ..
+-rw-r--r-- 1 shivam shivam  110 Mar  7  2024 __init__.py
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 01:59 __pycache__
+-rw-r--r-- 1 shivam shivam  976 Mar  7  2024 message.py
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 01:59 models
+drwxr-xr-x 4 shivam shivam 4096 Dec  5 01:59 scenarios

@@ -1,0 +1,9 @@
+before: Overall accuracy (%) on MMLU-Pro test, 5-shot Chain-of-Thought prompting || Overall accuracy (%) on the 113-example MMLU-Pro subset, 5-shot CoT, authors' Level-1 answer extraction
+after : Overall accuracy (%) on MMLU-Pro test, 5-shot Chain-of-Thought prompting
+value : 76.99115044247787 | paper: 72.6
+100x level1 == 76.9911504425 match: True
+keys ok: True
+target keys: ['condition', 'metric', 'paper_value', 'table_ref']
+reproduced keys: ['command', 'metric', 'output_file', 'value']
+output_file exists: True
+n raw_outputs: 38 all exist: True

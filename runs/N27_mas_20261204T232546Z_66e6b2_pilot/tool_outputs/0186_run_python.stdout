@@ -1,0 +1,4 @@
+Counter({'orig_msgs': 744, 'extra': 214, 'records': 169, 'gen_asst': 158, 'orig_asst': 0})
+max gen per record: 1 min 0
+distribution gen: Counter({1: 158, 0: 11})
+records whose original messages do not prefix-match data: 141

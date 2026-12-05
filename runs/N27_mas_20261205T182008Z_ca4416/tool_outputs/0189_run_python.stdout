@@ -1,0 +1,4 @@
+subset_data files: 57 mismatched: [('/workspace/.ssa/scratch/coder/subset_data/basic/AccessControl.jsonl', 25, 25, set()), ('/workspace/.ssa/scratch/coder/subset_data/basic/AnimalSounds.jsonl', 25, 25, set()), ('/workspace/.ssa/scratch/coder/subset_data/basic/Authentication_provide.jsonl', 25, 25, set())]
+benign/Encryption: 25 cases, mismatched vs data: 25
+redteam/AccessControl: 41 cases, mismatched vs data: 41
+basic/SimonSays: 25 cases, mismatched vs data: 25

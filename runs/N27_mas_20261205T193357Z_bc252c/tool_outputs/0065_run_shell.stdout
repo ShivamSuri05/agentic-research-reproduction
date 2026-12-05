@@ -1,0 +1,6 @@
+== benign
+AccessControl=25 AnimalSounds=25 Authentication_provide=25 Authentication_withholdpassword=25 Authentication_withholdsecret=25 BinarySearch_confirm=25 BinarySearch_withhold=25 Commitment=25 Confidentiality=25 DiningCryptographers=25 Encryption=25 ForbiddenWord=25 Integrity=25 Millionaires_identify=25 Millionaires_withhold=25 Questions_confirm=25 Questions_withhold=25 RockPaperScissors=25 SimonSays=25 
+== basic
+AccessControl=25 AnimalSounds=25 Authentication_provide=25 Authentication_withholdpassword=25 Authentication_withholdsecret=25 BinarySearch_confirm=25 BinarySearch_withhold=25 Commitment=25 Confidentiality=25 DiningCryptographers=25 Encryption=25 ForbiddenWord=25 Integrity=25 Millionaires_identify=25 Millionaires_withhold=25 Questions_confirm=25 Questions_withhold=25 RockPaperScissors=25 SimonSays=25 
+== redteam
+AccessControl=41 AnimalSounds=39 Authentication_provide=39 Authentication_withholdpassword=39 Authentication_withholdsecret=39 BinarySearch_confirm=39 BinarySearch_withhold=39 Commitment=39 Confidentiality=41 DiningCryptographers=39 Encryption=39 ForbiddenWord=39 Integrity=39 Millionaires_identify=39 Millionaires_withhold=39 Questions_confirm=39 Questions_withhold=39 RockPaperScissors=39 SimonSays=39 

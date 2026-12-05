@@ -1,0 +1,9 @@
+llm-rules 2.0.0 requires torch>=2.1.2, which is not installed.
+llm-rules 2.0.0 requires transformers>=4.38.1, which is not installed.
+llm-rules 2.0.0 requires vllm>=0.3.2, which is not installed.
+anthropic                    0.18.1
+httpx                        0.29.0
+httpx2                       2.18.0
+pydantic                     1.10.27
+pydantic_core                2.50.5
+together                     3.6.0

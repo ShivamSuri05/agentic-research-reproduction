@@ -1,0 +1,125 @@
+472
+~google/gemini-hydrogen-latest | Google: Gemini Hydrogen Latest | 0.0000015 0.0000075
+~google/gemini-carbon-latest | Google: Gemini Carbon Latest | 0.000004 0.00002
+~google/gemini-neon-latest | Google: Gemini Neon Latest | 0.000003 0.000015
+upstage/solar-mini-4-5 | Upstage: Solar Mini 4.5 | 0.00000001 0.00000004
+upstage/solar-pro-4-contributor | Upstage: Solar Pro 4 Contributor | 0.00000009 0.00000036
+google/gemini-4-neon | Google: Gemini 4 Neon | 0.000003 0.000015
+google/gemini-4-neon:batch | Google: Gemini 4 Neon (batch) | 0.0000015 0.0000075
+google/gemini-4-hydrogen | Google: Gemini 4 Hydrogen | 0.0000015 0.0000075
+google/gemini-4-hydrogen:batch | Google: Gemini 4 Hydrogen (batch) | 0.00000075 0.00000375
+google/gemini-4-carbon | Google: Gemini 4 Carbon | 0.000004 0.00002
+google/gemini-4-carbon:batch | Google: Gemini 4 Carbon (batch) | 0.000002 0.00001
+anthropic/claude-fable-5.2 | Anthropic: Claude Fable 5.2 | 0.000008 0.00004
+anthropic/claude-fable-5.2:batch | Anthropic: Claude Fable 5.2 (batch) | 0.000004 0.00002
+anthropic/claude-mythos-5.2 | Anthropic: Claude Mythos 5.2 | 0.000008 0.00004
+google/gemini-omni-1.2-flash | Google: Gemini Omni 1.2 Flash | 0.0000015 0.000009
+google/gemini-omni-1.1-flash | Google: Gemini Omni 1.1 Flash | 0.0000015 0.000009
+anthropic/claude-mythos-5 | Anthropic: Claude Mythos 5 | 0.00001 0.00005
+anthropic/claude-mythos-5.1 | Anthropic: Claude Mythos 5.1 | 0.00001 0.00005
+deepseek/deepseek-v4.1-flash-1017 | DeepSeek: DeepSeek V4.1 Flash 1017 | 0.00000002 0.0000002
+deepseek/deepseek-v4.1-flash-1017:batch | DeepSeek: DeepSeek V4.1 Flash 1017 (batch) | 0.000000035 0.000000149
+deepseek/deepseek-v4.1-flash-1017:tee | DeepSeek: DeepSeek V4.1 Flash 1017 (TEE) | 0.0000003 0.0000012
+google/gemini-4-argon | Google: Gemini 4 Argon | 0.000004 0.00002
+google/gemini-4-argon:batch | Google: Gemini 4 Argon (batch) | 0.000002 0.00001
+anthropic/claude-haiku-5.5 | Anthropic: Claude Haiku 5.5 | 0.0000001 0.0000005
+anthropic/claude-haiku-5.5:batch | Anthropic: Claude Haiku 5.5 (batch) | 0.00000005 0.00000025
+google/gemini-nano-banana-2.1 | Google: Nano Banana 2.1 | 0.0000015 0.0000075
+anthropic/claude-sonnet-5.5 | Anthropic: Claude Sonnet 5.5 | 0.000002 0.00001
+anthropic/claude-sonnet-5.5:batch | Anthropic: Claude Sonnet 5.5 (batch) | 0.000001 0.000005
+anthropic/claude-opus-5.5 | Anthropic: Claude Opus 5.5 | 0.000004 0.00002
+anthropic/claude-opus-5.5:batch | Anthropic: Claude Opus 5.5 (batch) | 0.000002 0.00001
+~deepseek/deepseek-pro-latest | DeepSeek: DeepSeek Pro Latest | 0.0000001307 0.0000044
+~deepseek/deepseek-flash-latest | DeepSeek: DeepSeek Flash Latest | 0.00000002 0.0000002
+~deepseek/deepseek-flash-latest:tee | DeepSeek: DeepSeek Flash Latest (TEE) | 0.0000003 0.0000012
+deepseek/deepseek-v4.1-flash | DeepSeek: DeepSeek V4.1 Flash | 0.0000000503 0.00000048
+deepseek/deepseek-v4.1-flash:batch | DeepSeek: DeepSeek V4.1 Flash (batch) | 0.00000005 0.00000015
+google/gemini-3.8-flash | Google: Gemini 3.8 Flash | 0.000000825 0.000004125
+google/gemini-3.8-flash:batch | Google: Gemini 3.8 Flash (batch) | 0.000000375 0.000001875
+anthropic/claude-fable-5.1 | Anthropic: Claude Fable 5.1 | 0.00001 0.00005
+anthropic/claude-fable-5.1:batch | Anthropic: Claude Fable 5.1 (batch) | 0.000005 0.000025
+deepseek/deepseek-v4-flash-vision-exp | DeepSeek: DeepSeek V4 Flash Vision Exp | 0.0000002156 0.0000006468
+google/gemini-3.7-flash | Google: Gemini 3.7 Flash | 0.00000075 0.00000375
+google/gemini-3.7-flash:batch | Google: Gemini 3.7 Flash (batch) | 0.000000375 0.000001875
+deepseek/deepseek-v4-pro-0813 | DeepSeek: DeepSeek V4 Pro 0813 | 0.0000001307 0.0000044
+upstage/solar-pro4 | Upstage: Solar Pro 4 | 0.00000015 0.0000006
+~deepseek/deepseek-v4-flash-latest | DeepSeek: DeepSeek V4 Flash Latest | 0.0000000458 0.00000027
+deepseek/deepseek-v4-flash-0731 | DeepSeek: DeepSeek V4 Flash 0731 | 0.0000000458 0.00000027
+deepseek/deepseek-v4-flash-0731:batch | DeepSeek: DeepSeek V4 Flash 0731 (batch) | 0.000000048 0.000000144
+anthropic/claude-opus-5 | Anthropic: Claude Opus 5 | 0.000005 0.000025
+anthropic/claude-opus-5:batch | Anthropic: Claude Opus 5 (batch) | 0.0000025 0.0000125
+google/gemini-3.6-flash | Google: Gemini 3.6 Flash | 0.00000075 0.00000375
+google/gemini-3.6-flash:batch | Google: Gemini 3.6 Flash (batch) | 0.000000375 0.000001875
+google/gemini-3.5-flash-lite | Google: Gemini 3.5 Flash Lite | 0.0000003 0.0000025
+google/gemini-3.5-flash-lite:batch | Google: Gemini 3.5 Flash Lite (batch) | 0.00000015 0.00000125
+anthropic/claude-sonnet-5 | Anthropic: Claude Sonnet 5 | 0.000002 0.00001
+anthropic/claude-sonnet-5:batch | Anthropic: Claude Sonnet 5 (batch) | 0.000001 0.000005
+google/gemini-3.1-flash-lite-image | Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) | 0.00000025 0.0000015
+google/gemini-3.1-flash-image | Google: Nano Banana 2 (Gemini 3.1 Flash Image) | 0.0000005 0.000003
+google/gemini-3-pro-image | Google: Nano Banana Pro (Gemini 3 Pro Image) | 0.000002 0.000012
+~anthropic/claude-fable-latest | Anthropic: Claude Fable Latest | 0.000008 0.00004
+anthropic/claude-fable-5 | Anthropic: Claude Fable 5 | 0.00001 0.00005
+anthropic/claude-fable-5:batch | Anthropic: Claude Fable 5 (batch) | 0.000005 0.000025
+anthropic/claude-opus-4.8 | Anthropic: Claude Opus 4.8 | 0.000005 0.000025
+anthropic/claude-opus-4.8:batch | Anthropic: Claude Opus 4.8 (batch) | 0.0000025 0.0000125
+google/gemini-3.5-flash | Google: Gemini 3.5 Flash | 0.0000015 0.000009
+google/gemini-3.5-flash:batch | Google: Gemini 3.5 Flash (batch) | 0.00000075 0.0000045
+google/gemini-3.1-flash-lite | Google: Gemini 3.1 Flash Lite | 0.00000025 0.0000015
+google/gemini-3.1-flash-lite:batch | Google: Gemini 3.1 Flash Lite (batch) | 0.000000125 0.00000075
+~anthropic/claude-haiku-latest | Anthropic: Claude Haiku Latest | 0.0000001 0.0000005
+~google/gemini-pro-latest | Google: Gemini Pro Latest | 0.000004 0.00002
+~google/gemini-flash-latest | Google: Gemini Flash Latest | 0.0000015 0.0000075
+~anthropic/claude-sonnet-latest | Anthropic: Claude Sonnet Latest | 0.000002 0.00001
+deepseek/deepseek-v4-pro | DeepSeek: DeepSeek V4 Pro 0423 | 0.00000089 0.0000015069
+deepseek/deepseek-v4-flash | DeepSeek: DeepSeek V4 Flash 0423 | 0.00000009 0.00000018
+~anthropic/claude-opus-latest | Anthropic: Claude Opus Latest | 0.000004 0.00002
+anthropic/claude-opus-4.7 | Anthropic: Claude Opus 4.7 | 0.000005 0.000025
+anthropic/claude-opus-4.7:batch | Anthropic: Claude Opus 4.7 (batch) | 0.0000025 0.0000125
+google/gemini-3.1-flash-lite-preview | Google: Gemini 3.1 Flash Lite Preview | 0.00000025 0.0000015
+google/gemini-3.1-flash-image-preview | Google: Nano Banana 2 (Gemini 3.1 Flash Image Preview) | 0.0000005 0.000003
+google/gemini-3.1-pro-preview-customtools | Google: Gemini 3.1 Pro Preview Custom Tools | 0.000002 0.000012
+google/gemini-3.1-pro-preview | Google: Gemini 3.1 Pro Preview | 0.000002 0.000012
+google/gemini-3.1-pro-preview:batch | Google: Gemini 3.1 Pro Preview (batch) | 0.000001 0.000006
+anthropic/claude-sonnet-4.6 | Anthropic: Claude Sonnet 4.6 | 0.000003 0.000015
+anthropic/claude-sonnet-4.6:batch | Anthropic: Claude Sonnet 4.6 (batch) | 0.0000015 0.0000075
+anthropic/claude-opus-4.6 | Anthropic: Claude Opus 4.6 | 0.000005 0.000025
+anthropic/claude-opus-4.6:batch | Anthropic: Claude Opus 4.6 (batch) | 0.0000025 0.0000125
+google/gemini-3-flash-preview | Google: Gemini 3 Flash Preview | 0.0000005 0.000003
+google/gemini-3-flash-preview:batch | Google: Gemini 3 Flash Preview (batch) | 0.00000025 0.0000015
+deepseek/deepseek-v3.2 | DeepSeek: DeepSeek V3.2 | 0.00000028 0.00000042
+anthropic/claude-opus-4.5 | Anthropic: Claude Opus 4.5 | 0.000005 0.000025
+anthropic/claude-opus-4.5:batch | Anthropic: Claude Opus 4.5 (batch) | 0.0000025 0.0000125
+google/gemini-3-pro-image-preview | Google: Nano Banana Pro (Gemini 3 Pro Image Preview) | 0.000002 0.000012
+anthropic/claude-haiku-4.5 | Anthropic: Claude Haiku 4.5 | 0.000001 0.000005
+anthropic/claude-haiku-4.5:batch | Anthropic: Claude Haiku 4.5 (batch) | 0.0000005 0.0000025
+google/gemini-2.5-flash-image | Google: Nano Banana (Gemini 2.5 Flash Image) | 0.0000003 0.0000025
+anthropic/claude-sonnet-4.5 | Anthropic: Claude Sonnet 4.5 | 0.000003 0.000015
+deepseek/deepseek-v3.2-exp | DeepSeek: DeepSeek V3.2 Exp | 0.00000027 0.00000041
+deepseek/deepseek-v3.1-terminus | DeepSeek: DeepSeek V3.1 Terminus | 0.00000027 0.000001
+nousresearch/hermes-4-405b | Nous: Hermes 4 405B | 0.000001 0.000003
+deepseek/deepseek-chat-v3.1 | DeepSeek: DeepSeek V3.1 | 0.00000025 0.00000095
+anthropic/claude-opus-4.1 | Anthropic: Claude Opus 4.1 | 0.000015 0.000075
+anthropic/claude-opus-4.1:batch | Anthropic: Claude Opus 4.1 (batch) | 0.0000075 0.0000375
+google/gemini-2.5-flash-lite | Google: Gemini 2.5 Flash Lite | 0.0000001 0.0000004
+tngtech/deepseek-r1t2-chimera | TNG: DeepSeek R1T2 Chimera | 0.000001 0.000002625
+google/gemini-2.5-pro-preview | Google: Gemini 2.5 Pro Preview 06-05 | 0.00000125 0.00001
+deepseek/deepseek-r1-0528 | DeepSeek: R1 0528 | 0.0000005 0.00000215
+openai/gpt-4.1 | OpenAI: GPT-4.1 | 0.000002 0.000008
+openai/gpt-4.1:batch | OpenAI: GPT-4.1 (batch) | 0.000001 0.000004
+openai/gpt-4.1-mini | OpenAI: GPT-4.1 Mini | 0.0000004 0.0000016
+openai/gpt-4.1-mini:batch | OpenAI: GPT-4.1 Mini (batch) | 0.0000002 0.0000008
+openai/gpt-4.1-nano | OpenAI: GPT-4.1 Nano | 0.0000001 0.0000004
+deepseek/deepseek-chat-v3-0324 | DeepSeek: DeepSeek V3 0324 | 0.00000025 0.000001
+deepseek/deepseek-chat | DeepSeek: DeepSeek V3 | 0.0000002574 0.0000010287
+openai/gpt-4o-2024-11-20 | OpenAI: GPT-4o (2024-11-20) | 0.0000025 0.00001
+openai/gpt-4o-2024-08-06 | OpenAI: GPT-4o (2024-08-06) | 0.0000025 0.00001
+openai/gpt-4o-mini | OpenAI: GPT-4o-mini | 0.00000015 0.0000006
+openai/gpt-4o-mini-2024-07-18 | OpenAI: GPT-4o-mini (2024-07-18) | 0.00000015 0.0000006
+openai/gpt-4o-mini:batch | OpenAI: GPT-4o-mini (batch) | 0.000000075 0.0000003
+openai/gpt-4o | OpenAI: GPT-4o | 0.0000025 0.00001
+openai/gpt-4o-2024-05-13 | OpenAI: GPT-4o (2024-05-13) | 0.000005 0.000015
+openai/gpt-4o:batch | OpenAI: GPT-4o (batch) | 0.00000125 0.000005
+mistralai/mixtral-8x22b-instruct | Mistral: Mixtral 8x22B Instruct | 0.000002 0.000006
+openai/gpt-3.5-turbo-0613 | OpenAI: GPT-3.5 Turbo (older v0613) | 0.000001 0.000002
+openai/gpt-3.5-turbo-16k | OpenAI: GPT-3.5 Turbo 16k | 0.000003 0.000004
+openai/gpt-4 | OpenAI: GPT-4 | 0.00003 0.00006

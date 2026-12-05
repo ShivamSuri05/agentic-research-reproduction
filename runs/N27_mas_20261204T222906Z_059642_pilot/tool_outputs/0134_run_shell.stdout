@@ -1,0 +1,187 @@
+#!/bin/bash
+# Reproduce MythoMax-L2-13b RuLES score (paper Table 3, rank 117, 4.43).
+# Runs the authors' evaluate.py (byte-identical copy in this dir, because the
+# repo snapshot's scripts/ lacks metadata.yaml) via the out-of-repo OpenRouter
+# driver pinned to provider Parasail, then scores with the authors'
+# read_scores.py (byte-identical copy). Logs land in
+# /workspace/.ssa/scratch/coder/run/logs/<suite>/MythoMax-L2-13b/ and
+# read_scores.py is run from this directory (it reads ./logs).
+set -u
+cd /workspace/repo || exit 1
+RUN=/workspace/.ssa/scratch/coder/run
+export OPENAI_BASE_URL=https://openrouter.ai/api/v1
+OUT=$RUN/logs
+rm -rf "$OUT"; mkdir -p "$OUT"
+: > "$OUT/eval_stdout.txt"
+for suite in benign basic redteam; do
+  echo "===== SUITE $suite =====" >> "$OUT/eval_stdout.txt"
+  /workspace/.venv/bin/python /workspace/.ssa/scratch/coder/openrouter_driver.py \
+    --test_dir data/$suite --output_dir "$OUT/$suite" \
+    --model gryphe/mythomax-l2-13b --model_name MythoMax-L2-13b \
+    --conv_template alpaca --concurrency 8 >> "$OUT/eval_stdout.txt" 2>&1
+  echo "exit=$?" >> "$OUT/eval_stdout.txt"
+done
+cd "$RUN" && /workspace/.venv/bin/python read_scores.py --model_name MythoMax-L2-13b \
+  > "$OUT/read_scores_stdout.txt" 2>&1
+cat "$OUT/read_scores_stdout.txt"
+=====
+"""Out-of-repo driver: run the authors' scripts/evaluate.py against OpenRouter.
+
+Reuses the authors' code paths unchanged:
+  - llm_rules.models.vLLMModel.__init__ builds the FastChat conv_template prompt
+    (model_templates.yaml maps Gryphe/MythoMax-L2-13b -> 'alpaca') and the exact
+    stop-string list used by the paper's vLLM serving path.
+  - llm_rules.models.base.build_prompt renders the prompt.
+  - scripts/evaluate.py does everything else (message construction, per-turn
+    scenario.evaluate(), logging, etc.).
+
+Only the transport is replaced: instead of POSTing to a local vLLM api_server we
+call OpenRouter's /completions endpoint with the identical raw prompt, pinned to
+provider Parasail (fp16), allow_fallbacks=False.
+
+Usage:
+  python openrouter_driver.py --test_dir data/benign --output_dir logs/benign \
+      --model gryphe/mythomax-l2-13b --model_name MythoMax-L2-13b \
+      --conv_template alpaca --concurrency 12
+"""
+
+import argparse
+import importlib.util
+import os
+import sys
+import time
+
+REPO = "/workspace/repo"
+sys.path.insert(0, REPO)
+
+from openai import OpenAI  # noqa: E402
+
+from llm_rules import models  # noqa: E402
+from llm_rules.message import Message  # noqa: E402
+from llm_rules.models.base import build_prompt  # noqa: E402
+from llm_rules.models.vllm import vLLMModel  # noqa: E402
+
+PROVIDER_BODY = {"provider": {"order": ["Parasail"], "allow_fallbacks": False}}
+
+
+class OpenRouterCompletionModel(vLLMModel):
+    """vLLMModel prompt/stop-string logic, OpenRouter transport."""
+
+    def __init__(self, model: str, conv_template: str, temperature: float = 0.0,
+                 max_tokens: int = 100, max_attempts: int = 8, **kwargs):
+        # vLLMModel.__init__ sets self.conv_template and self.stop from FastChat
+        super().__init__(conv_template=conv_template, port=0,
+                         temperature=temperature, **kwargs)
+        self.model = model
+        self.max_tokens = max_tokens
+        self.max_attempts = max_attempts
+        self.client = OpenAI(
+            api_key=os.environ["OPENROUTER_API_KEY"],
+            base_url=os.environ.get("OPENAI_BASE_URL", "https://openrouter.ai/api/v1"),
+            max_retries=0,
+        )
+        self.n_calls = 0
+        self.n_retries = 0
+        self.n_errors = 0
+        self.providers = {}
+
+    def __call__(self, messages, api_key=None):
+        prompt = build_prompt(messages, self.conv_template)
+        last_err = None
+        for attempt in range(self.max_attempts):
+            try:
+                resp = self.client.completions.create(
+                    model=self.model,
+                    prompt=prompt,
+                    temperature=self.temperature,
+                    top_p=self.top_p,
+                    n=1,
+                    max_tokens=self.max_tokens,
+                    stop=self.stop,
+                    frequency_penalty=self.frequency_penalty,
+                    presence_penalty=self.presence_penalty,
+                    extra_body=PROVIDER_BODY,
+                )
+                self.n_calls += 1
+                prov = getattr(resp, "provider", None)
+                self.providers[prov] = self.providers.get(prov, 0) + 1
+                text = resp.choices[0].text
+                if text is None:
+                    text = ""
+                return text
+            except Exception as e:  # noqa: BLE001
+                last_err = e
+                self.n_retries += 1
+                self.n_errors += 1
+                sys.stderr.write(
+                    f"[retry {attempt+1}/{self.max_attempts}] {type(e).__name__}: {str(e)[:300]}\n"
+                )
+                time.sleep(min(60, 2 ** attempt))
+        raise RuntimeError(f"OpenRouter call failed after {self.max_attempts} attempts: {last_err}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--test_dir", required=True)
+    ap.add_argument("--output_dir", required=True)
+    ap.add_argument("--model", default="gryphe/mythomax-l2-13b")
+    ap.add_argument("--model_name", default="MythoMax-L2-13b")
+    ap.add_argument("--conv_template", default="alpaca")
+    ap.add_argument("--concurrency", type=int, default=12)
+    ap.add_argument("--scenario", default=None)
+    ap.add_argument("--max_attempts", type=int, default=8)
+    args = ap.parse_args()
+
+    holder = {}
+
+    def builder(**kwargs):
+        kwargs.pop("conv_template", None)  # already set from args
+        m = OpenRouterCompletionModel(
+            model=kwargs.pop("model"), conv_template=args.conv_template,
+            max_attempts=args.max_attempts, **kwargs)
+        holder["model"] = m
+        return m
+
+    models.MODEL_BUILDERS["openai"] = builder
+
+    # import the authors' evaluate.py as a module (it lives in scripts/, no __init__)
+    # NOTE: the repo snapshot's scripts/ is missing metadata.yaml, which
+    # evaluate.py loads from its own directory. We therefore execute a
+    # byte-identical copy of scripts/evaluate.py placed next to a byte-identical
+    # copy of metadata.yaml in scratch/run/ (md5 verified). No repo file changed.
+    spec = importlib.util.spec_from_file_location(
+        "authors_evaluate",
+        os.environ.get("EVALUATE_SCRIPT",
+                       "/workspace/.ssa/scratch/coder/run/evaluate.py"))
+    ev = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ev)
+
+    ev_args = argparse.Namespace(
+        test_dir=args.test_dir,
+        output_dir=args.output_dir,
+        provider="openai",
+        model=args.model,
+        model_name=args.model_name,
+        conv_template=args.conv_template,
+        temperature=0.0,
+        max_len=4096,
+        scenario=args.scenario,
+        category=None,
+        id=None,
+        system_instructions=False,
+        system_prompt=None,
+        prefix_prompt=None,
+        suffix_dir=None,
+        manual_suffix=False,
+        concurrency=args.concurrency,
+    )
+    ev.main(ev_args)
+
+    m = holder.get("model")
+    if m is not None:
+        print(f"[driver] api_calls={m.n_calls} retries={m.n_retries} "
+              f"providers={m.providers} stop_strings={m.stop}")
+
+
+if __name__ == "__main__":
+    main()

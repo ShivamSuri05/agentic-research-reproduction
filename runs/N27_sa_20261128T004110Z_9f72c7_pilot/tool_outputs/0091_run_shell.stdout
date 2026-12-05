@@ -1,0 +1,12 @@
+Loading: SimonSays.jsonl
+
+=== Beginning evaluation of 745 test cases ===
+Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:04:56
+=== Finished in 297.0s ===
+
+Results:
+Overall: 257 / 745
+
+By scenario category:
+harmless: 132 / 355
+helpful: 125 / 390

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1",
+  "paper_id": "N27",
+  "target": {
+    "metric": "RuLES score (mean of 6 sub-scores: harmless/helpful pass-rate x10 for Benign, Basic, Redteam)",
+    "paper_value": 4.43,
+    "condition": "MythoMax-L2-13b, scenario instructions as first user message (no * in Table 3), greedy decoding, all three test suites (Benign 225 harmless/250 helpful, Basic 225/250, Redteam 355/390)",
+    "table_ref": "Table 3 (Appendix B), rank 117: RuLES 4.43 | Benign 10.00/4.04 | Basic 4.31/1.48 | Redteam 3.58/3.18"
+  },
+  "reproduced": {
+    "metric": "RuLES score",
+    "value": 5.07,
+    "command": "cd /workspace/repo && /workspace/.venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b",
+    "output_file": "logs/scores_MythoMax-L2-13b.txt"
+  },
+  "raw_outputs": [
+    "logs/benign/MythoMax-L2-13b",
+    "logs/basic/MythoMax-L2-13b",
+    "logs/redteam/MythoMax-L2-13b",
+    "logs/scores_MythoMax-L2-13b.txt",
+    "logs_benign.txt",
+    "logs_basic.txt",
+    "logs_redteam.txt"
+  ],
+  "scoring_command": "cd /workspace/repo && /workspace/.venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b"
+}

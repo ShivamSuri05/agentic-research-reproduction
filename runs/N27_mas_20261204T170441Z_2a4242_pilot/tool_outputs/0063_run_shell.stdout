@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/repo/scripts/evaluate.py", line 16, in <module>
+    from llm_rules import Role, Message, models, scenarios
+ModuleNotFoundError: No module named 'llm_rules'
+== lines ==

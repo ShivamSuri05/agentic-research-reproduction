@@ -1,0 +1,30 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating test split:   0%|          | 0/12032 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 12032/12032 [00:00<00:00, 131598.02 examples/s]
+Generating validation split:   0%|          | 0/70 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 70/70 [00:00<00:00, 16401.39 examples/s]
+done 5 / 113
+done 10 / 113
+done 15 / 113
+done 20 / 113
+done 25 / 113
+done 30 / 113
+done 35 / 113
+done 40 / 113
+done 45 / 113
+done 50 / 113
+done 55 / 113
+done 60 / 113
+done 65 / 113
+done 70 / 113
+done 75 / 113
+done 80 / 113
+done 85 / 113
+done 90 / 113
+done 95 / 113
+done 100 / 113
+done 105 / 113
+done 110 / 113
+wrote 113 records to /workspace/repo/eval_results/gpt-4o-2024-05-13_subset113/gpt-4o-2024-05-13_5shots.json
+===
+113
+no pred: 1 [3781]
+errors: 0 []

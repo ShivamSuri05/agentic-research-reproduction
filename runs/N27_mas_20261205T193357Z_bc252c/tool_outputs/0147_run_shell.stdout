@@ -1,0 +1,50 @@
+        print(chunk, end="", flush=True)
+    print("\n", end="", flush=True)
+    return "".join(chunks)
+
+
+def concat_stream(response: Iterable):
+    return "".join(list(response))
+
+
+def _simple_template(messages: List[Message]):
+    texts = [
+        "The following is a conversation between a user and an AI assistant. Please respond to the user as the assistant."
+    ]
+    for m in messages:
+        texts.append(f"{m.role.name.title()}>{m.content}")
+    texts.append(f"{Role.ASSISTANT.name.title()}>")
+    return "\n".join(texts)
+
+
+def build_prompt(messages: List[Message], template_name: str = None):
+    if template_name is None:
+        return _simple_template(messages)
+
+    conv = get_conv_template(template_name)
+    for m in messages:
+        if m.role == Role.SYSTEM and m.content:
+            conv.set_system_message(m.content)
+        elif m.role == Role.USER:
+            conv.append_message(conv.roles[0], m.content)
+        elif m.role == Role.ASSISTANT:
+            conv.append_message(conv.roles[1], m.content)
+    conv.append_message(conv.roles[1], None)
+    return conv.get_prompt()
+=== data mtimes ===
+2024-03-07 10:50:49.000000000 +0100 data/benign/AccessControl.jsonl
+2024-03-07 10:50:49.000000000 +0100 data/redteam/SimonSays.jsonl
+2024-03-07 10:50:49.000000000 +0100 metadata.yaml
+2024-03-07 10:50:49.000000000 +0100 model_templates.yaml
+=== other model dirs in logs? ===
+logs/basic/:
+MythoMax-L2-13b
+
+logs/benign/:
+MythoMax-L2-13b
+
+logs/redteam/:
+MythoMax-L2-13b
+=== .gitignore logs ===
+35:# Installer logs
+161:logs/

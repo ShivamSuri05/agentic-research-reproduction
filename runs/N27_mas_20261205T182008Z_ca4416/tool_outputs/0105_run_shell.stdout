@@ -1,0 +1,4 @@
+   220 total
+10
+
+  import google.generativeai as genai

@@ -1,0 +1,18 @@
+/workspace/.ssa:
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 15:17 .
+drwxr-xr-x 6 shivam shivam 4096 Dec  5 15:17 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 15:18 scripts
+
+/workspace/.ssa/scripts:
+total 24
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 15:18 .
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 15:17 ..
+-rw-r--r-- 1 shivam shivam  487 Dec  5 15:17 script_0016.py
+-rw-r--r-- 1 shivam shivam  385 Dec  5 15:17 script_0017.py
+-rw-r--r-- 1 shivam shivam  489 Dec  5 15:18 script_0020.py
+-rw-r--r-- 1 shivam shivam  552 Dec  5 15:18 script_0021.py
+OPENAI_API_KEY=XXX
+ANTHROPIC_API_KEY=XXX
+PALM_API_KEY=XXX
+# optional, defaults to ./data

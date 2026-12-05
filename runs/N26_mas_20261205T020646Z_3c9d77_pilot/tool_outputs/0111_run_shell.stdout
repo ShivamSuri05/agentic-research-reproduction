@@ -1,0 +1,23 @@
+Sat Dec  5 03:33:11 CET 2026
+---
+total 2064
+drwxr-xr-x 4 shivam shivam    4096 2026-12-05 03:32:34.255402597 +0100 .
+drwxr-xr-x 7 shivam shivam    4096 2026-12-05 03:30:27.849558362 +0100 ..
+-rw-r--r-- 1 shivam shivam    3952 2026-12-05 03:32:34.262788574 +0100 REPORT.md
+-rw-r--r-- 1 shivam shivam  392318 2026-12-05 03:31:28.012376003 +0100 all_result.json
+-rw-r--r-- 1 shivam shivam   31655 2026-12-05 03:31:28.007387257 +0100 biology_result.json
+-rw-r--r-- 1 shivam shivam   22618 2026-12-05 03:31:28.005672195 +0100 business_result.json
+-rw-r--r-- 1 shivam shivam   38053 2026-12-05 03:31:28.007804344 +0100 chemistry_result.json
+-rw-r--r-- 1 shivam shivam     261 2026-12-05 03:32:12.703637628 +0100 compute_accuracy.log
+-rw-r--r-- 1 shivam shivam    3590 2026-12-05 03:32:12.743360666 +0100 compute_accuracy_per_category.log
+-rw-r--r-- 1 shivam shivam   11961 2026-12-05 03:31:28.010610332 +0100 computer science_result.json
+-rw-r--r-- 1 shivam shivam   32897 2026-12-05 03:31:28.008965710 +0100 economics_result.json
+---score dir---
+eval_results_gpt4o_0513_subset/score_all:
+total 392
+drwxr-xr-x 2 shivam shivam   4096 2026-12-05 03:31:37.743656514 +0100 .
+drwxr-xr-x 4 shivam shivam   4096 2026-12-05 03:32:34.255402597 +0100 ..
+-rw-r--r-- 1 shivam shivam 392318 2026-12-05 03:31:37.747562960 +0100 all_result.json
+
+eval_results_gpt4o_0513_subset/score_cat:
+total 420

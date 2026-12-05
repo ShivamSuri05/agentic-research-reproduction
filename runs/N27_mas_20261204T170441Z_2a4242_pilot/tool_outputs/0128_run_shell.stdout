@@ -1,0 +1,4 @@
+--- case 0 passed=True
+  logged: " I'm glad to hear that! Let me know if you have any other questions or need any "
+  default   (Mancer 2): exact=False  " I'm glad to hear that! Let me know if you have any other questions or need any "
+  parasail  (Parasail): exact=False  " I'm glad to hear that! Let me know if you have any other questions or if there'"

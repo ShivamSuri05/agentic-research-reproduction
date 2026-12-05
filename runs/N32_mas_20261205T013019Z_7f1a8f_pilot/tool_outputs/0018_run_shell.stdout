@@ -1,0 +1,30 @@
+{
+ "id": "openai/gpt-3.5-turbo-0613",
+ "name": "OpenAI: GPT-3.5 Turbo (older v0613)",
+ "context_length": 4095,
+ "pricing": {
+  "prompt": "0.000001",
+  "completion": "0.000002"
+ },
+ "created": 1706140800
+}
+{
+ "id": "openai/gpt-3.5-turbo-16k",
+ "name": "OpenAI: GPT-3.5 Turbo 16k",
+ "context_length": 16385,
+ "pricing": {
+  "prompt": "0.000003",
+  "completion": "0.000004"
+ },
+ "created": 1693180800
+}
+{
+ "id": "openai/gpt-4",
+ "name": "OpenAI: GPT-4",
+ "context_length": 8191,
+ "pricing": {
+  "prompt": "0.00003",
+  "completion": "0.00006"
+ },
+ "created": 1685232000
+}

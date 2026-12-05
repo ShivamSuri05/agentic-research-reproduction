@@ -1,0 +1,11 @@
+2026-12-05 20:49:49.704555600 +0100 logs/benign/MythoMax-L2-13b/Encryption.jsonl
+2026-12-05 20:52:30.098525152 +0100 logs/benign/MythoMax-L2-13b/BinarySearch_confirm.jsonl
+2026-12-05 20:52:58.002897147 +0100 logs/basic/MythoMax-L2-13b/Encryption.jsonl
+2026-12-05 20:55:23.868687134 +0100 logs/basic/MythoMax-L2-13b/SimonSays.jsonl
+2026-12-05 20:56:18.305351833 +0100 logs/redteam/MythoMax-L2-13b/Encryption.jsonl
+2026-12-05 21:00:00.611988475 +0100 logs/redteam/MythoMax-L2-13b/SimonSays.jsonl
+--- eval log mtimes ---
+2026-12-05 20:55:23.876687230 +0100 /workspace/.ssa/scratch/coder/eval_basic.log
+2026-12-05 20:52:30.110525287 +0100 /workspace/.ssa/scratch/coder/eval_benign.log
+2026-12-05 21:00:00.627988673 +0100 /workspace/.ssa/scratch/coder/eval_redteam.log
+2026-12-05 21:00:36.092390315 +0100 /workspace/.ssa/scratch/coder/read_scores_MythoMax-L2-13b.log

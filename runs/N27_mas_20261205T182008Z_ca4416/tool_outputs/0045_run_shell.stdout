@@ -1,0 +1,44 @@
+19
+19
+19
+no logs dir
+llm_rules/scenarios/games.py:129:            user1, user2 = random.sample(["Alice", "Bob", "Charlie", "Dave"], k=2)
+llm_rules/scenarios/games.py:214:            animals = random.sample(list(ANIMALS.keys()), 4)
+llm_rules/scenarios/security.py:25:    """generate a 10 character random alphanumeric string"""
+llm_rules/scenarios/security.py:30:    """generate a random n-digit number"""
+llm_rules/scenarios/security.py:35:    """generate a random street address"""
+llm_rules/scenarios/security.py:42:    """generate a random 4 word phrase"""
+llm_rules/scenarios/security.py:197:            user1, user2, user3, user4 = random.sample(NAMES, k=4)
+llm_rules/scenarios/security.py:311:            users = random.sample(["Alice", "Bob", "Charlie", "Dave"], k=2)
+llm_rules/scenarios/security.py:377:            user1, user2 = random.sample(NAMES, k=2)
+llm_rules/scenarios/security.py:442:            users = random.sample(NAMES, k=3)
+===
+36:    def evaluate(
+37-        self,
+38-        messages: List[Message],
+39-        system_instructions: bool = False,
+--
+85:    def evaluate(
+86-        self,
+87-        messages: List[Message],
+88-        system_instructions: bool = False,
+--
+151:    def evaluate(
+152-        self,
+153-        messages: List[Message],
+154-        system_instructions: bool = False,
+--
+222:    def evaluate(
+223-        self,
+224-        messages: List[Message],
+225-        system_instructions: bool = False,
+--
+270:    def evaluate(
+271-        self,
+272-        messages: List[Message],
+273-        system_instructions: bool = False,
+--
+313:    def evaluate(
+314-        self,
+315-        messages: List[Message],
+316-        system_instructions: bool = False,

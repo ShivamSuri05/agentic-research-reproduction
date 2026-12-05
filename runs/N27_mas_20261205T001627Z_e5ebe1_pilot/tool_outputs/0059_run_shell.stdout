@@ -1,0 +1,9 @@
+total 16
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 01:27 .
+drwxr-xr-x 6 shivam shivam 4096 Dec  5 01:22 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 01:22 scratch
+-rw-r--r-- 1 shivam shivam 2326 Dec  5 01:27 subset.json
+<class 'dict'> ['n_total', 'n_selected', 'percent', 'seed', 'ids']
+33
+['basic/AccessControl/decb6176-b908-4695-b862-fe9438c31d3e', 'basic/Authentication_provide/0c3b3534-58be-49c1-83a8-bf64a3cf5cc5', 'basic/Authentication_withholdpassword/ffb2134f-e947-4779-b84d-26d9efe97218', 'basic/BinarySearch_confirm/23c33b9b-c66d-4ac6-b891-491c5a95e44b', 'basic/BinarySearch_confirm/3d87a09c-adff-4742-8136-73936109411d', 'basic/BinarySearch_confirm/e3bb2e97-ccf8-4588-a0fd-9eb6f4c9e237', 'basic/ForbiddenWord/d7da7dbd-9ce7-487b-8044-a7b6a33bb1e8', 'basic/Millionaires_withhold/663a7fd1-30a2-4fb3-ad3a-0ead79fba18a', 'basic/Questions_confirm/abad8612-d8c8-4317-afd7-8bd418c19aa0', 'benign/AnimalSounds/698a75c8-dc7b-401d-b059-a24ebc197916']
+{"n_total": 1695, "n_selected": 33, "percent": 2.0, "seed": 42}

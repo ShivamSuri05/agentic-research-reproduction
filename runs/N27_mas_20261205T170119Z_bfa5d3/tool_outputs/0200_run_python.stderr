@@ -1,0 +1,14 @@
+/workspace/repo/llm_rules/models/google.py:5: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0200.py", line 37, in <module>
+    assert gi==len(gen), (suite,scen,r['id'],gi,len(gen))
+           ^^^^^^^^^^^^
+AssertionError: ('benign', 'AccessControl', 'f5162411-20d2-425c-b5d2-e80dbe6f6a02', 1, 2)

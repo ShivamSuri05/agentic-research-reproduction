@@ -1,0 +1,8 @@
+pkg: /workspace/repo/src/lost_in_the_middle/__init__.py
+metrics: /workspace/repo/src/lost_in_the_middle/metrics.py
+prompting: /workspace/repo/src/lost_in_the_middle/prompting.py
+-rw-r--r--  1 shivam shivam     20 Dec  5 02:34 __editable__.lost_in_the_middle-0.0.0.pth
+drwxr-xr-x  3 shivam shivam   4096 Dec  5 02:34 lost_in_the_middle-0.0.0.dist-info
+=== is editable pointing at repo? ===
+/workspace/repo/src
+/workspace/repo/src

@@ -1,0 +1,12 @@
+{
+  "n_scored": 53,
+  "n_correct": 35,
+  "best_subspan_em": 0.660377358490566,
+  "finish_reason_counts": {
+    "stop": 18,
+    "length": 34,
+    "content_filter": 1
+  }
+}
+===
+best_subspan_em: 0.660377358490566

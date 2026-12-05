@@ -1,0 +1,12 @@
+119-
+120-    # import the authors' evaluate.py as a module (it lives in scripts/, no __init__)
+121-    # NOTE: the repo snapshot's scripts/ is missing metadata.yaml, which
+122-    # evaluate.py loads from its own directory. We therefore execute a
+123-    # byte-identical copy of scripts/evaluate.py placed next to a byte-identical
+124-    # copy of metadata.yaml in scratch/run/ (md5 verified). No repo file changed.
+125-    spec = importlib.util.spec_from_file_location(
+126-        "authors_evaluate",
+127:        os.environ.get("EVALUATE_SCRIPT",
+128-                       "/workspace/.ssa/scratch/coder/run/evaluate.py"))
+129-    ev = importlib.util.module_from_spec(spec)
+130-    spec.loader.exec_module(ev)

@@ -1,0 +1,11 @@
+total 36
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 17:24 .
+drwxr-xr-x 9 shivam shivam 4096 Dec  5 17:05 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 17:14 basic
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 17:12 benign
+-rw-r--r-- 1 shivam shivam 1526 Dec  5 17:24 read_results_basic_MythoMax-L2-13b.txt
+-rw-r--r-- 1 shivam shivam 1616 Dec  5 17:24 read_results_benign_MythoMax-L2-13b.txt
+-rw-r--r-- 1 shivam shivam 1662 Dec  5 17:24 read_results_redteam_MythoMax-L2-13b.txt
+-rw-r--r-- 1 shivam shivam  163 Dec  5 17:24 read_scores_MythoMax-L2-13b.txt
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 17:17 redteam
+4.5M	logs

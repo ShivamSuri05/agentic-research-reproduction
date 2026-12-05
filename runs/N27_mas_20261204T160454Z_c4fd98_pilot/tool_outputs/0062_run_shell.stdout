@@ -1,0 +1,2 @@
+42:class _PatchedResponse(_openai_mod.Response):
+144:    _openai_mod.Response = _PatchedResponse

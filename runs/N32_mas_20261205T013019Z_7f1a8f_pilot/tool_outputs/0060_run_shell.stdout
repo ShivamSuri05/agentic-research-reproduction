@@ -1,0 +1,75 @@
+n preds 53 n scored 53
+mean 0.660377358490566 sum 35.0
+empty first line: []
+empty raw answer: []
+gold idx check: True
+n ctxs set: {20}
+models: {('openai/gpt-3.5-turbo-16k', 'azure', 0.0)}
+finish reasons: {'stop', 'content_filter', 'length'}
+served models: {'openai/gpt-3.5-turbo-16k'}
+line indices == subset: True
+
+=== MISSES ===
+idx 122 | Q: what is the significance of the sahara desert
+   gold: ['the largest hot desert']
+   pred: 'The Sahara Desert holds significant geographical, ecological, climatic, historical, and cultural importance:'
+idx 130 | Q: who sings stop listen what's that sound
+   gold: ['Buffalo Springfield']
+   pred: 'The song "Stop, Look, Listen (To Your Heart)" was originally recorded by the Philadelphia soul group The Stylistics. It was written by Thom Bell and Linda Creed and released as a single in 1971. The track is an R&B ballad and was part of The Stylisti'
+idx 322 | Q: which is the fastest train in india and what is its speed
+   gold: ['Gatiman', '160km/hour', 'Mumbai Rajdhani Express']
+   pred: 'The fastest train in India currently is the **Gatimaan Express**, which operates between Delhi and Jhansi (and also runs between Delhi and Agra). It is classified as a semi-high speed train and has a top operational speed of **160 km/h**. The Gatimaa'
+idx 379 | Q: what is the name of the compound p4010
+   gold: ['Phosphorus pentoxide']
+   pred: 'The provided search results do not contain any information about a compound named "p4010." None of the documents mention or describe a compound with this designation. Therefore, based on the available data, the name or identity of the compound "p4010'
+idx 653 | Q: when did equus first appear in fossil record
+   gold: ['1820s', '~3.5 million years old', 'about 3.5 mya']
+   pred: 'The genus *Equus*, which includes all modern horses, zebras, and asses, first appeared in the fossil record approximately 3.5 million years ago during the Pliocene epoch. The oldest widely accepted fossils of *Equus* are those of *Equus simplicidens*'
+idx 902 | Q: who sang the song oh what a lonely boy
+   gold: ['Andrew Gold']
+   pred: 'Based on the provided search results, there is no direct reference to a song titled "Oh What a Lonely Boy." However, there are multiple songs with similar titles involving "Lonely Boy," performed by different artists:'
+idx 914 | Q: who sings i will go down with this ship
+   gold: ['Dido']
+   pred: 'Based on the provided search results, there is no direct mention of a song titled "I Will Go Down with This Ship" or an artist explicitly credited with singing that exact phrase. However, several related references to songs and themes involving "goin'
+idx 952 | Q: who was the first president of the constituent assembly
+   gold: ['Dr. Rajendra Prasad']
+   pred: 'The identity of the first president of a Constituent Assembly depends on the specific country or historical context in question. Based on the provided documents:'
+idx 1003 | Q: other than water what else has hydrogen bonds
+   gold: ['inorganic molecules such as water']
+   pred: 'Other than water, several other molecules can form hydrogen bonds. According to the provided information, molecules such as hydrogen fluoride (HF), ammonia (NH₃), and methanol (CH₃OH) are capable of hydrogen bonding [Document 2]. These molecules have'
+idx 1126 | Q: which body system differentiates a male from a female
+   gold: ['the external genitalia', 'the sex hormones', 'reproductive', 'the type of gonads']
+   pred: 'The body system that differentiates a male from a female is primarily the **sex-determination system**, which involves genetic, hormonal, and anatomical factors.'
+idx 1138 | Q: where is the extensor pollicis longus tendon located
+   gold: ['dorsally on the forearm', 'located dorsally on the forearm']
+   pred: "The extensor pollicis longus (EPL) tendon is located on the dorsal side of the forearm and crosses the wrist near the dorsal midline. It uses Lister's tubercle, a dorsal tubercle on the distal end of the radius, as a pulley to change direction toward"
+idx 1550 | Q: who recorded i can't help falling in love with you
+   gold: ['Elvis Presley']
+   pred: 'The song "I Can\'t Help It (If I\'m Still in Love with You)" was written and originally recorded by Hank Williams. It was released on MGM Records and became a significant hit, reaching number two on the Billboard country singles chart in 1951. Hank Wil'
+idx 1731 | Q: what happens to water that infiltrates the soil if it is not absorbed by the roots of plan
+   gold: ['runoff']
+   pred: 'When water infiltrates the soil but is not absorbed by plant roots, it undergoes several possible fates depending on soil conditions and structure. Initially, water moves through the soil pores under the influence of gravity, osmosis, and capillarity'
+idx 2232 | Q: georgia out of angus thongs and perfect snogging
+   gold: ['Georgia Groome as Georgia Nicolson', 'Georgia Groome']
+   pred: 'Georgia Nicolson is the 14-year-old protagonist of *Angus, Thongs and Perfect Snogging*, a coming-of-age comedy centered around her life as a typical British teenager navigating the challenges of adolescence. She lives in Eastbourne with her parents,'
+idx 2261 | Q: what is the emblematic rhythm of dominican republic
+   gold: ['merengue', 'bachata']
+   pred: 'The emblematic rhythm of the Dominican Republic is **palos** (also known as Música de palos or Baile de Palos). Palos is an Afro-Dominican sacred music tradition deeply rooted in African heritage, particularly from the Congo region of central-west Af'
+idx 2413 | Q: how do you say evil eye in greek
+   gold: ['matiasma', 'vaskania (βασκανία)']
+   pred: 'In Greek, the evil eye is called **"vaskania"** (Greek: βασκανία). This term refers to the harmful effect believed to be caused by envy or a malevolent gaze. The concept of the evil eye, or vaskania, is deeply rooted in Greek tradition and theology, '
+idx 2574 | Q: who were the first kings to issue coins bearing their names
+   gold: ['the Indo-Greek kings']
+   pred: 'The first kings known to issue coins bearing their own names were the Hellenistic monarchs of the successor kingdoms following Alexander the Great’s empire. According to the sources, the Ptolemaic kings of Egypt and the Seleucid kings of Syria were a'
+idx 2619 | Q: when does the next apollo book come out
+   gold: ['May 1, 2018']
+   pred: 'The next book in the "Trials of Apollo" series after "The Burning Maze" is scheduled for release in October 2019. According to the information, this installment will be set in the Bay Area, most likely around Camp Jupiter (Document [1]).'
+
+=== HITS (first 5) ===
+idx 26 | gold: ["Destiny's Child", 'Solange Knowles'] | pred: "The theme song for *The Proud Family* is performed by Solange Knowles along with Destiny's Child. This is confirmed by t"
+idx 102 | gold: ['Bonhomme Carnaval'] | pred: "The official symbol of the Quebec Winter Carnival (Carnaval de Québec) is **Bonhomme Carnaval**, the festival's mascot. "
+idx 108 | gold: ['Natasha Bharadwaj', 'Aman Gandotra'] | pred: "The winners of India's Next Superstars, the Indian talent-search reality TV show that premiered on Star Plus, are Aman G"
+idx 177 | gold: ['Lilian Bellamy', 'Caroline Sterling'] | pred: 'The dower house in *The Archers* was owned by Guy Pemberton. According to the information, Caroline Sterling (née Bone),'
+idx 356 | gold: ['2,579 steps', '2,579'] | pred: 'The CN Tower has a total of 1,776 steps leading up to the main deck level. To reach the higher SkyPod, which is about 10'
+prompts byte-identical (3 sampled): True
+answers present: True

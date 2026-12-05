@@ -1,0 +1,7 @@
+total 0
+drwx------ 3 shivam shivam   60 Dec  5 04:44 .
+drwxr-xr-x 9 shivam shivam  260 Dec  5 04:44 ..
+drwxrwxrwt 2 nobody nogroup  60 Dec  4 00:51 wsl
+sudo: /etc/sudo.conf is owned by uid 65534, should be 0
+sudo: The "no new privileges" flag is set, which prevents sudo from running as root.
+uid=1000(shivam) gid=1000(shivam) groups=1000(shivam),65534(nogroup)

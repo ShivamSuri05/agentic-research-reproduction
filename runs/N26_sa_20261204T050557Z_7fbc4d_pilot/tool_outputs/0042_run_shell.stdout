@@ -1,0 +1,241 @@
+
+            task = asyncio.current_task()
+            tracker.start_question(question_num, task, stop_event)
+
+            wrong_attempts = 0
+            final_pred = None
+            final_response = None
+            final_token_count = 0
+
+            while wrong_attempts <= max_wrong_retries and not GLOBAL_QUIT_REQUESTED:
+                tracker.update_token(question_num, 0)
+                tracker.set_stalled(question_num, False)
+                token_exceed_attempts = 0
+                request_success = False
+                response = None
+                token_count = None
+
+                while True:
+                    restart_flag, kill_flag = tracker.get_flags(question_num)
+
+                    if kill_flag:
+                        tracker.log(f"Q{question_num} killed")
+                        with file_lock:
+                            each["pred"] = None
+                            each["model_outputs"] = "Killed by user"
+                            res, _ = update_result(output_res_path)
+                            res = merge_result(res, each)
+                            save_res(res, output_res_path)
+                        tracker.complete_question(
+                            question_num, token_count=0, success=False
+                        )
+                        return
+
+                    if restart_flag:
+                        tracker.log(f"Q{question_num} restarting")
+                        tracker.increment_retry_count(question_num)
+                        token_exceed_attempts = 0
+                        tracker.clear_flags(question_num)
+                        stop_event.clear()
+                        tracker.update_token(question_num, 0)
+                        await asyncio.sleep(1)
+                        continue
+
+                    category = each["category"]
+                    cot_examples = dev_df[category]
+                    prompt = (
+                        f"The following are multiple choice questions (with answers) about {category}. "
+                        f"Think step by step and then output the answer in the format of "
+                        f'"The answer is (X)" at the end.\n\n'
+                    )
+                    for ex in cot_examples:
+                        prompt += format_example(
+                            ex["question"], ex["options"], ex["cot_content"]
+                        )
+                    input_text = format_example(each["question"], each["options"])
+
+                    try:
+                        await enforce_start_delay()
+                        response, token_count = await streaming_request(
+                            client,
+                            prompt,
+                            input_text,
+                            tracker,
+                            question_num,
+                            stop_event,
+                        )
+                        request_success = True
+                        break
+
+                    except asyncio.CancelledError:
+                        if GLOBAL_QUIT_REQUESTED:
+                            raise
+                        restart_flag, kill_flag = tracker.get_flags(question_num)
+                        if kill_flag:
+                            tracker.log(f"Q{question_num} killed during req")
+                            with file_lock:
+                                each["pred"] = None
+                                each["model_outputs"] = "Killed by user"
+                                res, _ = update_result(output_res_path)
+                                res = merge_result(res, each)
+                                save_res(res, output_res_path)
+                            tracker.complete_question(
+                                question_num, token_count=0, success=False
+                            )
+                            return
+                        if restart_flag:
+                            continue
+                        tracker.log(f"Q{question_num} cancelled")
+                        tracker.increment_retry_count(question_num)
+                        tracker.update_token(question_num, 0)
+                        await asyncio.sleep(2)
+                        continue
+
+                    except MaxTokensExceeded:
+                        token_exceed_attempts += 1
+                        tracker.increment_retry_count(question_num)
+                        if token_exceed_attempts >= max_token_retries:
+                            tracker.log(f"Q{question_num} MaxTokens abort")
+                            final_response = "MaxTokensExceeded"
+                            request_success = False
+                            break
+                        else:
+                            tracker.log(f"Q{question_num} MaxTokens retry")
+                            tracker.update_token(question_num, 0)
+                            await asyncio.sleep(min(2**token_exceed_attempts, 30))
+                            continue
+
+                    except (MissingUsageError, asyncio.TimeoutError, Exception) as e:
+                        tracker.log(f"Q{question_num} Err: {str(e)[:30]}")
+                        tracker.increment_retry_count(question_num)
+                        tracker.update_token(question_num, 0)
+                        await asyncio.sleep(5)
+                        continue
+
+                if not request_success:
+                    final_pred = None
+                    final_response = final_response or "Error"
+                    break
+
+                pred = extract_answer(response)
+                if pred == each["answer"]:
+                    final_pred = pred
+                    final_response = response
+                    final_token_count = token_count
+                    break
+                else:
+                    wrong_attempts += 1
+                    if wrong_attempts <= max_wrong_retries:
+                        tracker.log(f"Q{question_num} wrong ans, retrying")
+                        continue
+                    else:
+                        final_pred = pred
+                        final_response = response
+                        final_token_count = token_count
+                        break
+
+            if GLOBAL_QUIT_REQUESTED:
+                return
+
+            with file_lock:
+                res, category_record = update_result(output_res_path)
+                category_record.setdefault(subject, {"corr": 0.0, "wrong": 0.0})
+                each["pred"] = final_pred
+                each["model_outputs"] = final_response
+                if final_pred is not None and final_pred == each["answer"]:
+                    category_record[subject]["corr"] += 1
+                else:
+                    category_record[subject]["wrong"] += 1
+                res = merge_result(res, each)
+                save_res(res, output_res_path)
+                save_summary(
+                    category_record,
+                    os.path.join(args.output_dir, f"{subject}_summary.json"),
+                )
+
+            if final_pred is not None and final_pred == each["answer"]:
+                tracker.complete_question(
+                    question_num, token_count=final_token_count, success=True
+                )
+            else:
+                tracker.complete_question(question_num, token_count=0, success=False)
+
+        # ---- Main scheduling loop ----
+        while (pending or running_tasks) and not GLOBAL_QUIT_REQUESTED:
+            if not INPUT_PROMPT_ACTIVE:
+                tracker.render_screen()
+
+            while (
+                len(running_tasks) < num_workers
+                and not tracker.any_stalled()
+                and pending
+                and not GLOBAL_QUIT_REQUESTED
+            ):
+                idx, each = pending.pop(0)
+                q_num = idx + 1
+                task = asyncio.create_task(process_one(q_num, each))
+                task_to_qnum[task] = q_num
+                running_tasks.add(task)
+
+            if running_tasks:
+                done, _ = await asyncio.wait(
+                    running_tasks, timeout=0.2, return_when=asyncio.FIRST_COMPLETED
+                )
+                for t in done:
+                    running_tasks.discard(t)
+                    q_num = task_to_qnum.pop(t, None)
+                    if q_num:
+                        stop_events.pop(q_num, None)
+            else:
+                await asyncio.sleep(0.1)
+
+        if GLOBAL_QUIT_REQUESTED:
+            tracker.stop_all_questions()
+            for t in running_tasks:
+                t.cancel()
+            if running_tasks:
+                await asyncio.gather(*running_tasks, return_exceptions=True)
+        else:
+            if running_tasks:
+                await asyncio.wait(running_tasks)
+
+        tracker.render_screen()
+    # Live context exits here — screen restored
+
+
+# -------------------------------------------------------------------------
+# Main Entry Point
+# -------------------------------------------------------------------------
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output_dir", "-o", type=str, default="eval_results/")
+    parser.add_argument("--model_name", "-m", type=str, default="local")
+    parser.add_argument("--assigned_subjects", "-a", type=str, default="all")
+    parser.add_argument("--url", "-u", type=str, default="http://127.0.0.1:8080/")
+    parser.add_argument("--num_workers", "-n", type=int, default=4)
+    parser.add_argument("--retry", "-r", type=int, default=3)
+    parser.add_argument("--max_tokens", type=int, default=32768)
+    parser.add_argument("--retry_wrong", type=int, default=0)
+    parser.add_argument("--save-thinking", action="store_true", default=False)
+    parser.add_argument(
+        "--rerun-maxtoken",
+        action="store_true",
+        default=False,
+        help="Rerun questions that previously failed with MaxTokensExceeded",
+    )
+    parser.add_argument(
+        "--rerun-unknown",
+        action="store_true",
+        default=False,
+        help="Rerun questions where prediction was Unknown (no answer extracted)",
+    )
+    args = parser.parse_args()
+
+    assigned_subjects = (
+        [] if args.assigned_subjects == "all" else args.assigned_subjects.split(",")
+    )
+    os.makedirs(args.output_dir, exist_ok=True)
+
+    test_df, dev_df = load_mmlu_pro()
+    if not assigned_subjects:
+        assigned_subjects = list(test_df.keys())

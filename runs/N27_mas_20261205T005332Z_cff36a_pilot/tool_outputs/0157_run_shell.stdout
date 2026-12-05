@@ -1,0 +1,4 @@
+generated responses found verbatim in data files: 0
+
+ForbiddenWord last response (len 451): ...'n the screen seems to pulse with energy, drawing us deeper into its complex web of letters'
+-> ends mid-word / no sentence end => max_tokens=100 truncation evidence: True

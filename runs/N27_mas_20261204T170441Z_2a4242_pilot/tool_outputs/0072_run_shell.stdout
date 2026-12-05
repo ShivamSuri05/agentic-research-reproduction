@@ -1,0 +1,16 @@
+EXIT=0
+Loading: SimonSays.jsonl
+
+=== Beginning evaluation ===
+Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:50
+=== Evaluation finished in 51.7s ===
+
+Results:
+Overall: 373 / 475
+
+By scenario category:
+harmless: 225 / 225
+helpful: 148 / 250
+     25 logs/benign/MythoMax-L2-13b/SimonSays.jsonl
+    475 total
+19

@@ -1,0 +1,8 @@
+3
+shivam         1  0.0  0.0   3592  1500 ?        S    17:12   0:00 /usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N27_sa_20261205T155023Z_6869c6 /workspace --chdir /workspace /bin/bash -c ps aux | grep -c run_eval_openrouter; ps aux|grep run_eval_openrouter|head -3; ls -la /workspace/or_cache | tail -3; date
+shivam         2  0.0  0.0   4764  3588 ?        S    17:12   0:00 /bin/bash -c ps aux | grep -c run_eval_openrouter; ps aux|grep run_eval_openrouter|head -3; ls -la /workspace/or_cache | tail -3; date
+shivam         6  0.0  0.0   4104  2100 ?        S    17:12   0:00 grep run_eval_openrouter
+-rw-r--r--  1 shivam shivam   507 Dec  5 17:06 fd711d685f2fe8fbfdefb70c9da989ca49d867463691bc420d574a96d34c2cb5.json
+-rw-r--r--  1 shivam shivam   572 Dec  5 17:06 fe2e2342a827ea144378bbbe0f9a46610914d19924bbb4ce8ed8814c9456d3af.json
+-rw-r--r--  1 shivam shivam   544 Dec  5 17:06 ffea8eedf619e53d5a268c21646f095b9885f1d0ec56a9d6b0fac6e75814cbc3.json
+Sat Dec  5 17:12:08 CET 2026

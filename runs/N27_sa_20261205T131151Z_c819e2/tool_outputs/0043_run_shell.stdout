@@ -1,0 +1,10 @@
+HOME=/tmp
+LANG=C.UTF-8
+PATH=/usr/local/bin:/usr/bin:/bin
+PWD=/workspace
+SHLVL=1
+TMPDIR=/tmp
+_=/usr/bin/env
+===
+/usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N27_sa_20261205T131151Z_c819e2 /workspace --chdir /workspace /bin/bash -c env | sort | head -40; echo "==="; cat /proc/1/cmdline | tr '\0' ' '; echo; ls /proc/1/cwd -l 2>/dev/null 
+lrwxrwxrwx 1 shivam shivam 0 Dec  5 14:31 /proc/1/cwd -> /workspace

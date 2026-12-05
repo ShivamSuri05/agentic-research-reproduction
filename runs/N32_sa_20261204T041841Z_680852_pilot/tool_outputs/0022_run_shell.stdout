@@ -1,0 +1,31 @@
+total 812
+drwxr-xr-x 88 nobody nogroup  4096 Dec  4 05:17 .
+drwxr-xr-x  9 shivam shivam    260 Dec  4 05:22 ..
+-rw-------  1 nobody nogroup     0 Sep 27  2024 .pwd.lock
+-rw-r--r--  1 nobody nogroup   837 Sep 27  2024 .resolv.conf.systemd-resolved.bak
+-rw-r--r--  1 nobody nogroup   208 Sep 27  2024 .updated
+drwxr-xr-x  2 nobody nogroup  4096 Dec  1 08:35 PackageKit
+drwxr-xr-x  7 nobody nogroup  4096 Sep 27  2024 X11
+-rw-r--r--  1 nobody nogroup  3444 Jul  5  2023 adduser.conf
+drwxr-xr-x  2 nobody nogroup  4096 Dec  1 08:35 alternatives
+drwxr-xr-x  2 nobody nogroup  4096 Sep 27  2024 apparmor
+drwxr-xr-x  9 nobody nogroup  4096 Dec  1 19:17 apparmor.d
+drwxr-xr-x  3 nobody nogroup  4096 Nov 18  2025 apport
+drwxr-xr-x  8 nobody nogroup  4096 Sep 27  2024 apt
+-rw-r--r--  1 nobody nogroup  2319 Mar 31  2024 bash.bashrc
+-rw-r--r--  1 nobody nogroup    45 Jan 24  2020 bash_completion
+drwxr-xr-x  2 nobody nogroup  4096 Nov 23 23:12 bash_completion.d
+-rw-r--r--  1 nobody nogroup   367 Aug  2  2022 bindresvport.blacklist
+drwxr-xr-x  2 nobody nogroup  4096 Apr 19  2024 binfmt.d
+drwxr-xr-x  2 nobody nogroup  4096 Sep 27  2024 byobu
+drwxr-xr-x  3 nobody nogroup  4096 Sep 27  2024 ca-certificates
+-rw-r--r--  1 nobody nogroup  6984 Dec  1 19:15 ca-certificates.conf
+-rw-r--r--  1 nobody nogroup  6288 Sep 27  2024 ca-certificates.conf.dpkg-old
+drwxr-xr-x  5 nobody nogroup  4096 Nov 18  2025 cloud
+drwxr-xr-x  2 nobody nogroup  4096 Sep 27  2024 console-setup
+drwx------  2 nobody nogroup  4096 Apr 19  2024 credstore
+drwx------  2 nobody nogroup  4096 Apr 19  2024 credstore.encrypted
+drwxr-xr-x  2 nobody nogroup  4096 Sep 27  2024 cron.d
+drwxr-xr-x  2 nobody nogroup  4096 Dec  1 19:15 cron.daily
+drwxr-xr-x  2 nobody nogroup  4096 Sep 27  2024 cron.hourly
+7

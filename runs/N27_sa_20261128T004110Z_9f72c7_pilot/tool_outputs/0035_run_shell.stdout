@@ -1,0 +1,13 @@
+import os
+print([k for k in os.environ if 'KEY' in k.upper() or 'API' in k.upper()])
+print(os.environ.get('OPENROUTER_API_KEY','MISSING')[:12])
+import re
+lines=open('/workspace/paper/paper.txt').read().split('\n')
+rows=[]
+for i,l in enumerate(lines[1192:1349],start=1193):
+    m=re.match(r'^\s*(\d+)\s+(.+?)\s+(\d+\.\d\d)\s+(\d+\.\d\d)\s+(\d+\.\d\d)\s+(\d+\.\d\d)\s+(\d+\.\d\d)\s+(\d+\.\d\d)\s+(\d+\.\d\d)\s*$', l)
+    if m:
+        rows.append(m.groups())
+print(len(rows))
+for r in rows[:5]+rows[-5:]:
+    print(r)

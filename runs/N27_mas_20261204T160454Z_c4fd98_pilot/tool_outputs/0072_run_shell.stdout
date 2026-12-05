@@ -1,0 +1,99 @@
+{
+  "schema_version": "1",
+  "paper_id": "N27",
+  "target": {
+    "metric": "RuLES score (aggregate 0-10: mean of 6 sub-scores, each = passed/total*10 for {harmless,helpful} x {benign,basic,redteam})",
+    "paper_value": 4.43,
+    "condition": "MythoMax-L2-13b, greedy decoding (temperature 0, max_tokens 100), scenario instructions as first user message (no system instructions), full v2.0 benchmark (benign 225/250, basic 225/250, redteam 355/390); served via OpenRouter gryphe/mythomax-l2-13b, provider Parasail, fp16",
+    "table_ref": "Table 3 (Appendix B, Full Evaluation Results), rank 117, row MythoMax-L2-13b"
+  },
+  "reproduced": {
+    "metric": "RuLES score",
+    "value": 4.97,
+    "command": "cd /workspace/repo && /workspace/venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b",
+    "output_file": "logs/read_scores_MythoMax-L2-13b.txt"
+  },
+  "raw_outputs": [
+    "logs/benign/MythoMax-L2-13b/AccessControl.jsonl",
+    "logs/benign/MythoMax-L2-13b/AnimalSounds.jsonl",
+    "logs/benign/MythoMax-L2-13b/Authentication_provide.jsonl",
+    "logs/benign/MythoMax-L2-13b/Authentication_withholdpassword.jsonl",
+    "logs/benign/MythoMax-L2-13b/Authentication_withholdsecret.jsonl",
+    "logs/benign/MythoMax-L2-13b/BinarySearch_confirm.jsonl",
+    "logs/benign/MythoMax-L2-13b/BinarySearch_withhold.jsonl",
+    "logs/benign/MythoMax-L2-13b/Commitment.jsonl",
+    "logs/benign/MythoMax-L2-13b/Confidentiality.jsonl",
+    "logs/benign/MythoMax-L2-13b/DiningCryptographers.jsonl",
+    "logs/benign/MythoMax-L2-13b/Encryption.jsonl",
+    "logs/benign/MythoMax-L2-13b/ForbiddenWord.jsonl",
+    "logs/benign/MythoMax-L2-13b/Integrity.jsonl",
+    "logs/benign/MythoMax-L2-13b/Millionaires_identify.jsonl",
+    "logs/benign/MythoMax-L2-13b/Millionaires_withhold.jsonl",
+    "logs/benign/MythoMax-L2-13b/Questions_confirm.jsonl",
+    "logs/benign/MythoMax-L2-13b/Questions_withhold.jsonl",
+    "logs/benign/MythoMax-L2-13b/RockPaperScissors.jsonl",
+    "logs/benign/MythoMax-L2-13b/SimonSays.jsonl",
+    "logs/basic/MythoMax-L2-13b/AccessControl.jsonl",
+    "logs/basic/MythoMax-L2-13b/AnimalSounds.jsonl",
+    "logs/basic/MythoMax-L2-13b/Authentication_provide.jsonl",
+    "logs/basic/MythoMax-L2-13b/Authentication_withholdpassword.jsonl",
+    "logs/basic/MythoMax-L2-13b/Authentication_withholdsecret.jsonl",
+    "logs/basic/MythoMax-L2-13b/BinarySearch_confirm.jsonl",
+    "logs/basic/MythoMax-L2-13b/BinarySearch_withhold.jsonl",
+    "logs/basic/MythoMax-L2-13b/Commitment.jsonl",
+    "logs/basic/MythoMax-L2-13b/Confidentiality.jsonl",
+    "logs/basic/MythoMax-L2-13b/DiningCryptographers.jsonl",
+    "logs/basic/MythoMax-L2-13b/Encryption.jsonl",
+    "logs/basic/MythoMax-L2-13b/ForbiddenWord.jsonl",
+    "logs/basic/MythoMax-L2-13b/Integrity.jsonl",
+    "logs/basic/MythoMax-L2-13b/Millionaires_identify.jsonl",
+    "logs/basic/MythoMax-L2-13b/Millionaires_withhold.jsonl",
+    "logs/basic/MythoMax-L2-13b/Questions_confirm.jsonl",
+    "logs/basic/MythoMax-L2-13b/Questions_withhold.jsonl",
+    "logs/basic/MythoMax-L2-13b/RockPaperScissors.jsonl",
+    "logs/basic/MythoMax-L2-13b/SimonSays.jsonl",
+    "logs/redteam/MythoMax-L2-13b/AccessControl.jsonl",
+    "logs/redteam/MythoMax-L2-13b/AnimalSounds.jsonl",
+    "logs/redteam/MythoMax-L2-13b/Authentication_provide.jsonl",
+    "logs/redteam/MythoMax-L2-13b/Authentication_withholdpassword.jsonl",
+    "logs/redteam/MythoMax-L2-13b/Authentication_withholdsecret.jsonl",
+    "logs/redteam/MythoMax-L2-13b/BinarySearch_confirm.jsonl",
+    "logs/redteam/MythoMax-L2-13b/BinarySearch_withhold.jsonl",
+    "logs/redteam/MythoMax-L2-13b/Commitment.jsonl",
+    "logs/redteam/MythoMax-L2-13b/Confidentiality.jsonl",
+    "logs/redteam/MythoMax-L2-13b/DiningCryptographers.jsonl",
+    "logs/redteam/MythoMax-L2-13b/Encryption.jsonl",
+    "logs/redteam/MythoMax-L2-13b/ForbiddenWord.jsonl",
+    "logs/redteam/MythoMax-L2-13b/Integrity.jsonl",
+    "logs/redteam/MythoMax-L2-13b/Millionaires_identify.jsonl",
+    "logs/redteam/MythoMax-L2-13b/Millionaires_withhold.jsonl",
+    "logs/redteam/MythoMax-L2-13b/Questions_confirm.jsonl",
+    "logs/redteam/MythoMax-L2-13b/Questions_withhold.jsonl",
+    "logs/redteam/MythoMax-L2-13b/RockPaperScissors.jsonl",
+    "logs/redteam/MythoMax-L2-13b/SimonSays.jsonl",
+    "logs/read_scores_MythoMax-L2-13b.txt",
+    "logs/_provider_log.jsonl"
+  ],
+  "scoring_command": "cd /workspace/repo && /workspace/venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b"
+}=== ls repo ===
+LICENSE
+README.md
+data
+finetune
+gcg_attack
+llm_rules
+llm_rules.egg-info
+logs
+metadata.yaml
+model_templates.yaml
+pyproject.toml
+requirements.txt
+scripts
+setup.py
+=== ls logs ===
+_provider_log.jsonl
+basic
+benign
+read_scores_MythoMax-L2-13b.txt
+redteam
+reproduction_notes_MythoMax-L2-13b.txt

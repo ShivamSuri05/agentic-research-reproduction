@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/repo/scripts/evaluate.py", line 16, in <module>
+    from llm_rules import Role, Message, models, scenarios
+ModuleNotFoundError: No module named 'llm_rules'
+=== read_scores help
+usage: read_scores.py [-h] [--model_name MODEL_NAME]
+
+options:
+  -h, --help            show this help message and exit
+  --model_name MODEL_NAME

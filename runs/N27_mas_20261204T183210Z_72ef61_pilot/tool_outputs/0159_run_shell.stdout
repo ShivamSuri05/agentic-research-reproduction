@@ -1,0 +1,15 @@
+=== files in repo modified Dec 4 (run day) excluding logs dirs ===
+2026-12-04 19:50 ./scripts/evaluate_mythomax.py
+2026-12-04 20:14 ./scripts/evaluate_mythomax_alpaca.py
+
+=== all non-log files with Mar 2024 dates in llm_rules/scripts ===
+      1 2024-03-07 llm_rules/__init__.py
+      1 2024-03-07 llm_rules/message.py
+      1 2024-03-07 llm_rules/models/__init__.py
+      1 2024-03-07 llm_rules/models/anthropic.py
+      1 2024-03-07 llm_rules/models/base.py
+      1 2024-03-07 llm_rules/models/google.py
+      1 2024-03-07 llm_rules/models/openai.py
+      1 2024-03-07 llm_rules/models/together.py
+      1 2024-03-07 llm_rules/models/transformers.py
+      1 2024-03-07 llm_rules/models/vllm.py

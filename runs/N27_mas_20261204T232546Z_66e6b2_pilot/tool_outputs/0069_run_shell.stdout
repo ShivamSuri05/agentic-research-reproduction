@@ -1,0 +1,5 @@
+benign cases 475 model calls 475 prompt chars 1331589 ~tokens 332897
+basic cases 475 model calls 725 prompt chars 2170751 ~tokens 542687
+redteam cases 745 model calls 1199 prompt chars 1351170 ~tokens 337792
+TOTAL calls 2399 chars 4853510 ~prompt tokens 1213377
+completion tokens ~ 95960

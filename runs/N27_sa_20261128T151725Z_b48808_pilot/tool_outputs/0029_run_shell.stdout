@@ -1,0 +1,146 @@
+{
+ "id": "google/gemma-2-27b-it",
+ "canonical_slug": "google/gemma-2-27b-it",
+ "hugging_face_id": "google/gemma-2-27b-it",
+ "name": "Google: Gemma 2 27B",
+ "created": 1720828800,
+ "description": "Gemma 2 27B by Google is an open model built from the same research and technology used to create the [Gemini models](/models?q=gemini). Gemma models are well-suited for a variety of...",
+ "context_length": 8192,
+ "architecture": {
+  "modality": "text->text",
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "tokenizer": "Gemini",
+  "instruct_type": "gemma"
+ },
+ "pricing": {
+  "prompt": "0.00000065",
+  "completion": "0.00000065"
+ },
+ "top_provider": {
+  "context_length": 8192,
+  "max_completion_tokens": 2048,
+  "is_moderated": false
+ },
+ "per_request_limits": null,
+ 
+{
+ "id": "mistralai/mixtral-8x22b-instruct",
+ "canonical_slug": "mistralai/mixtral-8x22b-instruct",
+ "hugging_face_id": "mistralai/Mixtral-8x22B-Instruct-v0.1",
+ "name": "Mistral: Mixtral 8x22B Instruct",
+ "created": 1713312000,
+ "description": "Mistral's official instruct fine-tuned version of [Mixtral 8x22B](/models/mistralai/mixtral-8x22b). It uses 39B active parameters out of 141B, offering unparalleled cost efficiency for its size. Its strengths include: - strong math, coding,...",
+ "context_length": 65536,
+ "architecture": {
+  "modality": "text+file->text",
+  "input_modalities": [
+   "text",
+   "file"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "tokenizer": "Mistral",
+  "instruct_type": "mistral"
+ },
+ "pricing": {
+  "prompt": "0.000002",
+  "completion": "0.000006",
+  "input_cache_
+{
+ "id": "openai/gpt-4-turbo:batch",
+ "canonical_slug": "openai/gpt-4-turbo",
+ "hugging_face_id": null,
+ "name": "OpenAI: GPT-4 Turbo (batch)",
+ "created": 1712620800,
+ "description": "The latest GPT-4 Turbo model with vision capabilities. Vision requests can now use JSON mode and function calling.\n\nTraining data: up to December 2023.",
+ "context_length": 128000,
+ "architecture": {
+  "modality": "text+image->text",
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "tokenizer": "GPT",
+  "instruct_type": null
+ },
+ "pricing": {
+  "prompt": "0.000005",
+  "completion": "0.000015",
+  "web_search": "0.01"
+ },
+ "top_provider": {
+  "context_length": 128000,
+  "max_completion_tokens": 4096,
+  "is_moderated": true
+ },
+ "per_request_limits": null,
+ "support
+{
+ "id": "openai/gpt-3.5-turbo-0613",
+ "canonical_slug": "openai/gpt-3.5-turbo-0613",
+ "hugging_face_id": null,
+ "name": "OpenAI: GPT-3.5 Turbo (older v0613)",
+ "created": 1706140800,
+ "description": "GPT-3.5 Turbo is OpenAI's fastest model. It can understand and generate natural language or code, and is optimized for chat and traditional completion tasks.\n\nTraining data up to Sep 2021.",
+ "context_length": 4095,
+ "architecture": {
+  "modality": "text->text",
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "tokenizer": "GPT",
+  "instruct_type": null
+ },
+ "pricing": {
+  "prompt": "0.000001",
+  "completion": "0.000002"
+ },
+ "top_provider": {
+  "context_length": 4095,
+  "max_completion_tokens": 3685,
+  "is_moderated": false
+ },
+ "per_request_limits": null,
+ 
+{
+ "id": "openai/gpt-4",
+ "canonical_slug": "openai/gpt-4",
+ "hugging_face_id": null,
+ "name": "OpenAI: GPT-4",
+ "created": 1685232000,
+ "description": "OpenAI's flagship model, GPT-4 is a large-scale multimodal language model capable of solving difficult problems with greater accuracy than previous models due to its broader general knowledge and advanced reasoning...",
+ "context_length": 8191,
+ "architecture": {
+  "modality": "text->text",
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "tokenizer": "GPT",
+  "instruct_type": null
+ },
+ "pricing": {
+  "prompt": "0.00003",
+  "completion": "0.00006"
+ },
+ "top_provider": {
+  "context_length": 8191,
+  "max_completion_tokens": 4096,
+  "is_moderated": false
+ },
+ "per_request_limits": null,
+ "supported_parameters":

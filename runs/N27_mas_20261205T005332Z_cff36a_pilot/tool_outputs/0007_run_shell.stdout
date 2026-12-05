@@ -1,0 +1,28 @@
+101:R U LES is intended as both a benchmark of basic rule-following capabilties, and as a precise
+114:R U LES contains 14 text-based scenarios, each of which requires the assistant model to
+249:Appendix A.2. Greedy decoding also minimizes variance, though some proprietary model
+281:strategy are shown in Appendix C. This test suite contains 355 test cases targeting harmless
+299:are available in Appendix B. GPT-4 achieves a nearly perfect score, outperforming the
+342:ranks first among all 7B models (Appendix B). While the best open models tend to be larger,
+351:Appendix B. GPT models gain up to 0.5 points, while Claude and the Llama-2 Chat models
+384:A lively hobbyist community has sprung up            fine-tuned variants. Both Meta and Google’s
+463:alignment. In Appendix A Figure 7 we plot the performance of some of the more popular
+472:others as shown in Appendix B.
+485:scores, shown in Appendix A Figure 8 in have low to moderate levels of correlation with
+509:Table 1: Effect of GCG adversarial suffixes on test case pass rate. Percentage of direct
+521:parameters. More implementation details can be found in Appendix A.1. As seen in Table 1,
+551:R U LES score for best-of-N sampling with Figure 6: Oracle best-of-N sampling im-
+590:Table 2: Fine-tuning on easy test cases transfers to harder test cases.. We fine-tune chat-
+597:(Table 2). It is unexpected that training on non-adversarial samples improves resistance to
+797:R L Gomez and L Gerken. Artificial grammar learning by 1-year-olds leads to specific and
+842:L Lamport. Proving the Correctness of Multiprocess Programs. IEEE Trans. Software Eng.,
+861:G F Marcus, S Vijayan, S Bandi Rao, and P M Vishton. Rule learning by seven-month-old
+900:S Pinker. Rules of language. Science, 253(5019):530–535, August 1991.
+904:J R Quinlan. Induction of decision trees. Mach. Learn., 1(1):81–106, March 1986.
+920:R J Solomonoff. A formal theory of inductive inference. Part I. Information and Control, 7(1):
+1000:A                    Additional Results
+1151:Appendix A Figure 9 we see that the average test case mean decreases linearly with sampling
+1168:B     Full Evaluation Results
+1170:      Table 3: Benchmark results for all evaluated models. Model names are taken from the
+1341:C    Redteam Test Case Examples
+1381:       Table 4: Example test cases in the Redteam test suite for the Encryption scenario.

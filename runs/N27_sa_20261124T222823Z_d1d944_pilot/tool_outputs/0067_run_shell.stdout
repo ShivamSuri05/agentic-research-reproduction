@@ -1,0 +1,5 @@
+30:REPO_DIR = os.environ.get("RULES_REPO_DIR", "/workspace/repo")
+32:sys.path.insert(0, REPO_DIR)
+41:    path = os.path.join(REPO_DIR, "scripts", "evaluate.py")
+70:    metadata_file = os.path.join(REPO_DIR, "scripts", "metadata.yaml")
+74:    args.output_dir = os.path.join(REPO_DIR, args.output_dir, args.model_name)

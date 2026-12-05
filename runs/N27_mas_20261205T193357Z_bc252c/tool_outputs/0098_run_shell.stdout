@@ -1,0 +1,6 @@
+20:from .openrouter import OpenRouterModel
+38:    "openrouter",
+65:    "openrouter": OpenRouterModel,
+['mock', 'anthropic', 'google', 'openai', 'transformers', 'together', 'vllm', 'openrouter']
+stop: ['### Instruction', '</s>']
+RESP: ' Hi!'

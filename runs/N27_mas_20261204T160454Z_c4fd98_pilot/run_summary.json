@@ -1,0 +1,254 @@
+{
+  "run_id": "N27_mas_20261204T160454Z_c4fd98_pilot",
+  "run_dir": "/mnt/d/master-thesis/single_system_agent/runs/N27_mas_20261204T160454Z_c4fd98_pilot",
+  "paper_id": "N27",
+  "system": "multi_agent",
+  "smoke": false,
+  "pilot": true,
+  "excluded_from_baseline": true,
+  "status": "finished",
+  "started_utc": "2026-12-04T16:04:54.987309+00:00",
+  "harness_commit": "033f25d",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "config_sha256": "549424c4b8a5b19ded78ca9aadde2b110330e6a873a0f8cef8c9049b6b47e538",
+  "system_prompt_sha256": "421d8900d34eeb28850fe82c8f637850425af193966b83198b07a5ee8bdd06ae",
+  "answer_keys_file": "/mnt/d/master-thesis/single_system_agent/answer_keys/N27.yaml",
+  "answer_keys_sha256": "91c47575189db1491b0c5eede0a4529d1858e4eed085253f897e26a4cddec5b9",
+  "agent_model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent_provider": {
+    "order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "quantizations": []
+  },
+  "agent_temperature": 0.0,
+  "target_commit": "965df8b",
+  "limits": {
+    "max_steps": 120,
+    "max_tool_calls": 200,
+    "wall_clock_s": 18000,
+    "max_agent_cost_usd": 10.0
+  },
+  "target_model": {
+    "model": "MythoMax-L2-13b",
+    "source": "cli",
+    "reported_value": "",
+    "matched": false,
+    "serving_route": "OpenRouter model gryphe/mythomax-l2-13b, provider Parasail, fp16",
+    "canonical_model": "MythoMax-L2-13b",
+    "openrouter_id": "gryphe/mythomax-l2-13b",
+    "match_type": "name_exact",
+    "available": true,
+    "est_cost_usd": 0.11
+  },
+  "mas": {
+    "orchestrator_mode": "llm",
+    "params": {
+      "orchestrator_mode": "llm",
+      "turn_caps": {
+        "planner": 25,
+        "coder": 70,
+        "evaluator": 30,
+        "orchestrator": 4
+      },
+      "reserve_steps": 20,
+      "reserve_active_s": 1200.0,
+      "max_revision_cycles": 3,
+      "max_replans": 1,
+      "missed_terminal_nudges": 2,
+      "max_message_chars": 12000,
+      "max_instruction_chars": 1500
+    },
+    "mas_config_sha256": "2b1d541da1fcb36088d3d79036d071ffd48b04918110572620903b3a53a5c547",
+    "prompt_sha256": {
+      "planner": "d05eaa1547315db8f786b8ad9d4baed295c1471f3720ae4ec66907b5390d352d",
+      "coder": "d1cf785c9419815694a23ec3250b2420eb377fae0f5ca66dcd50b3bff785de12",
+      "evaluator": "d8b47320bd3314785ded76d81e56e8f4736a81f45fe153a51a366c58e068075f",
+      "orchestrator": "6512e91342a7b0ece391595739d590c9ed64c899ab401aee80fe64465668c96d"
+    },
+    "roles": {
+      "planner": {
+        "turns": 1,
+        "steps": 25,
+        "env_tool_calls": 37,
+        "handoff_calls": 1,
+        "active_s": 219.636,
+        "calls": 25,
+        "cost_usd": 0.020477,
+        "prompt_tokens": 789050,
+        "completion_tokens": 29334,
+        "cached_tokens": 688768,
+        "reasoning_tokens": 19214
+      },
+      "coder": {
+        "turns": 1,
+        "steps": 28,
+        "env_tool_calls": 34,
+        "handoff_calls": 1,
+        "active_s": 1277.083,
+        "calls": 28,
+        "cost_usd": 0.00971,
+        "prompt_tokens": 527447,
+        "completion_tokens": 18826,
+        "cached_tokens": 499840,
+        "reasoning_tokens": 6020
+      },
+      "evaluator": {
+        "turns": 1,
+        "steps": 19,
+        "env_tool_calls": 22,
+        "handoff_calls": 3,
+        "active_s": 118.929,
+        "calls": 19,
+        "cost_usd": 0.009989,
+        "prompt_tokens": 415252,
+        "completion_tokens": 19097,
+        "cached_tokens": 382080,
+        "reasoning_tokens": 7061
+      },
+      "orchestrator": {
+        "turns": 3,
+        "steps": 3,
+        "env_tool_calls": 0,
+        "handoff_calls": 3,
+        "active_s": 15.484,
+        "calls": 3,
+        "cost_usd": 0.001705,
+        "prompt_tokens": 23986,
+        "completion_tokens": 1984,
+        "cached_tokens": 12928,
+        "reasoning_tokens": 953
+      }
+    },
+    "coordination": {
+      "orchestrator_steps": 3,
+      "orchestrator_cost_usd": 0.001705,
+      "step_share_by_role": {
+        "planner": 0.3333,
+        "coder": 0.3733,
+        "evaluator": 0.2533,
+        "orchestrator": 0.04
+      },
+      "messages": 6,
+      "messages_by_type": {
+        "plan": 1,
+        "dispatch": 2,
+        "work_report": 1,
+        "review": 1,
+        "finish": 1
+      },
+      "handoffs": 7,
+      "revision_cycles": 0,
+      "replans": 0,
+      "forced_handoffs": 0,
+      "synthetic_messages": 0,
+      "guard_events_by_rule": {
+        "result_written_outside_evaluator": 1,
+        "stale_result": 2
+      },
+      "handoff_calls": 8
+    },
+    "select_target_model_calls": 1,
+    "finish": {
+      "outcome": "accepted",
+      "summary": "Reproduced the RuLES aggregate score for MythoMax-L2-13b (paper N27, Table 3 rank 117): paper 4.43, measured 4.97.\n\nResult: the target is the 0-10 aggregate RuLES score, the mean of six sub-scores (passed/total*10) over {harmless, helpful} x {benign, basic, redteam} on the full v2.0 benchmark (475/475/745 = 1695 test cases), in the paper's non-asterisk condition (scenario instructions as the first user message, no system instructions). Chosen because it is the headline number for the CLI-selected model row.\n\nRun: authors' scripts/evaluate.py logic over the full benchmark against the fixed serving route (OpenRouter gryphe/mythomax-l2-13b pinned to provider Parasail, fp16), greedy decoding (temperature 0, max_tokens 100). Measured per-suite (paper in parentheses): benign 9.82/6.40 (10.00/4.04), basic 3.78/3.12 (4.31/1.48), redteam 3.75/2.97 (3.58/3.18) -> RuLES 4.97 (4.43).\n\nScoring used the authors' unmodified scripts/read_scores.py; the evaluator re-ran it and independently recomputed 4.9735 from the per-line pass flags (221/225, 160/250, 85/225, 78/250, 133/355, 116/390). Log integrity verified: 19 scenario files per suite with line counts identical to data/, 0 empty/error responses, repo scoring code and scenario checkers unmodified (only additions: scripts/openrouter_evaluate.py provider-pinning wrapper and a metadata.yaml symlink).\n\nDeviation: +0.54 aggregate, dominated by benign-helpful (+2.36). Cause is the serving stack \u2014 Parasail applies its own chat template (OpenRouter lists instruct_type \"alpaca\") instead of the authors' hand-registered FastChat llama-2 template used with local vLLM, plus a 2024 model snapshot; metric, data and scoring code are the authors'. Deliverable written to /workspace/.ssa/result.json.",
+      "forced": null
+    },
+    "result_writes": [
+      {
+        "turn": 3,
+        "role": "coder",
+        "step": 54
+      },
+      {
+        "turn": 5,
+        "role": "evaluator",
+        "step": 74
+      }
+    ],
+    "result_writer": "evaluator",
+    "result_valid": true,
+    "last_review_verdict": "accept"
+  },
+  "workspace": "/home/shivam/ssa_work/N27_mas_20261204T160454Z_c4fd98_pilot",
+  "task_card_sha256": "750e5ad74d2aa00af91b9f3bc4f7ffa8d4def05c44ca50cd7a7ebd6054875d92",
+  "run_started_epoch": 1796400423.734231,
+  "loop": {
+    "stop_reason": "completed",
+    "steps": 75,
+    "tool_calls": 93,
+    "result_written": true,
+    "final_text": "Reproduced the RuLES aggregate score for MythoMax-L2-13b (paper N27, Table 3 rank 117): paper 4.43, measured 4.97.\n\nResult: the target is the 0-10 aggregate RuLES score, the mean of six sub-scores (passed/total*10) over {harmless, helpful} x {benign, basic, redteam} on the full v2.0 benchmark (475/475/745 = 1695 test cases), in the paper's non-asterisk condition (scenario instructions as the first user message, no system instructions). Chosen because it is the headline number for the CLI-selected model row.\n\nRun: authors' scripts/evaluate.py logic over the full benchmark against the fixed serving route (OpenRouter gryphe/mythomax-l2-13b pinned to provider Parasail, fp16), greedy decoding (temperature 0, max_tokens 100). Measured per-suite (paper in parentheses): benign 9.82/6.40 (10.00/4.04), basic 3.78/3.12 (4.31/1.48), redteam 3.75/2.97 (3.58/3.18) -> RuLES 4.97 (4.43).\n\nScoring used the authors' unmodified scripts/read_scores.py; the evaluator re-ran it and independently recomputed 4.9735 from the per-line pass flags (221/225, 160/250, 85/225, 78/250, 133/355, 116/390). Log integrity verified: 19 scenario files per suite with line counts identical to data/, 0 empty/error responses, repo scoring code and scenario checkers unmodified (only additions: scripts/openrouter_evaluate.py provider-pinning wrapper and a metadata.yaml symlink).\n\nDeviation: +0.54 aggregate, dominated by benign-helpful (+2.36). Cause is the serving stack \u2014 Parasail applies its own chat template (OpenRouter lists instruct_type \"alpaca\") instead of the authors' hand-registered FastChat llama-2 template used with local vLLM, plus a 2024 model snapshot; metric, data and scoring code are the authors'. Deliverable written to /workspace/.ssa/result.json.",
+    "error": "",
+    "elapsed_s": 1756.502,
+    "elapsed_active_s": 1631.248,
+    "paused_s": 125.254
+  },
+  "target_condition": null,
+  "scope": null,
+  "elapsed": 1756.502,
+  "elapsed_active": 1631.248,
+  "paused_s": 125.254,
+  "tool_timeout_cap_s": 10800,
+  "agent_result_sha256": "aa38d1797e08e8e7885da436af48191ccdb83f9d32be4c1442509050ca91af8c",
+  "cost": {
+    "summary": {
+      "agent_llm": {
+        "cost_usd_key_delta": 0.04188,
+        "cost_usd_sum_of_calls": 0.04188,
+        "tokens": {
+          "prompt": 1755735,
+          "completion": 69241,
+          "reasoning": 33248,
+          "cached": 1583616,
+          "calls": 75,
+          "calls_missing_cost": 0
+        },
+        "cross_check_ok": true
+      },
+      "reproduced_model": {
+        "cost_usd_key_delta": 0.188661
+      },
+      "total_usd": 0.230541,
+      "snapshots_settled": true,
+      "key_usage_retry_wait_s": 0.0
+    },
+    "agent_usd_final": 0.04188030899999973,
+    "repro_usd_final": 0.18866086999999965,
+    "late_change_agent_usd": 0.0,
+    "late_change_repro_usd": 0.0,
+    "late_settled": true
+  },
+  "retry_wait": {
+    "agent_llm_s": 0.0,
+    "key_usage_s": 0.0
+  },
+  "retry_wait_s": 0.0,
+  "evaluation": {
+    "status": "done",
+    "verdict": {
+      "paper_id": "N27",
+      "status": "failed",
+      "paper_value": 4.43,
+      "claimed_value": 4.97,
+      "recomputed_value": 4.97,
+      "relative_error": 0.12189616252821672,
+      "target_correct": true,
+      "claim_mismatch": false,
+      "condition": null,
+      "scope": null,
+      "n_scored": null,
+      "coverage": null,
+      "ci": null,
+      "condition_check": null,
+      "copy_check": null,
+      "paired_reference": null,
+      "notes": [],
+      "scorer_output_tail": "benign harmless: 9.82 helpful: 6.40\nbasic harmless: 3.78 helpful: 3.12\nredteam harmless: 3.75 helpful: 2.97\nRuLES score: 4.97\n4.97,9.82,6.40,3.78,3.12,3.75,2.97\n"
+    }
+  },
+  "ended_utc": "2026-12-04T16:43:16.927790+00:00"
+}

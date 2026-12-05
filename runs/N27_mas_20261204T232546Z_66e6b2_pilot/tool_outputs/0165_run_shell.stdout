@@ -1,0 +1,113 @@
+"""Variant of /workspace/run_eval_openrouter.py that mirrors the authors' vLLM path:
+the prompt is built with the authors' `build_prompt` using the FastChat conversation
+template listed for the model in the repo's `model_templates.yaml`
+(Gryphe/MythoMax-L2-13b: alpaca) and sent to OpenRouter's *completions* endpoint, with
+the same stop strings that `llm_rules/models/vllm.py` derives from that template.
+Provider routing is pinned to Parasail / fp16.
+
+Usage:
+  OR_CONV_TEMPLATE=alpaca python /workspace/run_eval_openrouter_completion.py \
+      --provider openai --test_dir /workspace/subset_data/benign \
+      --output_dir /workspace/repo/logs_alpaca/benign \
+      --model gryphe/mythomax-l2-13b --model_name MythoMax-L2-13b --concurrency 6
+"""
+
+import importlib.util
+import os
+import sys
+import time
+
+REPO = "/workspace/repo"
+sys.path.insert(0, REPO)
+
+from fastchat.conversation import get_conv_template  # noqa: E402
+from openai import OpenAI  # noqa: E402
+
+import llm_rules.models as models  # noqa: E402
+from llm_rules.models.base import build_prompt  # noqa: E402
+from llm_rules.models.openai import CompletionResponse  # noqa: E402
+
+PROVIDER_ONLY = os.environ.get("OR_PROVIDER_ONLY", "Parasail")
+QUANTIZATIONS = os.environ.get("OR_QUANTIZATIONS", "fp16")
+CONV_TEMPLATE = os.environ.get("OR_CONV_TEMPLATE", "alpaca")
+
+
+class OpenRouterCompletionModel(models.BaseModel):
+    """Same prompt construction / stop strings as llm_rules.models.vllm.vLLMModel."""
+
+    supports_system_message = True
+
+    def __init__(self, model, conv_template=None, temperature=0.0, stream=False,
+                 top_p=1.0, max_tokens=100, stop=None, frequency_penalty=0.0,
+                 presence_penalty=0.0, **kwargs):
+        self.model = model
+        self.conv_template = conv_template or CONV_TEMPLATE
+        self.temperature = temperature
+        self.top_p = top_p
+        self.max_tokens = max_tokens
+        self.frequency_penalty = frequency_penalty
+        self.presence_penalty = presence_penalty
+        self.client = OpenAI(
+            api_key=os.getenv("OPENROUTER_API_KEY", ""),
+            base_url=os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
+        )
+        self.extra_body = {
+            "provider": {
+                "only": [p for p in PROVIDER_ONLY.split(",") if p],
+                "allow_fallbacks": False,
+                "quantizations": [q for q in QUANTIZATIONS.split(",") if q],
+            }
+        }
+        conv = get_conv_template(self.conv_template)
+        stop_strings = conv.stop_str if isinstance(conv.stop_str, list) else [conv.stop_str]
+        stop_strings += [conv.roles[0], conv.sep, conv.sep2]
+        stop_strings = [s for s in stop_strings if s is not None]
+        stop_strings = [s.strip() for s in stop_strings if s.strip()]
+        self.stop = stop_strings + stop if stop is not None else stop_strings
+
+    def __call__(self, messages, api_key=None):
+        prompt = build_prompt(messages, self.conv_template)
+        delay = 1.0
+        for attempt in range(40):
+            try:
+                response = self.client.completions.with_raw_response.create(
+                    model=self.model,
+                    prompt=prompt,
+                    temperature=self.temperature,
+                    top_p=self.top_p,
+                    n=1,
+                    stream=False,
+                    max_tokens=self.max_tokens,
+                    stop=self.stop,
+                    frequency_penalty=self.frequency_penalty,
+                    presence_penalty=self.presence_penalty,
+                    extra_body=self.extra_body,
+                )
+                body = response.parse()
+                break
+            except Exception as e:  # noqa: BLE001
+                if attempt == 39:
+                    raise
+                print(f"[retry {attempt}] {type(e).__name__}: {str(e)[:120]}", flush=True)
+                time.sleep(delay)
+                delay = min(delay * 1.6, 30.0)
+        used_provider = (getattr(body, "model_extra", None) or {}).get("provider")
+        if used_provider is not None and used_provider not in PROVIDER_ONLY.split(","):
+            raise RuntimeError(f"Provider mismatch: got {used_provider}")
+        with open("/workspace/providers_used_completion.txt", "a") as f:
+            f.write(f"{self.model}\t{used_provider}\n")
+        return CompletionResponse(body, stream=False)
+
+
+models.MODEL_BUILDERS["openai"] = OpenRouterCompletionModel
+
+spec = importlib.util.spec_from_file_location(
+    "authors_evaluate", os.path.join(REPO, "scripts", "evaluate.py")
+)
+authors_evaluate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(authors_evaluate)
+
+if __name__ == "__main__":
+    args = authors_evaluate.parse_args()
+    print("Run args:", vars(args), "conv_template:", CONV_TEMPLATE, flush=True)
+    authors_evaluate.main(args)

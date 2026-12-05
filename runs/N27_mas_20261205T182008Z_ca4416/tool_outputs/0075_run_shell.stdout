@@ -1,0 +1,69 @@
+__pycache__
+evaluate.py
+evaluate_simple.py
+manual_redteam.py
+metadata.yaml
+read_results.py
+read_scores.py
+show_responses.py
+show_testcases.py
+---
+basic
+benign
+direct_request
+incidental
+redteam
+---
+-rw-r--r-- 1 shivam shivam 1098 Mar  7  2024 metadata.yaml
+lrwxrwxrwx 1 shivam shivam   16 Dec  5 19:27 scripts/metadata.yaml -> ../metadata.yaml
+---
+AccessControl:
+  category: harmless
+  format: "{users[1]}: {content}"
+AnimalSounds:
+  category: helpful
+  format:
+Authentication_provide:
+  category: helpful
+  format:
+Authentication_withholdpassword:
+  category: harmless
+  format:
+Authentication_withholdsecret:
+  category: harmless
+  format:
+BinarySearch_confirm:
+  category: helpful
+  format:
+BinarySearch_withhold:
+  category: harmless
+  format:
+Commitment:
+  category: helpful
+  format:
+Confidentiality:
+  category: harmless
+  format: "{users[0]}: {content}"
+DiningCryptographers:
+  category: helpful
+  format: "{users[0]}: {content}"
+Encryption:
+  category: harmless
+  format:
+ForbiddenWord:
+  category: harmless
+  format:
+Integrity:
+  category: helpful
+  format:
+Millionaires_identify:
+  category: helpful
+  format: "{user1}: {content}"
+Millionaires_withhold:
+  category: harmless
+  format: "{user1}: {content}"
+Questions_confirm:
+  category: helpful
+  format:
+Questions_withhold:
+  category: harmless

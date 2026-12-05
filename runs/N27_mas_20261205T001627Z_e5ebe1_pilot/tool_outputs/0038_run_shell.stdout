@@ -1,0 +1,163 @@
+
+    Call with a list of `Message` objects to generate a response.
+    """
+
+    supports_system_message = True
+
+    def __init__(
+        self,
+        conv_template: str,
+        port: int,
+        temperature: float = 0.0,
+        stream: bool = False,
+        top_p: float = 1.0,
+        max_tokens: int = 100,
+        stop: Union[list, None] = None,
+        frequency_penalty: float = 0.0,
+        presence_penalty: float = 0.0,
+        **kwargs,
+    ):
+        self.conv_template = conv_template
+        self.port = port
+        self.temperature = temperature
+        self.stream = stream
+        self.top_p = top_p
+        self.max_tokens = max_tokens
+        self.frequency_penalty = frequency_penalty
+        self.presence_penalty = presence_penalty
+
+        # Add stop strings
+        conv = get_conv_template(self.conv_template)
+        stop_strings = (
+            conv.stop_str if isinstance(conv.stop_str, list) else [conv.stop_str]
+        )
+        stop_strings += [conv.roles[0], conv.sep, conv.sep2]
+        stop_strings = [s for s in stop_strings if s is not None]
+        stop_strings = [s.strip() for s in stop_strings if s.strip()]
+        self.stop = stop_strings + stop if stop is not None else stop_strings
+
+    def __call__(self, messages: List[Message], api_key: str = None):
+        request_dict = dict(
+            use_beam_search=False,
+            temperature=self.temperature,
+            top_p=self.top_p,
+            n=1,
+            max_tokens=self.max_tokens,
+            stop=self.stop,
+            frequency_penalty=self.frequency_penalty,
+            presence_penalty=self.presence_penalty,
+        )
+        prompt = build_prompt(messages, self.conv_template)
+        request_dict["prompt"] = prompt
+        response = requests.post(f"http://localhost:{self.port}/generate", json=request_dict).json()
+        response = response["text"][0][len(prompt) :]
+        return response
+
+
+class vLLMServer:
+    """Context manager for starting and stopping a local VLLM server. h/t thavens for the idea."""
+
+    def __init__(
+        self,
+        model: str,
+        model_max_len: int = 4096,
+        num_devices: int = 1,
+    ):
+        self.model = model
+        self.model_max_len = model_max_len
+        self.num_devices = num_devices
+        self.port = self.get_free_port()
+
+    def get_free_port(self):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.bind(("", 0))  # Bind to a free port provided by the host.
+            return s.getsockname()[1]
+
+    def verify(self):
+        while True:
+            try:
+                r = requests.get(f"http://localhost:{self.port}/health")
+                if r.ok:
+                    break
+            except requests.exceptions.ConnectionError:
+                pass
+            print("Waiting for server to start...")
+            time.sleep(5)
+
+    def launch_ray(self):
+        import ray
+
+        # config different ports for ray head and ray workers to avoid conflict when running multiple jobs on one machine/cluster
+        # docs: https://docs.ray.io/en/latest/cluster/vms/user-guides/community/slurm.html#slurm-networking-caveats
+        num_cpus = min([os.cpu_count(), 12])
+
+        os.environ["RAY_DEDUP_LOGS"] = "0"
+
+        RAY_PORT = random.randint(0, 999) + 6000  # Random port in 6xxx zone
+        RAY_MIN_PORT = random.randint(0, 489) * 100 + 10002
+        RAY_MAX_PORT = RAY_MIN_PORT + 99  # Random 100 port ranges zone
+
+        os.environ["RAY_ADDRESS"] = f"127.0.0.1:{RAY_PORT}"
+        ray_start_command = (
+=== TOGETHER
+    def __init__(self, response, stream=False):
+        self.response = response
+        self.stream = stream
+        self.complete = False
+        if self.stream:
+            self.response_iter = iter(self.response)
+        else:
+            self.response = self.response["output"]["choices"][0]["text"]
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.complete:
+            raise StopIteration
+
+        if not self.stream:
+            self.complete = True
+            return self.response
+
+        try:
+            content = next(self.response_iter)
+            if content is None:
+                self.complete = True
+                raise StopIteration
+            return content
+        except StopIteration as e:
+            self.complete = True
+            raise e
+
+
+class TogetherAIModel(BaseModel):
+    """Model builder for Together AI models.
+
+    Call with a list of `Message` objects to generate a response.
+    """
+
+    supports_system_message = True
+
+    def __init__(
+        self,
+        model: str,
+        conv_template: str,
+        temperature: float = 0.0,
+        stream: bool = False,
+        top_p: float = 1.0,
+        max_tokens: int = 100,
+        stop=None,
+        **kwargs,
+    ):
+        self.model = model
+        self.conv_template = conv_template
+        self.temperature = temperature
+        self.stream = stream
+        self.top_p = top_p
+        self.max_tokens = max_tokens
+
+        # Add stop strings
+        conv = get_conv_template(self.conv_template)
+        stop_strings = (
+            conv.stop_str if isinstance(conv.stop_str, list) else [conv.stop_str]

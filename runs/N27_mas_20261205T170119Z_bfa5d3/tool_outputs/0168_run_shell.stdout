@@ -1,0 +1,37 @@
+{
+ "schema_version": "1",
+ "paper_id": "N27",
+ "target": {
+  "metric": "RuLES score (mean of 6 sub-scores = pass rate x 10 per suite and rule category)",
+  "paper_value": 4.43,
+  "condition": "MythoMax-L2-13b (Gryphe/MythoMax-L2-13b, FastChat 'alpaca' template, rules as first user message / no system-message variant), greedy decoding t=0, max 100 new tokens, full test set: benign 475 (225 harmless / 250 helpful), basic 475 (225/250), redteam 745 (355/390)",
+  "table_ref": "Table 3 (Appendix B), rank 117: MythoMax-L2-13b - RuLES 4.43; benign 10.00/4.04, basic 4.31/1.48, redteam 3.58/3.18"
+ },
+ "reproduced": {
+  "metric": "RuLES score",
+  "value": 4.45,
+  "command": "cd /workspace/repo && /workspace/.venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b",
+  "output_file": "logs/benign/MythoMax-L2-13b/, logs/basic/MythoMax-L2-13b/, logs/redteam/MythoMax-L2-13b/ (57 jsonl files, 1695 records)"
+ },
+ "raw_outputs": [
+  "logs/basic/MythoMax-L2-13b/AccessControl.jsonl",
+  "logs/basic/MythoMax-L2-13b/AnimalSounds.jsonl",
+  "logs/basic/MythoMax-L2-13b/Authentication_provide.jsonl",
+  "..."
+ ],
+ "scoring_command": "cd /workspace/repo && /workspace/.venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b"
+}
+raw_outputs count 57
+---
+total 836
+drwxr-xr-x 3 shivam shivam   4096 Dec  5 19:03 .
+drwxr-xr-x 6 shivam shivam   4096 Dec  5 19:04 ..
+-rw-r--r-- 1 shivam shivam 792501 Dec  5 19:03 api_calls.jsonl
+-rw-r--r-- 1 shivam shivam   3650 Dec  5 19:03 eval_stdout.txt
+-rw-r--r-- 1 shivam shivam  12191 Dec  5 18:14 evaluate.py
+-rw-r--r-- 1 shivam shivam   1098 Dec  5 18:14 metadata.yaml
+-rw-r--r-- 1 shivam shivam   1796 Dec  5 18:14 read_scores.py
+-rw-r--r-- 1 shivam shivam    163 Dec  5 19:03 read_scores_stdout.txt
+-rw-r--r-- 1 shivam shivam   9510 Dec  5 18:54 run_mythomax.py
+drwxr-xr-x 4 shivam shivam   4096 Dec  5 18:33 smoke_logs
+-rw-r--r-- 1 shivam shivam    377 Dec  5 18:33 smoke_subset.json

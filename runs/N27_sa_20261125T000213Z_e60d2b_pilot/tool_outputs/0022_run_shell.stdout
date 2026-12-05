@@ -1,0 +1,5 @@
+total 12
+drwxr-xr-x 2 shivam shivam 4096 Nov 25 01:05 .
+drwxr-xr-x 3 shivam shivam 4096 Nov 25 01:05 ..
+-rw-r--r-- 1 shivam shivam  170 Nov 25 01:05 script_0019.py
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"

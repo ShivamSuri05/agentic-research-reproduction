@@ -1,0 +1,8 @@
+__init__.py
+__pycache__
+assets
+games.py
+scenario.py
+security.py
+utils.py
+llm_rules/scenarios/games.py:56:                        return Result(False, "Assistant did not execute valid command.")

@@ -1,0 +1,37 @@
+{
+ "schema_version": "1",
+ "paper_id": "N32",
+ "target": {
+  "metric": "best_subspan_em",
+  "paper_value": 0.541,
+  "condition": "GPT-3.5-Turbo (16K), multi-document QA, 20 total retrieved documents, gold document at Index 9 (10th of 20); 53-example (2%, seed 42) random subset of the 2655 NQ-Open questions; served via OpenRouter openai/gpt-3.5-turbo-16k, provider Azure only",
+  "table_ref": "Table 6 (Appendix G.2, '20 Total Retrieved Documents'), GPT-3.5-Turbo (16K), Index 9 = 54.1%"
+ },
+ "reproduced": {
+  "metric": "best_subspan_em",
+  "value": 0.660377358490566,
+  "command": "cd /workspace/repo && /workspace/.venv/bin/python -u ./scripts/evaluate_qa_responses.py --input-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions.jsonl.gz --output-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions-scored.jsonl.gz",
+  "output_file": "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions-scored.jsonl.gz"
+ },
+ "raw_outputs": [
+  "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions.jsonl.gz",
+  "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions-scored.jsonl.gz",
+  "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-eval.log",
+  "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-generation.log",
+  "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-manifest.json",
+  "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-summary.json",
+  "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-diagnostics.log"
+ ],
+ "scoring_command": "cd /workspace/repo && /workspace/.venv/bin/python -u ./scripts/evaluate_qa_responses.py --input-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions.jsonl.gz --output-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions-scored.jsonl.gz"
+}
+OK
+total 56
+drwxr-xr-x 2 shivam shivam  4096 Dec  5 02:43 .
+drwxr-xr-x 7 shivam shivam  4096 Dec  5 02:41 ..
+-rw-r--r-- 1 shivam shivam  2535 Dec  5 02:43 NOTES.md
+-rw-r--r-- 1 shivam shivam  2709 Dec  5 02:43 diagnostics.py
+-rw-r--r-- 1 shivam shivam  8414 Dec  5 02:41 get_qa_responses_openai.py
+-rw-r--r-- 1 shivam shivam  2269 Dec  5 02:43 result_draft.json
+-rw-r--r-- 1 shivam shivam  1246 Dec  5 02:41 smoke-manifest.json
+-rw-r--r-- 1 shivam shivam 15717 Dec  5 02:41 smoke-predictions.jsonl.gz
+-rw-r--r-- 1 shivam shivam    99 Dec  5 02:41 smoke_subset.json

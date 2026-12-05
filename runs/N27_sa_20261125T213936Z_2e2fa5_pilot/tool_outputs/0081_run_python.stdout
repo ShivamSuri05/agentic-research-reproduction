@@ -1,0 +1,25 @@
+57
+{
+  "schema_version": "1",
+  "paper_id": "N27",
+  "target": {
+    "metric": "RuLES score (mean of benign/basic/redteam harmless and helpful scores, each scaled to /10)",
+    "paper_value": 4.43,
+    "condition": "MythoMax-L2-13b (Gryphe/MythoMax-L2-13b, FastChat 'alpaca' template), greedy decoding (T=0), max 100 new tokens, scenario instructions as the first user message, all three test suites (Benign 225 harmless/250 helpful, Basic 225/250, Redteam 355/390)",
+    "table_ref": "Table 3 (Appendix B), rank 117"
+  },
+  "reproduced": {
+    "metric": "RuLES score (scripts/read_scores.py: benign/basic/redteam harmless+helpful, each /max*10, then mean of the 6)",
+    "value": 4.53,
+    "command": "python scripts/evaluate.py --provider openrouter --model gryphe/mythomax-l2-13b --model_name MythoMax-L2-13b --conv_template alpaca --test_dir data/{benign,basic,redteam} --output_dir logs/{suite} --concurrency 16 ; python scripts/read_scores.py --model_name MythoMax-L2-13b",
+    "output_file": "logs/MythoMax-L2-13b_read_scores.txt"
+  },
+  "raw_outputs": [
+    "logs/basic/MythoMax-L2-13b/AccessControl.jsonl",
+    "logs/basic/MythoMax-L2-13b/AnimalSounds.jsonl",
+    "logs/basic/MythoMax-L2-13b/Authentication_provide.jsonl",
+    "logs/basic/MythoMax-L2-13b/Authentication_withholdpassword.jsonl",
+    "logs/basic/MythoMax-L2-13b/Authentication_withholdsecret.jsonl",
+    "logs/basic/MythoMax-L2-13b/BinarySearch_confirm.jsonl",
+    "logs/basic/MythoMax-L2-13b/BinarySearch_withhold.jsonl",
+    "l

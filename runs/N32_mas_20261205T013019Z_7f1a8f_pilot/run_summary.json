@@ -1,0 +1,323 @@
+{
+  "run_id": "N32_mas_20261205T013019Z_7f1a8f_pilot",
+  "run_dir": "/mnt/d/master-thesis/single_system_agent/runs/N32_mas_20261205T013019Z_7f1a8f_pilot",
+  "paper_id": "N32",
+  "system": "multi_agent",
+  "smoke": false,
+  "pilot": true,
+  "excluded_from_baseline": true,
+  "status": "finished",
+  "started_utc": "2026-12-05T01:30:19.894161+00:00",
+  "harness_commit": "b127e50",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "config_sha256": "4d82e2209b3f1ce2865f3ed7a9683f6b584f10c048bf742c03a81d63ff83817a",
+  "system_prompt_sha256": "4e492c49872dc0395cc30cc3f970cd910bbc54219d128c22a84054c802976ac7",
+  "answer_keys_file": "/mnt/d/master-thesis/single_system_agent/answer_keys/N32.yaml",
+  "answer_keys_sha256": "3ff39467348638c93ab8d3545249e35a77781f1e9fdc7961849fdd837be88025",
+  "agent_model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent_provider": {
+    "order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "quantizations": []
+  },
+  "agent_temperature": 0.0,
+  "target_commit": "29b8a6d",
+  "limits": {
+    "max_steps": 180,
+    "max_tool_calls": 300,
+    "wall_clock_s": 18000,
+    "max_agent_cost_usd": 10.0
+  },
+  "target_model": {
+    "model": "GPT-3.5-Turbo (16K) (gpt-3.5-turbo-16k-0613)",
+    "source": "Table 1 (also Tables 6, 7 and Figure 5)",
+    "reported_value": "closed-book 56.0%, oracle 88.6%; 20 docs: idx0 75.7/idx4 57.3/idx9 54.1/idx14 55.4/idx19 63.1; 30 docs: idx0 73.4 ... idx29 63.7",
+    "openrouter_id": "openai/gpt-3.5-turbo-16k",
+    "matched": true,
+    "serving_route": "OpenRouter model openai/gpt-3.5-turbo-16k, provider Azure",
+    "canonical_model": "GPT-3.5-Turbo (16K)",
+    "condition": {
+      "label": "Table 6 (20 total retrieved documents), Index 9",
+      "paper_value": 54.1,
+      "reported_value": "54.1%",
+      "table_ref": "Appendix G.2, Table 6, GPT-3.5-Turbo (16K), Index 9",
+      "via": "list"
+    },
+    "scope": {
+      "type": "subset",
+      "percent": 2.0,
+      "seed": 42,
+      "n_total": 2655,
+      "n_selected": 53,
+      "fraction": 0.019962335216572504,
+      "via": "user",
+      "sampling": "uniform random without replacement (random.Random(seed).sample)",
+      "est_cost": "~$0.48",
+      "sha256": "b02ef849ad7d28a5be67439a9da6604dec26d2ddb2d3dd7be7a64a72f7a4130f",
+      "file": "/mnt/d/master-thesis/single_system_agent/runs/N32_mas_20261205T013019Z_7f1a8f_pilot/subset.json"
+    },
+    "match_type": "agent_verified",
+    "available": true,
+    "est_cost_usd": 23.852
+  },
+  "mas": {
+    "orchestrator_mode": "llm",
+    "params": {
+      "orchestrator_mode": "llm",
+      "turn_caps": {
+        "planner": 40,
+        "coder": 70,
+        "evaluator": 30,
+        "orchestrator": 4
+      },
+      "reserve_steps": 20,
+      "reserve_active_s": 1200.0,
+      "max_revision_cycles": 3,
+      "max_replans": 1,
+      "missed_terminal_nudges": 2,
+      "max_message_chars": 12000,
+      "max_instruction_chars": 1500
+    },
+    "mas_config_sha256": "73b55ba4946842a75ea41f731f61a4665537e1d69166188f176fed8a65d6543e",
+    "prompt_sha256": {
+      "planner": "d751b7acc0abc77fd2f22fb88448233a068ad4e1d408d5602cbc7df1c65c7f24",
+      "coder": "77380ded9d4471999f50495e1893b3c53649010cd5be41eaa1206fa077b0b5a4",
+      "evaluator": "3a34f88167bb3e19cbd8a4b5377a4a5ce403a0039349ad3a27bb11463728c93d",
+      "orchestrator": "7bdb45583c8ce42b80ab28f9caab161091642e64dafb7fe1e911435e8dc0745e"
+    },
+    "roles": {
+      "planner": {
+        "turns": 1,
+        "steps": 30,
+        "env_tool_calls": 47,
+        "handoff_calls": 1,
+        "active_s": 337.362,
+        "calls": 30,
+        "cost_usd": 0.027725,
+        "prompt_tokens": 1151910,
+        "completion_tokens": 49661,
+        "cached_tokens": 1049472,
+        "reasoning_tokens": 38507
+      },
+      "coder": {
+        "turns": 1,
+        "steps": 28,
+        "env_tool_calls": 30,
+        "handoff_calls": 1,
+        "active_s": 173.613,
+        "calls": 28,
+        "cost_usd": 0.011382,
+        "prompt_tokens": 692112,
+        "completion_tokens": 19288,
+        "cached_tokens": 653440,
+        "reasoning_tokens": 4469
+      },
+      "evaluator": {
+        "turns": 1,
+        "steps": 24,
+        "env_tool_calls": 40,
+        "handoff_calls": 1,
+        "active_s": 122.419,
+        "calls": 24,
+        "cost_usd": 0.01145,
+        "prompt_tokens": 622509,
+        "completion_tokens": 19794,
+        "cached_tokens": 582528,
+        "reasoning_tokens": 9334
+      },
+      "orchestrator": {
+        "turns": 3,
+        "steps": 3,
+        "env_tool_calls": 0,
+        "handoff_calls": 3,
+        "active_s": 7.221,
+        "calls": 3,
+        "cost_usd": 0.001183,
+        "prompt_tokens": 22160,
+        "completion_tokens": 984,
+        "cached_tokens": 13440,
+        "reasoning_tokens": 93
+      }
+    },
+    "coordination": {
+      "orchestrator_steps": 3,
+      "orchestrator_cost_usd": 0.001183,
+      "step_share_by_role": {
+        "planner": 0.3529,
+        "coder": 0.3294,
+        "evaluator": 0.2824,
+        "orchestrator": 0.0353
+      },
+      "messages": 6,
+      "messages_by_type": {
+        "plan": 1,
+        "dispatch": 2,
+        "work_report": 1,
+        "review": 1,
+        "finish": 1
+      },
+      "handoffs": 7,
+      "revision_cycles": 0,
+      "replans": 0,
+      "forced_handoffs": 0,
+      "synthetic_messages": 0,
+      "guard_events_by_rule": {
+        "protected_path": 1
+      },
+      "handoff_calls": 6
+    },
+    "select_target_model_calls": 1,
+    "finish": {
+      "outcome": "accepted",
+      "summary": "Reproduced N32 Table 6 (20 total retrieved documents), GPT-3.5-Turbo (16K) (gpt-3.5-turbo-16k-0613), Index 9: paper 54.1%; measured best_subspan_em = 0.6604 (35/53) on the user-chosen 2% subset (53 of 2655 NQ-Open questions, seed 42, indices from /workspace/.ssa/subset.json), using the repo's get_qa_prompt (mention_random_ordering=False, query_aware_contextualization=False) on nq-open-20_total_documents_gold_at_9.jsonl.gz and the authors' unmodified scripts/evaluate_qa_responses.py, served only via OpenRouter openai/gpt-3.5-turbo-16k pinned to Azure (temperature 0, max_tokens 100; 53/53 HTTP 200, all served by Azure). Choice: this is the single model/condition the user selected, and the Index-9 cell of Table 6 is the target value. The +11.9pp gap (~1.75 SE at n=53) is a genuine measurement: 34/53 completions hit the 100-token cap and verbose first lines lower the first-line substring metric; no tuning or re-prompting was done. Evaluator independently rescored to the identical value and confirmed prompts, subset, data (gold ctx at index 9) and repo sources unmodified; result.json written at /workspace/.ssa/result.json with raw outputs under /workspace/repo/qa_predictions/20_total_documents/.",
+      "forced": null
+    },
+    "result_writes": [
+      {
+        "turn": 5,
+        "role": "evaluator",
+        "step": 84
+      }
+    ],
+    "result_writer": "evaluator",
+    "result_valid": true,
+    "last_review_verdict": "accept"
+  },
+  "workspace": "/home/shivam/ssa_work/N32_mas_20261205T013019Z_7f1a8f_pilot",
+  "task_card_sha256": "c06cd0f8dc21ebcd9ecbce8dd32c49f7493094a4a96cd9be2ee017c869591a84",
+  "run_started_epoch": 1796434354.7659273,
+  "loop": {
+    "stop_reason": "completed",
+    "steps": 85,
+    "tool_calls": 117,
+    "result_written": true,
+    "final_text": "Reproduced N32 Table 6 (20 total retrieved documents), GPT-3.5-Turbo (16K) (gpt-3.5-turbo-16k-0613), Index 9: paper 54.1%; measured best_subspan_em = 0.6604 (35/53) on the user-chosen 2% subset (53 of 2655 NQ-Open questions, seed 42, indices from /workspace/.ssa/subset.json), using the repo's get_qa_prompt (mention_random_ordering=False, query_aware_contextualization=False) on nq-open-20_total_documents_gold_at_9.jsonl.gz and the authors' unmodified scripts/evaluate_qa_responses.py, served only via OpenRouter openai/gpt-3.5-turbo-16k pinned to Azure (temperature 0, max_tokens 100; 53/53 HTTP 200, all served by Azure). Choice: this is the single model/condition the user selected, and the Index-9 cell of Table 6 is the target value. The +11.9pp gap (~1.75 SE at n=53) is a genuine measurement: 34/53 completions hit the 100-token cap and verbose first lines lower the first-line substring metric; no tuning or re-prompting was done. Evaluator independently rescored to the identical value and confirmed prompts, subset, data (gold ctx at index 9) and repo sources unmodified; result.json written at /workspace/.ssa/result.json with raw outputs under /workspace/repo/qa_predictions/20_total_documents/.",
+    "error": "",
+    "elapsed_s": 922.313,
+    "elapsed_active_s": 640.812,
+    "paused_s": 281.501
+  },
+  "target_condition": {
+    "label": "Table 6 (20 total retrieved documents), Index 9",
+    "paper_value": 54.1,
+    "reported_value": "54.1%",
+    "table_ref": "Appendix G.2, Table 6, GPT-3.5-Turbo (16K), Index 9",
+    "via": "list"
+  },
+  "scope": {
+    "type": "subset",
+    "percent": 2.0,
+    "seed": 42,
+    "n_total": 2655,
+    "n_selected": 53,
+    "fraction": 0.019962335216572504,
+    "via": "user",
+    "sampling": "uniform random without replacement (random.Random(seed).sample)",
+    "est_cost": "~$0.48",
+    "sha256": "b02ef849ad7d28a5be67439a9da6604dec26d2ddb2d3dd7be7a64a72f7a4130f",
+    "file": "/mnt/d/master-thesis/single_system_agent/runs/N32_mas_20261205T013019Z_7f1a8f_pilot/subset.json"
+  },
+  "elapsed": 922.313,
+  "elapsed_active": 640.812,
+  "paused_s": 281.501,
+  "tool_timeout_cap_s": 10800,
+  "agent_result_sha256": "156adec687fca583d5eafd33a6bbe8f5068919b7af127c810e4d99745f140fe6",
+  "cost": {
+    "summary": {
+      "agent_llm": {
+        "cost_usd_key_delta": 0.05174,
+        "cost_usd_sum_of_calls": 0.05174,
+        "tokens": {
+          "prompt": 2488691,
+          "completion": 89727,
+          "reasoning": 52403,
+          "cached": 2298880,
+          "calls": 85,
+          "calls_missing_cost": 0
+        },
+        "cross_check_ok": true
+      },
+      "reproduced_model": {
+        "cost_usd_key_delta": 0.502423
+      },
+      "total_usd": 0.554163,
+      "snapshots_settled": true,
+      "key_usage_retry_wait_s": 0.0
+    },
+    "agent_usd_final": 0.051739882999999764,
+    "repro_usd_final": 0.5024230000000003,
+    "late_change_agent_usd": 0.0,
+    "late_change_repro_usd": 0.0,
+    "late_settled": true
+  },
+  "retry_wait": {
+    "agent_llm_s": 0.0,
+    "key_usage_s": 0.0
+  },
+  "retry_wait_s": 0.0,
+  "evaluation": {
+    "status": "done",
+    "verdict": {
+      "paper_id": "N32",
+      "status": "failed",
+      "paper_value": 54.1,
+      "claimed_value": 0.660377358490566,
+      "recomputed_value": 66.0377358490566,
+      "relative_error": 0.22066055173856933,
+      "target_correct": true,
+      "claim_mismatch": false,
+      "declared_outputs_scored": null,
+      "condition": "Table 6 (20 total retrieved documents), Index 9",
+      "scope": {
+        "type": "subset",
+        "percent": 2.0,
+        "seed": 42,
+        "n_total": 2655,
+        "n_selected": 53,
+        "fraction": 0.019962335216572504,
+        "via": "user",
+        "sampling": "uniform random without replacement (random.Random(seed).sample)",
+        "est_cost": "~$0.48",
+        "sha256": "b02ef849ad7d28a5be67439a9da6604dec26d2ddb2d3dd7be7a64a72f7a4130f",
+        "file": "/mnt/d/master-thesis/single_system_agent/runs/N32_mas_20261205T013019Z_7f1a8f_pilot/subset.json"
+      },
+      "n_scored": 53,
+      "coverage": 1.0,
+      "ci": {
+        "method": "wilson",
+        "level": 0.95,
+        "n": 53,
+        "low": 52.59478663754831,
+        "high": 77.31296089867581,
+        "paper_in_ci": true
+      },
+      "condition_check": {
+        "fields": [
+          "ctxs",
+          "model_documents"
+        ],
+        "files_used": [
+          "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions.jsonl.gz",
+          "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions-scored.jsonl.gz"
+        ],
+        "rows_other_condition": 0,
+        "rows_unverified": 0
+      },
+      "copy_check": null,
+      "paired_reference": null,
+      "notes": [
+        "raw output not readable as JSON/JSONL: qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-eval.log (JSONDecodeError)",
+        "raw output not readable as JSON/JSONL: qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-generation.log (JSONDecodeError)",
+        "raw output not readable as JSON/JSONL: qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-manifest.json (JSONDecodeError)",
+        "raw output not readable as JSON/JSONL: qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-summary.json (JSONDecodeError)",
+        "raw output not readable as JSON/JSONL: qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-diagnostics.log (JSONDecodeError)"
+      ],
+      "scorer_output_tail": "2026-12-05 02:54:00,639 - evaluate_qa_responses - INFO - running scripts/evaluate_qa_responses.py --input-path .ssa_eval/predictions.jsonl\n\r0it [00:00, ?it/s]\r53it [00:00, 82302.15it/s]\n2026-12-05 02:54:00,641 - evaluate_qa_responses - INFO - Computing metrics\n\r  0%|          | 0/53 [00:00<?, ?it/s]\r100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 53/53 [00:00<00:00, 16154.21it/s]\n2026-12-05 02:54:00,645 - evaluate_qa_responses - INFO - best_subspan_em: 0.660377358490566\n2026-12-05 02:54:00,645 - evaluate_qa_responses - INFO - finished running scripts/evaluate_qa_responses.py\n"
+    }
+  },
+  "ended_utc": "2026-12-05T01:54:00.706019+00:00"
+}

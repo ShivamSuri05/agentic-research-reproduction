@@ -1,0 +1,1 @@
+Parasail fp16 3686 4096 0 ['max_tokens', 'temperature', 'top_p', 'frequency_penalty', 'presence_penalty', 'repetition_penalty', 'seed', 'stop', 'top_k', 'logit_bias', 'logprobs', 'top_logprobs', 'structured_outputs']

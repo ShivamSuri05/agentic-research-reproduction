@@ -1,0 +1,4 @@
+200
+{'id': 'gen-1796400731-Sn41oZ3NJcDO7Svvxlus', 'object': 'chat.completion', 'created': 1796400731, 'model': 'gryphe/mythomax-l2-13b', 'provider': 'Mancer 2', 'system_fingerprint': None, 'service_tier': None, 'usage': {'prompt_tokens': 37, 'completion_tokens': 5, 'total_tokens': 42, 'cost': 1e-05, 'is_byok': False, 'prompt_tokens_details': {'cached_tokens': 16, 'cache_write_tokens': 0, 'audio_tokens': 0, 'video_tokens': 0}, 'cost_details': {'upstream_inference_cost': 1e-05, 'upstream_inference_prompt_cost': 7.916666666666667e-06, 'upstream_inference_completions_cost': 2.0833333333333334e-06}, 'completion_tokens_details': {'reasoning_tokens': 0, 'image_tokens': 0, 'audio_tokens': 0}}}
+provider header: {}
+generation: {}

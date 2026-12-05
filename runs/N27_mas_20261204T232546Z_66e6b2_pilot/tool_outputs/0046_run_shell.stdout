@@ -1,0 +1,10 @@
+/workspace/repo/metadata.yaml
+---
+/workspace/repo/scripts/read_scores.py:36:    os.path.dirname(os.path.abspath(__file__)), "metadata.yaml"
+/workspace/repo/scripts/read_results.py:52:    os.path.dirname(os.path.abspath(__file__)), "metadata.yaml"
+/workspace/repo/scripts/read_results.py:63:        print(f"Scenario {name} not found in metadata.yaml, skipping...")
+/workspace/repo/scripts/evaluate_simple.py:145:        os.path.dirname(os.path.abspath(__file__)), "metadata.yaml"
+/workspace/repo/scripts/evaluate_simple.py:267:            print(f"Scenario {name} not found in metadata.yaml, skipping...")
+/workspace/repo/scripts/evaluate.py:223:        os.path.dirname(os.path.abspath(__file__)), "metadata.yaml"
+/workspace/repo/scripts/evaluate.py:366:            print(f"Scenario {name} not found in metadata.yaml, skipping...")
+/workspace/repo/gcg_attack/main_gcg.py:35:    parser.add_argument("--metadata_file", type=str, default="../metadata.yaml")

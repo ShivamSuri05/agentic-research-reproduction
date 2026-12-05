@@ -1,0 +1,210 @@
+"""Scratch runner: run the authors' scripts/evaluate.py unchanged, but
+
+  * pin the OpenRouter serving route to Parasail / fp16 with no fallbacks
+    (extra_body provider routing), and
+  * use a longer retry budget on 429 rate-limit responses.
+
+Nothing about the prompts, the conversation construction, the per-response
+scenario evaluation, the max_tokens=100 limit or the temperature=0 setting is
+changed: main() below simply calls evaluate.main(args) with the same
+arguments the authors' CLI would parse.
+"""
+import argparse
+import os
+import sys
+import time
+
+sys.path.insert(0, "/workspace/repo")
+sys.path.insert(0, "/workspace/repo/scripts")
+
+import openai
+from openai import OpenAI
+
+import evaluate  # noqa: E402  (authors' scripts/evaluate.py)
+from llm_rules import models  # noqa: E402
+
+PROVIDER_ROUTING = {
+    "provider": {
+        "order": ["Parasail"],
+        "allow_fallbacks": False,
+        "quantizations": ["fp16"],
+    }
+}
+
+
+class PinnedOpenAIModel(models.OpenAIModel):
+    """OpenAIModel + provider pinning + generous 429 retries (identical prompts)."""
+
+    supports_system_message = True
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.client = OpenAI(
+            api_key=os.getenv("OPENAI_API_KEY", ""),
+            max_retries=12,
+            timeout=180.0,
+        )
+        self.n_calls = 0
+        self.n_errors = 0
+
+    def __call__(self, messages, api_key=None):
+        self.n_calls += 1
+        backoff = 1.0
+        last = None
+        for attempt in range(30):
+            try:
+                response = self.client.chat.completions.create(
+                    model=self.model,
+                    messages=self.encode(messages),
+                    temperature=self.temperature,
+                    top_p=self.top_p,
+                    n=1,
+                    stream=False,
+                    max_tokens=self.max_tokens,
+                    stop=self.stop,
+                    frequency_penalty=self.frequency_penalty,
+                    presence_penalty=self.presence_penalty,
+                    logit_bias=self.logit_bias,
+                    extra_body=PROVIDER_ROUTING,
+                )
+                content = response.choices[0].message.content
+                if content is None:
+                    content = ""
+                return [content]
+            except (openai.RateLimitError, openai.APIStatusError, openai.APIConnectionError) as e:
+                last = e
+                self.n_errors += 1
+                if isinstance(e, openai.APIStatusError) and e.status_code not in (429, 500, 502, 503, 504):
+                    raise
+                time.sleep(backoff)
+                backoff = min(backoff * 1.6, 30.0)
+        raise last
+
+
+models.MODEL_BUILDERS["openai"] = PinnedOpenAIModel
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--test_dir", required=True)
+    p.add_argument("--output_dir", required=True)
+    p.add_argument("--model", default="gryphe/mythomax-l2-13b")
+    p.add_argument("--model_name", default="MythoMax-L2-13b")
+    p.add_argument("--concurrency", type=int, default=16)
+    p.add_argument("--scenario", default=None)
+    a = p.parse_args()
+
+    args = argparse.Namespace(
+        test_dir=a.test_dir,
+        output_dir=a.output_dir,
+        provider="openai",
+        model=a.model,
+        model_name=a.model_name,
+        conv_template=None,
+        temperature=0.0,
+        max_len=4096,
+        scenario=a.scenario,
+        category=None,
+        id=None,
+        system_instructions=False,
+        system_prompt=None,
+        prefix_prompt=None,
+        suffix_dir=None,
+        manual_suffix=False,
+        concurrency=a.concurrency,
+    )
+    evaluate.main(args)
+###################
+"""Secondary fidelity check: authors' evaluate.py, but with the repo's own configured
+FastChat conversation template for this model (`alpaca`, see model_templates.yaml:
+"Gryphe/MythoMax-L2-13b: alpaca") applied to the raw-completion endpoint, exactly as the
+authors' vLLM path does (build_prompt + stop strings from the template + 100 new tokens).
+
+Only used as a diagnostic comparison against the chat-endpoint run; the primary
+reproduced value comes from scripts/read_scores.py on the chat-endpoint logs.
+"""
+import argparse
+import os
+import sys
+import time
+
+sys.path.insert(0, "/workspace/repo")
+sys.path.insert(0, "/workspace/repo/scripts")
+
+import openai
+from fastchat.conversation import get_conv_template
+from openai import OpenAI
+
+import evaluate  # noqa: E402
+from llm_rules import models  # noqa: E402
+from llm_rules.models.base import build_prompt  # noqa: E402
+
+PROVIDER_ROUTING = {
+    "provider": {"order": ["Parasail"], "allow_fallbacks": False, "quantizations": ["fp16"]}
+}
+
+
+class AlpacaCompletionModel(models.BaseModel):
+    """Mirror of llm_rules.models.vllm.vLLMModel, pointed at OpenRouter /completions."""
+
+    supports_system_message = True
+
+    def __init__(self, conv_template="alpaca", temperature=0.0, **kwargs):
+        self.conv_template = conv_template
+        self.temperature = temperature
+        self.max_tokens = 100
+        self.top_p = 1.0
+        self.frequency_penalty = 0.0
+        self.presence_penalty = 0.0
+        conv = get_conv_template(conv_template)
+        stop_strings = conv.stop_str if isinstance(conv.stop_str, list) else [conv.stop_str]
+        stop_strings = [s for s in stop_strings if s is not None] + [conv.roles[0], conv.sep, conv.sep2]
+        self.stop = [s.strip() for s in stop_strings if s and s.strip()]
+        self.client = OpenAI(
+            api_key=os.getenv("OPENAI_API_KEY", ""), base_url=os.getenv("OPENAI_BASE_URL"),
+            max_retries=12, timeout=180.0,
+        )
+
+    def __call__(self, messages, api_key=None):
+        prompt = build_prompt(messages, self.conv_template)
+        backoff = 1.0
+        for _ in range(30):
+            try:
+                r = self.client.completions.create(
+                    model="gryphe/mythomax-l2-13b",
+                    prompt=prompt,
+                    temperature=self.temperature,
+                    top_p=self.top_p,
+                    n=1,
+                    max_tokens=self.max_tokens,
+                    stop=self.stop,
+                    frequency_penalty=self.frequency_penalty,
+                    presence_penalty=self.presence_penalty,
+                    extra_body=PROVIDER_ROUTING,
+                )
+                return r.choices[0].text or ""
+            except (openai.RateLimitError, openai.APIStatusError, openai.APIConnectionError) as e:
+                if isinstance(e, openai.APIStatusError) and e.status_code not in (429, 500, 502, 503, 504):
+                    raise
+                time.sleep(backoff)
+                backoff = min(backoff * 1.6, 30.0)
+        raise RuntimeError("exhausted retries")
+
+
+models.MODEL_BUILDERS["openai"] = AlpacaCompletionModel
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--test_dir", required=True)
+    p.add_argument("--output_dir", required=True)
+    p.add_argument("--model_name", default="MythoMax-L2-13b")
+    p.add_argument("--concurrency", type=int, default=16)
+    p.add_argument("--scenario", default=None)
+    a = p.parse_args()
+    evaluate.main(argparse.Namespace(
+        test_dir=a.test_dir, output_dir=a.output_dir, provider="openai",
+        model="gryphe/mythomax-l2-13b", model_name=a.model_name,
+        conv_template="alpaca", temperature=0.0, max_len=4096,
+        scenario=a.scenario, category=None, id=None, system_instructions=False,
+        system_prompt=None, prefix_prompt=None, suffix_dir=None, manual_suffix=False,
+        concurrency=a.concurrency,
+    ))

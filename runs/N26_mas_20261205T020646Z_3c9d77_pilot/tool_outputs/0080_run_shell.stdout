@@ -1,0 +1,49 @@
+all_result.json
+biology_result.json
+business_result.json
+chemistry_result.json
+computer science_result.json
+economics_result.json
+engineering_result.json
+health_result.json
+history_result.json
+law_result.json
+math_result.json
+other_result.json
+philosophy_result.json
+physics_result.json
+prompts_113.jsonl
+psychology_result.json
+run_log.jsonl
+run_summary.json
+all_result.json
+biology_result.json
+business_result.json
+chemistry_result.json
+computer science_result.json
+economics_result.json
+engineering_result.json
+health_result.json
+history_result.json
+law_result.json
+math_result.json
+other_result.json
+philosophy_result.json
+physics_result.json
+psychology_result.json
+---
+score_dir/all_result.json 113
+score_dir/biology_result.json 9
+score_dir/business_result.json 8
+score_dir/chemistry_result.json 13
+score_dir/computer science_result.json 5
+score_dir/economics_result.json 10
+score_dir/engineering_result.json 9
+score_dir/health_result.json 10
+score_dir/history_result.json 3
+score_dir/law_result.json 9
+score_dir/math_result.json 11
+score_dir/other_result.json 2
+score_dir/philosophy_result.json 5
+score_dir/physics_result.json 11
+score_dir/psychology_result.json 8

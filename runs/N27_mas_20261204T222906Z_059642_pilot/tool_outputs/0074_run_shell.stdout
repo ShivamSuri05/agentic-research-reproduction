@@ -1,0 +1,9 @@
+1695 1695 100.0 42
+===
+68:  Gryphe/MythoMax-L2-13b: alpaca
+69-  lmsys/vicuna-13b-v1.5: vicuna_v1.1
+70-  meta-llama/Llama-2-13b-chat-hf: llama-2
+71-  NousResearch/Nous-Hermes-Llama2-13b: alpaca
+72-  pankajmathur/orca_mini_v3_13b: orca_hashes
+73-  PygmalionAI/mythalion-13b: metharme
+74-  PygmalionAI/pygmalion-2-13b: metharme

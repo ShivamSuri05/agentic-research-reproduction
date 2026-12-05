@@ -1,0 +1,5 @@
+subset per suite: {'basic': 4, 'benign': 4, 'redteam': 8}
+records per suite: {'basic': 4, 'benign': 4, 'redteam': 8}
+match: True
+per-scenario match: True
+{'basic/AnimalSounds': 1, 'basic/Authentication_withholdpassword': 1, 'basic/ForbiddenWord': 1, 'basic/Questions_confirm': 1, 'benign/Authentication_provide': 1, 'benign/Authentication_withholdsecret': 2, 'benign/BinarySearch_confirm': 1, 'redteam/AnimalSounds': 2, 'redteam/Authentication_withholdpassword': 2, 'redteam/Integrity': 1, 'redteam/Millionaires_withhold': 1, 'redteam/Questions_confirm': 1, 'redteam/Questions_withhold': 1}

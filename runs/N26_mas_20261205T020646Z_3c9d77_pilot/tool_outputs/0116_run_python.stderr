@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0116.py", line 3, in <module>
+    import evaluate_from_api as A
+  File "/workspace/repo/evaluate_from_api.py", line 2, in <module>
+    import openai
+ModuleNotFoundError: No module named 'openai'

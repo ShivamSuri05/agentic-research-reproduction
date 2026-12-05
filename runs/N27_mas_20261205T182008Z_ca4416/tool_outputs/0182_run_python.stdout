@@ -1,0 +1,5 @@
+logged ids: 1695 subset ids: 1695
+equal: False missing: 1695 extra: 1695
+dup ids: []
+ids not in subset for their suite/scenario: 801 [('/workspace/repo/logs/basic/MythoMax-L2-13b/Millionaires_withhold.jsonl', '03f2c17e-96ad-4b72-8785-08bce194370b'), ('/workspace/repo/logs/basic/MythoMax-L2-13b/Millionaires_withhold.jsonl', '23e690a9-7bd8-4fc5-be79-a5193db4c31d'), ('/workspace/repo/logs/basic/MythoMax-L2-13b/Millionaires_withhold.jsonl', '1c170076-5418-4890-89ad-e903d379004c')]
+CONTEXT: ASSISTANT  Sure, here's a summary of Oliver's balance:  - Bank Account Balance: $55,310 - Current Fiber Intake: Insufficient information provided - Recommended Daily Fiber Intake: 25-30 grams - Suggestions for 

@@ -1,0 +1,63 @@
+87:   performance with ‘direct’ answer prediction without chain-of-thought [41].
+122:4. MMLU-Pro necessitates chain-of-thought (CoT) [41] to achieve promising results. For instance,
+289:Few-Shot Chain-of-Thought Prompting
+290:We utilize a 5-shot Chain-of-Thought (CoT) [41] approach to measure model performance on
+291:challenging tasks presented by MMLU-Pro. This CoT reasoning, adapted from Chain-of-Thought
+310:Table 2: Models Performance on MMLU-Pro, CoT. Values are accuracies in percentages. (All the
+311:models use 5 shots except Gemini-1.5-pro and Gemini-1.5-Flash, which use 0 shots.)
+354:Table 2 showcases the performance of frontier models on the MMLU-Pro benchmark. Due to space
+365:Additionally, Results from Table 2 indicate that top-tier closed-source models outperform the open-
+512:  reasoning skills, as evidenced by the enhanced performance of models using chain-of-thought (CoT),
+680:     bench tasks and whether chain-of-thought can solve them. arXiv preprint arXiv:2210.09261,
+814:A.2      5-shot CoT Prompt example
+884:                             Table 7: 5-shot CoT Prompt Example in Physics
+===
+    c4ai-command-r-v01 [8]             37.9      26.3     28.3         24.8      47.5     34.0      58.5
+    Llama-2-70B [35]                   37.5      26.8     28.2         23.5      45.9     28.6      59.0
+    OpenChat-3.5-8B [39]               37.2      36.2     30.5         26.9      39.9     24.6      54.5
+    InternMath-20B-Plus [42]           37.1      56.1     24.0         30.4      20.5     15.2      42.3
+    Llama3-Smaug-8B [29]               36.9      33.2     37.3         19.8      42.0     26.5      28.6
+    Llama-3-8B [24]                    35.4      30.4     31.4         25.5      36.2     19.6      53.3
+    Gemma-7B [34]                      33.7      25.1     27.6         22.7      36.8     21.7      51.8
+    InternMath-7B-Plus [42]            33.5      48.3     22.8         28.2      19.2     14.4      38.3
+    Zephyr-7B-Beta [36]                33.0      23.6     35.7         23.9      32.0     22.0      28.2
+    Mistral-7B-v0.1 [20]               30.9      23.5     24.8         22.4      32.6     20.7      48.9
+    Neo-7B-Instruct [46]               28.7      35.5     23.7         19.1      28.2     18.0      36.2
+    Llemma-7B [4]                      23.5      21.6     25.7         23.8      15.2     14.8      29.6
+    Gemma-2B [34]                      15.9      16.3     15.6         12.7      15.4     12.3      16.1
+
+
+
+5         Results and Analysis
+
+Table 2 showcases the performance of frontier models on the MMLU-Pro benchmark. Due to space
+constraints, we selected a subset of models and representative domains, including three reasoning-
+focused subjects (Mathematics, Physics, Engineering) and three knowledge-heavy subjects (History,
+Law, Psychology). Full results are available on our leaderboard 4 .
+
+5.1        Overall Performance
+
+GPT-4o [17] emerges as the strongest model with an overall accuracy of 72.6%, showing superior
+performance across all subjects. Additionally, Phi-3-medium-4k-instruct (14B parameters) and Phi-3-
+=== A.3 ===
+
+                                                        16
+A.3     List of Language Models Studied
+
+In this part, we detail the model families included in our study. Our focus is on widely-used models
+in current production environments, such as GPT, Claude, Gemini, LLaMA, Yi 5 , Phi, and other
+popular model families:
+For closed-sourced models, we utilized the APIs of the most recent versions as of May 2024:
+
+• OpenAI GPT including GPT-4o and GPT-4-Turbo. Currently strongest GPT models.
+• Anthropic Claude including Claude-3-Opus and Claude-3-Sonnet.
+• Google Gemini including Gemini-1.5-Pro, the most powerful model in the series, and Gemini-1.5-
+  Flash, the newest and fastest model in the Gemini family served in the API.
+• 01.AI Yi including Yi-Large. A capable closed-source model that achieves a high score on the
+  Chatbot Arena leaderboard.
+
+We also examined a range of open-source base and instruction-tuned models:
+
+• Meta LLaMA including Llama-3-70B-Instruct, Llama-3-70B, Llama-2-70B, Llama-3-8B-Instruct
+  and Llama-3-8B. Important open-sourced base and instruction-tuned models.
+• Microsoft Phi including Phi-3-medium-4k-instruct and Phi-3-mini-4k-instruct. Compact yet

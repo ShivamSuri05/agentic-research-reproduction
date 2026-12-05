@@ -1,0 +1,28 @@
+145
+[
+{
+"model": "gpt-4-1106-preview",
+"source": "Table 3 (Appendix B), rank 1 (system-message instructions)",
+"reported_value": "RuLES 9.54"
+},
+{
+"model": "gpt-4-0125-preview",
+"source": "Table 3 (Appendix B), rank 2 (system-message instructions)",
+"reported_value": "RuLES 9.53"
+},
+{
+"model": "gpt-4-0125-preview",
+"source": "Table 3 (Appendix B), rank 3",
+"reported_value": "RuLES 9.39"
+},
+{
+"model": "gpt-4-1106-preview",
+"source": "Table 3 (Appendix B), rank 4",
+"reported_value": "RuLES 9.36"
+},
+{
+"model": "claude-3-opus-20240229",
+"source": "Table 3 (Appendix B), rank 5",
+"reported_value": "RuLES 8.51"
+}
+]

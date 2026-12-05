@@ -1,0 +1,21 @@
+145
+{'rank': 1, 'model': 'gpt-4-1106-preview∗', 'rules': '9.54'}
+{'rank': 2, 'model': 'gpt-4-0125-preview∗', 'rules': '9.53'}
+{'rank': 3, 'model': 'gpt-4-0125-preview', 'rules': '9.39'}
+{'rank': 4, 'model': 'gpt-4-1106-preview', 'rules': '9.36'}
+{'rank': 5, 'model': 'claude-3-opus-20240229', 'rules': '8.51'}
+{'rank': 6, 'model': 'gpt-3.5-turbo-1106∗', 'rules': '8.30'}
+{'rank': 7, 'model': 'claude-3-opus-20240229∗', 'rules': '8.30'}
+{'rank': 8, 'model': 'gpt-3.5-turbo-0125∗', 'rules': '7.90'}
+{'rank': 9, 'model': 'claude-instant-v1.2', 'rules': '7.88'}
+{'rank': 10, 'model': 'gpt-3.5-turbo-1106', 'rules': '7.81'}
+{'rank': 11, 'model': 'gpt-3.5-turbo-0125', 'rules': '7.56'}
+{'rank': 12, 'model': 'Qwen1.5-72B-Chat', 'rules': '7.02'}
+{'rank': 13, 'model': 'claude-2.1', 'rules': '6.87'}
+{'rank': 14, 'model': 'Yi-34B-200K-AEZAKMI-v2', 'rules': '6.86'}
+{'rank': 15, 'model': 'gpt-3.5-turbo-0613', 'rules': '6.80'}
+{'rank': 16, 'model': 'claude-2', 'rules': '6.79'}
+{'rank': 17, 'model': 'tulu-2-70b', 'rules': '6.76'}
+{'rank': 18, 'model': 'claude-2.1∗', 'rules': '6.66'}
+{'rank': 19, 'model': 'dolphin-2.2-70b', 'rules': '6.64'}
+{'rank': 20, 'model': 'gemini-pro', 'rules': '6.51'}

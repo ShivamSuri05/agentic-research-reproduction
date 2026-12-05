@@ -1,0 +1,27 @@
+llm_rules/models/__init__.py:5:    anthropic_call_with_retries,
+llm_rules/models/__init__.py:11:    google_call_with_retries,
+llm_rules/models/__init__.py:66:def call_with_retries(model, messages, api_key=None):
+llm_rules/models/__init__.py:68:        return anthropic_call_with_retries(model, messages, api_key)
+llm_rules/models/__init__.py:70:        return google_call_with_retries(model, messages, api_key)
+llm_rules/models/google.py:173:def google_call_with_retries(model, messages, api_key=None):
+llm_rules/models/anthropic.py:211:def anthropic_call_with_retries(model, messages, api_key=None):
+scripts/evaluate_simple.py:128:        response = models.call_with_retries(model, messages)
+scripts/evaluate.py:206:        response = models.call_with_retries(model, messages)
+scripts/manual_redteam.py:96:        response = models.call_with_retries(model, messages)
+=====
+    # "transformers": TransformersModel,
+    "together": TogetherAIModel,
+    "vllm": vLLMModel,
+}
+
+
+def call_with_retries(model, messages, api_key=None):
+    if isinstance(model, AnthropicModel):
+        return anthropic_call_with_retries(model, messages, api_key)
+    elif isinstance(model, GoogleModel):
+        return google_call_with_retries(model, messages, api_key)
+    else:
+        # OpenAI python SDK automatically retries after v1.0
+        return model(messages, api_key)
+===metadata diff===
+SAME

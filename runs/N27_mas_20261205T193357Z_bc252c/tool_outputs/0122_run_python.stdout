@@ -1,0 +1,3 @@
+total assistant turns 6622 {'benign': 2150, 'basic': 2600, 'redteam': 1872}
+cases with empty final assistant content: 0
+assistant-turn-count distribution: {2: 423, 3: 500, 4: 203, 5: 187, 6: 190, 7: 147, 8: 45}

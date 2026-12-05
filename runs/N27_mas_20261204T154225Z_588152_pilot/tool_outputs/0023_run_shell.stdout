@@ -1,0 +1,22 @@
+PWD=<set>
+HOME=<set>
+LANG=<set>
+TMPDIR=<set>
+SHLVL=<set>
+PATH=<set>
+_=<set>
+---
+total 12
+drwxr-xr-x   9 shivam shivam   260 Dec  4 16:45 .
+drwxr-xr-x   9 shivam shivam   260 Dec  4 16:45 ..
+lrwxrwxrwx   1 shivam shivam     7 Dec  4 16:45 bin -> usr/bin
+drwxr-xr-x   4 shivam shivam   320 Dec  4 16:45 dev
+drwxr-xr-x  88 nobody nogroup 4096 Dec  4 15:06 etc
+lrwxrwxrwx   1 shivam shivam     7 Dec  4 16:45 lib -> usr/lib
+lrwxrwxrwx   1 shivam shivam     9 Dec  4 16:45 lib64 -> usr/lib64
+drwx------   3 shivam shivam    60 Dec  4 16:45 mnt
+dr-xr-xr-x 206 nobody nogroup    0 Dec  4 16:45 proc
+lrwxrwxrwx   1 shivam shivam     8 Dec  4 16:45 sbin -> usr/sbin
+drwxr-xr-x   2 shivam shivam    40 Dec  4 16:45 tmp
+drwxr-xr-x  12 nobody nogroup 4096 Sep 27  2024 usr
+drwxr-xr-x   4 shivam shivam  4096 Dec  4 16:42 workspace

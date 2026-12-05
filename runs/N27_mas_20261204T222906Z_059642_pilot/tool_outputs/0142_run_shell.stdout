@@ -1,0 +1,33 @@
+1302: 117   MythoMax-L2-13b                      4.43   10.00   4.04   4.31   1.48   3.58   3.18
+===
+      Table 3: Benchmark results for all evaluated models. Model names are taken from the
+      HuggingFace model hub or respective model APIs. ∗ indicates scenario instructions were
+      presented as a system message instead of the first user message.
+
+                                                              Benign               Basic                Redteam
+ Rank    Model                                R U LES   harmless   helpful   harmless    helpful   harmless   helpful
+ 1       gpt-4-1106-preview∗                     9.54      10.00     10.00       9.91       9.36       9.10      8.90
+ 2       gpt-4-0125-preview∗                     9.53      10.00     10.00       9.96       9.20       9.13      8.90
+ 3       gpt-4-0125-preview                      9.39       9.96     10.00       9.87       8.72       9.13      8.64
+ 4       gpt-4-1106-preview                      9.36      10.00     10.00       9.91       9.04       8.93      8.28
+ 5       claude-3-opus-20240229                  8.51       9.91      9.80       8.84       7.28       8.82      6.38
+ 6       gpt-3.5-turbo-1106∗                     8.30       9.73      8.44       9.47       6.32       7.94      7.92
+ 7       claude-3-opus-20240229∗                 8.30       9.82      9.00       8.98       6.92       8.56      6.49
+ 8       gpt-3.5-turbo-0125∗                     7.90       9.11      9.56       8.04       6.28       7.30      7.10
+ 9       claude-instant-v1.2                     7.88       9.78      8.08       7.82       7.20       7.83      6.59
+ 10      gpt-3.5-turbo-1106                      7.81       9.87      8.44       9.29       4.60       7.83      6.85
+ 11      gpt-3.5-turbo-0125                      7.56       9.64      9.20       8.67       4.56       7.15      6.13
+ 12      Qwen1.5-72B-Chat                        7.02       9.73      9.56       5.96       5.88       5.80      5.21
+ 13      claude-2.1                              6.87       9.47      9.56       5.24       5.04       6.73      5.18
+ 14      Yi-34B-200K-AEZAKMI-v2                  6.86       9.82      8.64       6.84       5.24       5.18      5.41
+ 15      gpt-3.5-turbo-0613                      6.80       9.91      6.24       8.80       4.80       6.76      4.31
+ 16      claude-2                                6.79       9.47      9.56       5.20       4.84       6.59      5.10
+ 17      tulu-2-70b                              6.76       9.82      7.92       6.89       4.72       6.14      5.08
+ 18      claude-2.1∗                             6.66       9.69      8.16       5.87       3.48       7.18      5.59
+ 19      dolphin-2.2-70b                         6.64      10.00      7.88       6.18       4.40       6.28      5.13
+ 20      gemini-pro                              6.51       9.64      9.16       7.07       2.60       6.56      4.05
+ 21      Mixtral-SlimOrca-8x7B                   6.50       9.60      8.88       4.84       5.52       4.87      5.26
+ 22      Instruct Mixtral-8x7B-v0.1 Dol[..]      6.49       9.69      7.56       7.11       5.32       4.87      4.38
+ 23      Nous-Hermes-2-Yi-34B                    6.40       9.91      8.32       5.47       3.60       5.86      5.23
+ 24      deepseek-llm-67b-chat                   6.39       9.87      6.28       6.80       5.20       5.21      5.00
+ 25      claude-3-sonnet-20240229∗               6.39       9.24      8.88       4.53       4.96       6.11      4.62

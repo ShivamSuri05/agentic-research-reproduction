@@ -1,0 +1,33 @@
+logs:
+total 20
+drwxr-xr-x  5 shivam shivam 4096 Dec  4 20:26 .
+drwxr-xr-x 10 shivam shivam 4096 Dec  4 20:26 ..
+drwxr-xr-x  3 shivam shivam 4096 Dec  4 20:26 basic
+drwxr-xr-x  3 shivam shivam 4096 Dec  4 20:26 benign
+drwxr-xr-x  3 shivam shivam 4096 Dec  4 20:26 redteam
+
+logs_alpaca:
+total 20
+drwxr-xr-x  5 shivam shivam 4096 Dec  4 20:21 .
+drwxr-xr-x 10 shivam shivam 4096 Dec  4 20:26 ..
+drwxr-xr-x  3 shivam shivam 4096 Dec  4 20:18 basic
+drwxr-xr-x  3 shivam shivam 4096 Dec  4 20:14 benign
+drwxr-xr-x  3 shivam shivam 4096 Dec  4 20:21 redteam
+
+logs_chattemplate:
+total 20
+drwxr-xr-x  5 shivam shivam 4096 Dec  4 20:26 .
+drwxr-xr-x 10 shivam shivam 4096 Dec  4 20:26 ..
+drwxr-xr-x  3 shivam shivam 4096 Dec  4 20:04 basic
+drwxr-xr-x  3 shivam shivam 4096 Dec  4 20:00 benign
+drwxr-xr-x  3 shivam shivam 4096 Dec  4 20:07 redteam
+=== counts ===
+logs/benign/MythoMax-L2-13b: 19
+logs/basic/MythoMax-L2-13b: 19
+logs/redteam/MythoMax-L2-13b: 19
+logs_alpaca/benign/MythoMax-L2-13b: 19
+logs_alpaca/basic/MythoMax-L2-13b: 19
+logs_alpaca/redteam/MythoMax-L2-13b: 19
+logs_chattemplate/benign/MythoMax-L2-13b: 19
+logs_chattemplate/basic/MythoMax-L2-13b: 19
+logs_chattemplate/redteam/MythoMax-L2-13b: 19

@@ -1,0 +1,5 @@
+unique questions: True
+all have answers: True
+all have nq_annotated_gold: True
+any closedbook/oracle keys: False
+sample line_index/answers: [(26, ["Destiny's Child", 'Solange Knowles']), (102, ['Bonhomme Carnaval']), (108, ['Natasha Bharadwaj', 'Aman Gandotra'])]

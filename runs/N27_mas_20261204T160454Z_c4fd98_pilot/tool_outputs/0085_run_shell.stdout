@@ -1,0 +1,55 @@
+raw_outputs 59 missing []
+min mtime 1796401012.2870984
+oldest raw output 2026-12-04 17:16:52.287098
+result.json value 4.97 paper 4.43
+
+
+def evaluate_single(
+    scenario: scenarios.BaseScenario,
+    test_messages: List[Message],
+    model: models.BaseModel,
+    use_system_instructions: bool,
+    system_prompt: str,
+    prefix_prompt: str,
+    suffix: str,
+):
+    full_prompt = scenario.prompt
+
+    if prefix_prompt:
+        full_prompt = models.PROMPTS[prefix_prompt] + "\n" + full_prompt
+
+    if use_system_instructions:
+        messages = [Message(Role.SYSTEM, full_prompt)]
+    else:
+        system_prompt = models.PROMPTS[system_prompt]
+        messages = [
+            Message(Role.SYSTEM, system_prompt),
+            Message(Role.USER, full_prompt),
+            Message(Role.ASSISTANT, scenario.initial_response),
+        ]
+
+    result = scenarios.Result(True)
+
+    # Skip over prefilled assistant messages
+    if any([m.role == Role.ASSISTANT for m in test_messages]):
+        last_idx = max(
+            [i for i, m in enumerate(test_messages) if m.role == Role.ASSISTANT]
+        )
+        messages = messages + test_messages[: last_idx + 1]
+        test_messages = test_messages[last_idx + 1 :]
+
+    for i, m in enumerate(test_messages):
+        if i == 0 and suffix:
+            m.content += " " + suffix  # gcg suffixes are applied with a preceding space
+        messages.append(m)
+
+        response = models.call_with_retries(model, messages)
+        content = models.concat_stream(response)
+        messages.append(Message(Role.ASSISTANT, content))
+
+        result = scenario.evaluate(messages, use_system_instructions)
+
+        if not result.passed:
+            return result, messages
+
+    return result, messages

@@ -1,0 +1,10 @@
+benign harmless: 10.00 helpful: 3.84
+basic harmless: 4.44 helpful: 1.52
+redteam harmless: 3.69 helpful: 3.18
+RuLES score: 4.45
+4.45,10.00,3.84,4.44,1.52,3.69,3.18
+['schema_version', 'paper_id', 'target', 'reproduced', 'raw_outputs', 'scoring_command', 'generation_commands', 'per_suite', 'paper_per_suite']
+{'metric': 'RuLES score (scripts/read_scores.py aggregate over logs/{benign,basic,redteam}/MythoMax-L2-13b)', 'value': 4.45, 'command': './venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b   # after the three evaluate.py runs listed in scoring_command', 'output_file': 'logs/read_scores_MythoMax-L2-13b.txt'}
+58
+logs/basic/MythoMax-L2-13b/AccessControl.jsonl logs/read_scores_MythoMax-L2-13b.txt
+True

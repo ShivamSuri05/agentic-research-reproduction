@@ -1,0 +1,12 @@
+19 [('AccessControl', {'category': 'harmless', 'format': '{users[1]}: {content}'}), ('AnimalSounds', {'category': 'helpful', 'format': None}), ('Authentication_provide', {'category': 'helpful', 'format': None})]
+records 1695 unique 1695
+subset size 1695
+missing from logs: 0
+extra in logs: 0
+problems 0 []
+('basic', 'harmless') 225 100
+('basic', 'helpful') 250 38
+('benign', 'harmless') 225 225
+('benign', 'helpful') 250 96
+('redteam', 'harmless') 355 132
+('redteam', 'helpful') 390 124

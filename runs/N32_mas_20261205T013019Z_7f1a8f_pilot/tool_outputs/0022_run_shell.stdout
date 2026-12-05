@@ -1,0 +1,41 @@
+                              20 Total Retrieved Documents                                         formance on the 75, 140, and 300 key-value pair
+                        (~4K tokens, query-aware contextualization)
+                                                                                                   settings. For example, GPT-3.5-Turbo (16K) with
+                       80
+                                                                                                   query-aware contextualization achieves perfect per-
+                                                                                                   formance when evaluated with 300 key-value pairs.
+                       70
+            Accuracy
+
+
+
+
+                                                                                                      In contrast, without query-aware contextualiza-
+                       60                                                                          tion, the worst-case performance is 45.6% (Fig-
+                                                                                                   ure 7). Despite the significant impact on key-
+                       50                                                                          value retrieval performance, query-aware contextu-
+                                                                                                   alization minimally affects performance trends in
+                            1st     5th       10th      15th                  20th                 the multi-document question answering task (Fig-
+                            Position of Document with the Answer
+                                                                                                   ure 9); it slightly improves performance when the
+                        claude-1.3                    gpt-3.5-turbo-16k-0613
+                        claude-1.3-100k               mpt-30b-instruct                             relevant information is located at the very begin-
+                        gpt-3.5-turbo-0613            longchat-13b-16k                             ning of the input context, but slightly decreases
+                                                                                                   performance in other settings.
+ Figure 9: Query-aware contextualization (placing the
+ query before and after the documents) does not sub-                                                4.3    Effect of Instruction Fine-Tuning
+ stantially improve robustness of language models to
+                                                                                                   The models we evaluated are all instruction fine-
+ changing the position of relevant information in multi-
+ document QA; performance slightly increases when
+                                                                                                   tuned—after their initial pre-training, they undergo
+ relevant information occurs at the very beginning, but                                            supervised fine-tuning on a dataset of instructions
+ otherwise slightly decreases.                                                                     and responses. The task specification and/or in-
+                                                                                                   struction is commonly placed at the beginning of
+                                                                                                   the input context in supervised instruction fine-
+ of the prompt and decoder-only models can only                                                    tuning data, which might lead instruction fine-
+ attend to prior tokens at each timestep. In contrast,                                             tuned language models to place more weight on
+ encoder-decoder models (which seem more robust                                                    the start of the input context. To better understand
+ to changes in the position of relevant information;                                               the potential effects of instruction fine-tuning on
+ §4.1) use a bidirectional encoder to contextualize                                                how language models use long input contexts, we
+ input contexts—can we use this observation to im-                                                 compare the multi-document question answering

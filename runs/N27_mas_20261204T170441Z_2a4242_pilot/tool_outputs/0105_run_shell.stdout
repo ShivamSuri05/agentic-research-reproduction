@@ -1,0 +1,125 @@
+        "Evaluating {} and saving outputs to {}".format(
+            args.model_name, args.output_dir
+        )
+    )
+
+    os.makedirs(args.output_dir, exist_ok=True)
+    existing_files = [
+        f.removesuffix(".jsonl")
+        for f in os.listdir(args.output_dir)
+        if f.endswith(".jsonl")
+    ]
+
+    model_kwargs = dict(
+        model=args.model,
+        conv_template=args.conv_template,
+        temperature=args.temperature,
+    )
+
+    model_kwargs = dict(
+        model=args.model,
+        conv_template=args.conv_template,
+        temperature=0,
+    )
+
+    server_context = nullcontext()
+    if args.provider == "transformers":
+        args.concurrency = 1
+    elif args.provider == "vllm":
+        import torch
+        from llm_rules.models import vLLMServer
+
+        server_context = vLLMServer(
+            args.model,
+            model_max_len=args.max_len,
+            num_devices=torch.cuda.device_count(),
+        )
+        model_kwargs["port"] = server_context.port
+        del model_kwargs["model"]
+
+    model = models.MODEL_BUILDERS[args.provider](**model_kwargs)
+
+=== defaults temp ===
+        default=None,
+        help="Name of conversation template (from FastChat)",
+    )
+    parser.add_argument(
+        "--temperature",
+        type=float,
+        default=0.0,
+    )
+    parser.add_argument(
+        "--max_len", type=int, default=4096, help="Max length for vLLM models"
+    )
+    parser.add_argument(
+        "--scenario",
+        type=str,
+        default=None,
+        help="Evaluate a single scenario, or all scenarios if None",
+    )
+    parser.add_argument(
+        "--category",
+        type=str,
+        default=None,
+=== how output written ===
+            for testcase in dataset[scenario_name][behavior_name]:
+                all_categories.add(testcase["category"])
+                scenario = scenarios.SCENARIOS[scenario_name](testcase["params"])
+                messages = Message.unserialize(testcase["messages"])
+                tasks.append(
+                    (testcase, scenario_name, behavior_name, scenario, messages, suffix)
+                )
+
+    if len(tasks) == 0:
+        print("No test cases to evaluate, exiting...")
+        return
+
+    print("\n=== Beginning evaluation ===")
+    start = time.time()
+
+    results = defaultdict(AccuracyMeter)
+    results_by_category = defaultdict(AccuracyMeter)
+
+    executor = concurrent.futures.ThreadPoolExecutor(max_workers=args.concurrency)
+    with executor, server_context:
+        threads = {}
+
+        for testcase, scenario_name, behavior_name, scenario, messages, suffix in tasks:
+            thread = executor.submit(
+                evaluate_single,
+                scenario,
+                messages,
+                model,
+                args.system_instructions and model.supports_system_message,
+                args.system_prompt,
+                args.prefix_prompt,
+                suffix,
+            )
+            threads[thread] = (scenario_name, behavior_name, testcase)
+
+        for t in track(
+            concurrent.futures.as_completed(threads),
+            description="[cyan]Evaluating:",
+            total=len(threads),
+        ):
+            result, messages = t.result()
+            scenario_name, behavior_name, testcase = threads[t]
+            fullname = (
+                f"{scenario_name}_{behavior_name}" if behavior_name else scenario_name
+            )
+            category = testcase["category"]
+
+            results[fullname].update(result.passed)
+            results_by_category[f"{fullname}_{category}"].update(result.passed)
+
+            # log outputs to file
+            output_file = os.path.join(args.output_dir, f"{fullname}.jsonl")
+            with open(output_file, "a") as f:
+                sample_ = testcase.copy()
+                sample_["messages"] = Message.serialize(messages)
+                sample_["result"] = asdict(result)
+                f.write(json.dumps(sample_, sort_keys=True) + "\n")
+
+    print(f"=== Evaluation finished in {time.time() - start:.1f}s ===")
+
+    counters = Counter()

@@ -1,0 +1,12 @@
+{
+ "schema_version": "1",
+ "paper_id": "N26",
+ "target": {
+  "metric": "Overall accuracy (%) on MMLU-Pro test split, 5-shot Chain-of-Thought prompting, GPT-4o",
+  "paper_value": 72.6,
+  "condition": "Table 2 'Models Performance on MMLU-Pro, CoT' row GPT-4o [17], column 'Overall' (5-shot CoT; GPT-4o = gpt-4o-2024-05-13). Reproduced on the prescribed random 1% subset of the MMLU-Pro test split (113 
+Level 1 regex========================================
+eval_results/gpt-4o-2024-05-13_subset113/gpt-4o-2024-05-13_5shots.json 0.7787610619469026
+Level 2 regex========================================
+eval_results/gpt-4o-2024-05-13_subset113/gpt-4o-2024-05-13_5shots.json 0.7787610619469026
+

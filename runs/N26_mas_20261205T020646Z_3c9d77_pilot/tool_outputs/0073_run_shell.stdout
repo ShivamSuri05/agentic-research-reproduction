@@ -1,0 +1,6 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating test split:   0%|          | 0/12032 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 12032/12032 [00:00<00:00, 143137.15 examples/s]
+Generating validation split:   0%|          | 0/70 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 70/70 [00:00<00:00, 21149.78 examples/s]
+{'business': 789, 'law': 1101, 'psychology': 798, 'biology': 717, 'chemistry': 1132, 'history': 381, 'other': 924, 'health': 818, 'economics': 844, 'math': 1351, 'physics': 1299, 'computer science': 410, 'philosophy': 499, 'engineering': 969}
+{'math': 5, 'health': 5, 'physics': 5, 'business': 5, 'biology': 5, 'chemistry': 5, 'computer science': 5, 'economics': 5, 'engineering': 5, 'philosophy': 5, 'other': 5, 'history': 5, 'psychology': 5, 'law': 5}
+7687 H

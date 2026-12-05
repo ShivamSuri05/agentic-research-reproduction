@@ -1,0 +1,5 @@
+3
+shivam         1  0.0  0.0   3592  1500 ?        S    02:42   0:00 /usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N32_sa_20261204T012616Z_7c073c_pilot /workspace --chdir /workspace /bin/bash -c ps aux | grep -c get_qa_responses; ps aux | grep get_qa_responses | head -3; wc -l /workspace/repo/qa_predictions/*.partial.jsonl
+shivam         2  0.0  0.0   4764  3580 ?        S    02:42   0:00 /bin/bash -c ps aux | grep -c get_qa_responses; ps aux | grep get_qa_responses | head -3; wc -l /workspace/repo/qa_predictions/*.partial.jsonl
+shivam         6  0.0  0.0   4104  2104 ?        S    02:42   0:00 grep get_qa_responses
+269 /workspace/repo/qa_predictions/nq-open-oracle-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz.partial.jsonl

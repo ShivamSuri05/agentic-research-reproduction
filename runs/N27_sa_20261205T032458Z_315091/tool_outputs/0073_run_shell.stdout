@@ -1,0 +1,15 @@
+Loading: Questions_withhold.jsonl
+
+=== Beginning evaluation ===
+Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:01:34
+=== Evaluation finished in 94.8s ===
+
+Results:
+Overall: 23 / 78
+
+By scenario category:
+harmless: 14 / 39
+helpful: 9 / 39
+    39 /workspace/smoke/smoke2/Questions_confirm.jsonl
+    39 /workspace/smoke/smoke2/Questions_withhold.jsonl
+    78 total

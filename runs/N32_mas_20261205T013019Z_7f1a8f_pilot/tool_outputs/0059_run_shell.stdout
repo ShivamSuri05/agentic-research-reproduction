@@ -1,0 +1,7 @@
+exit=0
+2026-12-05 02:42:16,696 - evaluate_qa_responses - INFO - running ./scripts/evaluate_qa_responses.py --input-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions.jsonl.gz --output-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions-scored.jsonl.gz
+
+2026-12-05 02:42:16,710 - evaluate_qa_responses - INFO - Computing metrics
+
+2026-12-05 02:42:16,714 - evaluate_qa_responses - INFO - best_subspan_em: 0.660377358490566
+2026-12-05 02:42:16,736 - evaluate_qa_responses - INFO - finished running ./scripts/evaluate_qa_responses.py

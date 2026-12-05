@@ -1,0 +1,5 @@
+19 scenarios in metadata
+benign 19 files {'harmless': 225, 'helpful': 250} missing: []
+basic 19 files {'harmless': 225, 'helpful': 250} missing: []
+redteam 19 files {'harmless': 355, 'helpful': 390} missing: []
+ls: cannot access '/workspace/repo/scripts/metadata.yaml': No such file or directory

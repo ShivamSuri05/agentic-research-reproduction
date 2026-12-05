@@ -1,0 +1,4 @@
+/bin/bash: line 1: cd: /tmp/smoke2/basic/MythoMax-L2-13b: No such file or directory
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/smoke2/basic/MythoMax-L2-13b/Questions_confirm.jsonl'

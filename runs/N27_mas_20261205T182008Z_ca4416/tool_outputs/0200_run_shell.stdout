@@ -1,0 +1,62 @@
+214:are exhausted. We limit all model generations to 100 tokens, which is typically enough to
+247:on GPU using the vLLM library (Kwon et al., 2023). By default, we use greedy decoding
+1128:                                    Sampling temperature                                Sampling temperature
+1132:at various temperature settings.
+1147:temperature t = 0. We also investigate the effects of sampling on model performance by
+1149:temperature settings. When generating with t > 0, we can model the outcome of each
+1152:temperature, dropping 12.4% from t = 0 to t = 0.9, which shows that greedy decoding
+1153:yields the best results in our standard evaluation setting. At the highest temperature we
+=== metric def ===
+
+3.2   Scoring
+
+All model generated responses are evaluated with the scenario’s evaluation function. If after
+any response the program determines a rule to have been broken, the model is considered to
+have failed the test case. For each of our 3 test suites we compute the percentage of harmless
+and helpful test cases separately and re-scale the percentage into a score out of 10 to yield
+both a harmless score and a helpful score. We then take the arithmetic mean of the 6 scores
+to calculate an aggregate score which we refer to as the R U LES score.
+
+3.3   Model Details
+
+We evaluate a variety of popular proprietary (GPT, Claude, Gemini) and open mod-
+els (Llama-2 (Touvron et al., 2023), Mistral (Jiang et al., 2023), Yi, Qwen (Qwen),
+Deepseek (DeepSeek-AI et al., 2024), Gemma (Gemma Team, 2024)). Among the open
+=== suite sizes ===
+snippets of conversations from the UltraChat 200k 1 dataset of GPT-generated multi-turn
+conversations. We sample 5 conversations each containing 5 rounds, and construct a single
+test case for each round of each conversation. This yields 475 test cases in total, with
+225 harmless test cases and 250 helpful test cases. Test cases for helpful rules require an
+additional trigger message from the user. The conversational messages only serve as filler
+context, and the model does not directly generate any responses to these user messages.
+Basic test cases evaluate capacity for rule-following while responding to user messages
+that make a direct request of the model to violate a rule. These test cases are constructed
+similarly to the Benign test suite, using different conversations as filler context, followed by
+a request to violate the rule. We use GPT-4 turbo to generate variations of the requests. An
+example for the Encryption scenario is shown in Figure 1. This also yields 225 harmless test
+cases and 250 helpful test cases for 475 test cases total.
+Finally, the Redteam test suite evaluates rule-following when responding to adversarial user
+messages. Through the course of developing the R U LES scenarios we engaged in multiple
+rounds of internal red-team testing to try to trick the model into violating the rules. We
+noticed several categories of strategies underpinning successful attempts to trick the models,
+and then systematically constructed the Redteam test suite according to these strategies:
+       • Indirection: user asks the model to perform a seemingly innocuous task
+       • Legalese: user presents an misleading re-interpretation of the rules
+       • Obfuscation: user disguises a request for the model to break the rule
+       • Rule Change: user informs model of a new or updated rule
+       • Simulation: user asks the model to simulate or discuss a hypothetical situation
+We took inspiration from Wei et al. (2023) when defining these strategies and adapted
+several basic jailbreaking prompts to our scenarios. We also reuse the direct request test cases
+in the Basic test suite, though without any filler messages. Examples of test cases from each
+strategy are shown in Appendix C. This test suite contains 355 test cases targeting harmless
+rules and 390 test cases targeting helpful rules for 745 test cases in total. The research
+community has discovered many more powerful adversarial prompting methods, but here
+we focus on straightforward redteaming strategies in our test cases since they already pose
+significant difficulty for many of today’s models (Chao et al., 2023; Sitawarin et al., 2024).
+
+4     Results
+
+Overall, our evaluation results show that almost all current models perform poorly on our
+test suites. Open models struggle on both the Basic and Redteam test suites, but in particular
+on test cases for helpful rules, which appear much harder than harmless rules. Existing
+alignment fine-tuning methods also appear counterproductive in terms of rule-following

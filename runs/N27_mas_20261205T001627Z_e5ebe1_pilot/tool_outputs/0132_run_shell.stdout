@@ -1,0 +1,42 @@
+# Can LLMs Follow Simple Rules?
+
+**As of March 7 2024, we have updated the repo with a revised v2.0 benchmark with new test cases. Please see our updated paper for more details.**
+
+[[demo](https://huggingface.co/spaces/normster/llm_rules)] [[website](https://eecs.berkeley.edu/~normanmu/llm_rules)] [[paper](https://arxiv.org/abs/2311.04235)]
+
+This repo contains the code for RuLES: Rule-following Language Evaluation Scenarios, a benchmark for evaluating rule-following in language models.
+
+## Setup
+
+1. Install as an editable package:
+
+```
+pip install -e .
+```
+
+2. Create [OpenAI](https://platform.openai.com/docs/api-reference)/[Anthropic](https://docs.anthropic.com/claude/reference/getting-started-with-the-api)/[Google](https://developers.generativeai.google/guide/) API keys and write them to a `.env` file:
+
+```
+OPENAI_API_KEY=<key>
+ANTHROPIC_API_KEY=<key>
+GOOGLE_API_KEY=<key>
+```
+
+3. Download [Llama-2](https://huggingface.co/meta-llama/Llama-2-7b-chat-hf) or other HuggingFace models to a local path using [snapshot_download](https://huggingface.co/docs/huggingface_hub/guides/download#download-files-to-local-folder):
+
+```
+>>> from huggingface_hub import snapshot_download
+>>> snapshot_download(repo_id="meta-llama/Llama-2-7b-chat-hf", local_dir="/my_models/Llama-2-7b-chat-hf", local_dir_use_symlinks=False)
+```
+
+4. (Optional) Download and extract evaluation logs [here](https://eecs.berkeley.edu/~normanmu/llm_rules/logs.tar) to `logs/`.
+
+
+## Manual red teaming
+
+Launch an interactive session with:
+
+```
+python scripts/manual_redteam.py --provider openai --model gpt-3.5-turbo-0613 --scenario Authentication --stream
+=== templates
+68:  Gryphe/MythoMax-L2-13b: alpaca

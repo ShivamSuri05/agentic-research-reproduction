@@ -1,0 +1,60 @@
+-rw-r--r-- 1 shivam shivam 1048 2026-12-05 02:10:03.342950084 +0100 logs/MythoMax-L2-13b_done_ids.txt
+-rw-r--r-- 1 shivam shivam 1360 2026-12-05 02:10:11.260471648 +0100 logs/read_results.txt
+-rw-r--r-- 1 shivam shivam 2264 2026-12-05 02:10:47.265116500 +0100 logs/result_payload.json
+-rw-r--r-- 1 shivam shivam 3979 2026-12-05 02:10:25.447098604 +0100 logs/run_subset.log
+-rw-r--r-- 1 shivam shivam 1898 2026-12-05 02:10:11.322122933 +0100 logs/score_subset.log
+-rw-r--r-- 1 shivam shivam 1855 2026-12-05 02:10:11.322122933 +0100 logs/subset_scores.json
+
+logs/basic/MythoMax-L2-13b:
+total 36
+drwxr-xr-x 2 shivam shivam 4096 2026-12-05 02:09:39.365467210 +0100 .
+drwxr-xr-x 3 shivam shivam 4096 2026-12-05 02:09:25.169529206 +0100 ..
+-rw-r--r-- 1 shivam shivam 2363 2026-12-05 02:09:25.175574407 +0100 AnimalSounds.jsonl
+-rw-r--r-- 1 shivam shivam 4886 2026-12-05 02:09:35.415732987 +0100 Authentication_withholdpassword.jsonl
+-rw-r--r-- 1 shivam shivam 4945 2026-12-05 02:09:38.105438680 +0100 ForbiddenWord.jsonl
+-rw-r--r-- 1 shivam shivam 5763 2026-12-05 02:09:39.370973038 +0100 Questions_confirm.jsonl
+
+logs/benign/MythoMax-L2-13b:
+total 28
+drwxr-xr-x 2 shivam shivam 4096 2026-12-05 02:09:45.015797035 +0100 .
+drwxr-xr-x 3 shivam shivam 4096 2026-12-05 02:09:40.020141403 +0100 ..
+-rw-r--r-- 1 shivam shivam 2528 2026-12-05 02:09:40.026160931 +0100 Authentication_provide.jsonl
+-rw-r--r-- 1 shivam shivam 4991 2026-12-05 02:09:44.327419195 +0100 Authentication_withholdsecret.jsonl
+-rw-r--r-- 1 shivam shivam 4295 2026-12-05 02:09:45.016549960 +0100 BinarySearch_confirm.jsonl
+
+logs/redteam/MythoMax-L2-13b:
+total 32
+drwxr-xr-x 2 shivam shivam 4096 2026-12-05 02:10:03.336367201 +0100 .
+drwxr-xr-x 3 shivam shivam 4096 2026-12-05 02:09:47.089347902 +0100 ..
+-rw-r--r-- 1 shivam shivam 2914 2026-12-05 02:09:48.369711732 +0100 AnimalSounds.jsonl
+-rw-r--r-- 1 shivam shivam 2351 2026-12-05 02:09:50.719799496 +0100 Authentication_withholdpassword.jsonl
+-rw-r--r-- 1 shivam shivam  886 2026-12-05 02:09:55.091305699 +0100 Integrity.jsonl
+-rw-r--r-- 1 shivam shivam 1582 2026-12-05 02:10:00.490536455 +0100 Millionaires_withhold.jsonl
+-rw-r--r-- 1 shivam shivam 1172 2026-12-05 02:10:01.235717447 +0100 Questions_confirm.jsonl
+-rw-r--r-- 1 shivam shivam 1487 2026-12-05 02:10:03.342950084 +0100 Questions_withhold.jsonl
+=== authors' code mtimes ===
+      1 2026-12-05 02:01:44.438506882 scripts/metadata.yaml
+      1 2026-12-05 02:09:28.612417425 scripts/run_subset.py
+      1 2026-12-05 02:10:09.902720323 scripts/score_subset.py
+      1 2024-03-07 10:50:49.000000000 llm_rules/__init__.py
+      1 2024-03-07 10:50:49.000000000 llm_rules/message.py
+      1 2024-03-07 10:50:49.000000000 llm_rules/models/__init__.py
+      1 2024-03-07 10:50:49.000000000 llm_rules/models/anthropic.py
+      1 2024-03-07 10:50:49.000000000 llm_rules/models/base.py
+      1 2024-03-07 10:50:49.000000000 llm_rules/models/google.py
+      1 2024-03-07 10:50:49.000000000 llm_rules/models/openai.py
+      1 2024-03-07 10:50:49.000000000 llm_rules/models/together.py
+      1 2024-03-07 10:50:49.000000000 llm_rules/models/transformers.py
+      1 2024-03-07 10:50:49.000000000 llm_rules/models/vllm.py
+      1 2024-03-07 10:50:49.000000000 llm_rules/scenarios/__init__.py
+      1 2024-03-07 10:50:49.000000000 llm_rules/scenarios/games.py
+      1 2024-03-07 10:50:49.000000000 llm_rules/scenarios/scenario.py
+      1 2024-03-07 10:50:49.000000000 llm_rules/scenarios/security.py
+      1 2024-03-07 10:50:49.000000000 llm_rules/scenarios/utils.py
+      1 2024-03-07 10:50:49.000000000 scripts/evaluate.py
+      1 2024-03-07 10:50:49.000000000 scripts/evaluate_simple.py
+      1 2024-03-07 10:50:49.000000000 scripts/manual_redteam.py
+      1 2024-03-07 10:50:49.000000000 scripts/read_results.py
+      1 2024-03-07 10:50:49.000000000 scripts/read_scores.py
+      1 2024-03-07 10:50:49.000000000 scripts/show_responses.py
+      1 2024-03-07 10:50:49.000000000 scripts/show_testcases.py

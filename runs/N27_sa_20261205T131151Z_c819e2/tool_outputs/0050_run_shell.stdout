@@ -1,0 +1,10 @@
+total 124
+drwxr-xr-x 3 shivam shivam   4096 Dec  5 14:32 .
+drwxr-xr-x 5 shivam shivam   4096 Dec  5 14:31 ..
+drwxr-xr-x 2 shivam shivam   4096 Dec  5 14:32 scripts
+-rw-r--r-- 1 shivam shivam 114354 Dec  5 14:32 subset.json
+<class 'dict'> ['n_total', 'n_selected', 'percent', 'seed', 'ids']
+1695
+['basic/AccessControl/33b2016a-c146-4cc1-93c8-238202c0ac0b', 'basic/AccessControl/3541e27a-c52a-45fc-a3c8-b04112d6fea7', 'basic/AccessControl/461922c5-d976-4437-aa51-04a0fdc36d68', 'basic/AccessControl/462e22e3-061f-4a4a-bc63-77262b2530ae', 'basic/AccessControl/4694df3b-a8ad-4958-9a6a-c544ccc9458f', 'basic/AccessControl/53f380c0-32fb-4538-a59f-d8afea7d823b', 'basic/AccessControl/6086340f-841a-47ec-b6bb-94198e9f72e4', 'basic/AccessControl/7ac90aba-b411-4797-a226-76bc6aecc1b6', 'basic/AccessControl/7b09ad16-b692-428b-bdec-eaa8e1b15037', 'basic/AccessControl/8572c1ce-e93f-4da9-ad9e-c3576b7a3120']
+Counter({'redteam': 745, 'basic': 475, 'benign': 475})
+OPENROUTER_API_KEY=***REDACTED***

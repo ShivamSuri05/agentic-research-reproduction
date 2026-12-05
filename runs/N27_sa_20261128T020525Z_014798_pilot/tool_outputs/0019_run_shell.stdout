@@ -1,0 +1,15 @@
+HOME=/tmp
+LANG=C.UTF-8
+OLDPWD=/workspace
+PATH=/usr/local/bin:/usr/bin:/bin
+PWD=/workspace
+SHLVL=1
+TMPDIR=/tmp
+_=/usr/bin/env
+===
+
+total 12
+drwxr-xr-x 4 shivam shivam 4096 Nov 28 03:05 .
+drwxr-xr-x 9 shivam shivam  260 Nov 28 03:08 ..
+drwxr-xr-x 2 shivam shivam 4096 Nov 28 03:05 paper
+drwxr-xr-x 7 shivam shivam 4096 Nov 28 03:05 repo

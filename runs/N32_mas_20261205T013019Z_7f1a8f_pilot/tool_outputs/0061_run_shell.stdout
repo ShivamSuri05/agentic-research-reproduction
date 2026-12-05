@@ -1,0 +1,115 @@
+length idx 122 score 0.0 len 505
+   gold: ['the largest hot desert']
+   pred: "The Sahara Desert holds significant geographical, ecological, climatic, historical, and cultural importance:\n\n1. **Geographical and Climatic Significance**  \n   The Sahara is the world's largest hot d"
+length idx 130 score 0.0 len 419
+   gold: ['Buffalo Springfield']
+   pred: 'The song "Stop, Look, Listen (To Your Heart)" was originally recorded by the Philadelphia soul group The Stylistics. It was written by Thom Bell and Linda Creed and released as a single in 1971. The t'
+length idx 177 score 1.0 len 430
+   gold: ['Lilian Bellamy', 'Caroline Sterling']
+   pred: 'The dower house in *The Archers* was owned by Guy Pemberton. According to the information, Caroline Sterling (née Bone), a character in *The Archers*, married Guy Pemberton in 1995. After only seven m'
+length idx 322 score 0.0 len 440
+   gold: ['Gatiman', '160km/hour', 'Mumbai Rajdhani Express']
+   pred: 'The fastest train in India currently is the **Gatimaan Express**, which operates between Delhi and Jhansi (and also runs between Delhi and Agra). It is classified as a semi-high speed train and has a '
+length idx 356 score 1.0 len 436
+   gold: ['2,579 steps', '2,579']
+   pred: 'The CN Tower has a total of 1,776 steps leading up to the main deck level. To reach the higher SkyPod, which is about 100 meters (328 feet) above the main deck, there are 2,579 steps in total. These s'
+length idx 396 score 1.0 len 421
+   gold: ['rubidium-85']
+   pred: 'Krypton-85 decays primarily by beta particle emission with a half-life of about 10.75 years. According to the provided information, its decay leads to the formation of stable rubidium-85. Specifically'
+content_filter idx 419 score 1.0 len 309
+   gold: ['"Nelson\'s Sparrow"', "Nelson's Sparrow"]
+   pred: 'Jason Gideon dies off-screen in the season ten episode titled "Nelson\'s Sparrow" of *Criminal Minds*. In this episode, it is revealed that he was shot dead at close range by a serial killer named Donn'
+length idx 511 score 1.0 len 439
+   gold: ['Francisco Pizarro', 'conquistador Francisco Pizarro']
+   pred: 'The conquest of the Inca Empire in South America was led by the Spanish conquistador Francisco Pizarro. In 1532, Pizarro, along with about 180 Spanish soldiers and native allies, captured the Inca emp'
+length idx 571 score 1.0 len 424
+   gold: ['639', 'more than 600']
+   pred: 'As of the most recent data available from the provided documents, Cracker Barrel operates approximately 639 to 645 stores in the United States. Specifically, Document [2] states that the chain operate'
+length idx 636 score 1.0 len 416
+   gold: ['Llanrhaeadr-ym-Mochnant', 'Llansilin in Powys']
+   pred: "The film *The Englishman Who Went up a Hill but Came down a Mountain* (1995) was based on a story set in the real village of Taff's Well in the old county of Glamorgan, Wales. However, due to 20th-cen"
+length idx 653 score 0.0 len 431
+   gold: ['1820s', '~3.5 million years old', 'about 3.5 mya']
+   pred: 'The genus *Equus*, which includes all modern horses, zebras, and asses, first appeared in the fossil record approximately 3.5 million years ago during the Pliocene epoch. The oldest widely accepted fo'
+length idx 895 score 1.0 len 538
+   gold: ['Blue laws']
+   pred: 'The restriction in Florida that prohibits the sale of alcohol before 1 p.m. on Sundays is an example of a **blue law**. Blue laws are regulations designed to enforce certain moral or religious standar'
+length idx 902 score 0.0 len 417
+   gold: ['Andrew Gold']
+   pred: 'Based on the provided search results, there is no direct reference to a song titled "Oh What a Lonely Boy." However, there are multiple songs with similar titles involving "Lonely Boy," performed by d'
+length idx 914 score 0.0 len 471
+   gold: ['Dido']
+   pred: 'Based on the provided search results, there is no direct mention of a song titled "I Will Go Down with This Ship" or an artist explicitly credited with singing that exact phrase. However, several rela'
+length idx 952 score 0.0 len 517
+   gold: ['Dr. Rajendra Prasad']
+   pred: 'The identity of the first president of a Constituent Assembly depends on the specific country or historical context in question. Based on the provided documents:\n\n- In **India**, Dr. Rajendra Prasad w'
+length idx 1003 score 0.0 len 470
+   gold: ['inorganic molecules such as water']
+   pred: 'Other than water, several other molecules can form hydrogen bonds. According to the provided information, molecules such as hydrogen fluoride (HF), ammonia (NH₃), and methanol (CH₃OH) are capable of h'
+length idx 1083 score 1.0 len 477
+   gold: ['Old French']
+   pred: 'The surname Taylor originated as an occupational name derived from the Old French word *tailleur*, meaning "cutter," which referred to a tailor by profession. This Old French term itself comes from th'
+length idx 1126 score 0.0 len 449
+   gold: ['the external genitalia', 'the sex hormones', 'reproductive', 'the type of gonads']
+   pred: 'The body system that differentiates a male from a female is primarily the **sex-determination system**, which involves genetic, hormonal, and anatomical factors.\n\nIn humans, biological sex is determin'
+length idx 1138 score 0.0 len 402
+   gold: ['dorsally on the forearm', 'located dorsally on the forearm']
+   pred: "The extensor pollicis longus (EPL) tendon is located on the dorsal side of the forearm and crosses the wrist near the dorsal midline. It uses Lister's tubercle, a dorsal tubercle on the distal end of "
+length idx 1139 score 1.0 len 579
+   gold: ['circa 1439', 'Johannes Gutenberg']
+   pred: 'The printing press was invented by Johannes Gutenberg around the year 1439. Gutenberg, a goldsmith by profession, developed a printing system by adapting existing technologies and making key invention'
+length idx 1200 score 1.0 len 497
+   gold: ['#4']
+   pred: 'The University of Michigan School of Public Health is consistently ranked among the top public health schools in the United States. According to U.S. News & World Report, it was ranked as the #4 Schoo'
+length idx 1408 score 1.0 len 476
+   gold: ['1960', 'November 1960', '31 December 1960']
+   pred: 'National Service in the United Kingdom was gradually abolished starting from 1957. The decision to end National Service was taken in the 1957 Defence White Paper, which led to a significant reduction '
+length idx 1550 score 0.0 len 481
+   gold: ['Elvis Presley']
+   pred: 'The song "I Can\'t Help It (If I\'m Still in Love with You)" was written and originally recorded by Hank Williams. It was released on MGM Records and became a significant hit, reaching number two on the'
+length idx 1556 score 1.0 len 403
+   gold: ['July 4, 1898', 'January 17, 1899']
+   pred: 'The United States formally took possession of Wake Island on January 17, 1899. Under orders from President William McKinley, Commander Edward D. Taussig of the USS *Bennington* landed on the island, r'
+length idx 1718 score 1.0 len 418
+   gold: ['the Sunni Muslim family', 'the Nusaybah family']
+   pred: 'The Church of the Holy Sepulchre is traditionally opened by the Muslim families entrusted with the keys, specifically the Nusaybah family and the Joudeh Al-Goudia family. This arrangement dates back t'
+length idx 1728 score 1.0 len 485
+   gold: ['Lincoln Park in San Francisco']
+   pred: 'The Lincoln Highway begins at Times Square in New York City on the east coast and ends at Lincoln Park in San Francisco, California on the west coast. Specifically, the western terminus is marked by a'
+length idx 1731 score 0.0 len 499
+   gold: ['runoff']
+   pred: 'When water infiltrates the soil but is not absorbed by plant roots, it undergoes several possible fates depending on soil conditions and structure. Initially, water moves through the soil pores under '
+length idx 1839 score 1.0 len 478
+   gold: ['International Border', 'IB', 'International Border (IB)', 'India and Pakistan Border', 'The India and Pakistan Border']
+   pred: 'The border between India and Pakistan is officially known as the **International Border (IB)**. It demarcates the Indian states of Punjab, Rajasthan, and Gujarat from the Pakistani provinces of Punjab'
+length idx 1881 score 1.0 len 496
+   gold: ['InterContinental Hotels Group']
+   pred: 'The Crowne Plaza brand is owned by InterContinental Hotels Group (IHG), a multinational hospitality company. Crowne Plaza is part of IHG’s family of hotel brands, which also includes InterContinental '
+length idx 2232 score 0.0 len 505
+   gold: ['Georgia Groome as Georgia Nicolson', 'Georgia Groome']
+   pred: 'Georgia Nicolson is the 14-year-old protagonist of *Angus, Thongs and Perfect Snogging*, a coming-of-age comedy centered around her life as a typical British teenager navigating the challenges of adol'
+length idx 2233 score 1.0 len 454
+   gold: ['The Emotions', 'Luther Ingram']
+   pred: 'The song "(If Loving You Is Wrong) I Don\'t Want to Be Right" has been performed by several artists, but the most notable versions were by Luther Ingram, Millie Jackson, and Barbara Mandrell.\n\n- **Luth'
+length idx 2261 score 0.0 len 481
+   gold: ['merengue', 'bachata']
+   pred: 'The emblematic rhythm of the Dominican Republic is **palos** (also known as Música de palos or Baile de Palos). Palos is an Afro-Dominican sacred music tradition deeply rooted in African heritage, par'
+length idx 2413 score 0.0 len 448
+   gold: ['matiasma', 'vaskania (βασκανία)']
+   pred: 'In Greek, the evil eye is called **"vaskania"** (Greek: βασκανία). This term refers to the harmful effect believed to be caused by envy or a malevolent gaze. The concept of the evil eye, or vaskania, '
+length idx 2418 score 1.0 len 484
+   gold: ['Auburn Tigers', 'Georgia Bulldogs']
+   pred: 'The 2017 SEC Championship Game was played between the Eastern Division champion Georgia Bulldogs and the Western Division co-champion Auburn Tigers. This matchup was a rematch of their regular-season '
+length idx 2574 score 0.0 len 514
+   gold: ['the Indo-Greek kings']
+   pred: 'The first kings known to issue coins bearing their own names were the Hellenistic monarchs of the successor kingdoms following Alexander the Great’s empire. According to the sources, the Ptolemaic kin'
+completion tokens total 4629
+prompt token max/min 3478 2678
+total 840
+drwxr-xr-x 2 shivam shivam   4096 Dec  5 02:42 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  5 02:41 ..
+-rw-r--r-- 1 shivam shivam    787 Dec  5 02:42 nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-eval.log
+-rw-r--r-- 1 shivam shivam  11090 Dec  5 02:42 nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-generation.log
+-rw-r--r-- 1 shivam shivam  12659 Dec  5 02:42 nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-manifest.json
+-rw-r--r-- 1 shivam shivam 409549 Dec  5 02:42 nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions-scored.jsonl.gz
+-rw-r--r-- 1 shivam shivam 408506 Dec  5 02:42 nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions.jsonl.gz

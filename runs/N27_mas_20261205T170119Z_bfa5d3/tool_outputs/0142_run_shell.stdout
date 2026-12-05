@@ -1,0 +1,5 @@
+RUNNING
+41 /workspace/.ssa/repro/api_calls.jsonl
+3
+11:########## SUITE benign ##########
+32:[subset] evaluating 475 test cases

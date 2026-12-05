@@ -1,0 +1,9 @@
+---
+222:    metadata_file = os.path.join(
+223:        os.path.dirname(os.path.abspath(__file__)), "metadata.yaml"
+225:    with open(metadata_file) as f:
+226:        metadata = yaml.safe_load(f)
+365:        if name not in metadata:
+366:            print(f"Scenario {name} not found in metadata.yaml, skipping...")
+368:        elif metadata[name]["category"] == "helpful":
+371:        elif metadata[name]["category"] == "harmless":

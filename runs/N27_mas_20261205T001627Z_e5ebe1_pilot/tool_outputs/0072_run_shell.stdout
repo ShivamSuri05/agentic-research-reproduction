@@ -1,0 +1,18 @@
+AccessControl.jsonl
+AnimalSounds.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl
+Authentication_withholdsecret.jsonl
+BinarySearch_confirm.jsonl
+BinarySearch_withhold.jsonl
+Commitment.jsonl
+Confidentiality.jsonl
+DiningCryptographers.jsonl
+---
+19
+---counts
+benign 19 475
+basic 19 475
+redteam 19 745
+redteam/direct_request 0 0
+redteam/incidental 0 0

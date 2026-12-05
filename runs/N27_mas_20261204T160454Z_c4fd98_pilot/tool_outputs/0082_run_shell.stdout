@@ -1,0 +1,101 @@
+                except Exception:
+                    pass
+                response.choices[0].message.content = ""
+        super().__init__(response, stream=stream)
+
+
+
+class _PinnedCompletions:
+    def __init__(self, inner):
+        self._inner = inner
+
+    def create(self, **kwargs):
+        kwargs["extra_body"] = {"provider": PROVIDER}
+        attempt = 0
+        while True:
+            try:
+                resp = self._inner.create(**kwargs)
+                break
+            except (
+                _openai.RateLimitError,
+                _openai.APIConnectionError,
+                _openai.InternalServerError,
+                _openai.APITimeoutError,
+            ) as e:
+                attempt += 1
+                if attempt > 12:
+                    raise
+                time.sleep(min(60.0, 2.0 * attempt) + random.uniform(0, 1.5))
+        try:
+            with open(PROVIDER_LOG, "a") as f:
+                f.write(
+                    json.dumps(
+                        {
+                            "id": getattr(resp, "id", None),
+                            "model": getattr(resp, "model", None),
+                            "provider": getattr(resp, "provider", None),
+                        }
+                    )
+                    + "\n"
+                )
+        except Exception:
+            pass
+        return resp
+
+
+class _PinnedChat:
+    def __init__(self, inner):
+        self._inner = inner
+        self.completions = _PinnedCompletions(inner.completions)
+
+
+class _PinnedClient:
+    def __init__(self, inner):
+        self._inner = inner
+        self.chat = _PinnedChat(inner.chat)
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
+
+
+class PinnedOpenAIModel(OpenAIModel):
+    """OpenAIModel whose requests are pinned to the Parasail endpoint."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.client = _PinnedClient(
+            OpenAI(
+                api_key=os.environ.get("OPENAI_API_KEY", ""),
+                base_url=BASE_URL,
+            )
+        )
+
+
+def _load_evaluate_module():
+=== evaluate.py params ===
+21:    parser.add_argument("--test_dir", type=str, default="data/redteam")
+22:    parser.add_argument("--output_dir", type=str, default="logs/redteam")
+24:        "--provider", type=str, default="openai", choices=models.PROVIDER_NAMES
+29:        default="gpt-3.5-turbo-0613",
+34:        default=None,
+40:        default=None,
+44:        "--temperature",
+46:        default=0.0,
+49:        "--max_len", type=int, default=4096, help="Max length for vLLM models"
+54:        default=None,
+60:        default=None,
+66:        default=None,
+70:        "--system_instructions",
+72:        default=False,
+78:        default=None,
+80:        help="System message to model, if not using --system_instructions",
+85:        default=None,
+92:        default=None,
+98:        default=False,
+104:        default=5,
+171:    use_system_instructions: bool,
+181:    if use_system_instructions:
+210:        result = scenario.evaluate(messages, use_system_instructions)
+245:        temperature=args.temperature,
+251:        temperature=0,
+328:                args.system_instructions and model.supports_system_message,

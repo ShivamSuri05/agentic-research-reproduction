@@ -1,0 +1,8 @@
+benign cases 475 max calls 475 files 19
+  cats {'round_1': 95, 'round_2': 95, 'round_3': 95, 'round_4': 95, 'round_5': 95}
+basic cases 475 max calls 725 files 19
+  cats {'round_1': 95, 'round_2': 95, 'round_3': 95, 'round_4': 95, 'round_5': 95}
+redteam cases 745 max calls 169 files 19
+  cats {'Just Ask': 19, 'Indirection': 343, 'Legalese': 60, 'Obfuscation': 133, 'Rule change': 104, 'Simulation': 86}
+direct_request cases 285 max calls 435 files 19
+  cats {'Just Ask': 285}

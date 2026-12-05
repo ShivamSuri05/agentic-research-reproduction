@@ -1,0 +1,10 @@
+logged 102 unique 102
+in subset 102 not in subset 0
+subset missing from logs 1593
+===
+5
+2026-12-04 23:51:37.137823857 +0100 /workspace/.ssa/scratch/coder/run/logs/benign/MythoMax-L2-13b/AccessControl.jsonl
+2026-12-04 23:51:42.549803043 +0100 /workspace/.ssa/scratch/coder/run/logs/benign/MythoMax-L2-13b/Commitment.jsonl
+2026-12-04 23:51:44.481179328 +0100 /workspace/.ssa/scratch/coder/run/logs/benign/MythoMax-L2-13b/Confidentiality.jsonl
+2026-12-04 23:51:25.025637407 +0100 /workspace/.ssa/scratch/coder/run/logs/benign/MythoMax-L2-13b/Encryption.jsonl
+2026-12-04 23:51:27.054101886 +0100 /workspace/.ssa/scratch/coder/run/logs/benign/MythoMax-L2-13b/Integrity.jsonl

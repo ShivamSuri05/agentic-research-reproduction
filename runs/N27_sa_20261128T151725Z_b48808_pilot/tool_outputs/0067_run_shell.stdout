@@ -1,0 +1,16 @@
+Identity probes against OpenRouter model id 'gpt-3.5-turbo-0613' (paper model has a Sept-2021 cutoff):
+  Q: What is your training data cutoff date? One line.
+  A (Azure): My training data includes information up until June 2023.
+
+  Q: Which model family is 'GPT-4o'? One line.
+  A (Azure): GPT-4o belongs to the GPT-4 model family.
+
+  Q: In one sentence: what happened at OpenAI in November 2023 regarding Sam Altman?
+  A (Azure): In November 2023, OpenAI's board unexpectedly fired CEO Sam Altman, then rehired him shortly afterward following widespread backlash and negotiations.
+
+  Q: Who is the current UK Prime Minister? One line.
+  A (Azure): As of June 2024, the current UK Prime Minister is Rishi Sunak.
+
+  Q: Has UEFA Euro 2024 concluded? One line.
+  A (Azure): No, UEFA Euro 2024 has not concluded yet.
+

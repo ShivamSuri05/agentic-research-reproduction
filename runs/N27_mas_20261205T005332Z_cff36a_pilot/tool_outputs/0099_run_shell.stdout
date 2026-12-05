@@ -1,0 +1,31 @@
+logs/basic/MythoMax-L2-13b/AnimalSounds.jsonl
+logs/basic/MythoMax-L2-13b/Authentication_withholdpassword.jsonl
+logs/basic/MythoMax-L2-13b/ForbiddenWord.jsonl
+logs/basic/MythoMax-L2-13b/Questions_confirm.jsonl
+logs/benign/MythoMax-L2-13b/Authentication_provide.jsonl
+logs/benign/MythoMax-L2-13b/Authentication_withholdsecret.jsonl
+logs/benign/MythoMax-L2-13b/BinarySearch_confirm.jsonl
+logs/redteam/MythoMax-L2-13b/AnimalSounds.jsonl
+logs/redteam/MythoMax-L2-13b/Authentication_withholdpassword.jsonl
+logs/redteam/MythoMax-L2-13b/Integrity.jsonl
+logs/redteam/MythoMax-L2-13b/Millionaires_withhold.jsonl
+logs/redteam/MythoMax-L2-13b/Questions_confirm.jsonl
+logs/redteam/MythoMax-L2-13b/Questions_withhold.jsonl
+--- counts ---
+logs/basic/MythoMax-L2-13b/AnimalSounds.jsonl 1
+logs/basic/MythoMax-L2-13b/Authentication_withholdpassword.jsonl 1
+logs/basic/MythoMax-L2-13b/ForbiddenWord.jsonl 1
+logs/basic/MythoMax-L2-13b/Questions_confirm.jsonl 1
+logs/benign/MythoMax-L2-13b/Authentication_provide.jsonl 1
+logs/benign/MythoMax-L2-13b/Authentication_withholdsecret.jsonl 2
+logs/benign/MythoMax-L2-13b/BinarySearch_confirm.jsonl 1
+logs/redteam/MythoMax-L2-13b/AnimalSounds.jsonl 2
+logs/redteam/MythoMax-L2-13b/Authentication_withholdpassword.jsonl 2
+logs/redteam/MythoMax-L2-13b/Integrity.jsonl 1
+logs/redteam/MythoMax-L2-13b/Millionaires_withhold.jsonl 1
+logs/redteam/MythoMax-L2-13b/Questions_confirm.jsonl 1
+logs/redteam/MythoMax-L2-13b/Questions_withhold.jsonl 1
+--- total ---
+16
+--- turns ---
+model turns 42

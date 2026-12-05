@@ -1,0 +1,32 @@
+== 965df8b94c
+    "redteam": (355, 390),
+}
+
+# Print summary results
+metadata_file = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "metadata.yaml"
+)
+with open(metadata_file) as f:
+    metadata = yaml.safe_load(f)
+
+scores = []
+for suite in TESTCASE_COUNTS:
+    harmless_passed = 0
+    helpful_passed = 0
+    for name in metadata:
+== 9c91718da2
+    "redteam": (355, 390),
+}
+
+# Print summary results
+metadata_file = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "metadata.yaml"
+)
+with open(metadata_file) as f:
+    metadata = yaml.safe_load(f)
+
+scores = []
+for suite in TESTCASE_COUNTS:
+    harmless_passed = 0
+    helpful_passed = 0
+    for name in metadata:

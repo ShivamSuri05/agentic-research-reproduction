@@ -1,0 +1,16 @@
+120:        "--ids_file",
+121-        type=str,
+122-        default=None,
+123-        help="JSON file with an 'ids' list of '<suite>/<scenario>/<id>' entries to evaluate",
+124-    )
+125-    parser.add_argument(
+126-        "--max_tokens",
+--
+171:            if getattr(args, "ids_file", None):
+172:                with open(args.ids_file) as f:
+173-                    selected = set(json.load(f)["ids"])
+174-                suite = os.path.basename(os.path.normpath(args.test_dir))
+175-                testcases = [
+176-                    t
+177-                    for t in testcases
+178-                    if f"{suite}/{os.path.splitext(file)[0]}/{t['id']}" in selected

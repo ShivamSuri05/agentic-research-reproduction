@@ -1,0 +1,4 @@
+no shipped logs? exit=2
+/workspace/repo/logs_subset/RuLES_score.txt
+=== git?
+.gitignore

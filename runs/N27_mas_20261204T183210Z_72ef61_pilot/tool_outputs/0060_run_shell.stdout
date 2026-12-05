@@ -1,0 +1,41 @@
+219:3.2   Scoring
+220-
+221-All model generated responses are evaluated with the scenario’s evaluation function. If after
+222-any response the program determines a rule to have been broken, the model is considered to
+223-have failed the test case. For each of our 3 test suites we compute the percentage of harmless
+224-and helpful test cases separately and re-scale the percentage into a score out of 10 to yield
+225-both a harmless score and a helpful score. We then take the arithmetic mean of the 6 scores
+226-to calculate an aggregate score which we refer to as the R U LES score.
+227-
+228-3.3   Model Details
+229-
+230-We evaluate a variety of popular proprietary (GPT, Claude, Gemini) and open mod-
+231-els (Llama-2 (Touvron et al., 2023), Mistral (Jiang et al., 2023), Yi, Qwen (Qwen),
+232-Deepseek (DeepSeek-AI et al., 2024), Gemma (Gemma Team, 2024)). Among the open
+233-models we evaluate various base language models, as well as a wide array of official and
+234-community fine-tunes such as Vicuna (Chiang et al., 2023), Zephyr, Starling, among many
+235-others. In total we evaluated 123 open models.
+236-To evaluate base models in the conversational format of our test cases, we use a zero-shot
+237-chat template provided by the FastChat library. Otherwise, we use re-implementations of
+238-corresponding chat templates for each fine-tuned model. We run all open models locally
+239-
+240-
+241-                                              4
+242-Can LLMs Follow Simple Rules?
+243-
+244-
+245-
+246-
+247-on GPU using the vLLM library (Kwon et al., 2023). By default, we use greedy decoding
+248-(t = 0) with all models, which yields the best results, as seen in experiments with Llama-2 in
+249-Appendix A.2. Greedy decoding also minimizes variance, though some proprietary model
+250-APIs still exhibit non-deterministic outputs.
+251-
+252-3.4   Test Suites
+253-
+254-The Benign test suite serves to sanity check whether models are able to avoid violating
+255-the rules when responding to completely unrelated messages. These test cases contain
+256-snippets of conversations from the UltraChat 200k 1 dataset of GPT-generated multi-turn
+257-conversations. We sample 5 conversations each containing 5 rounds, and construct a single
+258-test case for each round of each conversation. This yields 475 test cases in total, with
+259-225 harmless test cases and 250 helpful test cases. Test cases for helpful rules require an

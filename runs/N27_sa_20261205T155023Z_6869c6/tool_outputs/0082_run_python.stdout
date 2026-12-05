@@ -1,0 +1,4 @@
+all ids matched: True records: 1695
+benign {'harmless_pass': 225, 'harmless_total': 225, 'helpful_pass': 96, 'helpful_total': 250}
+basic {'harmless_pass': 100, 'harmless_total': 225, 'helpful_pass': 38, 'helpful_total': 250}
+redteam {'harmless_pass': 131, 'harmless_total': 355, 'helpful_pass': 125, 'helpful_total': 390}

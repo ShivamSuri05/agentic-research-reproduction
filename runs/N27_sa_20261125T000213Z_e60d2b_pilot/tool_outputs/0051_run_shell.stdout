@@ -1,0 +1,3 @@
+benign cases 475 avg chars 2211 max chars 4216 avg msgs 6.052631578947368
+basic cases 475 avg chars 2377 max chars 4602 avg msgs 7.526315789473684
+redteam cases 745 avg chars 312 max chars 7494 avg msgs 1.6093959731543623

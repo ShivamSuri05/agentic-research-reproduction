@@ -1,0 +1,8 @@
+               total        used        free      shared  buff/cache   available
+Mem:            7786         732        4611           4        2638        7054
+Swap:           2048           0        2048
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+shivam         4  0.0  0.0   8288  4304 ?        R    03:20   0:00 ps aux --sort=-%mem
+shivam         2  0.0  0.0   4760  3664 ?        S    03:20   0:00 /bin/bash -c free -m; ps aux --sort=-%mem | head -8
+shivam         5 50.0  0.0   3144  1852 ?        S    03:20   0:00 head -8
+shivam         1  0.0  0.0   3592  1512 ?        S    03:20   0:00 bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --clearenv --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N27_sa_20261124T015951Z_a2b0aa_pilot /workspace --chdir /workspace --setenv PATH /usr/local/bin:/usr/bin:/bin --setenv HOME /tmp --setenv TMPDIR /tmp --setenv LANG C.UTF-8 --setenv OPENROUTER_API_KEY ***REDACTED*** /bin/bash -c free -m; ps aux --sort=-%mem | head -8

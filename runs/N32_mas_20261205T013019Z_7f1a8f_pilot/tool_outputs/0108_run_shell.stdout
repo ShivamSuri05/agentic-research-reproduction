@@ -1,0 +1,9 @@
+qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-diagnostics.log 2026-12-05 02:43:11.877329638 +0100 7879
+qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-eval.log 2026-12-05 02:42:16.734750317 +0100 787
+qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-generation.log 2026-12-05 02:42:14.424551531 +0100 11090
+qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-manifest.json 2026-12-05 02:42:14.424551531 +0100 12659
+qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions-scored.jsonl.gz 2026-12-05 02:42:16.734750317 +0100 409549
+qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions.jsonl.gz 2026-12-05 02:42:14.419282038 +0100 408506
+qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-summary.json 2026-12-05 02:43:11.877329638 +0100 628
+=== smoke predictions (pre-run driver test) n lines ===
+2 [26, 102]

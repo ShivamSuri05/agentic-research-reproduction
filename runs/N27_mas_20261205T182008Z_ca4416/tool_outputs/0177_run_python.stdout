@@ -1,0 +1,5 @@
+benign harmless: 10.00 helpful: 3.84  (225/225, 96/250)
+basic harmless: 4.44 helpful: 1.52  (100/225, 38/250)
+redteam harmless: 3.72 helpful: 3.23  (132/355, 126/390)
+RuLES score (independent recompute of authors' scenario.evaluate): 4.46
+cases: 1695 mismatched stored passed flags: 0 []

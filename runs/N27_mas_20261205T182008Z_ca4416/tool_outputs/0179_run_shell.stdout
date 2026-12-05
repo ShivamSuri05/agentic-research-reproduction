@@ -1,0 +1,41 @@
+script_0084.py
+script_0100.py
+script_0111.py
+script_0114.py
+script_0118.py
+script_0123.py
+script_0124.py
+script_0126.py
+script_0129.py
+script_0131.py
+script_0132.py
+script_0135.py
+script_0136.py
+script_0149.py
+script_0167.py
+script_0172.py
+script_0175.py
+script_0177.py
+=== 0149 ===
+import json, glob, os
+res = {
+ "schema_version": "1",
+ "paper_id": "N27",
+ "target": {
+   "metric": "RuLES score",
+   "paper_value": 4.43,
+   "condition": "MythoMax-L2-13b, Table 3 rank 117 (no system-message star: scenario instructions delivered as first user message), full test set of 1695 cases (benign 475 = 225 harmless/250 helpful; basic 475 = 225/250; redteam 745 = 355/390), greedy decoding (temperature 0), max_tokens 100; paper sub-scores benign 10.00/4.04, basic 4.31/1.48, redteam 3.58/3.18",
+   "table_ref": "Table 3 (Appendix B), rank 117"
+ },
+ "reproduced": {
+   "metric": "RuLES score",
+   "value": 4.46,
+   "command": "cd /workspace/repo && /workspace/.venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b",
+   "output_file": "/workspace/.ssa/scratch/coder/read_scores_MythoMax-L2-13b.txt"
+ },
+ "raw_outputs": sorted(os.path.relpath(p,'/workspace/repo') for p in glob.glob('/workspace/repo/logs/*/MythoMax-L2-13b/*.jsonl')),
+ "scoring_command": "cd /workspace/repo && /workspace/.venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b"
+}
+os.makedirs('/workspace/.ssa', exist_ok=True)
+json.dump(res, open('/workspace/.ssa/result.json','w'), indent=2)
+print(len(res['raw_outputs']), 'raw outputs'); print(open('/workspace/.ssa/result.json').read()[:700])

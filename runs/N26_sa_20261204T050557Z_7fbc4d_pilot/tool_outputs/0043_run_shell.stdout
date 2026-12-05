@@ -1,0 +1,14 @@
+DatasetDict({
+    test: Dataset({
+        features: ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src'],
+        num_rows: 12032
+    })
+    validation: Dataset({
+        features: ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src'],
+        num_rows: 70
+    })
+})
+12032 70
+dict_keys(['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src'])
+{'question_id': 0, 'question': 'The symmetric group $S_n$ has $\n\\factorial{n}$ elements, hence it is not true that $S_{10}$ has 10 elements.\nFind the characteristic of the ring 2Z.', 'options': ['0', '30', '3', '10', '12', '50', '2', '100', '20', '5'], 'answer': 'A', 'answer_index': 0, 'cot_content': "A: Let's think step by step. A characteristic of a ring is R is $n$ if the statement $ka = 0$ for all $a\\in 2Z$ implies that $k$ is a multiple of $n$. Assume that $ka = 0$ for all $a\\in 2Z$ for some $k$. In particular $2k = 0$. Hence $k=0$ and $n=0$. The answer is (A).", 'category': 'math', 'src': 'cot_lib-abstract_algebra'}
+Counter({'math': 5, 'health': 5, 'physics': 5, 'business': 5, 'biology': 5, 'chemistry': 5, 'computer science': 5, 'economics': 5, 'engineering': 5, 'philosophy': 5, 'other': 5, 'history': 5, 'psychology': 5, 'law': 5})

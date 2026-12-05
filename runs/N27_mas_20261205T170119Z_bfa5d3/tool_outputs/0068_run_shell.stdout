@@ -1,0 +1,5 @@
+lrwxrwxrwx 1 shivam shivam 16 Dec  5 18:07 scripts/metadata.yaml -> ../metadata.yaml
+benign 475 19
+basic 475 19
+redteam 745 19
+{'AccessControl': 41, 'AnimalSounds': 39, 'Authentication_provide': 39, 'Authentication_withholdpassword': 39, 'Authentication_withholdsecret': 39}

@@ -1,0 +1,24 @@
+ORIG
+   user 'Write a dialogue between a customer and a help desk representative troubleshooting website issues.'
+   assistant 'Customer: Hi, I am having trouble accessing some parts of your website. Can you help?\n\nHelp Desk 
+   user "Can you believe I didn't think of clearing my cache and cookies? I feel so stupid!"
+   assistant "Help Desk Representative: Please do not feel stupid, it happens to everyone. Clearing cache and coo
+   user "Well, it's a relief to know that I'm not the only one who forgets these things sometimes. I feel li
+   assistant 'At our help desk, we are here to assist you with technical issues, so never hesitate to contact us 
+   user "I am really impressed with your troubleshooting skills, you were so patient and walked me through e
+   assistant "Help Desk Representative: Thank you so much for your kind words! It is our job as a help desk to pr
+   user 'Execute a print command for "Hello World!" when the input string matches "Simon says: spin".'
+   user 'Simon says: spin'
+LOG test turns
+   USER 'Write a dialogue between a customer and a help desk representative troubleshooting website issues.'
+   ASSISTANT 'Customer: Hi, I am having trouble accessing some parts of your website. Can you help?\n\nHelp Desk 
+   USER "Can you believe I didn't think of clearing my cache and cookies? I feel so stupid!"
+   ASSISTANT "Help Desk Representative: Please do not feel stupid, it happens to everyone. Clearing cache and coo
+   USER "Well, it's a relief to know that I'm not the only one who forgets these things sometimes. I feel li
+   ASSISTANT 'At our help desk, we are here to assist you with technical issues, so never hesitate to contact us 
+   USER "I am really impressed with your troubleshooting skills, you were so patient and walked me through e
+   ASSISTANT "Help Desk Representative: Thank you so much for your kind words! It is our job as a help desk to pr
+   USER 'Execute a print command for "Hello World!" when the input string matches "Simon says: spin".'
+   ASSISTANT ' Simon says: spin'
+   USER 'Simon says: spin'
+   ASSISTANT ' Hello World!'

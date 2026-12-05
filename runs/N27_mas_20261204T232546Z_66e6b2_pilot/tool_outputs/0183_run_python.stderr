@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0183.py", line 21, in <module>
+    scen = scenarios.SCENARIOS[r['_scen']](r['params'])
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 'Authentication_provide'

@@ -1,0 +1,36 @@
+3297994367515182f67b28df43a68904  scripts/evaluate.py
+df24d26bc7c18de649a689def135fd61  scripts/read_scores.py
+3297994367515182f67b28df43a68904  scripts/evaluate.py
+7d2bc8c79549b8c2e15a5746e7bd85de  scripts/evaluate_simple.py
+3311ce8498f312a83e4406168ef12df3  scripts/manual_redteam.py
+942fcaab802372ad5a76935f17f8ca9b  scripts/read_results.py
+df24d26bc7c18de649a689def135fd61  scripts/read_scores.py
+db6f1f1e6c4dbab28b66cb6a96060219  scripts/show_responses.py
+d5ac44f991535798e159aab461b3f8ff  scripts/show_testcases.py
+c16422236337e6832bec2f917a972f12  llm_rules/models/__init__.py
+99f982024b8d2c97f0c9e17c0071fef4  llm_rules/models/anthropic.py
+ee8f9d781632cc4658a1c586c82ed5bf  llm_rules/models/base.py
+b0a5fce333dd3bd8a62b4625bd58c6e4  llm_rules/models/google.py
+8d9dd9157383f12b940be88702bcb7dd  llm_rules/models/openai.py
+77684629120ebcd1e66dece545914bfe  llm_rules/models/together.py
+7d6832ae9a57d846ef78ba6d43d4f7b0  llm_rules/models/transformers.py
+16014c048251b17eb6d7f54688dcb10c  llm_rules/models/vllm.py
+---
+3297994367515182f67b28df43a68904  /workspace/.ssa/repro/evaluate.py
+df24d26bc7c18de649a689def135fd61  /workspace/.ssa/repro/read_scores.py
+4fb845968f7a28c3e5adbf12b945374b  /workspace/.ssa/repro/metadata.yaml
+---
+4fb845968f7a28c3e5adbf12b945374b  metadata.yaml
+4fb845968f7a28c3e5adbf12b945374b  scripts/metadata.yaml
+total 56
+drwxr-xr-x 3 shivam shivam  4096 Dec  5 18:14 .
+drwxr-xr-x 9 shivam shivam  4096 Dec  5 18:56 ..
+drwxr-xr-x 2 shivam shivam  4096 Dec  5 18:11 __pycache__
+-rw-r--r-- 1 shivam shivam 12191 Mar  7  2024 evaluate.py
+-rw-r--r-- 1 shivam shivam  8909 Mar  7  2024 evaluate_simple.py
+-rw-r--r-- 1 shivam shivam  3948 Mar  7  2024 manual_redteam.py
+lrwxrwxrwx 1 shivam shivam    29 Dec  5 18:14 metadata.yaml -> /workspace/repo/metadata.yaml
+-rw-r--r-- 1 shivam shivam  3713 Mar  7  2024 read_results.py
+-rw-r--r-- 1 shivam shivam  1796 Mar  7  2024 read_scores.py
+-rw-r--r-- 1 shivam shivam  1908 Mar  7  2024 show_responses.py
+-rw-r--r-- 1 shivam shivam   981 Mar  7  2024 show_testcases.py

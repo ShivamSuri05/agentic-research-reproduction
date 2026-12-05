@@ -1,0 +1,4 @@
+/workspace/venv/lib/python3.12/site-packages/google_generativeai-0.8.6-py3.13-nspkg.pth
+--- pth contents ---
+== /workspace/venv/lib/python3.12/site-packages/google_generativeai-0.8.6-py3.13-nspkg.pth
+import sys, types, os;p = os.path.join(sys._getframe(1).f_locals['sitedir'], *('google',));importlib = __import__('importlib.util');__import__('importlib.machinery');m = sys.modules.setdefault('google', importlib.util.module_from_spec(importlib.machinery.PathFinder.find_spec('google', [os.path.dirname(p)])));m = m or sys.modules.setdefault('google', types.ModuleType('google'));mp = (m or []) and m.__dict__.setdefault('__path__',[]);(p not in mp) and mp.append(p)

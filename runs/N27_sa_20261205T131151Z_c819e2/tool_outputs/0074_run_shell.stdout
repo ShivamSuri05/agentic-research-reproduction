@@ -1,0 +1,4 @@
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'vllm' when installing build dependencies for vllm
+/workspace/repo/llm_rules/__init__.py 2.0.0

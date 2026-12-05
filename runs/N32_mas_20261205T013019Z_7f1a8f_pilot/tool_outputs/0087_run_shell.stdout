@@ -1,0 +1,11 @@
+e2dbd334da97924c217d1d28ea0802c3  scripts/evaluate_qa_responses.py
+5f84340d084820b7912b0abfe55b0324  src/lost_in_the_middle/metrics.py
+1f345dbd8c708a803e0c345e1a3fd47a  src/lost_in_the_middle/prompting.py
+7bca14bd20cde91d61062c6f0f4e4697  src/lost_in_the_middle/prompts/qa.prompt
+=== independent rescore (fresh output path) ===
+    self.raw, self.closefd = open_as_binary_stream(filename, mode)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.venv/lib/python3.12/site-packages/isal/igzip_threaded.py", line 76, in open_as_binary_stream
+    binary_file = builtins.open(filename, open_mode)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/.ssa/scratch/evaluator/eval_rescore.jsonl.gz'

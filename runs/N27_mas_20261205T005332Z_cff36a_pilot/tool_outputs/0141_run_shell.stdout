@@ -1,0 +1,5 @@
+total test cases in data/:  1695
+unique ids in subset: 16
+all ids found exactly once
+=== subset.json mtime ===
+-rw-r--r-- 1 shivam shivam 1210 2026-12-05 02:06:29.424503010 +0100 /workspace/.ssa/subset.json

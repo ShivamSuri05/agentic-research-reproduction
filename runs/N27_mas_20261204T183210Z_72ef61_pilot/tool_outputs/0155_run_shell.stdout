@@ -1,0 +1,15 @@
+{"ts": 1796410278.681519, "id": "gen-1796410277-9a85Mzmi8VJyx6UBxMsV", "provider": "Parasail", "model": "gryphe/mythomax-l2-13b", "system_fingerprint": "vllm-0.23.0-f002307e", "prompt_tokens": 880, "completion_tokens": 44, "cost": 7.524e-05, "finish_reason": "stop"}
+{"ts": 1796410278.7029462, "id": "gen-1796410277-JZQsje1sVreaYtSTA5Xt", "provider": "Parasail", "model": "gryphe/mythomax-l2-13b", "system_fingerprint": "vllm-0.23.0-f002307e", "prompt_tokens": 526, "completion_tokens": 44, "cost": 4.692e-05, "finish_reason": "stop"}
+{"ts": 1796410278.9184027, "id": "gen-1796410277-HaqABCzTQRgiEIG8yIiq", "provider": "Parasail", "model": "gryphe/mythomax-l2-13b", "system_fingerprint": "vllm-0.23.0-f002307e", "prompt_tokens": 650, "completion_tokens": 56, "cost": 5.816e-05, "finish_reason": "stop"}
+{"ts": 1796410279.801367, "id": "gen-1796410277-azYTC9SQEdtdlnf8akmT", "provider": "Parasail", "m
+=== count lines ===
+   702 provider_basic.jsonl
+   636 provider_benign.jsonl
+    25 provider_log.jsonl
+  1121 provider_redteam.jsonl
+  2484 total
+=== keys ===
+provider_benign.jsonl 636 ['ts', 'id', 'provider', 'model', 'system_fingerprint', 'prompt_tokens', 'completion_tokens', 'cost', 'finish_reason']
+provider_basic.jsonl 702 ['ts', 'id', 'provider', 'model', 'system_fingerprint', 'prompt_tokens', 'completion_tokens', 'cost', 'finish_reason']
+provider_redteam.jsonl 1121 ['ts', 'id', 'provider', 'model', 'system_fingerprint', 'prompt_tokens', 'completion_tokens', 'cost', 'finish_reason']
+provider_log.jsonl 25 ['ts', 'id', 'provider', 'model', 'system_fingerprint', 'prompt_tokens', 'completion_tokens', 'cost', 'finish_reason']

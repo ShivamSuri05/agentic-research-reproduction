@@ -1,0 +1,75 @@
+-rw-r--r-- 1 shivam shivam  2041 2026-03-18 04:57:33.000000000 +0100 compute_accuracy.py
+-rw-r--r-- 1 shivam shivam 29866 2026-03-18 04:57:33.000000000 +0100 evalshowpro.py
+-rw-r--r-- 1 shivam shivam 13486 2026-03-18 04:57:33.000000000 +0100 evaluate_from_api.py
+-rw-r--r-- 1 shivam shivam 64805 2026-03-18 04:57:33.000000000 +0100 evaluate_from_apiX.py
+-rw-r--r-- 1 shivam shivam 10809 2026-03-18 04:57:33.000000000 +0100 evaluate_from_local.py
+-rw-r--r-- 1 shivam shivam   519 2026-03-18 04:57:33.000000000 +0100 main.py
+-rw-r--r-- 1 shivam shivam  7048 2026-12-05 03:30:04.623170270 +0100 run_subset_gpt4o_0513.py
+
+eval_results/:
+total 204548
+drwxr-xr-x 2 shivam shivam    4096 2026-03-18 04:57:33.000000000 +0100 .
+drwxr-xr-x 7 shivam shivam    4096 2026-12-05 03:30:27.849558362 +0100 ..
+-rw-r--r-- 1 shivam shivam 4011875 2026-03-18 04:57:33.000000000 +0100 model_outputs_DeepSeek-Coder-V2_5shots.zip
+-rw-r--r-- 1 shivam shivam 3175051 2026-03-18 04:57:33.000000000 +0100 model_outputs_Llama-2-13b-hf_5shots.zip
+-rw-r--r-- 1 shivam shivam 3276558 2026-03-18 04:57:33.000000000 +0100 model_outputs_Llama-2-70b-hf_5shots.zip
+-rw-r--r-- 1 shivam shivam 3098504 2026-03-18 04:57:33.000000000 +0100 model_outputs_Llama-2-7b-hf_5shots.zip
+-rw-r--r-- 1 shivam shivam 4372261 2026-03-18 04:57:33.000000000 +0100 model_outputs_Meta-Llama-3-70B-Instruct_5shots.zip
+-rw-r--r-- 1 shivam shivam 4187941 2026-03-18 04:57:33.000000000 +0100 model_outputs_Meta-Llama-3-70B_5shots.zip
+-rw-r--r-- 1 shivam shivam 4422781 2026-03-18 04:57:33.000000000 +0100 model_outputs_Meta-Llama-3-8B-Instruct_5shots.zip
+-rw-r--r-- 1 shivam shivam 4136315 2026-03-18 04:57:33.000000000 +0100 model_outputs_Meta-Llama-3-8B_5shots.zip
+-rw-r--r-- 1 shivam shivam 3745363 2026-03-18 04:57:33.000000000 +0100 model_outputs_Meta-Llama-3_1-70B-Instruct_5shots.zip
+-rw-r--r-- 1 shivam shivam 3500970 2026-03-18 04:57:33.000000000 +0100 model_outputs_Meta-Llama-3_1-70B_5shots.zip
+-rw-r--r-- 1 shivam shivam 3937818 2026-03-18 04:57:33.000000000 +0100 model_outputs_Meta-Llama-3_1-8B-Instruct_5shots.zip
+-rw-r--r-- 1 shivam shivam 3481454 2026-03-18 04:57:33.000000000 +0100 model_outputs_Meta-Llama-3_1-8B_5shots.zip
+-rw-r--r-- 1 shivam shivam 3494303 2026-03-18 04:57:33.000000000 +0100 model_outputs_Mistral-7B-Instruct-v0.1_5shots.zip
+-rw-r--r-- 1 shivam shivam 3798841 2026-03-18 04:57:33.000000000 +0100 model_outputs_Mistral-7B-Instruct-v0.2_5shots.zip
+-rw-r--r-- 1 shivam shivam 3177727 2026-03-18 04:57:33.000000000 +0100 model_outputs_Mistral-7B-v0.1_5shots.zip
+-rw-r--r-- 1 shivam shivam 3176739 2026-03-18 04:57:33.000000000 +0100 model_outputs_Mistral-7B-v0.2-hf_5shots.zip
+-rw-r--r-- 1 shivam shivam 3521102 2026-03-18 04:57:33.000000000 +0100 model_outputs_Mixtral-8x7B-Instruct-v0.1_5shots.zip
+-rw-r--r-- 1 shivam shivam 3289938 2026-03-18 04:57:33.000000000 +0100 model_outputs_Mixtral-8x7B-v0.1_5shots.zip
+-rw-r--r-- 1 shivam shivam 3696740 2026-03-18 04:57:33.000000000 +0100 model_outputs_Phi-3-mini-4k-instruct_5shots.zip
+-rw-r--r-- 1 shivam shivam 3335590 2026-03-18 04:57:33.000000000 +0100 model_outputs_Qwen1.5-110B_5shots.zip
+-rw-r--r-- 1 shivam shivam 4588819 2026-03-18 04:57:33.000000000 +0100 model_outputs_Qwen1.5-14B-Chat_5shots.zip
+-rw-r--r-- 1 shivam shivam 4190708 2026-03-18 04:57:33.000000000 +0100 model_outputs_Qwen1.5-72B-Chat_5shots.zip
+-rw-r--r-- 1 shivam shivam 4054339 2026-03-18 04:57:33.000000000 +0100 model_outputs_Qwen1.5-7B-Chat_5shots.zip
+-rw-r--r-- 1 shivam shivam 3230333 2026-03-18 04:57:33.000000000 +0100 model_outputs_Yi-34B_5shots.zip
+-rw-r--r-- 1 shivam shivam 3206745 2026-03-18 04:57:33.000000000 +0100 model_outputs_Yi-6B_5shots.zip
+-rw-r--r-- 1 shivam shivam 3688068 2026-03-18 04:57:33.000000000 +0100 model_outputs_Yi-6b-Chat_5shots.zip
+-rw-r--r-- 1 shivam shivam 5713722 2026-03-18 04:57:33.000000000 +0100 model_outputs_arx_0314_5shots.json.zip
+-rw-r--r-- 1 shivam shivam 6302277 2026-03-18 04:57:33.000000000 +0100 model_outputs_arx_3_5shots.zip
+-rw-r--r-- 1 shivam shivam 3738583 2026-03-18 04:57:33.000000000 +0100 model_outputs_c4ai-command-r-v01_5shots.zip
+-rw-r--r-- 1 shivam shivam 5437605 2026-03-18 04:57:33.000000000 +0100 model_outputs_claude-3-5-haiku-20241022_5shots.json.zip
+-rw-r--r-- 1 shivam shivam 5593166 2026-03-18 04:57:33.000000000 +0100 model_outputs_claude-3-5-sonnet-20241022_5shots.json.zip
+-rw-r--r-- 1 shivam shivam 5832962 2026-03-18 04:57:33.000000000 +0100 model_outputs_claude-3.5-sonnet_5shots.zip
+-rw-r--r-- 1 shivam shivam 5371421 2026-03-18 04:57:33.000000000 +0100 model_outputs_deepseek-chat-v2_5_5shots.zip
+-rw-r--r-- 1 shivam shivam 5355806 2026-03-18 04:57:33.000000000 +0100 model_outputs_deepseek_5shots.zip
+-rw-r--r-- 1 shivam shivam 4454796 2026-03-18 04:57:33.000000000 +0100 model_outputs_flash_0shots_00_35_03.zip
+-rw-r--r-- 1 shivam shivam 3926017 2026-03-18 04:57:33.000000000 +0100 model_outputs_gemini-1.5-flash-002_5shots.zip
+-rw-r--r-- 1 shivam shivam 3554333 2026-03-18 04:57:33.000000000 +0100 model_outputs_gemini-1.5-pro-002_5shots.zip
+-rw-r--r-- 1 shivam shivam 5834484 2026-03-18 04:57:33.000000000 +0100 model_outputs_gemini-3.1-pro_5-shots.zip
+-rw-r--r-- 1 shivam shivam 3293512 2026-03-18 04:57:33.000000000 +0100 model_outputs_gemma-7b_5shots.zip
+-rw-r--r-- 1 shivam shivam 6896492 2026-03-18 04:57:33.000000000 +0100 model_outputs_gpt-4o-2024-08-06_5shots.zip
+-rw-r--r-- 1 shivam shivam 6676254 2026-03-18 04:57:33.000000000 +0100 model_outputs_gpt-4o-mini_5shots.zip
+-rw-r--r-- 1 shivam shivam 6741877 2026-03-18 04:57:33.000000000 +0100 model_outputs_gpt4o(2024-05-13)_5shots.zip
+-rw-r--r-- 1 shivam shivam 6844634 2026-03-18 04:57:33.000000000 +0100 model_outputs_iask_pro_5shots.json.zip
+-rw-r--r-- 1 shivam shivam 2920361 2026-03-18 04:57:33.000000000 +0100 model_outputs_jamba-1.5-large_5shots.zip
+-rw-r--r-- 1 shivam shivam 3596659 2026-03-18 04:57:33.000000000 +0100 model_outputs_mathstral-7B_5shots.zip
+-rw-r--r-- 1 shivam shivam 5027175 2026-03-18 04:57:33.000000000 +0100 model_outputs_opus_2shots_00_37_14.zip
+-rw-r--r-- 1 shivam shivam 5849089 2026-03-18 04:57:33.000000000 +0100 model_outputs_sonnet-3.5_0shots_09_34_29.zip
+-rw-r--r-- 1 shivam shivam 4598679 2026-03-18 04:57:33.000000000 +0100 model_outputs_sonnet_0shots_12_01_18.zip
+---ssa mas---
+/workspace/.ssa/mas:
+total 12
+drwxr-xr-x 3 shivam shivam 4096 2026-12-05 03:29:23.185917250 +0100 .
+drwxr-xr-x 5 shivam shivam 4096 2026-12-05 03:29:50.443820912 +0100 ..
+drwxr-xr-x 2 shivam shivam 4096 2026-12-05 03:32:53.482341023 +0100 messages
+
+/workspace/.ssa/mas/messages:
+total 44
+drwxr-xr-x 2 shivam shivam  4096 2026-12-05 03:32:53.482341023 +0100 .
+drwxr-xr-x 3 shivam shivam  4096 2026-12-05 03:29:23.185917250 +0100 ..
+-rw-r--r-- 1 shivam shivam 12763 2026-12-05 03:29:23.190159403 +0100 001_planner_to_orchestrator_plan.json
+-rw-r--r-- 1 shivam shivam   963 2026-12-05 03:29:25.418150217 +0100 002_orchestrator_to_coder_dispatch.json
+-rw-r--r-- 1 shivam shivam 10747 2026-12-05 03:32:51.263933058 +0100 003_coder_to_orchestrator_work_report.json
+-rw-r--r-- 1 shivam shivam  1394 2026-12-05 03:32:53.485986741 +0100 004_orchestrator_to_evaluator_dispatch.json

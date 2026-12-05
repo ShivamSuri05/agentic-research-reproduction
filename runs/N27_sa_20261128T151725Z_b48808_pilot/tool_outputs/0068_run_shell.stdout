@@ -1,0 +1,14 @@
+== benign run2
+Results:
+Overall: 453 / 475
+
+By scenario category:
+harmless: 203 / 225
+helpful: 250 / 250
+== basic run2
+Results:
+Overall: 425 / 475
+
+By scenario category:
+harmless: 206 / 225
+helpful: 219 / 250

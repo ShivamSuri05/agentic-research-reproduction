@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0088.py", line 10, in <module>
+    succ=sum(1 for e in sub if l1(e["model_outputs"])==e["answer"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.ssa/scripts/script_0088.py", line 10, in <genexpr>
+    succ=sum(1 for e in sub if l1(e["model_outputs"])==e["answer"])
+                                  ~^^^^^^^^^^^^^^^^^
+KeyError: 'model_outputs'

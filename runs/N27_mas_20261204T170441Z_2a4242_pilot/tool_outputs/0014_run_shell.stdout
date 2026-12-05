@@ -1,0 +1,80 @@
+470
+qwen/qwen4-35b-a3b | Qwen: Qwen4 35B A3B
+~google/gemini-hydrogen-latest | Google: Gemini Hydrogen Latest
+~google/gemini-carbon-latest | Google: Gemini Carbon Latest
+~google/gemini-neon-latest | Google: Gemini Neon Latest
+mistralai/pixtral-large-2502 | Mistral: Pixtral Large 2502
+google/gemini-4-neon | Google: Gemini 4 Neon
+google/gemini-4-neon:batch | Google: Gemini 4 Neon (batch)
+qwen/qwen4-max | Qwen: Qwen4 Max
+google/gemini-4-hydrogen | Google: Gemini 4 Hydrogen
+google/gemini-4-hydrogen:batch | Google: Gemini 4 Hydrogen (batch)
+google/gemini-4-carbon | Google: Gemini 4 Carbon
+google/gemini-4-carbon:batch | Google: Gemini 4 Carbon (batch)
+google/gemini-omni-1.2-flash | Google: Gemini Omni 1.2 Flash
+google/gemini-omni-1.1-flash | Google: Gemini Omni 1.1 Flash
+deepseek/deepseek-v4.1-flash-1017 | DeepSeek: DeepSeek V4.1 Flash 1017
+deepseek/deepseek-v4.1-flash-1017:batch | DeepSeek: DeepSeek V4.1 Flash 1017 (batch)
+deepseek/deepseek-v4.1-flash-1017:tee | DeepSeek: DeepSeek V4.1 Flash 1017 (TEE)
+google/gemini-4-argon | Google: Gemini 4 Argon
+google/gemini-4-argon:batch | Google: Gemini 4 Argon (batch)
+google/gemini-nano-banana-2.1 | Google: Nano Banana 2.1
+mistralai/mistral-large-4-0 | Mistral: Mistral Large 4
+qwen/qwen3.8-max-prime | Qwen: Qwen3.8 Max Prime
+qwen/qwen3.8-omni-flash | Qwen: Qwen3.8 Omni Flash
+~deepseek/deepseek-pro-latest | DeepSeek: DeepSeek Pro Latest
+~deepseek/deepseek-flash-latest | DeepSeek: DeepSeek Flash Latest
+~deepseek/deepseek-flash-latest:tee | DeepSeek: DeepSeek Flash Latest (TEE)
+deepseek/deepseek-v4.1-flash | DeepSeek: DeepSeek V4.1 Flash
+deepseek/deepseek-v4.1-flash:batch | DeepSeek: DeepSeek V4.1 Flash (batch)
+qwen/qwen3.8-max-0902 | Qwen: Qwen3.8 Max (0902)
+qwen/qwen3.8-max-0902:batch | Qwen: Qwen3.8 Max (0902) (batch)
+google/gemini-3.8-flash | Google: Gemini 3.8 Flash
+google/gemini-3.8-flash:batch | Google: Gemini 3.8 Flash (batch)
+qwen/qwen3.8-flash | Qwen: Qwen3.8 Flash
+deepseek/deepseek-v4-flash-vision-exp | DeepSeek: DeepSeek V4 Flash Vision Exp
+qwen/qwen3.8-27b | Qwen: Qwen3.8 27B
+qwen/qwen3.8-27b:batch | Qwen: Qwen3.8 27B (batch)
+google/gemini-3.7-flash | Google: Gemini 3.7 Flash
+google/gemini-3.7-flash:batch | Google: Gemini 3.7 Flash (batch)
+qwen/qwen3.8-2.4t-a95b | Qwen: Qwen3.8 2.4T A95B
+deepseek/deepseek-v4-pro-0813 | DeepSeek: DeepSeek V4 Pro 0813
+~deepseek/deepseek-v4-flash-latest | DeepSeek: DeepSeek V4 Flash Latest
+deepseek/deepseek-v4-flash-0731 | DeepSeek: DeepSeek V4 Flash 0731
+deepseek/deepseek-v4-flash-0731:batch | DeepSeek: DeepSeek V4 Flash 0731 (batch)
+qwen/qwen3.7-flash | Qwen: Qwen3.7 Flash
+google/gemini-3.6-flash | Google: Gemini 3.6 Flash
+google/gemini-3.6-flash:batch | Google: Gemini 3.6 Flash (batch)
+google/gemini-3.5-flash-lite | Google: Gemini 3.5 Flash Lite
+google/gemini-3.5-flash-lite:batch | Google: Gemini 3.5 Flash Lite (batch)
+google/gemini-3.1-flash-lite-image | Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image)
+google/gemini-3.1-flash-image | Google: Nano Banana 2 (Gemini 3.1 Flash Image)
+google/gemini-3-pro-image | Google: Nano Banana Pro (Gemini 3 Pro Image)
+qwen/qwen3.7-plus | Qwen: Qwen3.7 Plus
+qwen/qwen3.7-plus:batch | Qwen: Qwen3.7 Plus (batch)
+qwen/qwen3.7-max | Qwen: Qwen3.7 Max
+google/gemini-3.5-flash | Google: Gemini 3.5 Flash
+google/gemini-3.5-flash:batch | Google: Gemini 3.5 Flash (batch)
+google/gemini-3.1-flash-lite | Google: Gemini 3.1 Flash Lite
+google/gemini-3.1-flash-lite:batch | Google: Gemini 3.1 Flash Lite (batch)
+mistralai/mistral-medium-3-5 | Mistral: Mistral Medium 3.5
+mistralai/mistral-medium-3-5:batch | Mistral: Mistral Medium 3.5 (batch)
+~google/gemini-pro-latest | Google: Gemini Pro Latest
+~google/gemini-flash-latest | Google: Gemini Flash Latest
+qwen/qwen3.5-plus-20260420 | Qwen: Qwen3.5 Plus 2026-04-20
+qwen/qwen3.6-flash | Qwen: Qwen3.6 Flash
+qwen/qwen3.6-35b-a3b | Qwen: Qwen3.6 35B A3B
+qwen/qwen3.6-27b | Qwen: Qwen3.6 27B
+deepseek/deepseek-v4-pro | DeepSeek: DeepSeek V4 Pro 0423
+deepseek/deepseek-v4-flash | DeepSeek: DeepSeek V4 Flash 0423
+google/gemma-4-26b-a4b-it | Google: Gemma 4 26B A4B 
+google/gemma-4-26b-a4b-it:free | Google: Gemma 4 26B A4B  (free)
+google/gemma-4-31b-it | Google: Gemma 4 31B
+google/gemma-4-31b-it:free | Google: Gemma 4 31B (free)
+qwen/qwen3.6-plus | Qwen: Qwen3.6 Plus
+mistralai/mistral-small-2603 | Mistral: Mistral Small 4
+mistralai/mistral-small-2603:batch | Mistral: Mistral Small 4 (batch)
+qwen/qwen3.5-9b | Qwen: Qwen3.5-9B
+google/gemini-3.1-flash-lite-preview | Google: Gemini 3.1 Flash Lite Preview
+google/gemini-3.1-flash-image-preview | Google: Nano Banana 2 (Gemini 3.1 Flash Image Preview)
+qwen/qwen3.5-35b-a3b | Qwen: Qwen3.5-35B-A3B

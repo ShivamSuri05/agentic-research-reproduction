@@ -1,0 +1,5 @@
+total 44
+drwxr-xr-x 2 shivam shivam  4096 Dec  4 03:06 .
+drwxr-xr-x 3 shivam shivam  4096 Dec  4 03:06 ..
+-rw-r--r-- 1 shivam shivam 36365 Dec  4 03:07 nq-open-20_total_documents_gold_at_0-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz.partial.jsonl
+qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_0-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz.partial.jsonl 82

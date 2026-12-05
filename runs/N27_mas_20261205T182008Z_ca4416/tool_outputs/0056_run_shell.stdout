@@ -1,0 +1,5 @@
+299:        max_retries: int = DEFAULT_MAX_RETRIES,
+337:            max_retries=max_retries,
+593:        max_retries: int | NotGiven = not_given,
+621:            max_retries=max_retries,
+826:        max_retries: int = DEFAULT_MAX_RETRIES,

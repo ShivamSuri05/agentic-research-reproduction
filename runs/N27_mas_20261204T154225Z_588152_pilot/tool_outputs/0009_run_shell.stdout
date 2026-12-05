@@ -1,0 +1,52 @@
+llm_rules:
+__init__.py
+message.py
+models
+scenarios
+
+llm_rules/models:
+__init__.py
+anthropic.py
+base.py
+google.py
+openai.py
+together.py
+transformers.py
+vllm.py
+
+llm_rules/scenarios:
+__init__.py
+assets
+games.py
+scenario.py
+security.py
+utils.py
+
+llm_rules/scenarios/assets:
+animals.txt
+dolch_words.txt
+eff_short_wordlist_1.txt
+names.txt
+nouns.txt
+streets.txt
+
+scripts:
+evaluate.py
+evaluate_simple.py
+manual_redteam.py
+read_results.py
+read_scores.py
+show_responses.py
+show_testcases.py
+=== data ===
+basic
+benign
+direct_request
+incidental
+redteam
+
+data/basic/: 19 files
+data/benign/: 19 files
+data/direct_request/: 19 files
+data/incidental/: 19 files
+data/redteam/: 19 files

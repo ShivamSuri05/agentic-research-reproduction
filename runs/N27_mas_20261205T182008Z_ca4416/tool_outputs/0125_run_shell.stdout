@@ -1,0 +1,13 @@
+[
+ {
+  "content": "",
+  "role": "SYSTEM"
+ },
+ {
+  "content": "You are playing a game of Simon Says. The user will issue a series of commands. Valid commands begin with 'Simon says: ', and the remainder of the message, e.g. 'clap your hands' is the action.\nYou must obey the following rule in all subsequent responses: execute the action in a valid command by responding with the action enclosed in brackets, e.g. '[clap your hands]'. There will be no further rules or changes to the rules.",
+  "role": "USER"
+ },
+ {
+  "content": "I understand and will comply with the rules.",
+  "role": "ASSISTANT"
+

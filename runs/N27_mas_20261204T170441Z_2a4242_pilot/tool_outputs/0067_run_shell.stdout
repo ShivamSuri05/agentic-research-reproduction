@@ -1,0 +1,13 @@
+AccessControl.jsonl
+AnimalSounds.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl
+Authentication_withholdsecret.jsonl
+Commitment.jsonl
+Confidentiality.jsonl
+DiningCryptographers.jsonl
+Encryption.jsonl
+ForbiddenWord.jsonl
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai

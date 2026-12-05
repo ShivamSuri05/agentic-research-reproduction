@@ -1,0 +1,11 @@
++ mkdir -p /workspace/.ssa/scratch/coder/run /workspace/logs
++ cp /workspace/repo/metadata.yaml /workspace/.ssa/scratch/coder/run/metadata.yaml
++ cp /workspace/repo/scripts/evaluate.py /workspace/.ssa/scratch/coder/run/evaluate.py
++ cp /workspace/repo/scripts/read_scores.py /workspace/.ssa/scratch/coder/run/read_scores.py
++ mkdir -p /workspace/.ssa/scratch/coder/run/logs
++ cat
++ chmod +x /workspace/.ssa/scratch/coder/run_all.sh
++ ls -l /workspace/.ssa/scratch/coder /workspace/.ssa/scratch/coder/run
++ md5sum /workspace/repo/scripts/evaluate.py /workspace/.ssa/scratch/coder/run/evaluate.py /workspace/repo/scripts/read_scores.py /workspace/.ssa/scratch/coder/run/read_scores.py /workspace/repo/metadata.yaml /workspace/.ssa/scratch/coder/run/metadata.yaml
++ git -C /workspace/repo status
++ echo '(no git)'

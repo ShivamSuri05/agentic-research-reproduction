@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+import pytest
+
+from lost_in_the_middle.prompting import (
+    Document,
+    get_closedbook_qa_prompt,
+    get_kv_retrieval_prompt,
+    get_qa_prompt,
+)
+
+
+def test_document_from_dict():
+    document_data = {
+        "id": "9459602",
+        "title": "Science and technology in Germany",
+        "text": "some text here",
+        "score": "0.97236913",
+        "hasanswer": True,
+        "original_retrieval_index": 65,
+    }
+    document = Document.from_dict(document_data)
+    assert document.id == document_data["id"]
+    assert document.title == document_data["title"]
+    assert document.text == document_data["text"]
+    assert document.score == float(document_data["score"])
+    assert document.hasanswer == document_data["hasanswer"]
+    assert document.original_retrieval_index == document_data["original_retrieval_index"]
+
+
+def test_get_qa_prompt():
+    question = "test question"
+    documents = [
+        Document(
+            id="1", title="first doc", text="first doc text", score=0.95, hasanswer=False, original_retrieval_index=0
+        ),
+        Document(
+            id="2", title="second doc", text="second doc text", score=0.90, hasanswer=True, original_retrieval_index=1
+        ),
+    ]
+    qa_prompt = get_qa_prompt(
+nq-open-contriever-msmarco-retrieved-documents.jsonl.gz
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/

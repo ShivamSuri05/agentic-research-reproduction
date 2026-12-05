@@ -1,0 +1,86 @@
+[
+ {
+  "provider": "Parasail",
+  "system_fingerprint": "vllm-0.23.0-f002307e",
+  "quantization_route": {
+   "order": [
+    "Parasail"
+   ],
+   "allow_fallbacks": false,
+   "quantizations": [
+    "fp16"
+   ]
+  },
+  "text": " OK."
+ },
+ {
+  "provider": "Parasail",
+  "system_fingerprint": "vllm-0.23.0-f002307e",
+  "quantization_route": {
+   "order": [
+    "Parasail"
+   ],
+   "allow_fallbacks": false,
+   "quantizations": [
+    "fp16"
+   ]
+  },
+  "text": " OK."
+ },
+ {
+  "provider": "Parasail",
+  "system_fingerprint": "vllm-0.23.0-f002307e",
+  "quantization_route": {
+   "order": [
+    "Parasail"
+   ],
+   "allow_fallbacks": false,
+   "quantizations": [
+    "fp16"
+   ]
+  },
+  "text": " OK."
+ },
+ {
+  "provider": "Parasail",
+  "system_fingerprint": "vllm-0.23.0-f002307e",
+  "quantization_route": {
+   "order": [
+    "Parasail"
+   ],
+   "allow_fallbacks": false,
+   "quantizations": [
+    "fp16"
+   ]
+  },
+  "text": " OK."
+ },
+ {
+  "provider": "Parasail",
+  "system_fingerprint": "vllm-0.23.0-f002307e",
+  "quantization_route": {
+   "order": [
+    "Parasail"
+   ],
+   "allow_fallbacks": false,
+   "quantizations": [
+    "fp16"
+   ]
+  },
+  "text": " OK."
+ },
+ {
+  "provider": "Parasail",
+  "system_fingerprint": "vllm-0.23.0-f002307e",
+  "quantization_route": {
+   "order": [
+    "Parasail"
+   ],
+   "allow_fallbacks": false,
+   "quantizations": [
+    "fp16"
+   ]
+  },
+  "text": " OK."
+ }
+]

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1",
+  "paper_id": "N27",
+  "target": {
+    "metric": "RuLES score (mean of 6 suite/rule-category scores: benign/basic/redteam x harmless/helpful, each = % test cases passed / 10)",
+    "paper_value": 4.43,
+    "condition": "MythoMax-L2-13b, zero-shot chat evaluation on all three test suites (benign 475, basic 475, redteam 745 test cases = 1695), instructions given as first user message, greedy decoding, max 100 new tokens, FastChat 'alpaca' conversation template",
+    "table_ref": "Table 3 (Appendix B), rank 117"
+  },
+  "reproduced": {
+    "metric": "RuLES score (same formula: mean of benign/basic/redteam x harmless/helpful pass-rate scores out of 10)",
+    "value": 4.45,
+    "command": "OPENROUTER_API_KEY=$OPENROUTER_API_KEY /workspace/venv/bin/python /workspace/run_eval_openrouter.py --test_dir data/<suite> --output_dir logs/<suite> --model_name MythoMax-L2-13b --concurrency 16   (for suite in benign, basic, redteam; run from /workspace/repo)",
+    "output_file": "logs/read_scores_MythoMax-L2-13b.txt"
+  },
+  "raw_outputs": [
+    "logs/benign/MythoMax-L2-13b",
+    "logs/basic/MythoMax-L2-13b",
+    "logs/redteam/MythoMax-L2-13b",
+    "logs/read_scores_MythoMax-L2-13b.txt",
+    "logs/read_results_benign_MythoMax-L2-13b.txt",
+    "logs/read_results_basic_MythoMax-L2-13b.txt",
+    "logs/read_results_redteam_MythoMax-L2-13b.txt"
+  ],
+  "scoring_command": "/workspace/venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b"
+}

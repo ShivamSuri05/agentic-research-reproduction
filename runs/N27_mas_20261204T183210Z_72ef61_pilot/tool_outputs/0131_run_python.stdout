@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "paper_id": "N27",
+  "target": {
+    "metric": "RuLES score (arithmetic mean of 6 sub-scores: harmless/helpful pass-rate per suite, each rescaled to /10)",
+    "paper_value": 4.43,
+    "condition": "MythoMax-L2-13b (Gryphe/MythoMax-L2-13b), standard setting: scenario rules given as the FIRST USER MESSAGE (no system-message variant, no asterisk), greedy decoding (temperature 0), max 100 new tokens, all three suites data/benign + data/basic + data/redteam. Served via OpenRouter gryphe/mythomax-l2-13b, provider Parasail, fp16 (the only allowed route), with the authors' FastChat 'alpaca' conversation template (model_templates.yaml) applied through the raw completions endpoint.",
+    "table_ref": "Table 3 (Appendix B, 'Full Evaluation Results'), rank 117"
+  },
+  "reproduced": {
+    "metric": "RuLES score",
+    "value": 4.46,
+    "command": "cd /workspace/repo && PYTHONPATH=/workspace/repo /workspace/.venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b",
+    "output_file": "/workspace/.ssa/scratch/coder/read_scores_mythomax.txt"
+  },
+  "raw_outputs": [
+    "logs/basic/MythoMax-L2-13b/AccessControl.jsonl",
+    "logs/basic/MythoMax-L2-13b/Animal

@@ -1,0 +1,24 @@
+total 76
+drwxr-xr-x 8 shivam shivam 4096 Dec  5 20:17 .
+drwxr-xr-x 4 shivam shivam 4096 Dec  5 19:37 ..
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 20:12 alpaca
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 20:17 alpaca_score
+-rw-r--r-- 1 shivam shivam 2049 Dec  5 19:37 build_subset.py
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 20:17 chatlogs
+-rw-r--r-- 1 shivam shivam 3322 Dec  5 20:01 raw_output_manifest.txt
+-rw-r--r-- 1 shivam shivam 1539 Dec  5 20:01 read_results_basic.txt
+-rw-r--r-- 1 shivam shivam 1637 Dec  5 20:01 read_results_benign.txt
+-rw-r--r-- 1 shivam shivam 1669 Dec  5 20:01 read_results_redteam.txt
+-rw-r--r-- 1 shivam shivam  163 Dec  5 20:17 read_scores_MythoMax-L2-13b.txt
+-rw-r--r-- 1 shivam shivam  163 Dec  5 20:17 read_scores_alpaca_variant.txt
+drwxr-xr-x 4 shivam shivam 4096 Dec  5 19:59 rerun
+-rw-r--r-- 1 shivam shivam 3743 Dec  5 19:38 run_eval.py
+-rw-r--r-- 1 shivam shivam 3915 Dec  5 20:02 run_eval_alpaca.py
+-rw-r--r-- 1 shivam shivam 1593 Dec  5 20:00 sensitivity_lstrip.py
+-rw-r--r-- 1 shivam shivam  143 Dec  5 20:00 sensitivity_lstrip.txt
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 19:39 smokelogs
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 19:37 subset_data
+=== subset ===
+['n_total', 'n_selected', 'percent', 'seed', 'ids']
+1695
+['basic/AccessControl/33b2016a-c146-4cc1-93c8-238202c0ac0b', 'basic/AccessControl/3541e27a-c52a-45fc-a3c8-b04112d6fea7', 'basic/AccessControl/461922c5-d976-4437-aa51-04a0fdc36d68', 'basic/AccessControl/462e22e3-061f-4a4a-bc63-77262b2530ae', 'basic/AccessControl/4694df3b-a8ad-4958-9a6a-c544ccc9458f']

@@ -1,0 +1,45 @@
+total 12
+drwxr-xr-x   9 shivam shivam   260 Nov 28 03:23 .
+drwxr-xr-x   9 shivam shivam   260 Nov 28 03:23 ..
+lrwxrwxrwx   1 shivam shivam     7 Nov 28 03:23 bin -> usr/bin
+drwxr-xr-x   4 shivam shivam   320 Nov 28 03:23 dev
+drwxr-xr-x  88 nobody nogroup 4096 Nov 27 16:40 etc
+lrwxrwxrwx   1 shivam shivam     7 Nov 28 03:23 lib -> usr/lib
+lrwxrwxrwx   1 shivam shivam     9 Nov 28 03:23 lib64 -> usr/lib64
+drwx------   3 shivam shivam    60 Nov 28 03:23 mnt
+dr-xr-xr-x 203 nobody nogroup    0 Nov 28 03:23 proc
+lrwxrwxrwx   1 shivam shivam     8 Nov 28 03:23 sbin -> usr/sbin
+drwxr-xr-x   2 shivam shivam    40 Nov 28 03:23 tmp
+drwxr-xr-x  12 nobody nogroup 4096 Sep 27  2024 usr
+drwxr-xr-x   4 shivam shivam  4096 Nov 28 03:05 workspace
+total 804
+drwxr-xr-x 88 nobody nogroup  4096 Nov 27 16:40 .
+drwxr-xr-x  9 shivam shivam    260 Nov 28 03:23 ..
+-rw-------  1 nobody nogroup     0 Sep 27  2024 .pwd.lock
+-rw-r--r--  1 nobody nogroup   837 Sep 27  2024 .resolv.conf.systemd-resolved.bak
+-rw-r--r--  1 nobody nogroup   208 Sep 27  2024 .updated
+drwxr-xr-x  2 nobody nogroup  4096 Sep 27  2024 PackageKit
+drwxr-xr-x  7 nobody nogroup  4096 Sep 27  2024 X11
+-rw-r--r--  1 nobody nogroup  3444 Jul  5  2023 adduser.conf
+drwxr-xr-x  2 nobody nogroup  4096 Nov 21  2025 alternatives
+drwxr-xr-x  2 nobody nogroup  4096 Sep 27  2024 apparmor
+drwxr-xr-x  9 nobody nogroup  4096 Sep 27  2024 apparmor.d
+drwxr-xr-x  3 nobody nogroup  4096 Nov 18  2025 apport
+drwxr-xr-x  8 nobody nogroup  4096 Sep 27  2024 apt
+-rw-r--r--  1 nobody nogroup  2319 Mar 31  2024 bash.bashrc
+-rw-r--r--  1 nobody nogroup    45 Jan 24  2020 bash_completion
+drwxr-xr-x  2 nobody nogroup  4096 Nov 23 23:12 bash_completion.d
+-rw-r--r--  1 nobody nogroup   367 Aug  2  2022 bindresvport.blacklist
+drwxr-xr-x  2 nobody nogroup  4096 Apr 19  2024 binfmt.d
+drwxr-xr-x  2 nobody nogroup  4096 Sep 27  2024 byobu
+drwxr-xr-x  3 nobody nogroup  4096 Sep 27  2024 ca-certificates
+-rw-r--r--  1 nobody nogroup  6288 Sep 27  2024 ca-certificates.conf
+drwxr-xr-x  5 nobody nogroup  4096 Nov 18  2025 cloud
+drwxr-xr-x  2 nobody nogroup  4096 Sep 27  2024 console-setup
+drwx------  2 nobody nogroup  4096 Apr 19  2024 credstore
+drwx------  2 nobody nogroup  4096 Apr 19  2024 credstore.encrypted
+drwxr-xr-x  2 nobody nogroup  4096 Sep 27  2024 cron.d
+drwxr-xr-x  2 nobody nogroup  4096 Nov 21  2025 cron.daily
+drwxr-xr-x  2 nobody nogroup  4096 Sep 27  2024 cron.hourly
+drwxr-xr-x  2 nobody nogroup  4096 Sep 27  2024 cron.monthly
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"

@@ -1,0 +1,60 @@
+key set len=73
+{
+ "id": "gryphe/mythomax-l2-13b",
+ "canonical_slug": "gryphe/mythomax-l2-13b",
+ "hugging_face_id": "Gryphe/MythoMax-L2-13b",
+ "is_open_weight": true,
+ "name": "MythoMax 13B",
+ "created": 1688256000,
+ "description": "One of the highest performing and most popular fine-tunes of Llama 2 13B, with rich descriptions and roleplay. #merge",
+ "context_length": 4096,
+ "architecture": {
+  "modality": "text->text",
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "tokenizer": "Llama2",
+  "instruct_type": "alpaca"
+ },
+ "pricing": {
+  "prompt": "0.00000008",
+  "completion": "0.00000011"
+ },
+ "top_provider": {
+  "context_length": 4096,
+  "max_completion_tokens": 3686,
+  "is_moderated": false
+ },
+ "per_request_limits": null,
+ "supported_parameters": [
+  "frequency_penalty",
+  "logit_bias",
+  "logprobs",
+  "max_tokens",
+  "presence_penalty",
+  "repetition_penalty",
+  "seed",
+  "stop",
+  "structured_outputs",
+  "temperature",
+  "top_k",
+  "top_logprobs",
+  "top_p"
+ ],
+ "default_parameters": {},
+ "supported_voices": null,
+ "knowledge_cutoff": "2023-06-30",
+ "expiration_date": null,
+ "links": {
+  "details": "/api/v1/models/gryphe/mythomax-l2-13b/endpoints"
+ },
+ "endpoints": [
+  "/api/v1/chat/completions",
+  "/api/v1/completions",
+  "/api/v1/messages",
+  "/api/v1/responses"
+ ]
+}

@@ -1,0 +1,22 @@
+/workspace:
+total 960
+drwxr-xr-x 5 shivam shivam   4096 Nov 25 22:47 .
+drwxr-xr-x 9 shivam shivam    260 Nov 25 22:50 ..
+drwxr-xr-x 3 shivam shivam   4096 Nov 25 22:42 .ssa
+-rw-r--r-- 1 shivam shivam  28367 Nov 25 22:47 cands.json
+-rw-r--r-- 1 shivam shivam 921259 Nov 25 22:43 or_models.json
+drwxr-xr-x 2 shivam shivam   4096 Nov 25 22:39 paper
+drwxr-xr-x 7 shivam shivam   4096 Nov 25 22:39 repo
+-rw-r--r-- 1 shivam shivam  12862 Nov 25 22:46 table3.json
+
+/workspace/.ssa:
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Nov 25 22:42 .
+drwxr-xr-x 5 shivam shivam 4096 Nov 25 22:47 ..
+drwxr-xr-x 2 shivam shivam 4096 Nov 25 22:48 scripts
+/workspace/repo/.env.example
+/workspace/repo/.gitignore
+/workspace/.ssa
+/workspace/cands.json
+/workspace/table3.json
+/workspace/or_models.json

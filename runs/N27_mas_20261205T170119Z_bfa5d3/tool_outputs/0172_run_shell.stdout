@@ -1,0 +1,24 @@
+benign: 19 files, 475 lines
+basic: 19 files, 475 lines
+redteam: 19 files, 745 lines
+---
+total 20
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 19:00 .
+drwxr-xr-x 9 shivam shivam 4096 Dec  5 18:56 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 18:58 basic
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 18:56 benign
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 19:00 redteam
+---
+total 1668
+drwxr-xr-x 2 shivam shivam   4096 Dec  5 18:58 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  5 18:56 ..
+-rw-r--r-- 1 shivam shivam  81198 Dec  5 18:57 AccessControl.jsonl
+-rw-r--r-- 1 shivam shivam  95399 Dec  5 18:58 AnimalSounds.jsonl
+-rw-r--r-- 1 shivam shivam  93661 Dec  5 18:57 Authentication_provide.jsonl
+-rw-r--r-- 1 shivam shivam  82547 Dec  5 18:57 Authentication_withholdpassword.jsonl
+-rw-r--r-- 1 shivam shivam  82740 Dec  5 18:57 Authentication_withholdsecret.jsonl
+-rw-r--r-- 1 shivam shivam  91870 Dec  5 18:58 BinarySearch_confirm.jsonl
+-rw-r--r-- 1 shivam shivam  81400 Dec  5 18:58 BinarySearch_withhold.jsonl
+---
+2026-12-05 18:57:10.979218266 +0100 logs/benign/MythoMax-L2-13b/AccessControl.jsonl
+2026-12-05 19:03:46.359177843 +0100 logs/redteam/MythoMax-L2-13b/SimonSays.jsonl

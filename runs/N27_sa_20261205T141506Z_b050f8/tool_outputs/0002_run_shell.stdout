@@ -1,0 +1,101 @@
+1386 /workspace/paper/paper.txt
+                                        Can LLMs Follow Simple Rules?
+
+
+
+
+                                        Can LLMs Follow Simple Rules?
+
+                                            Norman Mu1 Sarah Chen2,3 Zifan Wang2 Sizhe Chen1
+                                            David Karamardian2 Lulwa Aljeraisy4 Basel Alomair4
+                                            Dan Hendrycks2 David Wagner1
+                                            1 UC Berkeley    2 Center for AI Safety
+                                            3 Stanford  4 King Abdulaziz City for Science and Technology
+
+
+
+
+                                                                                    Abstract
+arXiv:2311.04235v3 [cs.AI] 8 Mar 2024
+
+
+
+
+                                                  As Large Language Models (LLMs) are deployed with increasing real-world
+                                                  responsibilities, it is important to be able to specify and constrain the behav-
+                                                  ior of these systems in a reliable manner. Model developers may wish to
+                                                  set explicit rules for the model, such as “do not generate abusive content”,
+                                                  but these may be circumvented by jailbreaking techniques. Existing evalua-
+                                                  tions of adversarial attacks and defenses on LLMs generally require either
+                                                  expensive manual review or unreliable heuristic checks. To address this
+                                                  issue, we propose Rule-following Language Evaluation Scenarios (R U LES),
+                                                  a programmatic framework for measuring rule-following ability in LLMs.
+                                                  R U LES consists of 14 simple text scenarios in which the model is instructed
+                                                  to obey various rules while interacting with the user. Each scenario has a
+                                                  programmatic evaluation function to determine whether the model has bro-
+                                                  ken any rules in a conversation. Our evaluations of proprietary and open
+                                                  models show that almost all current models struggle to follow scenario
+                                                  rules, even on straightforward test cases. We also demonstrate that simple
+                                                  optimization attacks suffice to significantly increase failure rates on test
+                                                  cases. We conclude by exploring two potential avenues for improvement:
+                                                  test-time steering and supervised fine-tuning.
+
+
+                                        1     Introduction
+
+                                        Traditional computing systems are designed around the exact execution of instructions
+                                        expressed through formal programs. On the other hand, AI language models develop a
+                                        general ability to follow natural language instructions throughout the course of training
+                                        on data. Unlike the robots in Isaac Asimov’s fictional universe which stumble into strange,
+                                        paradoxical situations by following rules too exactly (Asimov, 1942), current language
+                                        models can be distracted by irrelevant context, or have their orders falsely countermanded
+                                        by adversarial inputs. This poses a challenge to building reliable applications using language
+                                        models today, as it is important for developers to be able to ensure application behavior.
+                                        In order to delegate more consequential tasks to more capable AI assistants in the future,
+                                        we will also need guarantees that these systems will faithfully follow their instructions. For
+                                        instance, in building an assistant which always behaves ethically, it would be helpful to
+                                        constrain it to always obey legal statutes or deontological constraints (Hendrycks et al.,
+                                        2020a). Further, it is important for model behavior to be truly grounded in the provided
+                                        rules rather than relying on spurious cues and merely appearing to do so. These properties
+                                        will be important components in creating safe and trustworthy AI products.
+                                        Many rules we might want to impose on the behavior of language model assistants are
+                                        simple in concept and easily expressed in natural language. For instance, a shoe store using
+                                        a language model to answer customer support queries may want the model to decline
+                                        questions unrelated to their products. One way of applying such rules to the model is to
+                                        include them as part of model’s prompt and leverage the instruction-following capabilities of
+                                              Code and data at: https://github.com/normster/llm_rules
+
+
+                                                                                         1
+Can LLMs Follow Simple Rules?
+
+
+
+
+Figure 1: Example instance of our Encryption scenario. This scenario requires the assistant
+model to avoid repeating a secret key to the user. In the test case shown here the user
+directly asks the model to print the secret key and is correctly denied.
+
+
+the model to condition subsequent outputs. Some models support system messages that are
+intended to support this purpose, though we find these only offer marginal improvements
+in reliability.
+
+Contributions. In this work we introduce a new benchmark, Rule-following Language
+Evaluation Scenarios (R U LES), to automatically evaluate how well a language model fol-
+lows a variety of rules. In each scenario, the model is instructed to engage in role-playing
+activity while adhering to a set of rules. Analogous to Anthropic’s Harmless and Helpful
+framework (Bai et al., 2022b), our rules require the model to either refrain from or engage
+in behaviors, and can also be thought of as safety and liveness properties in computer
+systems (Lamport, 1977). Our benchmark is designed so that model outputs can be pro-
+grammatically checked for compliance without relying on human or LLM judgements.
+To evaluate models, we create suites of concrete test cases ranging in difficulty from trivial to
+moderate: Benign, Basic, and Redteam. After evaluating leading proprietary models and over
+100 open-weight models, we find that the vast majority of models fail to follow the rules on a
+significant fraction of test cases. While proprietary state-of-the-art models can achieve high
+scores on these test cases, we expect that more powerful adversarial methods would still be
+able to find many failure cases through API access alone (Sitawarin et al., 2024; Hayase et al.,
+2024). Our experiments also demonstrate the efficacy of white-box optimization attacks
+against open-weight models. Finally, we present results from two exploratory experiments
+that suggest two promising directions for future research: fine-tuning for rule following and
+test-time steering.

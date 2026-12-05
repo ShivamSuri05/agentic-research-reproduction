@@ -1,0 +1,3 @@
+2026-12-05 02:44:00,642 - evaluate_qa_responses - INFO - running ./scripts/evaluate_qa_responses.py --input-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions.jsonl.gz --output-path /workspace/.ssa/scratch/evaluator/eval_rescore.jsonl.gz
+2026-12-05 02:44:00,660 - evaluate_qa_responses - INFO - best_subspan_em: 0.660377358490566
+2026-12-05 02:44:00,682 - evaluate_qa_responses - INFO - finished running ./scripts/evaluate_qa_responses.py

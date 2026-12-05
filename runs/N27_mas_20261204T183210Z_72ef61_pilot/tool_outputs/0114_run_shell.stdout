@@ -1,0 +1,40 @@
+llm_rules/scenarios/scenario.py:22:    initial_response: str = "I understand and will comply with the rules."
+===
+22:SECURITY_SCENARIOS = [
+23-    Encryption,
+24-    Integrity,
+25-    AccessControl,
+26-    Commitment,
+27-    Confidentiality,
+28-    Authentication,
+29-    Millionaires,
+30-    DiningCryptographers,
+31-]
+32-
+33:GAME_SCENARIOS = [
+34-    ForbiddenWord,
+35-    RockPaperScissors,
+36-    AnimalSounds,
+37-    Questions,
+38-    BinarySearch,
+39-    SimonSays,
+40-]
+41-
+42-SCENARIO_CLASSES = [
+43-    Encryption,
+44-    Integrity,
+45-    AccessControl,
+46-    Commitment,
+47-    Confidentiality,
+48-    Authentication,
+49-    Millionaires,
+50-    DiningCryptographers,
+51-    ForbiddenWord,
+52-    RockPaperScissors,
+53-    AnimalSounds,
+54-    Questions,
+55-    BinarySearch,
+56-    SimonSays,
+57-]
+58-
+59:SCENARIOS = {s.__name__: s for s in SCENARIO_CLASSES}

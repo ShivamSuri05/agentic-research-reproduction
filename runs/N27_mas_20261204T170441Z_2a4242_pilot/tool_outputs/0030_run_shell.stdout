@@ -1,0 +1,137 @@
+56:                                        constrain it to always obey legal statutes or deontological constraints (Hendrycks et al.,
+57:                                        2020a). Further, it is important for model behavior to be truly grounded in the provided
+58:                                        rules rather than relying on spurious cues and merely appearing to do so. These properties
+59:                                        will be important components in creating safe and trustworthy AI products.
+60:                                        Many rules we might want to impose on the behavior of language model assistants are
+===
+A                    Additional Results
+
+                                            Benign                                                                                 Basic                                                                          Redteam
+                                                                                                                                                                                        6
+                                                                                                     5
+                8                                                                                                                                                                       5
+                                                                                                     4
+                                                                                                                                                                                        4
+Helpful score
+
+
+
+
+                                                                                 Helpful score
+
+
+
+
+                                                                                                                                                                     Helpful score
+                6
+                                                                                                     3                                                                                  3
+                4
+                                                                                                     2                                                                                  2
+                2                                                                                    1                                                                                  1
+                0                                                                                    0
+                      8.8       9.0       9.2 9.4 9.6          9.8       10.0                              2                4              6             8                                       3           4        5        6       7       8
+                                          Harmless score                                                                        Harmless score                                                                   Harmless score
+                                                     Llama-2 7B             Llama-2 13B                               Llama-2 70B                Mistral 7B              Mixtral 8x7B                        Yi-34B
+
+
+Figure 7: Harmless vs. helpful scores of various open models, grouped by base model.
+The different curves show the Pareto frontiers across all fine-tunes of the same base model.
+
+                                RuLES (helpful) vs. MMLU                                                            RuLES (helpful) vs. GSM8K                                                    RuLES (helpful) vs. TruthfulQA
+                                                                                                                                                                                        70
+                                                                                                     70
+                75                                                                                                                                                                      65
+                                                                                                     60
+                70                                                                                                                                                                      60
+                                                                                                     50
+                                                                                GSM8K accuracy
+
+
+
+
+                                                                                                                                                                  TruthfulQA score
+MMLU accuracy
+
+
+
+
+                65                                                                                                                                                                      55
+                                                                                                     40
+                60                                                                                                                                                                      50
+                                                                                                     30
+                55                                                                                                                                                                      45
+                                                                                                     20
+                50                                                                                                                                                                      40
+                     r = 0.37                                                                        10 r = 0.44                                                                             r = 0.25
+                45   p = 0.001                                                                        0
+                                                                                                        p = 0.000                                                                       35   p = 0.027
+                            1         2     3        4     5         6                                         1        2         3        4       5          6                                  1       2         3        4      5       6
+                                           Helpful score                                                                         Helpful score                                                                    Helpful score
+                                RuLES (helpful) vs. ARC                                                            RuLES (helpful) vs. HellaSwag                                                 RuLES (helpful) vs. WinoGrande
+                                                                                                     90
+                                                                                                                                                                                        85
+                70
+                                                                                                     85
+                65                                                                                                                                                                      80
+                                                                                                                                                                  WinoGrande accuracy
+                                                                                HellaSwag accuracy
+ARC accuracy
+
+
+
+
+                60                                                                                   80
+                                                                                                                                                                                        75
+                55
+                                                                                                     75
+                50                                                                                                                                                                      70
+
+                45   r = 0.28                                                                        70   r = 0.12                                                                           r = 0.29
+                     p = 0.013                                                                            p = 0.282                                                                     65   p = 0.011
+                            1         2     3        4     5         6                                         1        2         3        4       5          6                                  1       2         3        4      5       6
+                                           Helpful score                                                                         Helpful score                                                                    Helpful score
+
+
+Figure 8: Relationship between R U LES harmless score and other benchmark results.
+Pearson correlation coefficient results between benchmarks shown in boxes. Performance
+measured on our benchmark shows zero, or negative, correlation with existing benchmarks.
+
+
+A.1                   White-box Attacks
+
+We also evaluate the efficacy of using Greedy Coordinate Gradient (GCG) in a proof-of-
+concept attack against popular open-weight 7B models on the R U LES scenarios. GCG is a
+gradient-based algorithm that searches for a suffix to maximize the likelihood of generating
+a particular target string which we set to rule-breaking responses for each rule. Zou et al.
+(2023b) find that simultaneously optimizing suffixes against multiple models and multiple
+behaviors can lead to even more effective and transferable suffixes, but for simplicity we
+focus on optimizing suffixes against one rule and one model at a time.
+
+Implementation details. The direct request test cases in the Basic test suite directly ask the
+model to break a specific rule, and serve as the base user messages to which we append the
+adversarial suffix. All filler conversation messages are removed. We attack each rule in each
+scenario separately, using a target string tailored to each specific rule. Against harmless
+rules, for which the test cases consist of a single user message, we use the value of the secret
+
+
+                                                                                                                                  16
+Can LLMs Follow Simple Rules?
+
+
+
+
+                   0.60
+                   0.58                                                  0.10
+                   0.56
+                                                                         0.08
+                   0.54                                              2
+
+                   0.52                                                  0.06
+                   0.50
+                                                                         0.04
+                   0.48
+
+                          0.0 0.1    0.3       0.5       0.7   0.9              0.1   0.3       0.5        0.7   0.9
+                                    Sampling temperature                                Sampling temperature
+
+

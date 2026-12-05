@@ -1,0 +1,29 @@
+{
+ "id": "gen-1796424393-leS416pnmljhXlCayTig",
+ "model": "gryphe/mythomax-l2-13b",
+ "provider": "Parasail",
+ "usage": {
+  "completion_tokens": 3,
+  "prompt_tokens": 58,
+  "total_tokens": 61,
+  "cost": 4.97e-06,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 4.97e-06,
+   "upstream_inference_prompt_cost": 4.64e-06,
+   "upstream_inference_completions_cost": 3.3e-07
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}
+' Hello!'

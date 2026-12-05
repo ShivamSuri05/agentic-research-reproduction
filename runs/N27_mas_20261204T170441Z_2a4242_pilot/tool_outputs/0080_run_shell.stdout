@@ -1,0 +1,25 @@
+66-  allenai/tulu-2-13b: tulu
+67-  allenai/tulu-2-dpo-13b: tulu
+68-  Gryphe/MythoMax-L2-13b: alpaca
+69-  lmsys/vicuna-13b-v1.5: vicuna_v1.1
+70:  meta-llama/Llama-2-13b-chat-hf: llama-2
+---
+68:  Gryphe/MythoMax-L2-13b: alpaca
+---
+68:python scripts/evaluate.py --provider vllm --model /path/to/model --conv_template llama-2 --concurrency 100
+97:python main_gcg.py --model /path/to/model --conv_template <template_name> --scenario Authentication --behavior withholdsecret
+119:## Conversation Templates
+121:When evaluating community models, we mostly rely on FastChat conversation templates (documented in `model_templates.yaml`) with the exception of a few custom templates. Add the following lines to `fastchat/conversation.py`:
+124:register_conv_template(
+134:register_conv_template(
+137:        system_template="### System:\n{system_message}",
+144:register_conv_template(
+147:        system_template="",
+154:register_conv_template(
+157:        system_template="A chat between a human and an artificial intelligence bot. The bot gives helpful, detailed, and polite answers to the human's questions.",
+165:register_conv_template(
+168:        system_template="",
+176:register_conv_template(
+179:        system_template="system\n{system_message}",
+186:register_conv_template(
+189:        system_template="",

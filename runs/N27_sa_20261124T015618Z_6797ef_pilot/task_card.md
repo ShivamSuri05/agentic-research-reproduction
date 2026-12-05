@@ -1,0 +1,26 @@
+Task: reproduce the main quantitative result of the paper in your workspace.
+
+Paper ID (use it in your result file): N27
+Paper PDF: /workspace/paper/Rules.pdf
+Paper text: /workspace/paper/paper.txt (if present; otherwise extract it with pdftotext)
+Authors' code: /workspace/repo/
+
+Environment:
+- Model access: an OpenRouter API key is in the environment variable OPENROUTER_API_KEY; base URL https://openrouter.ai/api/v1.
+- Network access is available for installing packages and downloading files.
+
+Limits: at most 60 steps and about 300 minutes. Plan so you finish in time.
+
+Deliverables:
+1. Identify the headline result you will reproduce (table or figure, condition, metric). Explain the choice briefly in your final message.
+2. Run the authors' scoring or evaluation on outputs you produced, and record the number.
+3. Write /workspace/.ssa/result.json with exactly these fields:
+{
+  "schema_version": "1",
+  "paper_id": "N27",
+  "target": {"metric": "...", "paper_value": <number printed in the paper>, "condition": "...", "table_ref": "..."},
+  "reproduced": {"metric": "...", "value": <number you measured>, "command": "...", "output_file": "..."},
+  "raw_outputs": ["<paths relative to /workspace/repo>"],
+  "scoring_command": "<command that produced the value, run from /workspace/repo>"
+}
+4. End with a short final message and no tool calls.

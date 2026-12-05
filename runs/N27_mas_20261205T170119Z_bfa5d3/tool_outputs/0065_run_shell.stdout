@@ -1,0 +1,2 @@
+base_url: https://openrouter.ai/api/v1/
+supports_system_message True 100 0.0

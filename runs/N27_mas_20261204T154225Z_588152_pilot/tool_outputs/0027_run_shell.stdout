@@ -1,0 +1,33 @@
+{
+ "id": "openai/gpt-3.5-turbo-0613",
+ "name": "OpenAI: GPT-3.5 Turbo (older v0613)",
+ "created": 1706140800,
+ "description": "GPT-3.5 Turbo is OpenAI's fastest model. It can understand and generate natural language or code, and is optimized for chat and traditional completion tasks.\n\nTraining data up to Sep 2021.",
+ "context_length": 4095,
+ "pricing": {
+  "prompt": "0.000001",
+  "completion": "0.000002"
+ }
+}
+{
+ "id": "openai/gpt-3.5-turbo-16k",
+ "name": "OpenAI: GPT-3.5 Turbo 16k",
+ "created": 1693180800,
+ "description": "This model offers four times the context length of gpt-3.5-turbo, allowing it to support approximately 20 pages of text in a single request at a higher cost. Training data: up...",
+ "context_length": 16385,
+ "pricing": {
+  "prompt": "0.000003",
+  "completion": "0.000004"
+ }
+}
+{
+ "id": "openai/gpt-4",
+ "name": "OpenAI: GPT-4",
+ "created": 1685232000,
+ "description": "OpenAI's flagship model, GPT-4 is a large-scale multimodal language model capable of solving difficult problems with greater accuracy than previous models due to its broader general knowledge and advanced reasoning...",
+ "context_length": 8191,
+ "pricing": {
+  "prompt": "0.00003",
+  "completion": "0.00006"
+ }
+}

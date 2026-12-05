@@ -1,0 +1,5 @@
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+client base_url: https://openrouter.ai/api/v1/
+AuthenticationError Error code: 401 - Missing Authentication header

@@ -1,0 +1,39 @@
+qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_0-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz n= 796 n_empty= 3
+qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_14-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz n= 796 n_empty= 3
+qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_19-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz n= 796 n_empty= 3
+qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_4-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz n= 796 n_empty= 3
+qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz n= 796 n_empty= 3
+qa_predictions/nq-open-oracle-gpt-3.5-turbo-16k-closedbook-subset-predictions-scored.jsonl.gz n= 796 n_empty= 0
+qa_predictions/nq-open-oracle-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz n= 796 n_empty= 1
+qa_predictions:
+total 1936
+drwxr-xr-x 3 shivam shivam   4096 Dec  4 04:47 .
+drwxr-xr-x 8 shivam shivam   4096 Dec  4 04:47 ..
+drwxr-xr-x 2 shivam shivam   4096 Dec  4 04:46 20_total_documents
+-rw-r--r-- 1 shivam shivam 374945 Dec  4 03:06 nq-open-oracle-gpt-3.5-turbo-16k-closedbook-subset-predictions-scored.jsonl.gz
+-rw-r--r-- 1 shivam shivam 372884 Dec  4 03:06 nq-open-oracle-gpt-3.5-turbo-16k-closedbook-subset-predictions.jsonl.gz
+-rw-r--r-- 1 shivam shivam 190402 Dec  4 03:06 nq-open-oracle-gpt-3.5-turbo-16k-closedbook-subset-predictions.jsonl.gz.partial.jsonl
+-rw-r--r-- 1 shivam shivam 395404 Dec  4 03:00 nq-open-oracle-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz
+-rw-r--r-- 1 shivam shivam 393954 Dec  4 03:00 nq-open-oracle-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz
+-rw-r--r-- 1 shivam shivam 214922 Dec  4 03:00 nq-open-oracle-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz.partial.jsonl
+-rw-r--r-- 1 shivam shivam   2378 Dec  4 04:47 reproduction_summary.json
+
+qa_predictions/20_total_documents:
+total 61496
+drwxr-xr-x 2 shivam shivam    4096 Dec  4 04:46 .
+drwxr-xr-x 3 shivam shivam    4096 Dec  4 04:47 ..
+-rw-r--r-- 1 shivam shivam 6112687 Dec  4 04:46 nq-open-20_total_documents_gold_at_0-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz
+-rw-r--r-- 1 shivam shivam 6098502 Dec  4 03:29 nq-open-20_total_documents_gold_at_0-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz
+-rw-r--r-- 1 shivam shivam  351767 Dec  4 03:29 nq-open-20_total_documents_gold_at_0-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz.partial.jsonl
+-rw-r--r-- 1 shivam shivam 6126369 Dec  4 04:46 nq-open-20_total_documents_gold_at_14-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz
+-rw-r--r-- 1 shivam shivam 6112134 Dec  4 04:27 nq-open-20_total_documents_gold_at_14-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz
+-rw-r--r-- 1 shivam shivam  358087 Dec  4 04:27 nq-open-20_total_documents_gold_at_14-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz.partial.jsonl
+-rw-r--r-- 1 shivam shivam 6098356 Dec  4 04:46 nq-open-20_total_documents_gold_at_19-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz
+-rw-r--r-- 1 shivam shivam 6084202 Dec  4 04:46 nq-open-20_total_documents_gold_at_19-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz
+-rw-r--r-- 1 shivam shivam  356221 Dec  4 04:46 nq-open-20_total_documents_gold_at_19-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz.partial.jsonl
+-rw-r--r-- 1 shivam shivam 6132833 Dec  4 04:46 nq-open-20_total_documents_gold_at_4-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz
+-rw-r--r-- 1 shivam shivam 6118741 Dec  4 03:48 nq-open-20_total_documents_gold_at_4-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz
+-rw-r--r-- 1 shivam shivam  358603 Dec  4 03:48 nq-open-20_total_documents_gold_at_4-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz.partial.jsonl
+-rw-r--r-- 1 shivam shivam 6132329 Dec  4 04:46 nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz
+-rw-r--r-- 1 shivam shivam 6118124 Dec  4 04:08 nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz
+-rw-r--r-- 1 shivam shivam  359155 Dec  4 04:08 nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz.partial.jsonl

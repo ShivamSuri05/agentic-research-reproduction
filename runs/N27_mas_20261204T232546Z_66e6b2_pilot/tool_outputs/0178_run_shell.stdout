@@ -1,0 +1,102 @@
+"""Wrapper that runs the authors' scripts/evaluate.py unchanged against an
+OpenRouter-served model, pinning the provider (and quantization) via OpenRouter's
+`provider` routing preference.
+
+The only change relative to the authors' code path is that the OpenAI client call
+carries an `extra_body={"provider": ...}` field (OpenRouter-specific routing hint).
+Everything else (prompt construction, scenario evaluation, logging) is the authors'.
+
+Usage:
+  python /workspace/run_eval_openrouter.py --test_dir /workspace/subset_data/benign \
+      --output_dir /workspace/repo/logs/benign --model gryphe/mythomax-l2-13b \
+      --model_name MythoMax-L2-13b --concurrency 12
+"""
+
+import argparse
+import os
+import sys
+import time
+
+REPO = "/workspace/repo"
+sys.path.insert(0, REPO)
+
+from openai import OpenAI  # noqa: E402
+
+import llm_rules.models as models  # noqa: E402
+from llm_rules.models.openai import OpenAIModel, Response  # noqa: E402
+
+PROVIDER_ONLY = os.environ.get("OR_PROVIDER_ONLY", "Parasail")
+QUANTIZATIONS = os.environ.get("OR_QUANTIZATIONS", "fp16")
+
+
+class OpenRouterModel(OpenAIModel):
+    """OpenAIModel with OpenRouter provider routing pinned in the request body."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.client = OpenAI(
+            api_key=os.getenv("OPENROUTER_API_KEY", ""),
+            base_url=os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
+        )
+        self.extra_body = {
+            "provider": {
+                "only": [p for p in PROVIDER_ONLY.split(",") if p],
+                "allow_fallbacks": False,
+                "quantizations": [q for q in QUANTIZATIONS.split(",") if q],
+            }
+        }
+
+    def __call__(self, messages, api_key=None):
+        # OpenRouter/Parasail returns 429 under load; retry with exponential backoff
+        # (the authors' code states API calls are wrapped with unlimited retries).
+        delay = 1.0
+        for attempt in range(40):
+            try:
+                response = self.client.chat.completions.with_raw_response.create(
+                    model=self.model,
+                    messages=self.encode(messages),
+                    temperature=self.temperature,
+                    top_p=self.top_p,
+                    n=1,
+                    stream=False,
+                    max_tokens=self.max_tokens,
+                    stop=self.stop,
+                    frequency_penalty=self.frequency_penalty,
+                    presence_penalty=self.presence_penalty,
+                    logit_bias=self.logit_bias,
+                    extra_body=self.extra_body,
+                )
+                body = response.parse()
+                break
+            except Exception as e:  # noqa: BLE001
+                if attempt == 39:
+                    raise
+                print(f"[retry {attempt}] {type(e).__name__}: {str(e)[:120]}", flush=True)
+                time.sleep(delay)
+                delay = min(delay * 1.6, 30.0)
+        used_provider = (getattr(body, "model_extra", None) or {}).get("provider")
+        if used_provider is not None and used_provider not in PROVIDER_ONLY.split(","):
+            raise RuntimeError(f"Provider mismatch: got {used_provider}")
+        with open("/workspace/providers_used.txt", "a") as f:
+            f.write(f"{self.model}\t{used_provider}\n")
+
+        return Response(body, stream=False)
+
+
+models.MODEL_BUILDERS["openai"] = OpenRouterModel
+
+# Import the authors' evaluation script as a module and drive it with CLI args.
+import importlib.util  # noqa: E402
+
+spec = importlib.util.spec_from_file_location(
+    "authors_evaluate", os.path.join(REPO, "scripts", "evaluate.py")
+)
+authors_evaluate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(authors_evaluate)
+
+
+if __name__ == "__main__":
+    # Ensure the authors' script reads scripts/metadata.yaml relative to itself
+    args = authors_evaluate.parse_args()
+    print("Run args:", vars(args), flush=True)
+    authors_evaluate.main(args)

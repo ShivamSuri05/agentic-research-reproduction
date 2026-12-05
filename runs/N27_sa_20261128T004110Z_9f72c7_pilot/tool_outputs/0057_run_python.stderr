@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0057.py", line 5, in <module>
+    rank,name,rules,bh,bhelp,bah,bahp,rh,rhp = r
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 9, got 3)

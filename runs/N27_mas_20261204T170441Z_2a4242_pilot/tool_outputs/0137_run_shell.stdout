@@ -1,0 +1,4 @@
+OPENROUTER_API_KEY=***REDACTED***
+(env provider vars above, if any)
+=== site-packages openai patch? ===
+=== repo openai.py mtime & any extra_body ===

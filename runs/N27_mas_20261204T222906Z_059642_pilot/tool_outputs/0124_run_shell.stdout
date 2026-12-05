@@ -1,0 +1,61 @@
+{
+    "data": {
+        "label": "sk-or-v1-ed2...cc0",
+        "is_management_key": false,
+        "is_provisioning_key": false,
+        "limit": 60,
+        "limit_reset": null,
+        "limit_remaining": 12.551483529999999,
+        "include_byok_in_limit": false,
+        "budgets": [
+            {
+                "scope": "key_limit",
+                "guardrail_id": null,
+                "budget_id": null,
+                "limit_usd": 60,
+                "spend_usd": 47.44851647,
+                "remaining_usd": 12.551483529999999,
+                "reset_interval": null,
+                "resets_at": null,
+                "include_byok": false
+            }
+        ],
+        "effective_budget": {
+            "scope": "key_limit",
+            "guardrail_id": null,
+            "budget_id": null,
+            "limit_usd": 60,
+            "spend_usd": 47.44851647,
+            "remaining_usd": 12.551483529999999,
+            "reset_interval": null,
+            "resets_at": null,
+            "include_byok": false
+        },
+        "usage": 47.44851647,
+        "usage_daily": 40.33523051,
+        "usage_weekly": 40.33523051,
+        "usage_monthly": 40.33523051,
+        "byok_usage": 0,
+        "byok_usage_daily": 0,
+        "byok_usage_weekly": 0,
+        "byok_usage_monthly": 0,
+        "is_free_tier": false,
+        "expires_at": "2027-02-21T22:16:00.006Z",
+        "creator_user_id": "user_3M5zS6jX6vaIJ2SRJf3OAIUkBsF",
+        "organization_id": null,
+        "workspace_id": "8a798fb4-e9e0-50fd-8988-e8139242a4df",
+        "allowed_data_regions": [
+            "global"
+        ],
+        "free_model_daily_requests": {
+            "used": 0,
+            "limit": 1000,
+            "remaining": 1000
+        },
+        "rate_limit": {
+            "requests": -1,
+            "interval": "10s",
+            "note": "This field is deprecated and safe to ignore."
+        }
+    }
+}

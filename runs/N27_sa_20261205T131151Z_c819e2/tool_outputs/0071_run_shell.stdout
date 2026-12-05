@@ -1,0 +1,19 @@
+18:from .openrouter import OpenRouterModel
+19-from .together import TogetherAIModel
+20-from .vllm import vLLMModel, vLLMServer
+21-from .base import (
+--
+30:PROVIDER_NAMES = [
+31-    "mock",
+32-    "anthropic",
+33-    "google",
+--
+35:    "openrouter",
+36-    "transformers",
+37-    "together",
+38-    "vllm",
+--
+62:    "openrouter": OpenRouterModel,
+63-    # "transformers": TransformersModel,
+64-    "together": TogetherAIModel,
+65-    "vllm": vLLMModel,

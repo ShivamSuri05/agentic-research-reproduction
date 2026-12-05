@@ -1,0 +1,4 @@
+fit prompt_tokens = 0.2365*chars + 30.648 ; resid sd 46.40 max|resid| 190.45
+chars/token mean 3.98
+completion_tokens==100: 327
+distinct completion token values: [2, 3, 4, 5, 6] ...

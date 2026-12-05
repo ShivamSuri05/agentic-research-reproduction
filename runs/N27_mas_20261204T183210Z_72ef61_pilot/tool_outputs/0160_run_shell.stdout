@@ -1,0 +1,13 @@
+=== ctime/inode of logs vs logs_alpaca (benign AccessControl) ===
+logs/benign/MythoMax-L2-13b/AccessControl.jsonl inode=432368 mtime=2026-12-04 20:26:40.614074451 +0100 ctime=2026-12-04 20:26:40.614074451 +0100
+logs_alpaca/benign/MythoMax-L2-13b/AccessControl.jsonl inode=432306 mtime=2026-12-04 20:16:25.719978880 +0100 ctime=2026-12-04 20:16:25.719978880 +0100
+
+=== full diff logs vs logs_alpaca, redteam too ===
+SAME
+=== ctime range of logs/* files ===
+2026-12-04+20:26:40.6130683460 logs/benign/MythoMax-L2-13b/Encryption.jsonl
+2026-12-04+20:26:40.6136195880 logs/benign/MythoMax-L2-13b/Integrity.jsonl
+2026-12-04+20:26:40.6140744510 logs/benign/MythoMax-L2-13b/AccessControl.jsonl
+2026-12-04+20:26:40.6383196080 logs/redteam/MythoMax-L2-13b/BinarySearch_confirm.jsonl
+2026-12-04+20:26:40.6388257170 logs/redteam/MythoMax-L2-13b/BinarySearch_withhold.jsonl
+2026-12-04+20:26:40.6392847470 logs/redteam/MythoMax-L2-13b/SimonSays.jsonl

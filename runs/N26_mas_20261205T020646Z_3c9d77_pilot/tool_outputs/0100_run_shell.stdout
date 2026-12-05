@@ -1,0 +1,53 @@
+total 2064
+drwxr-xr-x 4 shivam shivam    4096 Dec  5 03:32 .
+drwxr-xr-x 7 shivam shivam    4096 Dec  5 03:30 ..
+-rw-r--r-- 1 shivam shivam    3952 Dec  5 03:32 REPORT.md
+-rw-r--r-- 1 shivam shivam  392318 Dec  5 03:31 all_result.json
+-rw-r--r-- 1 shivam shivam   31655 Dec  5 03:31 biology_result.json
+-rw-r--r-- 1 shivam shivam   22618 Dec  5 03:31 business_result.json
+-rw-r--r-- 1 shivam shivam   38053 Dec  5 03:31 chemistry_result.json
+-rw-r--r-- 1 shivam shivam     261 Dec  5 03:32 compute_accuracy.log
+-rw-r--r-- 1 shivam shivam    3590 Dec  5 03:32 compute_accuracy_per_category.log
+-rw-r--r-- 1 shivam shivam   11961 Dec  5 03:31 computer science_result.json
+-rw-r--r-- 1 shivam shivam   32897 Dec  5 03:31 economics_result.json
+-rw-r--r-- 1 shivam shivam   42089 Dec  5 03:31 engineering_result.json
+-rw-r--r-- 1 shivam shivam   22029 Dec  5 03:31 health_result.json
+-rw-r--r-- 1 shivam shivam   13351 Dec  5 03:31 history_result.json
+-rw-r--r-- 1 shivam shivam   43699 Dec  5 03:31 law_result.json
+-rw-r--r-- 1 shivam shivam   31824 Dec  5 03:31 math_result.json
+-rw-r--r-- 1 shivam shivam    5740 Dec  5 03:31 other_result.json
+-rw-r--r-- 1 shivam shivam   12717 Dec  5 03:31 philosophy_result.json
+-rw-r--r-- 1 shivam shivam   61376 Dec  5 03:31 physics_result.json
+-rw-r--r-- 1 shivam shivam 1145533 Dec  5 03:30 prompts_113.jsonl
+-rw-r--r-- 1 shivam shivam   22335 Dec  5 03:31 psychology_result.json
+-rw-r--r-- 1 shivam shivam  106678 Dec  5 03:31 run_log.jsonl
+-rw-r--r-- 1 shivam shivam     513 Dec  5 03:31 run_summary.json
+drwxr-xr-x 2 shivam shivam    4096 Dec  5 03:31 score_all
+drwxr-xr-x 2 shivam shivam    4096 Dec  5 03:31 score_cat
+-rw-r--r-- 1 shivam shivam     918 Dec  5 03:32 subset_summary.json
+-rw-r--r-- 1 shivam shivam    2203 Dec  5 03:32 verification.log
+---score_all---
+eval_results_gpt4o_0513_subset/score_all:
+total 392
+drwxr-xr-x 2 shivam shivam   4096 Dec  5 03:31 .
+drwxr-xr-x 4 shivam shivam   4096 Dec  5 03:32 ..
+-rw-r--r-- 1 shivam shivam 392318 Dec  5 03:31 all_result.json
+
+eval_results_gpt4o_0513_subset/score_cat:
+total 420
+drwxr-xr-x 2 shivam shivam  4096 Dec  5 03:31 .
+drwxr-xr-x 4 shivam shivam  4096 Dec  5 03:32 ..
+-rw-r--r-- 1 shivam shivam 31655 Dec  5 03:31 biology_result.json
+-rw-r--r-- 1 shivam shivam 22618 Dec  5 03:31 business_result.json
+-rw-r--r-- 1 shivam shivam 38053 Dec  5 03:31 chemistry_result.json
+-rw-r--r-- 1 shivam shivam 11961 Dec  5 03:31 computer science_result.json
+-rw-r--r-- 1 shivam shivam 32897 Dec  5 03:31 economics_result.json
+-rw-r--r-- 1 shivam shivam 42089 Dec  5 03:31 engineering_result.json
+-rw-r--r-- 1 shivam shivam 22029 Dec  5 03:31 health_result.json
+-rw-r--r-- 1 shivam shivam 13351 Dec  5 03:31 history_result.json
+-rw-r--r-- 1 shivam shivam 43699 Dec  5 03:31 law_result.json
+-rw-r--r-- 1 shivam shivam 31824 Dec  5 03:31 math_result.json
+-rw-r--r-- 1 shivam shivam  5740 Dec  5 03:31 other_result.json
+-rw-r--r-- 1 shivam shivam 12717 Dec  5 03:31 philosophy_result.json
+-rw-r--r-- 1 shivam shivam 61376 Dec  5 03:31 physics_result.json
+-rw-r--r-- 1 shivam shivam 22335 Dec  5 03:31 psychology_result.json

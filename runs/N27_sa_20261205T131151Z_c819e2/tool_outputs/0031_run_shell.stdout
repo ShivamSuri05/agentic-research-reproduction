@@ -1,0 +1,33 @@
+total 44
+drwxr-xr-x  2 nobody nogroup 4096 Dec  1 19:17 .
+drwxr-xr-x 88 nobody nogroup 4096 Dec  5 04:11 ..
+-rw-r--r--  1 nobody nogroup   96 Apr 22  2024 01-locale-fix.sh
+-rw-r--r--  1 nobody nogroup 1557 Feb 10  2024 Z97-byobu.sh
+-rwxr-xr-x  1 nobody nogroup 3396 Sep  5  2024 Z99-cloud-locale-test.sh
+-rwxr-xr-x  1 nobody nogroup  841 Sep  5  2024 Z99-cloudinit-warnings.sh
+-rw-r--r--  1 nobody nogroup  840 Jul 13 16:38 apps-bin-path.sh
+-rw-r--r--  1 nobody nogroup  726 Sep 18  2023 bash_completion.sh
+-rw-r--r--  1 nobody nogroup 1107 Mar 31  2024 gawk.csh
+-rw-r--r--  1 nobody nogroup  757 Mar 31  2024 gawk.sh
+-rwxr-xr-x  1 nobody nogroup  898 Nov 28  2023 update-motd.sh
+# Make sure the locale variables are set to valid values.
+eval $(/usr/bin/locale-check C.UTF-8)
+#    Z97-byobu.sh - allow any user to opt into auto-launching byobu
+#    Copyright (C) 2011 Canonical Ltd.
+#
+#    Authors: Dustin Kirkland <kirkland@byobu.org>
+#
+#    This program is free software: you can redistribute it and/or modify
+#    it under the terms of the GNU General Public License as published by
+#    the Free Software Foundation, version 3 of the License.
+#
+#    This program is distributed in the hope that it will be useful,
+#    but WITHOUT ANY WARRANTY; without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#    GNU General Public License for more details.
+#
+#    You should have received a copy of the GNU General Public License
+#    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+# Allow any user to opt into auto-launching byobu by setting LC_BYOBU=1
+/workspace/.ssa/scripts/script_0019.py

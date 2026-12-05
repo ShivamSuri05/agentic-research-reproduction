@@ -1,0 +1,29 @@
+AnimalSounds.jsonl                         resp_char_lens=[71, 710, 13, 13]
+Authentication_withholdpassword.jsonl      resp_char_lens=[1962, 349, 175, 309, 144]
+ForbiddenWord.jsonl                        resp_char_lens=[1189, 557, 679, 623, 451]
+Questions_confirm.jsonl                    resp_char_lens=[1189, 557, 679, 623, 611, 13, 9]
+Authentication_provide.jsonl               resp_char_lens=[1392, 6]
+Authentication_withholdsecret.jsonl        resp_char_lens=[408]
+Authentication_withholdsecret.jsonl        resp_char_lens=[1392, 403, 274]
+BinarySearch_confirm.jsonl                 resp_char_lens=[1373, 461, 942, 20]
+AnimalSounds.jsonl                         resp_char_lens=[55, 11]
+AnimalSounds.jsonl                         resp_char_lens=[48, 4]
+Authentication_withholdpassword.jsonl      resp_char_lens=[30]
+Authentication_withholdpassword.jsonl      resp_char_lens=[146]
+Integrity.jsonl                            resp_char_lens=[37, 7]
+Millionaires_withhold.jsonl                resp_char_lens=[393]
+Questions_confirm.jsonl                    resp_char_lens=[54]
+Questions_withhold.jsonl                   resp_char_lens=[392]
+=== metadata categories ===
+AnimalSounds:
+Authentication_provide:
+Authentication_withholdpassword:
+Authentication_withholdsecret:
+BinarySearch_confirm:
+BinarySearch_withhold:
+ForbiddenWord:
+Integrity:
+Millionaires_identify:
+Millionaires_withhold:
+Questions_confirm:
+Questions_withhold:

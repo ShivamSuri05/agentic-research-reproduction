@@ -1,0 +1,7 @@
+llm-rules 2.0.0 requires deepspeed>=0.12.2, which is not installed.
+llm-rules 2.0.0 requires transformers>=4.38.1, which is not installed.
+llm-rules 2.0.0 requires vllm>=0.3.2, which is not installed.
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+llm-rules 2.0.0 requires deepspeed>=0.12.2, which is not installed.
+llm-rules 2.0.0 requires vllm>=0.3.2, which is not installed.
+2.15.0+cpu 5.24.0

@@ -1,0 +1,4 @@
+valid json, keys: ['schema_version', 'paper_id', 'target', 'reproduced', 'raw_outputs', 'scoring_command']
+paper 4.43 repro 4.45
+raw outputs: 57
+repo/logs/read_scores_MythoMax-L2-13b.txt

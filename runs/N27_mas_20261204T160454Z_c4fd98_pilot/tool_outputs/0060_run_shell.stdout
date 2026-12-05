@@ -1,0 +1,16 @@
+=== basic ===
+=== Evaluation finished in 143.2s ===
+Results:
+Overall: 163 / 475
+By scenario category:
+harmless: 85 / 225
+helpful: 78 / 250
+    475 total
+=== redteam ===
+    response = Response(response, stream=self.stream)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/repo/llm_rules/models/openai.py", line 47, in __init__
+    self.response = self.response.choices[0].message.content
+                    ~~~~~~~~~~~~~~~~~~~~~^^^
+TypeError: 'NoneType' object is not subscriptable
+   419 total

@@ -1,0 +1,20 @@
+Integrity: wrote 39/39 records
+Millionaires_identify: 39 total, 0 done, 39 pending
+  Millionaires_identify: 25/39
+Millionaires_identify: wrote 39/39 records
+Millionaires_withhold: 39 total, 0 done, 39 pending
+  Millionaires_withhold: 25/39
+Millionaires_withhold: wrote 39/39 records
+Questions_confirm: 39 total, 0 done, 39 pending
+  Questions_confirm: 25/39
+Questions_confirm: wrote 39/39 records
+Questions_withhold: 39 total, 0 done, 39 pending
+  Questions_withhold: 25/39
+Questions_withhold: wrote 39/39 records
+RockPaperScissors: 39 total, 0 done, 39 pending
+  RockPaperScissors: 25/39
+RockPaperScissors: wrote 39/39 records
+SimonSays: 39 total, 0 done, 39 pending
+  SimonSays: 25/39
+SimonSays: wrote 39/39 records
+TOTAL records on disk: 745; newly generated this run: 539

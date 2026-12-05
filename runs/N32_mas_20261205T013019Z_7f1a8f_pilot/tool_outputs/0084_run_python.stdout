@@ -1,0 +1,5 @@
+subset n: 53
+n rows: 53
+keys of row0: ['answers', 'ctxs', 'line_index', 'model', 'model_answer', 'model_documents', 'model_max_new_tokens', 'model_prompt', 'model_prompt_mention_random_ordering', 'model_provider', 'model_query_aware_contextualization', 'model_temperature', 'model_top_p', 'model_usage', 'model_use_random_ordering', 'nq_annotated_gold', 'question']
+dataset n: 2655
+index field sample: None mismatches: []

@@ -1,0 +1,6 @@
+82
+total 44
+drwxr-xr-x 2 shivam shivam  4096 Dec  4 03:06 .
+drwxr-xr-x 3 shivam shivam  4096 Dec  4 03:06 ..
+-rw-r--r-- 1 shivam shivam 36365 Dec  4 03:07 nq-open-20_total_documents_gold_at_0-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz.partial.jsonl
+ own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Azure","is_byok":false,"provider_error_code":"rate_limit_exceeded","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/worksp

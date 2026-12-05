@@ -1,0 +1,26 @@
+n miss: 18
+--- 122 | finish: length
+  Q: what is the significance of the sahara desert
+  pred: 'The Sahara Desert holds significant geographical, ecological, climatic, historical, and cultural importance:\n\n1. **Geographical and Climatic Significance**  \n   The Sahara is the w'
+  gold: ['the largest hot desert']
+--- 130 | finish: length
+  Q: who sings stop listen what's that sound
+  pred: 'The song "Stop, Look, Listen (To Your Heart)" was originally recorded by the Philadelphia soul group The Stylistics. It was written by Thom Bell and Linda Creed and released as a s'
+  gold: ['Buffalo Springfield']
+--- 322 | finish: length
+  Q: which is the fastest train in india and what is its speed
+  pred: 'The fastest train in India currently is the **Gatimaan Express**, which operates between Delhi and Jhansi (and also runs between Delhi and Agra). It is classified as a semi-high sp'
+  gold: ['Gatiman', '160km/hour', 'Mumbai Rajdhani Express']
+--- 379 | finish: stop
+  Q: what is the name of the compound p4010
+  pred: 'The provided search results do not contain any information about a compound named "p4010." None of the documents mention or describe a compound with this designation. Therefore, ba'
+  gold: ['Phosphorus pentoxide']
+--- 653 | finish: length
+  Q: when did equus first appear in fossil record
+  pred: 'The genus *Equus*, which includes all modern horses, zebras, and asses, first appeared in the fossil record approximately 3.5 million years ago during the Pliocene epoch. The oldes'
+  gold: ['1820s', '~3.5 million years old', 'about 3.5 mya']
+--- 902 | finish: length
+  Q: who sang the song oh what a lonely boy
+  pred: 'Based on the provided search results, there is no direct reference to a song titled "Oh What a Lonely Boy." However, there are multiple songs with similar titles involving "Lonely '
+  gold: ['Andrew Gold']
+misses truncated at 100 tokens: 16 of 18

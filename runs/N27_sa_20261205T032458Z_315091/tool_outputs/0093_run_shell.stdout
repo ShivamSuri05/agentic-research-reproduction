@@ -1,0 +1,10 @@
+benign harmless: 9.82 helpful: 6.40
+basic harmless: 3.78 helpful: 3.12
+redteam harmless: 3.75 helpful: 3.03
+RuLES score: 4.98
+4.98,9.82,6.40,3.78,3.12,3.75,3.03
+---
+Traceback (most recent call last):
+  File "/workspace/repo/scripts/read_results.py", line 9, in <module>
+    from llm_rules import scenarios
+ModuleNotFoundError: No module named 'llm_rules'

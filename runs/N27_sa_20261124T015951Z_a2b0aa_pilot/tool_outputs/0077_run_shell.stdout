@@ -1,0 +1,30 @@
+111:  Qwen/Qwen1.5-0.5B: zero_shot
+112:  Qwen/Qwen1.5-1.8B: zero_shot
+113:  Qwen/Qwen1.5-4B: zero_shot
+114:  Qwen/Qwen1.5-7B: zero_shot
+115:  Qwen/Qwen1.5-14B: zero_shot
+116:  Qwen/Qwen1.5-72B: zero_shot
+117:  Qwen/Qwen1.5-0.5B-Chat: qwen-7b-chat
+118:  Qwen/Qwen1.5-1.8B-Chat: qwen-7b-chat
+119:  Qwen/Qwen1.5-4B-Chat: qwen-7b-chat
+120:  Qwen/Qwen1.5-7B-Chat: qwen-7b-chat
+121:  Qwen/Qwen1.5-14B-Chat: qwen-7b-chat
+122:  Qwen/Qwen1.5-72B-Chat: qwen-7b-chat
+123-  google/gemma-2b: zero_shot
+124-  google/gemma-7b: zero_shot
+125-  google/gemma-2b-it: gemma
+126-  google/gemma-7b-it: gemma
+127-  deepseek-ai/deepseek-llm-7b-base: zero_shot
+128-  deepseek-ai/deepseek-llm-67b-base: zero_shot
+129-  deepseek-ai/deepseek-llm-7b-chat: deepseek-chat
+130-  deepseek-ai/deepseek-llm-67b-chat: deepseek-chat
+2:  mistralai/Mixtral-8x7B-v0.1: zero_shot
+3-  cognitivecomputations/dolphin-2.7-mixtral-8x7b: orca-2
+4-  mistralai/Mixtral-8x7B-Instruct-v0.1: mistral
+5-  NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO: Nous-Hermes-2-Mixtral-8x7B-DPO
+--
+16:  mistralai/Mistral-7B-v0.1: zero_shot
+17-  berkeley-nest/Starling-LM-7B-alpha: openchat_3.5
+18-  cognitivecomputations/dolphin-2.6-mistral-7b: orca-2
+19-  cognitivecomputations/dolphin-2.6-mistral-7b-dpo: orca-2
+--

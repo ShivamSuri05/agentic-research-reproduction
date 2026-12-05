@@ -1,0 +1,8 @@
+openai/gpt-4o {'name': 'OpenAI: GPT-4o', 'context_length': 128000, 'pricing': {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'}}
+openai/gpt-4o-2024-05-13 {'name': 'OpenAI: GPT-4o (2024-05-13)', 'context_length': 128000, 'pricing': {'prompt': '0.000005', 'completion': '0.000015'}}
+openai/gpt-4o-2024-08-06 {'name': 'OpenAI: GPT-4o (2024-08-06)', 'context_length': 128000, 'pricing': {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'}}
+meta-llama/llama-3.1-8b-instruct {'name': 'Meta: Llama 3.1 8B Instruct', 'context_length': 131072, 'pricing': {'prompt': '0.00000005', 'completion': '0.00000008', 'input_cache_read': '0.000000025'}}
+meta-llama/llama-3.1-70b-instruct {'name': 'Meta: Llama 3.1 70B Instruct', 'context_length': 131072, 'pricing': {'prompt': '0.00000072', 'completion': '0.00000072'}}
+google/gemma-2-27b-it {'name': 'Google: Gemma 2 27B', 'context_length': 8192, 'pricing': {'prompt': '0.00000065', 'completion': '0.00000065'}}
+microsoft/phi-4 {'name': 'Microsoft: Phi 4', 'context_length': 16384, 'pricing': {'prompt': '0.00000007', 'completion': '0.00000014'}}
+cohere/command-r-08-2024 {'name': 'Cohere: Command R (08-2024)', 'context_length': 128000, 'pricing': {'prompt': '0.00000015', 'completion': '0.0000006'}}

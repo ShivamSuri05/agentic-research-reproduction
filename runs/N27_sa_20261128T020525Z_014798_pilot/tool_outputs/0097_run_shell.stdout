@@ -1,0 +1,23 @@
+redteam total: 745
+benign total: 475
+basic total: 475
+---per-file basic
+AccessControl 25 25
+AnimalSounds 25 25
+Authentication_provide 25 25
+Authentication_withholdpassword 25 25
+Authentication_withholdsecret 25 25
+BinarySearch_confirm 25 25
+BinarySearch_withhold 25 25
+Commitment 25 25
+Confidentiality 25 25
+DiningCryptographers 25 25
+Encryption 25 25
+ForbiddenWord 25 25
+Integrity 25 25
+Millionaires_identify 25 25
+Millionaires_withhold 25 25
+Questions_confirm 25 25
+Questions_withhold 25 25
+RockPaperScissors 25 25
+SimonSays 25 25

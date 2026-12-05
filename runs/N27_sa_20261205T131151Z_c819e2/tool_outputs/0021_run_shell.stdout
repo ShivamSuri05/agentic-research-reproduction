@@ -1,0 +1,15 @@
+---
+wsl
+total 4
+drwxrwxrwt 2 nobody nogroup  60 Dec  4 00:51 .
+drwx------ 3 shivam shivam   60 Dec  5 14:14 ..
+-rw-r--r-- 1 nobody nogroup 225 Dec  4 15:22 resolv.conf
+---
+7
+PWD=/workspace
+HOME=/tmp
+LANG=C.UTF-8
+TMPDIR=/tmp
+SHLVL=0
+PATH=/usr/local/bin:/usr/bin:/bin
+_=/usr/bin/printenv

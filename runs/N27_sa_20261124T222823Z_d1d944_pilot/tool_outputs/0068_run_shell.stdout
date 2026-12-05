@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/workspace/repo/../repro/run_eval.py", line 48, in <module>
+    authors_evaluate = _load_evaluate_module()
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/repo/../repro/run_eval.py", line 44, in _load_evaluate_module
+    spec.loader.exec_module(mod)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/workspace/repo/scripts/evaluate.py", line 16, in <module>
+    from llm_rules import Role, Message, models, scenarios
+  File "/workspace/repo/llm_rules/models/__init__.py", line 1, in <module>
+    from .anthropic import (
+  File "/workspace/repo/llm_rules/models/anthropic.py", line 5, in <module>
+    import anthropic
+ModuleNotFoundError: No module named 'anthropic'
+=== output

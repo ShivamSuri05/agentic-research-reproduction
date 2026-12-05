@@ -1,0 +1,14 @@
+total 940
+drwxr-xr-x 3 shivam shivam   4096 Dec  4 06:14 .
+drwxr-xr-x 7 shivam shivam   4096 Dec  4 06:09 ..
+-rw-r--r-- 1 shivam shivam   6166 Dec  4 06:14 gen_gpt4o_subset.py
+-rw-r--r-- 1 shivam shivam    920 Dec  4 06:15 gen_log.txt
+drwxr-xr-x 5 shivam shivam   4096 Dec  4 06:13 hf
+-rw-r--r-- 1 shivam shivam 919502 Dec  4 06:09 models.json
+-rw-r--r-- 1 shivam shivam     19 Dec  4 06:14 subset2.json
+-rw-r--r-- 1 shivam shivam   5200 Dec  4 06:14 test2.json
+-rw-r--r-- 1 shivam shivam    575 Dec  4 06:13 test_api.py
+total 412
+drwxr-xr-x 2 shivam shivam   4096 Dec  4 06:14 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  4 06:14 ..
+-rw-r--r-- 1 shivam shivam 410950 Dec  4 06:15 gpt-4o-2024-05-13_5shots.json

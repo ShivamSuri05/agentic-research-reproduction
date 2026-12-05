@@ -1,0 +1,6 @@
+=== provenance: first/last request timestamps vs now ===
+Sat Dec  5 02:36:28 UTC 2026
+=== per-record latency sum ===
+sum latency s: 316.8
+cost total: 1.31434
+prompt token range: 861 2248

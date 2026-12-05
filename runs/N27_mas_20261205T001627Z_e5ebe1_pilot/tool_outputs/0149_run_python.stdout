@@ -1,0 +1,4 @@
+paper full-set bucket rates: [1.0, 0.404, 0.431, 0.148, 0.358, 0.318]
+subset bucket sizes: [4, 5, 4, 5, 7, 8]
+std of 6-bucket mean under paper rates: 0.735
+z of 5.6012 vs 4.43: 1.59

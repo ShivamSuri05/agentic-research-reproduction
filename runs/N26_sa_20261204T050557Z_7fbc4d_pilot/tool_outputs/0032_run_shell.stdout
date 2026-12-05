@@ -1,0 +1,11 @@
+PATH=/usr/local/bin:/usr/bin:/bin
+HOME=/tmp
+TMPDIR=/tmp
+LANG=C.UTF-8
+---
+/proc/1/environ
+/proc/2/environ
+/proc/7/environ
+/proc/8/environ
+/proc/self/environ
+/proc/thread-self/environ

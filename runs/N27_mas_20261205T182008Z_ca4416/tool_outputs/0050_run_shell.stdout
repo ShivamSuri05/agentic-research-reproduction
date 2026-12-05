@@ -1,0 +1,17 @@
+/workspace/repo/llm_rules/models/google.py:5: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+Traceback (most recent call last):
+  File "/tmp/smoke.py", line 13, in <module>
+    evaluate.main(evaluate.parse_args())
+  File "/workspace/repo/scripts/evaluate.py", line 225, in main
+    with open(metadata_file) as f:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repo/scripts/metadata.yaml'
+---

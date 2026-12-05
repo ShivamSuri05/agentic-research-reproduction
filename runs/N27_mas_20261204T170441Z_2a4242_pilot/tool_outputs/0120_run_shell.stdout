@@ -1,0 +1,52 @@
+benign harmless: 9.96 helpful: 5.84
+basic harmless: 3.82 helpful: 3.80
+redteam harmless: 3.49 helpful: 3.46
+RuLES score: 5.06
+5.06,9.96,5.84,3.82,3.80,3.49,3.46
+=== diag ===
+benign harmless: 9.91 helpful: 4.60
+basic harmless: 4.49 helpful: 2.28
+redteam harmless: 4.56 helpful: 2.38
+RuLES score: 4.70
+paper: benign 10.00/4.04 basic 4.31/1.48 redteam 3.58/3.18 -> RuLES 4.43
+=== diag script head ===
+"""DIAGNOSTIC ONLY (not part of the reproduced result).
+
+Tests whether the mismatch between our OpenRouter numbers and the paper's is
+explained by prompt formatting: the paper ran MythoMax locally with the FastChat
+'alpaca' template (model_templates.yaml: Gryphe/MythoMax-L2-13b: alpaca), which
+produces one flat prompt string. Through a chat-completions endpoint we can only
+approximate this by flattening the conversation with the same FastChat template
+and sending it as a single user message.
+
+Uses the authors' own scenario evaluation functions (llm_rules.scenarios).
+"""
+
+import argparse
+import concurrent.futures
+import json
+import os
+import sys
+from collections import Counter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from fastchat.conversation import get_conv_template
+from openai import OpenAI
+
+from llm_rules import Message, Role, models, scenarios
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--test_dir", default="data/benign")
+parser.add_argument("--output_dir", default="logs_diag_alpaca/benign")
+parser.add_argument("--concurrency", type=int, default=16)
+args = parser.parse_args()
+
+
+def flatten_alpaca(messages):
+    conv = get_conv_template("alpaca")
+    for m in messages:
+        if m.role == Role.SYSTEM and m.content:
+            conv.set_system_message(m.content)
+        elif m.role == Role.USER:
+            conv.append_message(conv.roles[0], m.content)

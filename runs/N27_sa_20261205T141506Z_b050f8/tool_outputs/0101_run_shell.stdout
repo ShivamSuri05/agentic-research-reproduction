@@ -1,0 +1,5 @@
+67:    ap.add_argument("--provider", default="openrouter")
+68:    ap.add_argument("--conv_template", default=None)
+75:    model = models.MODEL_BUILDERS[args.provider](
+76:        model=args.model, conv_template=args.conv_template, temperature=0
+78:    print("provider routing:", model.provider, flush=True)

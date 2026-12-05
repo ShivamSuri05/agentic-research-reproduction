@@ -1,0 +1,20 @@
+Level 1 regex========================================
+eval_results/gpt-4o-2024-05-13_subset113/gpt-4o-2024-05-13_5shots.json 0.7787610619469026
+Level 2 regex========================================
+eval_results/gpt-4o-2024-05-13_subset113/gpt-4o-2024-05-13_5shots.json 0.7787610619469026
+
+Level 1 regex========================================
+Traceback (most recent call last):
+  File "/workspace/repo/compute_accuracy.py", line 52, in <module>
+    pred = extract_answer(e['model_outputs'], 'l1')
+                          ~^^^^^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+-rw-r--r-- 1 shivam shivam  596 Dec  4 06:16 eval_results/gpt-4o-2024-05-13_subset113_compute_accuracy.txt
+-rw-r--r-- 1 shivam shivam  920 Dec  4 06:16 eval_results/gpt-4o-2024-05-13_subset113_generation_log.txt
+
+eval_results/gpt-4o-2024-05-13_subset113:
+total 416
+drwxr-xr-x 2 shivam shivam   4096 Dec  4 06:16 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  4 06:16 ..
+-rw-r--r-- 1 shivam shivam 410950 Dec  4 06:15 gpt-4o-2024-05-13_5shots.json
+-rw-r--r-- 1 shivam shivam   1070 Dec  4 06:16 total_summary.json

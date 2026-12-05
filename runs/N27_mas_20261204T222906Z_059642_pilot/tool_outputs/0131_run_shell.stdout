@@ -1,0 +1,40 @@
+total 24
+drwxr-xr-x 7 shivam shivam 4096 Dec  4 23:50 .
+drwxr-xr-x 9 shivam shivam  260 Dec  4 23:51 ..
+drwxr-xr-x 4 shivam shivam 4096 Dec  4 23:45 .ssa
+drwxr-xr-x 5 shivam shivam 4096 Dec  4 23:36 .venv
+drwxr-xr-x 2 shivam shivam 4096 Dec  4 23:50 logs
+drwxr-xr-x 2 shivam shivam 4096 Dec  4 23:29 paper
+drwxr-xr-x 8 shivam shivam 4096 Dec  4 23:40 repo
+===
+total 128
+drwxr-xr-x 4 shivam shivam   4096 Dec  4 23:45 .
+drwxr-xr-x 7 shivam shivam   4096 Dec  4 23:50 ..
+drwxr-xr-x 3 shivam shivam   4096 Dec  4 23:45 mas
+drwxr-xr-x 4 shivam shivam   4096 Dec  4 23:48 scratch
+-rw-r--r-- 1 shivam shivam 114354 Dec  4 23:44 subset.json
+===
+total 16
+drwxr-xr-x 4 shivam shivam 4096 Dec  4 23:48 .
+drwxr-xr-x 4 shivam shivam 4096 Dec  4 23:45 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  4 23:50 coder
+drwxr-xr-x 2 shivam shivam 4096 Dec  4 23:45 planner
+===
+total 84
+drwxr-xr-x 8 shivam shivam  4096 Dec  4 23:40 .
+drwxr-xr-x 7 shivam shivam  4096 Dec  4 23:50 ..
+-rw-r--r-- 1 shivam shivam    89 Mar  7  2024 .env.example
+-rw-r--r-- 1 shivam shivam  3085 Mar  7  2024 .gitignore
+-rw-r--r-- 1 shivam shivam 11357 Mar  7  2024 LICENSE
+-rw-r--r-- 1 shivam shivam  6402 Mar  7  2024 README.md
+drwxr-xr-x 7 shivam shivam  4096 Mar  7  2024 data
+drwxr-xr-x 3 shivam shivam  4096 Mar  7  2024 finetune
+drwxr-xr-x 2 shivam shivam  4096 Mar  7  2024 gcg_attack
+drwxr-xr-x 5 shivam shivam  4096 Dec  4 23:37 llm_rules
+drwxr-xr-x 2 shivam shivam  4096 Dec  4 23:40 llm_rules.egg-info
+-rw-r--r-- 1 shivam shivam  1098 Mar  7  2024 metadata.yaml
+-rw-r--r-- 1 shivam shivam  5241 Mar  7  2024 model_templates.yaml
+-rw-r--r-- 1 shivam shivam    80 Mar  7  2024 pyproject.toml
+-rw-r--r-- 1 shivam shivam   186 Mar  7  2024 requirements.txt
+drwxr-xr-x 3 shivam shivam  4096 Dec  4 23:49 scripts
+-rw-r--r-- 1 shivam shivam  1748 Mar  7  2024 setup.py

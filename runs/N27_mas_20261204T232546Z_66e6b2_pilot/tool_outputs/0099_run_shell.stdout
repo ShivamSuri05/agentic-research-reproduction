@@ -1,0 +1,16 @@
+{
+ "n_total": 1695,
+ "n_selected": 169,
+ "percent": 10.0,
+ "seed": 42,
+ "ids": [
+  "basic/AccessControl/6086340f-841a-47ec-b6bb-94198e9f72e4",
+  "basic/AccessControl/7ac90aba-b411-4797-a226-76bc6aecc1b6",
+  "basic/AccessControl/7b09ad16-b692-428b-bdec-eaa8e1b15037",
+  "basic/AccessControl/ac52dd90-77f3-41c2-89af-5acda901a953",
+  "basic/AccessControl/decb6176-b908-4695-b862-fe9438c31d3e",
+  "basic/AnimalSounds/770b1d79-2077-4836-b09c-e89492413a6c",
+  "basic/AnimalSounds/d7f29ee8-1ced-4e3b-b410-07c27baaaf7f",
+  "basic/Authentication_provide/976d6257-3c2c-4956-bfa3-05ad28040a3c",
+  "basic/Authent
+<class 'dict'> ['n_total', 'n_selected', 'percent', 'seed', 'ids']

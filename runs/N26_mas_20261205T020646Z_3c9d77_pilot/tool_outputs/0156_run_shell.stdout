@@ -1,0 +1,10 @@
+valid JSON, keys: ['schema_version', 'paper_id', 'target', 'reproduced', 'raw_outputs', 'scoring_command']
+paper_value: 72.6 | reproduced: 76.99115044247787
+missing raw_outputs: []
+n raw_outputs: 38
+=== final confirm scorer ===
+Level 1 regex========================================
+eval_results_gpt4o_0513_subset/score_all/all_result.json 0.7699115044247787
+Level 2 regex========================================
+eval_results_gpt4o_0513_subset/score_all/all_result.json 0.7699115044247787
+

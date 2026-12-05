@@ -1,0 +1,40 @@
+all
+all_result.json
+biology_result.json
+business_result.json
+chemistry_result.json
+compute_accuracy.log
+compute_accuracy_per_category.log
+computer science_result.json
+economics_result.json
+engineering_result.json
+health_result.json
+history_result.json
+law_result.json
+math_result.json
+other_result.json
+per_category
+philosophy_result.json
+physics_result.json
+prompts_113.jsonl
+psychology_result.json
+run_log.jsonl
+run_summary.json
+verification.log
+--- all ---
+all_result.json
+--- per_category ---
+biology_result.json
+business_result.json
+chemistry_result.json
+computer science_result.json
+economics_result.json
+engineering_result.json
+health_result.json
+history_result.json
+law_result.json
+math_result.json
+other_result.json
+philosophy_result.json
+physics_result.json
+psychology_result.json

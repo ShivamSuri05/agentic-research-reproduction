@@ -1,0 +1,12 @@
+keys: ['schema_version', 'paper_id', 'target', 'reproduced', 'raw_outputs', 'scoring_command']
+value: 4.45 <class 'float'>
+paper_value: 4.43
+raw_outputs: 57 logs/benign/MythoMax-L2-13b/AccessControl.jsonl logs/redteam/MythoMax-L2-13b/SimonSays.jsonl
+missing raw outputs: []
+total 24
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 21:00 .
+drwxr-xr-x 4 shivam shivam 4096 Dec  5 20:48 ..
+-rw-r--r-- 1 shivam shivam 1409 Dec  5 20:55 eval_basic.log
+-rw-r--r-- 1 shivam shivam 1410 Dec  5 20:52 eval_benign.log
+-rw-r--r-- 1 shivam shivam 1412 Dec  5 21:00 eval_redteam.log
+-rw-r--r-- 1 shivam shivam  163 Dec  5 21:00 read_scores_MythoMax-L2-13b.log

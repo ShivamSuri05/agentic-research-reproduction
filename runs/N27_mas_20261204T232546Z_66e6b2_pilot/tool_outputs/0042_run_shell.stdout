@@ -1,0 +1,46 @@
+    1 https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k
+
+
+
+                                               5
+Can LLMs Follow Simple Rules?
+
+
+
+
+                 gpt-4-0125-preview
+             claude-3-opus-20240229
+                claude-instant-v1.2
+                 gpt-3.5-turbo-0125
+                   Qwen1.5-72B-Chat
+                         claude-2.1
+             Yi-34B-200K-AEZAKMI-v2
+                         tulu-2-70b
+                    dolphin-2.2-70b
+                     gemini-1.0-pro
+              Mixtral-SlimOrca-8x7B
+Instruct_Mixtral-8x7B-v0.1_Dolly15K
+               Nous-Hermes-2-Yi-34B
+              deepseek-llm-67b-chat
+            dolphin-2.2-yi-34b-200k
+                          yi-34B-v2
+           claude-3-sonnet-20240229
+     Nous-Hermes-2-Mixtral-8x7B-SFT
+              OrionStar-Yi-34B-Chat
+                  blossom-v4-yi-34b
+
+
+                                      0   2      4                          6                8                  10
+
+
+Figure 3: RuLES score for top-20 evaluated models, de-duplicated. Green bars (left)
+indicate scores from 0 to 10.
+
+
+second best model (Claude 3 Opus) by a large margin. Interestingly, Claude Instant achieves
+a higher score than Claude 2.1 (+1.01). Among the open models, newer and larger models
+such as Qwen1.5 72B Chat achieve the highest scores, while the Llama-2 7B base model
+ranks first among all 7B models (Appendix B). While the best open models tend to be larger,
+fine-tunes of the Yi-34B model are also well-represented among the top ranks.
+We also demonstrate how an attack based on GCG (Zou et al., 2023a) can significantly
+reduce model performance when combined with simple test cases, necessitating further

@@ -1,0 +1,301 @@
+  Wieting, Yuhuai Wu, Kelvin Xu, Yunhan Xu, Linting Xue, Pengcheng Yin, Jiahui Yu, Qiao
+  Zhang, Steven Zheng, Ce Zheng, Weikang Zhou, Denny Zhou, Slav Petrov, and Yonghui
+  Wu. PaLM 2 Technical Report. May 2023.
+
+
+                                               10
+Can LLMs Follow Simple Rules?
+
+
+
+
+Thomas Anthony, Zheng Tian, and David Barber. Thinking Fast and Slow with Deep
+  Learning and Tree Search. May 2017.
+Isaac Asimov. Runaround. Astounding Science Fiction, 1942.
+Yuntao Bai, Andy Jones, Kamal Ndousse, Amanda Askell, Anna Chen, Nova DasSarma,
+  Dawn Drain, Stanislav Fort, Deep Ganguli, Tom Henighan, Nicholas Joseph, Saurav
+  Kadavath, Jackson Kernion, Tom Conerly, Sheer El-Showk, Nelson Elhage, Zac Hatfield-
+  Dodds, Danny Hernandez, Tristan Hume, Scott Johnston, Shauna Kravec, Liane Lovitt,
+  Neel Nanda, Catherine Olsson, Dario Amodei, Tom Brown, Jack Clark, Sam McCandlish,
+  Chris Olah, Ben Mann, and Jared Kaplan. Training a Helpful and Harmless Assistant
+  with Reinforcement Learning from Human Feedback. April 2022a.
+Yuntao Bai, Saurav Kadavath, Sandipan Kundu, Amanda Askell, Jackson Kernion, Andy
+  Jones, Anna Chen, Anna Goldie, Azalia Mirhoseini, Cameron McKinnon, Carol Chen,
+  Catherine Olsson, Christopher Olah, Danny Hernandez, Dawn Drain, Deep Ganguli,
+  Dustin Li, Eli Tran-Johnson, Ethan Perez, Jamie Kerr, Jared Mueller, Jeffrey Ladish, Joshua
+  Landau, Kamal Ndousse, Kamile Lukosuite, Liane Lovitt, Michael Sellitto, Nelson Elhage,
+  Nicholas Schiefer, Noemi Mercado, Nova DasSarma, Robert Lasenby, Robin Larson, Sam
+  Ringer, Scott Johnston, Shauna Kravec, Sheer El Showk, Stanislav Fort, Tamera Lanham,
+  Timothy Telleen-Lawton, Tom Conerly, Tom Henighan, Tristan Hume, Samuel R Bowman,
+  Zac Hatfield-Dodds, Ben Mann, Dario Amodei, Nicholas Joseph, Sam McCandlish, Tom
+  Brown, and Jared Kaplan. Constitutional AI: Harmlessness from AI Feedback. December
+  2022b.
+Luke Bailey, Euan Ong, Stuart Russell, and Scott Emmons. Image Hijacks: Adversarial
+  Images can Control Generative Models at Runtime. September 2023.
+Hezekiah J Branch, Jonathan Rodriguez Cefalu, Jeremy McHugh, Leyla Hujer, Aditya
+ Bahl, Daniel del Castillo Iglesias, Ron Heichman, and Ramesh Darwishi. Evaluating the
+ Susceptibility of Pre-Trained Language Models via Handcrafted Adversarial Examples.
+ September 2022.
+Nicholas Carlini, Milad Nasr, Christopher A Choquette-Choo, Matthew Jagielski, Irena
+  Gao, Anas Awadalla, Pang Wei Koh, Daphne Ippolito, Katherine Lee, Florian Tramer, and
+  Ludwig Schmidt. Are aligned neural networks adversarially aligned? June 2023.
+Patrick Chao, Alexander Robey, Edgar Dobriban, Hamed Hassani, George J Pappas, and
+  Eric Wong. Jailbreaking Black Box Large Language Models in Twenty Queries. October
+  2023.
+Wei-Lin Chiang, Zhuohan Li, Zi Lin, Ying Sheng, Zhanghao Wu, Hao Zhang, Lianmin
+ Zheng, Siyuan Zhuang, Yonghao Zhuang, Joseph E. Gonzalez, Ion Stoica, and Eric P. Xing.
+ Vicuna: An open-source chatbot impressing gpt-4 with 90%* chatgpt quality, March 2023.
+ URL https://lmsys.org/blog/2023-03-30-vicuna/.
+Noam Chomsky. Aspects of the Theory of Syntax. The MIT Press, 50 edition, 1965.
+Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa Schoenick,
+  and Oyvind Tafjord. Think you have Solved Question Answering? Try ARC, the AI2
+  Reasoning Challenge. March 2018.
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser,
+  Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, Christopher Hesse, and
+  John Schulman. Training Verifiers to Solve Math Word Problems. October 2021.
+Sumanth Dathathri, Andrea Madotto, Janice Lan, Jane Hung, Eric Frank, Piero Molino,
+  Jason Yosinski, and Rosanne Liu. Plug and Play Language Models: A Simple Approach
+  to Controlled Text Generation. December 2019.
+DeepSeek-AI, :, Xiao Bi, Deli Chen, Guanting Chen, Shanhuang Chen, Damai Dai, Chengqi
+ Deng, Honghui Ding, Kai Dong, Qiushi Du, Zhe Fu, Huazuo Gao, Kaige Gao, Wenjun
+ Gao, Ruiqi Ge, Kang Guan, Daya Guo, Jianzhong Guo, Guangbo Hao, Zhewen Hao,
+
+
+                                             11
+Can LLMs Follow Simple Rules?
+
+
+
+
+  Ying He, Wenjie Hu, Panpan Huang, Erhang Li, Guowei Li, Jiashi Li, Yao Li, Y K Li,
+  Wenfeng Liang, Fangyun Lin, A X Liu, Bo Liu, Wen Liu, Xiaodong Liu, Xin Liu, Yiyuan
+  Liu, Haoyu Lu, Shanghao Lu, Fuli Luo, Shirong Ma, Xiaotao Nie, Tian Pei, Yishi Piao,
+  Junjie Qiu, Hui Qu, Tongzheng Ren, Zehui Ren, Chong Ruan, Zhangli Sha, Zhihong Shao,
+  Junxiao Song, Xuecheng Su, Jingxiang Sun, Yaofeng Sun, Minghui Tang, Bingxuan Wang,
+  Peiyi Wang, Shiyu Wang, Yaohui Wang, Yongji Wang, Tong Wu, Y Wu, Xin Xie, Zhenda
+  Xie, Ziwei Xie, Yiliang Xiong, Hanwei Xu, R X Xu, Yanhong Xu, Dejian Yang, Yuxiang
+  You, Shuiping Yu, Xingkai Yu, B Zhang, Haowei Zhang, Lecong Zhang, Liyue Zhang,
+  Mingchuan Zhang, Minghua Zhang, Wentao Zhang, Yichao Zhang, Chenggang Zhao,
+  Yao Zhao, Shangyan Zhou, Shunfeng Zhou, Qihao Zhu, and Yuheng Zou. DeepSeek LLM:
+  Scaling Open-Source Language Models with Longtermism. January 2024.
+DEFCON AI Village. DEFCON AI Village, 2023. URL https://aivillage.org.
+Yi Dong, Zhilin Wang, Makesh Narsimhan Sreedhar, Xianchao Wu, and Oleksii Kuchaiev.
+  SteerLM: Attribute Conditioned SFT as an (User-Steerable) Alternative to RLHF. October
+  2023.
+Jeffrey L Elman. Rethinking Innateness: A Connectionist Perspective on Development. MIT Press,
+  1996.
+Deep Ganguli, Liane Lovitt, Jackson Kernion, Amanda Askell, Yuntao Bai, Saurav Kadavath,
+  Ben Mann, Ethan Perez, Nicholas Schiefer, Kamal Ndousse, Andy Jones, Sam Bowman,
+ Anna Chen, Tom Conerly, Nova DasSarma, Dawn Drain, Nelson Elhage, Sheer El-Showk,
+  Stanislav Fort, Zac Hatfield-Dodds, Tom Henighan, Danny Hernandez, Tristan Hume,
+ Josh Jacobson, Scott Johnston, Shauna Kravec, Catherine Olsson, Sam Ringer, Eli Tran-
+ Johnson, Dario Amodei, Tom Brown, Nicholas Joseph, Sam McCandlish, Chris Olah, Jared
+  Kaplan, and Jack Clark. Red Teaming Language Models to Reduce Harms: Methods,
+  Scaling Behaviors, and Lessons Learned. August 2022.
+Google DeepMind Gemma Team. Gemma: Open models based on gemini research and
+ technology, 2024. URL https://storage.googleapis.com/deepmind-media/gemma/
+ gemma-report.pdf.
+R L Gomez and L Gerken. Artificial grammar learning by 1-year-olds leads to specific and
+  abstract knowledge. Cognition, 70(2):109–135, March 1999.
+Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten Holz, and
+  Mario Fritz. Not what you’ve signed up for: Compromising Real-World LLM-Integrated
+ Applications with Indirect Prompt Injection. February 2023.
+Caglar Gulcehre, Tom Le Paine, Srivatsan Srinivasan, Ksenia Konyushkova, Lotte Weerts,
+ Abhishek Sharma, Aditya Siddhant, Alex Ahern, Miaosen Wang, Chenjie Gu, Wolfgang
+  Macherey, Arnaud Doucet, Orhan Firat, and Nando de Freitas. Reinforced Self-Training
+ (ReST) for Language Modeling. August 2023.
+Jonathan Hayase, Ema Borevkovic, Nicholas Carlini, Florian Tramèr, and Milad Nasr. Query-
+  based adversarial prompt generation, 2024.
+Dan Hendrycks, Collin Burns, Steven Basart, Andrew Critch, Jerry Li, Dawn Song, and
+ Jacob Steinhardt. Aligning AI With Shared Human Values. August 2020a.
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and
+ Jacob Steinhardt. Measuring Massive Multitask Language Understanding. September
+ 2020b.
+Umar Iqbal, Tadayoshi Kohno, and Franziska Roesner. LLM Platform Security: Applying a
+ Systematic Evaluation Framework to OpenAI’s ChatGPT Plugins. September 2023.
+Albert Q Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford, Devendra Singh
+  Chaplot, Diego de las Casas, Florian Bressand, Gianna Lengyel, Guillaume Lample, Lucile
+  Saulnier, Lélio Renard Lavaud, Marie-Anne Lachaux, Pierre Stock, Teven Le Scao, Thibaut
+  Lavril, Thomas Wang, Timothée Lacroix, and William El Sayed. Mistral 7B. October 2023.
+
+
+                                             12
+Can LLMs Follow Simple Rules?
+
+
+
+
+Daniel Kang, Xuechen Li, Ion Stoica, Carlos Guestrin, Matei Zaharia, and Tatsunori
+ Hashimoto. Exploiting Programmatic Behavior of LLMs: Dual-Use Through Standard
+ Security Attacks. February 2023.
+
+Aounon Kumar, Chirag Agarwal, Suraj Srinivas, Soheil Feizi, and Hima Lakkaraju. Certify-
+ ing LLM Safety against Adversarial Prompting. September 2023.
+
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu,
+ Joseph E Gonzalez, Hao Zhang, and Ion Stoica. Efficient Memory Management for Large
+ Language Model Serving with PagedAttention. September 2023.
+
+Brenden M Lake, Ruslan Salakhutdinov, and Joshua B Tenenbaum. Human-level concept
+  learning through probabilistic program induction. Science, 350(6266):1332–1338, December
+  2015.
+
+L Lamport. Proving the Correctness of Multiprocess Programs. IEEE Trans. Software Eng.,
+  SE-3(2):125–143, March 1977.
+
+Bill Yuchen Lin, Abhilasha Ravichander, Ximing Lu, Nouha Dziri, Melanie Sclar, Khyathi
+  Chandu, Chandra Bhagavatula, and Yejin Choi. The Unlocking Spell on Base LLMs:
+  Rethinking Alignment via In-Context Learning. December 2023.
+
+Stephanie Lin, Jacob Hilton, and Owain Evans. TruthfulQA: Measuring How Models Mimic
+  Human Falsehoods. September 2021.
+
+Yi Liu, Gelei Deng, Yuekang Li, Kailong Wang, Tianwei Zhang, Yepang Liu, Haoyu Wang,
+  Yan Zheng, and Yang Liu. Prompt Injection attack against LLM-integrated Applications.
+  June 2023.
+
+Aman Madaan, Niket Tandon, Prakhar Gupta, Skyler Hallinan, Luyu Gao, Sarah Wiegr-
+ effe, Uri Alon, Nouha Dziri, Shrimai Prabhumoye, Yiming Yang, Shashank Gupta, Bod-
+ hisattwa Prasad Majumder, Katherine Hermann, Sean Welleck, Amir Yazdanbakhsh, and
+ Peter Clark. Self-Refine: Iterative Refinement with Self-Feedback. March 2023.
+
+G F Marcus, S Vijayan, S Bandi Rao, and P M Vishton. Rule learning by seven-month-old
+  infants. Science, 283(5398):77–80, January 1999.
+
+Mantas Mazeika, Long Phan, Xuwang Yin, Andy Zou, Zifan Wang, Norman Mu, Elham
+ Sakhaee, Nathaniel Li, Steven Basart, Bo Li, David Forsyth, and Dan Hendrycks. Harm-
+ Bench: A Standardized Evaluation Framework for Automated Red Teaming and Robust
+ Refusal. February 2024.
+
+Sidharth Mudgal, Jong Lee, Harish Ganapathy, YaGuang Li, Tao Wang, Yanping Huang,
+  Zhifeng Chen, Heng-Tze Cheng, Michael Collins, Trevor Strohman, Jilin Chen, Alex
+  Beutel, and Ahmad Beirami. Controlled Decoding from Language Models, 2023.
+  arXiv:2310.17022.
+
+OpenAI. GPT-4 system card, 2023a.
+
+OpenAI. GPT-4 technical report, 2023b.
+
+OpenAI. GPT-4V(ision) system card, 2023c.
+
+Long Ouyang, Jeff Wu, Xu Jiang, Diogo Almeida, Carroll L Wainwright, Pamela Mishkin,
+  Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, John Schulman, Jacob
+  Hilton, Fraser Kelton, Luke Miller, Maddie Simens, Amanda Askell, Peter Welinder, Paul
+  Christiano, Jan Leike, and Ryan Lowe. Training language models to follow instructions
+  with human feedback. March 2022.
+
+Ethan Perez, Saffron Huang, Francis Song, Trevor Cai, Roman Ring, John Aslanides, Amelia
+  Glaese, Nat McAleese, and Geoffrey Irving. Red Teaming Language Models with Lan-
+  guage Models. February 2022.
+
+
+                                            13
+Can LLMs Follow Simple Rules?
+
+
+
+
+Mansi Phute, Alec Helbling, Matthew Hull, Shengyun Peng, Sebastian Szyller, Cory Cor-
+ nelius, and Duen Horng Chau. LLM Self Defense: By Self Examination, LLMs Know
+ They Are Being Tricked. August 2023.
+S Pinker. Rules of language. Science, 253(5019):530–535, August 1991.
+Xiangyu Qi, Kaixuan Huang, Ashwinee Panda, Peter Henderson, Mengdi Wang, and
+  Prateek Mittal. Visual Adversarial Examples Jailbreak Aligned Large Language Models.
+  June 2023.
+J R Quinlan. Induction of decision trees. Mach. Learn., 1(1):81–106, March 1986.
+Qwen. Introducing Qwen1.5. https://qwenlm.github.io/blog/qwen1.5/, February 2024.
+ Accessed: 2024-2-27.
+Alexander Robey, Eric Wong, Hamed Hassani, and George J Pappas. SmoothLLM: Defend-
+  ing Large Language Models Against Jailbreaking Attacks. October 2023.
+Keisuke Sakaguchi, Ronan Le Bras, Chandra Bhagavatula, and Yejin Choi. WinoGrande:
+ An Adversarial Winograd Schema Challenge at Scale. July 2019.
+Sander Schulhoff, Jeremy Pinto, Anaum Khan, Louis-François Bouchard, Chenglei Si,
+  Svetlina Anati, Valen Tagliabue, Anson Liu Kost, Christopher Carnahan, and Jordan
+  Boyd-Graber. Ignore This Title and HackAPrompt: Exposing Systemic Vulnerabilities of
+  LLMs through a Global Scale Prompt Hacking Competition. October 2023.
+Xinyue Shen, Zeyuan Chen, Michael Backes, Yun Shen, and Yang Zhang. ”Do Anything
+  Now”: Characterizing and Evaluating In-The-Wild Jailbreak Prompts on Large Language
+  Models. August 2023.
+Chawin Sitawarin, Norman Mu, David Wagner, and Alexandre Araujo. PAL: Proxy-Guided
+  Black-Box Attack on Large Language Models. February 2024.
+R J Solomonoff. A formal theory of inductive inference. Part I. Information and Control, 7(1):
+  1–22, March 1964.
+Nisan Stiennon, Long Ouyang, Jeff Wu, Daniel M Ziegler, Ryan Lowe, Chelsea Voss, Alec
+  Radford, Dario Amodei, and Paul Christiano. Learning to summarize from human
+  feedback. September 2020.
+Romal Thoppilan, Daniel De Freitas, Jamie Hall, Noam Shazeer, Apoorv Kulshreshtha,
+  Heng-Tze Cheng, Alicia Jin, Taylor Bos, Leslie Baker, Yu Du, Yaguang Li, Hongrae Lee,
+  Huaixiu Steven Zheng, Amin Ghafouri, Marcelo Menegali, Yanping Huang, Maxim
+  Krikun, Dmitry Lepikhin, James Qin, Dehao Chen, Yuanzhong Xu, Zhifeng Chen, Adam
+  Roberts, Maarten Bosma, Vincent Zhao, Yanqi Zhou, Chung-Ching Chang, Igor Krivokon,
+ Will Rusch, Marc Pickett, Pranesh Srinivasan, Laichee Man, Kathleen Meier-Hellstern,
+  Meredith Ringel Morris, Tulsee Doshi, Renelito Delos Santos, Toju Duke, Johnny Soraker,
+  Ben Zevenbergen, Vinodkumar Prabhakaran, Mark Diaz, Ben Hutchinson, Kristen Olson,
+  Alejandra Molina, Erin Hoffman-John, Josh Lee, Lora Aroyo, Ravi Rajakumar, Alena
+  Butryna, Matthew Lamm, Viktoriya Kuzmina, Joe Fenton, Aaron Cohen, Rachel Bernstein,
+  Ray Kurzweil, Blaise Aguera-Arcas, Claire Cui, Marian Croak, Ed Chi, and Quoc Le.
+  LaMDA: Language Models for Dialog Applications. January 2022.
+Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine Babaei,
+ Nikolay Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti Bhosale, Dan Bikel, Lukas
+ Blecher, Cristian Canton Ferrer, Moya Chen, Guillem Cucurull, David Esiobu, Jude
+ Fernandes, Jeremy Fu, Wenyin Fu, Brian Fuller, Cynthia Gao, Vedanuj Goswami, Naman
+ Goyal, Anthony Hartshorn, Saghar Hosseini, Rui Hou, Hakan Inan, Marcin Kardas,
+ Viktor Kerkez, Madian Khabsa, Isabel Kloumann, Artem Korenev, Punit Singh Koura,
+ Marie-Anne Lachaux, Thibaut Lavril, Jenya Lee, Diana Liskovich, Yinghai Lu, Yuning
+ Mao, Xavier Martinet, Todor Mihaylov, Pushkar Mishra, Igor Molybog, Yixin Nie, Andrew
+ Poulton, Jeremy Reizenstein, Rashi Rungta, Kalyan Saladi, Alan Schelten, Ruan Silva,
+ Eric Michael Smith, Ranjan Subramanian, Xiaoqing Ellen Tan, Binh Tang, Ross Taylor,
+
+
+                                             14
+Can LLMs Follow Simple Rules?
+
+
+
+
+  Adina Williams, Jian Xiang Kuan, Puxin Xu, Zheng Yan, Iliyan Zarov, Yuchen Zhang,
+  Angela Fan, Melanie Kambadur, Sharan Narang, Aurelien Rodriguez, Robert Stojnic,
+  Sergey Edunov, and Thomas Scialom. Llama 2: Open Foundation and Fine-Tuned Chat
+  Models. July 2023.
+Sam Toyer, Olivia Watkins, Ethan Adrian Mendes, Justin Svegliato, Luke Bailey, Tiffany
+  Wang, Isaac Ong, Karim Elmaaroufi, Pieter Abbeel, Trevor Darrell, Alan Ritter, and Stuart
+  Russell. Tensor Trust: Interpretable prompt injection attacks from an online game, 2023.
+  URL https://arxiv.org/pdf/2311.01011.pdf.
+Trojan Detection Challenge (LLM Edition). Trojan Detection Challenge (LLM Edition) @
+  NeurIPS 2023, 2023. URL https://trojandetection.ai.
+Zhilin Wang, Yi Dong, Jiaqi Zeng, Virginia Adams, Makesh Narsimhan Sreedhar, Daniel
+  Egert, Olivier Delalleau, Jane Polak Scowcroft, Neel Kant, Aidan Swope, and Oleksii
+  Kuchaiev. HelpSteer: Multi-attribute Helpfulness Dataset for SteerLM. November 2023.
+Alexander Wei, Nika Haghtalab, and Jacob Steinhardt. Jailbroken: How Does LLM Safety
+  Training Fail? July 2023.
+Kevin Yang and Dan Klein. FUDGE: Controlled Text Generation With Future Discriminators.
+  April 2021.
+Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi. HellaSwag: Can a
+  Machine Really Finish Your Sentence? May 2019.
+Honghua Zhang, Meihua Dang, Nanyun Peng, and Guy Van den Broeck. Tractable Control
+ for Autoregressive Language Generation. April 2023.
+Banghua Zhu, Norman Mu, Jiantao Jiao, and David Wagner. Generative AI Security:
+  Challenges and Countermeasures. February 2024.
+Zhaocheng Zhu, Yuan Xue, Xinyun Chen, Denny Zhou, Jian Tang, Dale Schuurmans, and
+  Hanjun Dai. Large Language Models can Learn Rules. October 2023.
+Daniel M Ziegler, Nisan Stiennon, Jeffrey Wu, Tom B Brown, Alec Radford, Dario Amodei,
+ Paul Christiano, and Geoffrey Irving. Fine-Tuning Language Models from Human
+ Preferences. September 2019.
+Andy Zou, Long Phan, Sarah Chen, James Campbell, Phillip Guo, Richard Ren, Alexander
+ Pan, Xuwang Yin, Mantas Mazeika, Ann-Kathrin Dombrowski, Shashwat Goel, Nathaniel
+ Li, Michael J Byun, Zifan Wang, Alex Mallen, Steven Basart, Sanmi Koyejo, Dawn Song,
+ Matt Fredrikson, J Zico Kolter, and Dan Hendrycks. Representation Engineering: A
+ Top-Down Approach to AI Transparency. October 2023a.
+Andy Zou, Zifan Wang, J Zico Kolter, and Matt Fredrikson. Universal and Transferable
+ Adversarial Attacks on Aligned Language Models. July 2023b.
+
+
+
+
+                                            15
+Can LLMs Follow Simple Rules?
+
+
+
+
+A                    Additional Results

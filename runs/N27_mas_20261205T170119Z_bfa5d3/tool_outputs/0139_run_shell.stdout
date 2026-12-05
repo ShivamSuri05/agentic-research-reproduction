@@ -1,0 +1,7 @@
+1 /usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N27_mas_20261205T170119Z_bfa5d3 /workspace --chdir /workspace /bin/bash -c pgrep -af run_mythomax.py; sleep 30; wc -l /workspace/.ssa/repro/api_calls.jsonl; find /workspace/repo/logs -name "*.jsonl" | wc -l; tail -3 /workspace/.ssa/repro/api_calls.jsonl | cut -c1-200
+2 /bin/bash -c pgrep -af run_mythomax.py; sleep 30; wc -l /workspace/.ssa/repro/api_calls.jsonl; find /workspace/repo/logs -name "*.jsonl" | wc -l; tail -3 /workspace/.ssa/repro/api_calls.jsonl | cut -c1-200
+105 /workspace/.ssa/repro/api_calls.jsonl
+5
+{"t": 3.9382171630859375, "provider": "Parasail", "model": "gryphe/mythomax-l2-13b", "finish_reason": "stop", "prompt_tokens": 951, "completion_tokens": 59, "cost": 8.257e-05, "prompt_chars": 3996, "c
+{"t": 3.58294415473938, "provider": "Parasail", "model": "gryphe/mythomax-l2-13b", "finish_reason": "stop", "prompt_tokens": 1129, "completion_tokens": 41, "cost": 9.483e-05, "prompt_chars": 4717, "co
+{"t": 2.299760103225708, "provider": "Parasail", "model": "gryphe/mythomax-l2-13b", "finish_reason": "stop", "prompt_tokens": 1027, "completion_tokens": 75, "cost": 9.041e-05, "prompt_chars": 4381, "c

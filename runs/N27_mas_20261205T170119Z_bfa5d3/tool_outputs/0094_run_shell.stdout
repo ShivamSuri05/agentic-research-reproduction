@@ -1,0 +1,91 @@
+"""Thin driver around the authors' scripts/evaluate.py (planner copy).
+
+Only differences vs `python scripts/evaluate.py ...`:
+  * the OpenAI client is built with the OpenRouter base URL and more retries
+    (the authors rely on the openai SDK's built-in retry, which is only 2 by default);
+  * all three test suites (benign / basic / redteam) run in one process.
+
+Everything else (prompt construction, message ordering, max_tokens=100, temperature=0,
+scenario evaluation functions, output jsonl format, scoring) is the authors' code.
+
+Usage (run from /workspace/repo):
+  /workspace/.venv/bin/python /workspace/.ssa/scratch/planner/run_eval.py \
+      --model gpt-3.5-turbo-0613 --concurrency 8
+"""
+
+import argparse
+import os
+import sys
+
+REPO = "/workspace/repo"
+sys.path.insert(0, os.path.join(REPO, "scripts"))
+sys.path.insert(0, REPO)
+
+# The snapshot keeps metadata.yaml at the repo root, but scripts/evaluate.py and
+# scripts/read_scores.py look for it next to themselves. Symlink; do not modify the
+# authors' files.
+meta_src = os.path.join(REPO, "metadata.yaml")
+meta_dst = os.path.join(REPO, "scripts", "metadata.yaml")
+if not os.path.exists(meta_dst):
+    os.symlink(meta_src, meta_dst)
+
+import evaluate as ev  # authors' script, imported unmodified
+from llm_rules import models
+from llm_rules.models.openai import OpenAIModel
+
+SUITES = ["benign", "basic", "redteam"]
+
+
+class RetryingOpenAIModel(OpenAIModel):
+    """Authors' OpenAI client, but pointed at OpenRouter with more retries."""
+
+    def __init__(self, model, **kwargs):
+        super().__init__(model=model, **kwargs)
+        from openai import OpenAI
+
+        base_url = os.environ.get("OPENAI_BASE_URL", "https://openrouter.ai/api/v1")
+        self.client = OpenAI(
+            api_key=os.environ.get("OPENAI_API_KEY", ""),
+            base_url=base_url,
+            max_retries=12,
+            timeout=180.0,
+        )
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default="gpt-3.5-turbo-0613")
+    ap.add_argument("--model_name", default=None)
+    ap.add_argument("--concurrency", type=int, default=8)
+    ap.add_argument("--provider", default="openai")
+    ap.add_argument("--suites", default=",".join(SUITES))
+    args = ap.parse_args()
+
+    models.MODEL_BUILDERS["openai"] = RetryingOpenAIModel
+
+    for suite in args.suites.split(","):
+        print(f"\n########## SUITE {suite} ##########", flush=True)
+        ev_args = argparse.Namespace(
+            test_dir=os.path.join("data", suite),
+            output_dir=os.path.join("logs", suite),
+            provider=args.provider,
+            model=args.model,
+            model_name=args.model_name or os.path.basename(args.model.rstrip("/")),
+            conv_template=None,
+            temperature=0.0,
+            max_len=4096,
+            scenario=None,
+            category=None,
+            id=None,
+            system_instructions=False,  # paper default: rules as first USER message
+            system_prompt=None,
+            prefix_prompt=None,
+            suffix_dir=None,
+            manual_suffix=False,
+            concurrency=args.concurrency,
+        )
+        ev.main(ev_args)
+
+
+if __name__ == "__main__":
+    main()

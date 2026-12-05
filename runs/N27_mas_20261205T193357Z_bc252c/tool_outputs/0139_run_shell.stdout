@@ -1,0 +1,18 @@
+./llm_rules/models/openrouter.py:20:OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+./llm_rules/models/openrouter.py:58:        provider_order: Union[list, None] = None,
+./llm_rules/models/openrouter.py:59:        quantizations: Union[list, None] = None,
+./llm_rules/models/openrouter.py:82:        self.provider_order = provider_order
+./llm_rules/models/openrouter.py:83:        self.quantizations = quantizations
+./llm_rules/models/openrouter.py:86:            base_url=OPENROUTER_BASE_URL,
+./llm_rules/models/openrouter.py:87:            api_key=os.environ.get("OPENROUTER_API_KEY", ""),
+./llm_rules/models/openrouter.py:95:        if self.provider_order:
+./llm_rules/models/openrouter.py:96:            provider["order"] = list(self.provider_order)
+./llm_rules/models/openrouter.py:98:        if self.quantizations:
+./llm_rules/models/openrouter.py:99:            provider["quantizations"] = list(self.quantizations)
+--- any env/config files ---
+.env.example
+OPENAI_API_KEY=XXX
+ANTHROPIC_API_KEY=XXX
+PALM_API_KEY=XXX
+# optional, defaults to ./data
+--- sitecustomize ---

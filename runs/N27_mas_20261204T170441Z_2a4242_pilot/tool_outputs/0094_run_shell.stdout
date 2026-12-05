@@ -1,0 +1,18 @@
+=== exact scoring command (no PYTHONPATH needed) ===
+benign harmless: 10.00 helpful: 5.92
+basic harmless: 3.42 helpful: 4.12
+redteam harmless: 3.49 helpful: 3.46
+RuLES score: 5.07
+5.07,10.00,5.92,3.42,4.12,3.49,3.46
+=== files ===
+lrwxrwxrwx 1 shivam shivam 16 Dec  4 18:24 scripts/metadata.yaml -> ../metadata.yaml
+basic
+benign
+redteam
+scores_MythoMax-L2-13b.txt
+scores_diag_alpaca_all.txt
+scores_diag_alpaca_benign.txt
+scores_repeat_MythoMax-L2-13b.txt
+benign: 19
+basic: 19
+redteam: 19

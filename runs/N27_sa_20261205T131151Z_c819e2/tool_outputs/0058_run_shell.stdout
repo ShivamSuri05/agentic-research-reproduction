@@ -1,0 +1,3 @@
+'{system_message}'
+('### Instruction', '### Response') 2 '\n\n' '</s>'
+'\n\n### Instruction: Hello\n\n### Response: I understand and will comply with the rules.</s>### Instruction: Hi there\n\n### Response:'

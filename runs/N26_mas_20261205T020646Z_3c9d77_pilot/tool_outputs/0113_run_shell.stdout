@@ -1,0 +1,9 @@
+EXIT=0
+Level 1 regex========================================
+eval_results_gpt4o_0513_subset/score_all/all_result.json 0.7699115044247787
+Level 2 regex========================================
+eval_results_gpt4o_0513_subset/score_all/all_result.json 0.7699115044247787
+
+--- md5 compare ---
+03aaa6276dba733926cea750c5466087  eval_results_gpt4o_0513_subset/all_result.json
+03aaa6276dba733926cea750c5466087  eval_results_gpt4o_0513_subset/score_all/all_result.json

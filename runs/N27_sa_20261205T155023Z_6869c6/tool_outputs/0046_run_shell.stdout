@@ -1,0 +1,6 @@
+    from .._models import BaseModel
+  File "/workspace/venv/lib/python3.12/site-packages/anthropic/_models.py", line 46, in <module>
+    from ._types import (
+  File "/workspace/venv/lib/python3.12/site-packages/anthropic/_types.py", line 35, in <module>
+    import httpx2
+ModuleNotFoundError: No module named 'httpx2'

@@ -1,0 +1,21 @@
+/workspace/repo/src/lost_in_the_middle/__init__.py
+Package            Version    Editable project location
+------------------ ---------- -------------------------
+annotated-types    0.8.0
+backports.zstd     1.8.1
+certifi            2026.11.20
+charset-normalizer 3.5.3
+idna               3.20
+isal               1.9.1
+lost_in_the_middle 0.0.0      /workspace/repo
+pip                26.3
+pydantic           2.14.4
+pydantic_core      2.50.5
+regex              2026.12.2
+requests           2.34.2
+tqdm               4.70.1
+typing_extensions  4.16.0
+typing-inspection  0.4.5
+urllib3            2.8.0
+xopen              2.1.0
+zlib-ng            1.1.0

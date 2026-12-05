@@ -1,0 +1,37 @@
+{
+  "paper_id": "N32",
+  "status": "reproduced",
+  "paper_value": 88.6,
+  "claimed_value": 0.8859,
+  "recomputed_value": 88.58757062146893,
+  "relative_error": 0.00014028643940256164,
+  "target_correct": true,
+  "claim_mismatch": false,
+  "condition": "Table 1, oracle",
+  "scope": {
+    "type": "full",
+    "percent": 100.0,
+    "n_total": 2655,
+    "n_selected": 2655,
+    "via": "cli"
+  },
+  "n_scored": 2655,
+  "coverage": 1.0,
+  "ci": {
+    "method": "wilson",
+    "level": 0.95,
+    "n": 2655,
+    "low": 87.32194930373515,
+    "high": 89.74169032029928,
+    "paper_in_ci": true
+  },
+  "condition_check": {
+    "fields": [
+      "ctxs"
+    ],
+    "checked": 2655,
+    "mismatched": 0
+  },
+  "notes": [],
+  "scorer_output_tail": "2026-12-04 02:20:40,235 - evaluate_qa_responses - INFO - running scripts/evaluate_qa_responses.py --input-path .ssa_eval/predictions.jsonl\n\r0it [00:00, ?it/s]\r2655it [00:00, 156200.94it/s]\n2026-12-04 02:20:40,254 - evaluate_qa_responses - INFO - Computing metrics\n\r  0%|          | 0/2655 [00:00<?, ?it/s]\r100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2655/2655 [00:00<00:00, 72511.95it/s]\n2026-12-04 02:20:40,292 - evaluate_qa_responses - INFO - best_subspan_em: 0.8858757062146893\n2026-12-04 02:20:40,293 - evaluate_qa_responses - INFO - finished running scripts/evaluate_qa_responses.py\n"
+}

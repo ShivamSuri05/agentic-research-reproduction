@@ -1,0 +1,22 @@
+/workspace/.ssa/scratch:
+planner
+
+/workspace/.ssa/scratch/planner:
+candidates.json
+plan_notes.md
+---
+evaluate.py
+evaluate_simple.py
+manual_redteam.py
+read_results.py
+read_scores.py
+show_responses.py
+show_testcases.py
+---
+basic
+benign
+direct_request
+incidental
+redteam
+---
+no logs dir

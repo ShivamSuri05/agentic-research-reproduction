@@ -1,0 +1,5 @@
+4
+('gpt-3.5-turbo-0613', 6.8, 'openai/gpt-3.5-turbo-0613')
+('gemini-pro', 6.51, 'PARTIAL:~google/gemini-pro-latest')
+('ReMM-SLERP-L2-13B', 4.44, 'undi95/remm-slerp-l2-13b')
+('MythoMax-L2-13b', 4.43, 'gryphe/mythomax-l2-13b')

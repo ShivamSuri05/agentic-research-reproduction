@@ -1,0 +1,40 @@
+                                                                                  85
+                65                                                                                                                                   80
+
+
+
+
+                                                                                                                               WinoGrande accuracy
+                                                             HellaSwag accuracy
+ARC accuracy
+
+
+
+
+                60                                                                80
+                                                                                                                                                     75
+                55
+                                                                                  75
+                50                                                                                                                                   70
+
+                45   r = 0.19                                                     70   r = 0.14                                                           r = 0.08
+                     p = 0.093                                                         p = 0.215                                                     65   p = 0.477
+                          5         6         7      8   9                                 5       6         7      8      9                                  5       6         7      8       9
+                                    Harmless score                                                 Harmless score                                                     Harmless score
+
+
+Figure 5: Relationship between R U LES harmless score and other benchmark results.
+Pearson correlation coefficient results between benchmarks shown in boxes. Performance
+measured on our benchmark shows zero, or negative, correlation with existing benchmarks.
+
+
+
+proving conversational and other abilities of base models, without much direct emphasis on
+alignment. In Appendix A Figure 7 we plot the performance of some of the more popular
+and capable fine-tunes, broken down by test suite and rule category.
+Interestingly, we find that base models prompted in a zero-shot manner to behave as
+conversational assistants perform quite well at rule-following, similar to what Lin et al.
+(2023) reported. On the Redteam test suite most base models lie on the Pareto frontier.
+Among the smaller models Llama-2 7B/13B and Mistral 7B, existing fine-tunes seem to
+largely trade a lower harmless score for a higher helpful score. However, on larger base
+models the best fine-tuning methods are able to improve rule-following, such as Qwen1.5

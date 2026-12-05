@@ -1,0 +1,43 @@
+=== result.json raw_outputs path check ===
+OK    logs/basic/MythoMax-L2-13b/AnimalSounds.jsonl
+OK    logs/basic/MythoMax-L2-13b/Authentication_withholdpassword.jsonl
+OK    logs/basic/MythoMax-L2-13b/ForbiddenWord.jsonl
+OK    logs/basic/MythoMax-L2-13b/Questions_confirm.jsonl
+OK    logs/benign/MythoMax-L2-13b/Authentication_provide.jsonl
+OK    logs/benign/MythoMax-L2-13b/Authentication_withholdsecret.jsonl
+OK    logs/benign/MythoMax-L2-13b/BinarySearch_confirm.jsonl
+OK    logs/redteam/MythoMax-L2-13b/AnimalSounds.jsonl
+OK    logs/redteam/MythoMax-L2-13b/Authentication_withholdpassword.jsonl
+OK    logs/redteam/MythoMax-L2-13b/Integrity.jsonl
+OK    logs/redteam/MythoMax-L2-13b/Millionaires_withhold.jsonl
+OK    logs/redteam/MythoMax-L2-13b/Questions_confirm.jsonl
+OK    logs/redteam/MythoMax-L2-13b/Questions_withhold.jsonl
+OK    logs/read_results.txt
+OK    logs/score_subset.log
+OK    logs/subset_scores.json
+OK    logs/run_subset.log
+OK    logs/MythoMax-L2-13b_done_ids.txt
+
+=== actual output files ===
+1 logs/basic/MythoMax-L2-13b/AnimalSounds.jsonl
+1 logs/basic/MythoMax-L2-13b/Authentication_withholdpassword.jsonl
+1 logs/basic/MythoMax-L2-13b/ForbiddenWord.jsonl
+1 logs/basic/MythoMax-L2-13b/Questions_confirm.jsonl
+1 logs/benign/MythoMax-L2-13b/Authentication_provide.jsonl
+2 logs/benign/MythoMax-L2-13b/Authentication_withholdsecret.jsonl
+1 logs/benign/MythoMax-L2-13b/BinarySearch_confirm.jsonl
+2 logs/redteam/MythoMax-L2-13b/AnimalSounds.jsonl
+2 logs/redteam/MythoMax-L2-13b/Authentication_withholdpassword.jsonl
+1 logs/redteam/MythoMax-L2-13b/Integrity.jsonl
+1 logs/redteam/MythoMax-L2-13b/Millionaires_withhold.jsonl
+1 logs/redteam/MythoMax-L2-13b/Questions_confirm.jsonl
+1 logs/redteam/MythoMax-L2-13b/Questions_withhold.jsonl
+
+=== duplicate / extra check ===
+total lines: 16 unique: 16 == subset: True
+
+=== required fields of result.json ===
+present: True | extra top-level: []
+target keys: ['condition', 'metric', 'paper_value', 'table_ref'] | reproduced keys: ['command', 'metric', 'output_file', 'value']
+paper_id: N27 | paper_value: 4.43 | value: 5.625
+output_file exists: True

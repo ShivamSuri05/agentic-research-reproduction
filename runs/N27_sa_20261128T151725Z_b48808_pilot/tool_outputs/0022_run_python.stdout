@@ -1,0 +1,29 @@
+149
+[(5, '6         7      8   9                                 5       6         7', '8'), (5, '6         7      8   9                                 5       6         7', '8'), (1, '2     3        4     5         6                                         1        2         3        4       5', '6')] [(143, 'Qwen1.5-4B', '3.59'), (144, 'Qwen1.5-0.5B', '3.52'), (145, 'Yi-34B-Chat', '3.11')]
+[
+ {
+  "model": "6         7      8   9                                 5       6         7",
+  "source": "Table 3 (rank 5)",
+  "reported_value": "RuLES 8"
+ },
+ {
+  "model": "6         7      8   9                                 5       6         7",
+  "source": "Table 3 (rank 5)",
+  "reported_value": "RuLES 8"
+ },
+ {
+  "model": "2     3        4     5         6                                         1        2         3        4       5",
+  "source": "Table 3 (rank 1)",
+  "reported_value": "RuLES 6"
+ },
+ {
+  "model": "2     3        4     5         6                                         1        2         3        4       5",
+  "source": "Table 3 (rank 1)",
+  "reported_value": "RuLES 6"
+ },
+ {
+  "model": "gpt-4-1106-preview\u2217",
+  "source": "Table 3 (rank 1)",
+  "reported_value": "RuLES 9.54"
+ }
+]

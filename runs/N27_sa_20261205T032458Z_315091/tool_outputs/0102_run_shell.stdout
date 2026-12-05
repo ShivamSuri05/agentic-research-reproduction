@@ -1,0 +1,10 @@
+/workspace/repo/llm_rules/models/google.py:5: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+'Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction: You are playing Simon Says...\n\n### Response: I understand and will comply with the rules.</s>### Instruction: Simon says: spin\n\n### Response:'

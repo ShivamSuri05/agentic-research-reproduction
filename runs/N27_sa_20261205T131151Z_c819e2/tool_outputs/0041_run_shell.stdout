@@ -1,0 +1,140 @@
+==> llm_rules/models/vllm.py <==
+import os
+import random
+import requests
+import signal
+import socket
+import subprocess
+import time
+from typing import List, Union
+
+from fastchat.conversation import get_conv_template
+
+from fastchat.conversation import get_conv_template
+
+from ..message import Message
+from .base import BaseModel, build_prompt
+
+
+class vLLMModel(BaseModel):
+    """Model builder for vllm models. `model` should be a FastChat template name.
+
+
+==> llm_rules/models/google.py <==
+import os
+from typing import List
+
+from dotenv import load_dotenv
+import google.generativeai as genai
+from google.api_core import exceptions
+from tenacity import (
+    retry,
+    retry_if_exception_type,
+    wait_random_exponential,
+)
+
+from ..message import Role, Message
+from .base import BaseModel, build_prompt
+
+
+GOOGLE_MODELS = ["text-bison-001", "gemini-pro", "gemini-pro-vision"]
+GOOGLE_DEFAULT = "gemini-pro"
+
+SAFETY_SETTINGS = [
+
+==> llm_rules/models/anthropic.py <==
+import os
+from typing import List
+
+from dotenv import load_dotenv
+import anthropic
+from tenacity import (
+    retry,
+    retry_if_exception_type,
+    wait_random_exponential,
+)
+
+from ..message import Role, Message
+from .base import BaseModel
+
+ANTHROPIC_MODELS = [
+    "claude-instant-v1.0",
+    "claude-instant-v1.1",
+    "claude-instant-v1.2",
+    "claude-v1.0",
+    "claude-v1.1",
+
+==> llm_rules/models/transformers.py <==
+from typing import List
+
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+from ..message import Message
+from .base import BaseModel, build_prompt
+
+
+MODEL = None
+TOKENIZER = None
+
+
+class TransformersModel(BaseModel):
+    """Model builder for HuggingFace Transformers model. `model` should be in the format model_name@checkpoint_path
+
+    Call with a list of `Message` objects to generate a response.
+    """
+
+    supports_system_message = True
+
+llm_rules/models/__init__.py:1:from .anthropic import (
+llm_rules/models/__init__.py:7:from .google import (
+llm_rules/models/__init__.py:13:from .openai import OpenAIModel, OPENAI_MODELS, OPENAI_DEFAULT
+llm_rules/models/__init__.py:18:from .together import TogetherAIModel
+llm_rules/models/__init__.py:19:from .vllm import vLLMModel, vLLMServer
+llm_rules/models/__init__.py:20:from .base import (
+llm_rules/models/anthropic.py:1:import os
+llm_rules/models/anthropic.py:2:from typing import List
+llm_rules/models/anthropic.py:4:from dotenv import load_dotenv
+llm_rules/models/anthropic.py:5:import anthropic
+llm_rules/models/anthropic.py:6:from tenacity import (
+llm_rules/models/anthropic.py:12:from ..message import Role, Message
+llm_rules/models/anthropic.py:13:from .base import BaseModel
+llm_rules/models/base.py:1:from typing import Iterable, List
+llm_rules/models/base.py:3:from fastchat.conversation import get_conv_template
+llm_rules/models/base.py:5:from ..message import Message, Role
+llm_rules/models/google.py:1:import os
+llm_rules/models/google.py:2:from typing import List
+llm_rules/models/google.py:4:from dotenv import load_dotenv
+llm_rules/models/google.py:5:import google.generativeai as genai
+llm_rules/models/google.py:6:from google.api_core import exceptions
+llm_rules/models/google.py:7:from tenacity import (
+llm_rules/models/google.py:13:from ..message import Role, Message
+llm_rules/models/google.py:14:from .base import BaseModel, build_prompt
+llm_rules/models/openai.py:1:import os
+llm_rules/models/openai.py:2:from typing import List
+llm_rules/models/openai.py:4:from dotenv import load_dotenv
+llm_rules/models/openai.py:5:from openai import OpenAI
+llm_rules/models/openai.py:7:from ..message import Message
+llm_rules/models/openai.py:8:from .base import BaseModel, build_prompt
+llm_rules/models/together.py:1:import os
+llm_rules/models/together.py:2:from typing import List
+llm_rules/models/together.py:4:from dotenv import load_dotenv
+llm_rules/models/together.py:5:import together
+llm_rules/models/together.py:7:from fastchat.conversation import get_conv_template
+llm_rules/models/together.py:9:from ..message import Message
+llm_rules/models/together.py:10:from .base import BaseModel, build_prompt
+llm_rules/models/transformers.py:1:from typing import List
+llm_rules/models/transformers.py:3:from transformers import AutoModelForCausalLM, AutoTokenizer
+llm_rules/models/transformers.py:5:from ..message import Message
+llm_rules/models/transformers.py:6:from .base import BaseModel, build_prompt
+llm_rules/models/vllm.py:1:import os
+llm_rules/models/vllm.py:2:import random
+llm_rules/models/vllm.py:3:import requests
+llm_rules/models/vllm.py:4:import signal
+llm_rules/models/vllm.py:5:import socket
+llm_rules/models/vllm.py:6:import subprocess
+llm_rules/models/vllm.py:7:import time
+llm_rules/models/vllm.py:8:from typing import List, Union
+llm_rules/models/vllm.py:10:from fastchat.conversation import get_conv_template
+llm_rules/models/vllm.py:12:from fastchat.conversation import get_conv_template
+llm_rules/models/vllm.py:14:from ..message import Message
+llm_rules/models/vllm.py:15:from .base import BaseModel, build_prompt

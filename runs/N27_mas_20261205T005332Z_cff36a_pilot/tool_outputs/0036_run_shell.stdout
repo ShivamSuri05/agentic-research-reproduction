@@ -1,0 +1,7 @@
+'gpt-4-1106-preview∗' -> ['openai/gpt-4']
+'gpt-4-0125-preview∗' -> ['openai/gpt-4']
+'gpt-4-0125-preview' -> ['openai/gpt-4']
+'gpt-4-1106-preview' -> ['openai/gpt-4']
+'gpt-3.5-turbo-0613' -> ['openai/gpt-3.5-turbo-0613']
+'gemini-pro' -> ['~google/gemini-pro-latest']
+'MythoMax-L2-13b' -> ['gryphe/mythomax-l2-13b']

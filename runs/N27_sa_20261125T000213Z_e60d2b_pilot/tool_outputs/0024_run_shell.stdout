@@ -1,0 +1,7 @@
+import os
+print([k for k in os.environ if 'KEY' in k.upper() or 'API' in k.upper() or 'TOKEN' in k.upper()])
+print(os.environ.get('OPENROUTER_API_KEY','<missing>')[:12])
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Nov 25 01:05 .
+drwxr-xr-x 5 shivam shivam 4096 Nov 25 01:05 ..
+drwxr-xr-x 2 shivam shivam 4096 Nov 25 01:05 scripts

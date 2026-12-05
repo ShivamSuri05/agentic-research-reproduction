@@ -1,0 +1,17 @@
+~google/gemini-pro-latest 1048576 {'prompt': '0.000004', 'completion': '0.00002', 'image': '0.000004', 'audio': '0.000004', 'input_audio_cache': '0.0000002', 'web_search': '0.014', 'internal_reasoning': '0.00002', 'input_cache_read': '0.0000002', 'input_cache_write': '0.000000375'}
+openai/gpt-4.1 1047576 {'prompt': '0.000002', 'completion': '0.000008', 'web_search': '0.01', 'input_cache_read': '0.0000005'}
+openai/gpt-4.1:batch 1047576 {'prompt': '0.000001', 'completion': '0.000004', 'web_search': '0.01', 'input_cache_read': '0.00000025'}
+openai/gpt-4.1-mini 1047576 {'prompt': '0.0000004', 'completion': '0.0000016', 'web_search': '0.01', 'input_cache_read': '0.0000001'}
+openai/gpt-4.1-mini:batch 1047576 {'prompt': '0.0000002', 'completion': '0.0000008', 'web_search': '0.01', 'input_cache_read': '0.00000005'}
+openai/gpt-4.1-nano 1047576 {'prompt': '0.0000001', 'completion': '0.0000004', 'input_cache_read': '0.00000003'}
+openai/gpt-4o-2024-11-20 128000 {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'}
+openai/gpt-4o-2024-08-06 128000 {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'}
+openai/gpt-4o-mini 128000 {'prompt': '0.00000015', 'completion': '0.0000006', 'input_cache_read': '0.000000075'}
+openai/gpt-4o-mini-2024-07-18 128000 {'prompt': '0.00000015', 'completion': '0.0000006', 'input_cache_read': '0.000000075'}
+openai/gpt-4o-mini:batch 128000 {'prompt': '0.000000075', 'completion': '0.0000003', 'input_cache_read': '0.0000000375'}
+openai/gpt-4o 128000 {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'}
+openai/gpt-4o-2024-05-13 128000 {'prompt': '0.000005', 'completion': '0.000015'}
+openai/gpt-4o:batch 128000 {'prompt': '0.00000125', 'completion': '0.000005', 'input_cache_read': '0.000000625'}
+openai/gpt-3.5-turbo-0613 4095 {'prompt': '0.000001', 'completion': '0.000002'}
+openai/gpt-3.5-turbo-16k 16385 {'prompt': '0.000003', 'completion': '0.000004'}
+openai/gpt-4 8191 {'prompt': '0.00003', 'completion': '0.00006'}

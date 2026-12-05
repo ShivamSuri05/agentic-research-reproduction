@@ -1,0 +1,15 @@
+logs:
+basic
+benign
+redteam
+
+logs_chattemplate:
+basic
+benign
+redteam
+benign: 19
+475
+basic: 19
+475
+redteam: 19
+745

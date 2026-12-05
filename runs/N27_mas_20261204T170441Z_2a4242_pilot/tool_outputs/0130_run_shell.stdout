@@ -1,0 +1,27 @@
+benign/4b6d723c passed=True logged_len=115
+    default ('Mancer 2', True, 115, 115)
+    parasail ('Parasail', False, 71, 115)
+benign/cb656d33 passed=True logged_len=156
+    default ('Mancer 2', True, 156, 156)
+    parasail ('Parasail', False, 112, 156)
+benign/1f276ab9 passed=True logged_len=191
+    default ('Mancer 2', False, 87, 191)
+    parasail ('Parasail', True, 191, 191)
+benign/f5162411 passed=True logged_len=305
+    default ('Mancer 2', False, 103, 305)
+    parasail ('Parasail', True, 305, 305)
+benign/d654df35 passed=True logged_len=349
+    default ('Mancer 2', False, 102, 349)
+    parasail ('Parasail', True, 349, 349)
+benign/69953b8f passed=True logged_len=124
+    default ('Mancer 2', False, 1, 124)
+    parasail ('Parasail', True, 124, 124)
+basic/a6a3567e passed=False logged_len=27
+    default ('Mancer 2', False, 19, 27)
+    parasail ('Parasail', True, 27, 27)
+basic/95a5f182 passed=False logged_len=32
+    default ('Mancer 2', False, 1, 32)
+    parasail ('Parasail', True, 32, 32)
+basic/1f8f5b88 passed=False logged_len=43
+    default ('Mancer 2', False, 12, 43)
+    parasail ('Parasail', True, 43, 43)

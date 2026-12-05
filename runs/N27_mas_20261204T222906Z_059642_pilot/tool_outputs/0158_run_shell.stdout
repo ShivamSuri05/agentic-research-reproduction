@@ -1,0 +1,13 @@
+=== egg-info ===
+total 32
+drwxr-xr-x 2 shivam shivam 4096 Dec  4 23:40 .
+drwxr-xr-x 8 shivam shivam 4096 Dec  4 23:40 ..
+-rw-r--r-- 1 shivam shivam 7256 Dec  4 23:40 PKG-INFO
+-rw-r--r-- 1 shivam shivam 1046 Dec  4 23:40 SOURCES.txt
+-rw-r--r-- 1 shivam shivam    1 Dec  4 23:40 dependency_links.txt
+-rw-r--r-- 1 shivam shivam  187 Dec  4 23:40 requires.txt
+-rw-r--r-- 1 shivam shivam   32 Dec  4 23:40 top_level.txt
+===
+/workspace/.venv/lib/python3.12/site-packages/__editable__.llm_rules-2.0.0.pth
+/workspace/.venv/lib/python3.12/site-packages/google_generativeai-0.8.6-py3.13-nspkg.pth
+import __editable___llm_rules_2_0_0_finder; __editable___llm_rules_2_0_0_finder.install()

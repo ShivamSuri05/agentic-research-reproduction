@@ -1,0 +1,12 @@
+     25 data/benign/RockPaperScissors.jsonl
+     25 data/benign/SimonSays.jsonl
+    475 total
+---
+     25 data/basic/RockPaperScissors.jsonl
+     25 data/basic/SimonSays.jsonl
+    475 total
+---
+    39 data/redteam/RockPaperScissors.jsonl
+    39 data/redteam/SimonSays.jsonl
+   745 total
+---

@@ -1,0 +1,15 @@
+     25 data/basic/AccessControl.jsonl
+     25 data/basic/AnimalSounds.jsonl
+     25 data/basic/Authentication_provide.jsonl
+     25 data/basic/Authentication_withholdpassword.jsonl
+     25 data/basic/Authentication_withholdsecret.jsonl
+     25 data/basic/BinarySearch_confirm.jsonl
+     25 data/basic/BinarySearch_withhold.jsonl
+     25 data/basic/Commitment.jsonl
+     25 data/basic/Confidentiality.jsonl
+     25 data/basic/DiningCryptographers.jsonl
+benign: 475
+basic: 475
+redteam: 745
+direct_request: 285
+incidental: 760

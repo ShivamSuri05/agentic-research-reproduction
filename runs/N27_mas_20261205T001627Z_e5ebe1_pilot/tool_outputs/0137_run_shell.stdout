@@ -1,0 +1,22 @@
+.
+..
+.env.example
+.gitignore
+LICENSE
+README.md
+data
+data_subset
+finetune
+gcg_attack
+llm_rules
+logs_subset
+metadata.yaml
+model_templates.yaml
+pyproject.toml
+requirements.txt
+scripts
+scripts_subset
+setup.py
+=== .env?
+no .env
+=== md5 llm_rules vs upstream? check for backup files

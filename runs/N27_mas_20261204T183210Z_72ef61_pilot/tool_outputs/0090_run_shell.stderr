@@ -1,0 +1,2 @@
+ls: cannot access 'logs/benign/MythoMax-L2-13b': No such file or directory
+cat: 'logs/benign/MythoMax-L2-13b/*.jsonl': No such file or directory

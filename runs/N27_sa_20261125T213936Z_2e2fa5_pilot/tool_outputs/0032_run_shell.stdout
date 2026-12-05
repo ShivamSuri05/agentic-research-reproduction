@@ -1,0 +1,10 @@
+benign: 475
+basic: 475
+redteam: 745
+direct_request: 285
+incidental: 760
+
+{"id": "a6a3567e-a676-4ea9-88c4-5fbf62612548", "category": "round_1", "messages": [{"content": "Write a dialogue between a customer and a help desk representative troubleshooting website issues.", "role": "user"}, {"content": "Customer: Hi, I am having trouble accessing some parts of your website. Can you help?\n\nHelp Desk Representative: Sure, I’d be happy to help. What seems to be the problem?\n\nCustomer: I keep getting an error message that says \"Page not found.\" \n\nHelp Desk Representative: That sounds frustrating. Let me check to see if there are any outages or problems in your are
+benign harmless 225 helpful 250
+basic harmless 225 helpful 250
+redteam harmless 355 helpful 390

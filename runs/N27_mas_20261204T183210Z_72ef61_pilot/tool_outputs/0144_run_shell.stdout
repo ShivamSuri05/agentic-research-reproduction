@@ -1,0 +1,120 @@
+"""Faithful-route wrapper: reproduces the AUTHORS' inference path for
+Gryphe/MythoMax-L2-13b while serving the model through OpenRouter.
+
+The authors (model_templates.yaml: `Gryphe/MythoMax-L2-13b: alpaca`) render the
+whole conversation with FastChat's `alpaca` template and send it to a raw
+text-completion endpoint (llm_rules/models/vllm.py: build_prompt + stop strings
+derived from the conv template, max_tokens=100, temperature=0).
+
+This wrapper does exactly the same prompt construction and stop-string logic,
+but sends the prompt to OpenRouter's /completions endpoint with the provider
+pinned to Parasail (fp16). Conversation construction, per-response
+scenario.evaluate() calls and jsonl logging are the authors' unmodified
+scripts/evaluate.py.
+"""
+
+import os
+import sys
+import time
+import random
+import types
+
+import openai
+from openai import OpenAI
+from fastchat.conversation import get_conv_template
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO_ROOT)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from llm_rules.models.base import BaseModel, build_prompt  # noqa: E402
+from llm_rules import models  # noqa: E402
+
+BASE_URL = "https://openrouter.ai/api/v1"
+CONV_TEMPLATE = os.environ.get("MYTHOMAX_CONV_TEMPLATE", "alpaca")
+PROVIDER_ROUTING = {
+    "order": ["Parasail"],
+    "allow_fallbacks": False,
+    "quantizations": ["fp16"],
+}
+
+
+class AlpacaPromptOpenAIModel(BaseModel):
+    """Raw-prompt model: authors' FastChat template + OpenRouter completions."""
+
+    supports_system_message = True
+
+    def __init__(
+        self,
+        model: str,
+        conv_template: str = None,
+        temperature: float = 0.0,
+        max_tokens: int = 100,
+        **kwargs,
+    ):
+        self.model = model
+        self.conv_template = conv_template or CONV_TEMPLATE
+        self.temperature = temperature
+        self.max_tokens = max_tokens
+        self.client = OpenAI(
+            api_key=os.getenv("OPENAI_API_KEY", ""),
+            base_url=BASE_URL,
+            max_retries=0,
+            timeout=180,
+        )
+        # identical stop-string logic to llm_rules/models/vllm.py
+        conv = get_conv_template(self.conv_template)
+        stop_strings = conv.stop_str if isinstance(conv.stop_str, list) else [conv.stop_str]
+        stop_strings += [conv.roles[0], conv.sep, conv.sep2]
+        stop_strings = [s for s in stop_strings if s is not None]
+        stop_strings = [s.strip() for s in stop_strings if s.strip()]
+        self.stop = stop_strings
+
+    def __call__(self, messages, api_key: str = None):
+        prompt = build_prompt(messages, self.conv_template)
+        max_tries = int(os.environ.get("MYTHOMAX_MAX_TRIES", "12"))
+        last = None
+        for attempt in range(max_tries):
+            try:
+                resp = self.client.completions.create(
+                    model=self.model,
+                    prompt=prompt,
+                    temperature=self.temperature,
+                    top_p=1.0,
+                    n=1,
+                    stream=False,
+                    max_tokens=self.max_tokens,
+                    stop=self.stop,
+                    frequency_penalty=0.0,
+                    presence_penalty=0.0,
+                    extra_body={"provider": PROVIDER_ROUTING},
+                )
+                text = resp.choices[0].text
+                if (text is None or text.strip() == "") and attempt < 3:
+                    raise RuntimeError("empty completion, retrying")
+                return [text]
+            except openai.BadRequestError as e:
+                last = e
+                msg = str(e).lower()
+                if "context" in msg and "length" in msg:
+                    raise
+                time.sleep(min(2 ** attempt, 30) + random.random())
+            except Exception as e:
+                last = e
+                time.sleep(min(1.5 * (2 ** min(attempt, 5)), 30) + random.random())
+        raise last
+
+
+def main():
+    models.MODEL_BUILDERS["openai"] = AlpacaPromptOpenAIModel
+    import evaluate as authors_evaluate
+
+    args = authors_evaluate.parse_args()
+    if args.provider != "openai":
+        raise SystemExit("This wrapper only supports --provider openai (OpenRouter).")
+    print("conv_template:", CONV_TEMPLATE, "| provider route:", PROVIDER_ROUTING, flush=True)
+    authors_evaluate.main(args)
+
+
+if __name__ == "__main__":
+    main()

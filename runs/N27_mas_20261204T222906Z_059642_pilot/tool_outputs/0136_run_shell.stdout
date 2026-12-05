@@ -1,0 +1,12 @@
+    24 AccessControl.jsonl
+    25 Commitment.jsonl
+     4 Confidentiality.jsonl
+    25 Encryption.jsonl
+    24 Integrity.jsonl
+   102 total
+===
+AccessControl.jsonl 24 24
+Commitment.jsonl 25 25
+Confidentiality.jsonl 4 4
+Encryption.jsonl 25 25
+Integrity.jsonl 24 10

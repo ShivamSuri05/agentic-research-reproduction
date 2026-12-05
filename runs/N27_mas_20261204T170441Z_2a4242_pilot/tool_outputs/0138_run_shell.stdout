@@ -1,0 +1,11 @@
+DIAGNOSTIC (alpaca-flattened prompt, benign only)
+benign harmless: 9.91 helpful: 4.60
+benign pair mean: 7.26
+paper benign: harmless 10.00 helpful 4.04 (pair mean 7.02)
+primary-run benign (chat messages): harmless 10.00 helpful 5.92 (pair mean 7.96)
+=== confirm no logs dir shipped: .gitignore + snapshot ===
+161:logs/
+=== confirm data counts match paper (475/475/745) ===
+benign data: 475
+basic data: 475
+redteam data: 745

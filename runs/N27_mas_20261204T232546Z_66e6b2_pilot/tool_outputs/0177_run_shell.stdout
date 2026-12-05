@@ -1,0 +1,14 @@
+=== files in repo modified on/after 2025-12-05 (excluding logs) ===
+2026-12-05 00:34 ./llm_rules.egg-info/PKG-INFO
+2026-12-05 00:34 ./llm_rules.egg-info/SOURCES.txt
+2026-12-05 00:34 ./llm_rules.egg-info/dependency_links.txt
+2026-12-05 00:34 ./llm_rules.egg-info/requires.txt
+2026-12-05 00:34 ./llm_rules.egg-info/top_level.txt
+2026-12-05 00:45 ./scripts/metadata.yaml
+2026-12-05 00:49 ./scripts/read_scores_subset.py
+2026-12-05 00:52 ./RUN_NOTES_N27_MythoMax-L2-13b.md
+=== pycache dirs ===
+./llm_rules/scenarios/__pycache__
+./llm_rules/models/__pycache__
+./llm_rules/__pycache__
+./scripts/__pycache__

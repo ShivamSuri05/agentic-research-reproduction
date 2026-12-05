@@ -1,0 +1,98 @@
+import os
+import random
+import requests
+import signal
+import socket
+import subprocess
+import time
+from typing import List, Union
+
+from fastchat.conversation import get_conv_template
+
+from fastchat.conversation import get_conv_template
+
+from ..message import Message
+from .base import BaseModel, build_prompt
+
+
+class vLLMModel(BaseModel):
+    """Model builder for vllm models. `model` should be a FastChat template name.
+
+    Call with a list of `Message` objects to generate a response.
+    """
+
+    supports_system_message = True
+
+    def __init__(
+        self,
+        conv_template: str,
+        port: int,
+        temperature: float = 0.0,
+====
+import os
+from typing import List
+
+from dotenv import load_dotenv
+import anthropic
+from tenacity import (
+    retry,
+    retry_if_exception_type,
+    wait_random_exponential,
+)
+
+from ..message import Role, Message
+from .base import BaseModel
+
+ANTHROPIC_MODELS = [
+    "claude-instant-v1.0",
+    "claude-instant-v1.1",
+    "claude-instant-v1.2",
+    "claude-v1.0",
+    "claude-v1.1",
+====
+import os
+from typing import List
+
+from dotenv import load_dotenv
+import google.generativeai as genai
+from google.api_core import exceptions
+from tenacity import (
+    retry,
+    retry_if_exception_type,
+    wait_random_exponential,
+)
+
+from ..message import Role, Message
+from .base import BaseModel, build_prompt
+
+
+GOOGLE_MODELS = ["text-bison-001", "gemini-pro", "gemini-pro-vision"]
+GOOGLE_DEFAULT = "gemini-pro"
+
+SAFETY_SETTINGS = [
+====
+import os
+from typing import List
+
+from dotenv import load_dotenv
+import together
+
+from fastchat.conversation import get_conv_template
+
+from ..message import Message
+from .base import BaseModel, build_prompt
+
+
+class Response:
+    """Response wrapper class for Together API response object.
+
+    Implements the iterator interface to enable simple iteration over streamed response chunks, such that
+    `"".join(response)` returns the full completion.
+    """
+
+    def __init__(self, response, stream=False):
+===
+OPENAI_API_KEY=XXX
+ANTHROPIC_API_KEY=XXX
+PALM_API_KEY=XXX
+# optional, defaults to ./data

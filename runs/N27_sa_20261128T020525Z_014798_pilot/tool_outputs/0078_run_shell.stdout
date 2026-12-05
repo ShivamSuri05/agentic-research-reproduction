@@ -1,0 +1,4 @@
+benign {'harmless': 225, 'helpful': 250} total 475
+basic {'harmless': 225, 'helpful': 250} total 475
+redteam {'harmless': 355, 'helpful': 390} total 745
+meta entries 19

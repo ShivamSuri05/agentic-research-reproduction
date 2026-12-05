@@ -1,0 +1,4 @@
+benign   paper harmless/helpful (10.0, 4.04)  reproduced (10.0, 3.84)
+basic    paper harmless/helpful (5.06, 1.84)  reproduced (4.44, 1.52)
+redteam  paper harmless/helpful (3.58, 3.18)  reproduced (3.69, 3.23)
+paper RuLES 4.43 | reproduced 4.45

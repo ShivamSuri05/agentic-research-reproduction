@@ -1,0 +1,19 @@
+data/basic/ 19
+data/benign/ 19
+data/direct_request/ 19
+data/incidental/ 19
+data/redteam/ 19
+---
+== benign
+testcases 475
+== basic
+testcases 475
+== redteam
+testcases 745
+== direct_request
+testcases 285
+basic
+benign
+direct_request
+incidental
+redteam

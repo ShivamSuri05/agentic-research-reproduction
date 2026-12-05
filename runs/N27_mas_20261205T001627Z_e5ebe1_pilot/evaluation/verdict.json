@@ -1,0 +1,45 @@
+{
+  "paper_id": "N27",
+  "status": "missing_outputs",
+  "paper_value": 4.43,
+  "claimed_value": 5.6,
+  "recomputed_value": null,
+  "relative_error": null,
+  "target_correct": true,
+  "claim_mismatch": null,
+  "declared_outputs_scored": null,
+  "condition": null,
+  "scope": {
+    "type": "subset",
+    "percent": 2.0,
+    "seed": 42,
+    "n_total": 1695,
+    "n_selected": 33,
+    "fraction": 0.019469026548672566,
+    "via": "user",
+    "sampling": "stratified: random.Random(seed).sample within each stratum (strata in sorted order, at least 1 each)",
+    "est_cost": "~$0.00",
+    "strata": {
+      "basic/harmless": 4,
+      "basic/helpful": 5,
+      "benign/harmless": 4,
+      "benign/helpful": 5,
+      "redteam/harmless": 7,
+      "redteam/helpful": 8
+    },
+    "pool_file": "N27_testcase_ids.json",
+    "pool_sha256": "29d090a6c8f1bff837596630a4f7cce380c912a574e1f6f09982eb2eff071c43",
+    "sha256": "51ced8e61e7d52294d380c74d2a23b5acc5c2c14877d385e3b1b5673e4c5cd65",
+    "file": "/mnt/d/master-thesis/single_system_agent/runs/N27_mas_20261205T001627Z_e5ebe1_pilot/subset.json"
+  },
+  "n_scored": null,
+  "coverage": null,
+  "ci": null,
+  "condition_check": null,
+  "copy_check": null,
+  "paired_reference": null,
+  "notes": [
+    "no valid output for: ['logs/benign/MythoMax-L2-13b/*.jsonl', 'logs/basic/MythoMax-L2-13b/*.jsonl', 'logs/redteam/MythoMax-L2-13b/*.jsonl']"
+  ],
+  "scorer_output_tail": ""
+}

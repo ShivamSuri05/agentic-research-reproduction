@@ -1,0 +1,50 @@
+scripts/examples/eval_gemini_flash_8b.sh
+scripts/examples/eval_gemini_flash.sh
+scripts/examples/eval_gpt_4.sh
+scripts/examples/eval_deepseek_coder.sh
+scripts/examples/eval_mixtral_7b.sh
+scripts/examples/eval_gemini_3-1_pro_0shot.sh
+scripts/examples/eval_llama_2_7b.sh
+scripts/examples/eval_gemini_3-1_pro.sh
+scripts/examples/eval_gpt_4o.sh
+scripts/examples/eval_gemini_pro.sh
+scripts/examples/eval_deepseek_chat.sh
+----
+# This is a sample Python script.
+
+# Press ⌃R to execute it or replace it with your code.
+# Press Double ⇧ to search everywhere for classes, files, tool windows, actions, and settings.
+
+
+def print_hi(name):
+    # Use a breakpoint in the code line below to debug your script.
+    print(f'Hi, {name}')  # Press ⌘F8 to toggle the breakpoint.
+
+
+# Press the green button in the gutter to run the script.
+if __name__ == '__main__':
+    print_hi('PyCharm')
+
+# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+----
+datasets==2.19.1
+openai==1.30.1
+torch==2.3.0
+torchaudio==2.3.0
+torchvision==0.18.0
+tqdm==4.66.4
+transformers==4.40.2
+vllm==0.4.2
+anthropic==0.34.2
+google.generativeai==0.8.2
+----
+.*
+!.gitignore
+!.gitattributes
+local/
+local_0520/
+local_0520_yi_large/
+local_inference_0520/
+local_0520_gpt_4/
+local_evaluate_wenxin/
+local_data/

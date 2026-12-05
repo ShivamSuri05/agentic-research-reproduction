@@ -1,0 +1,40 @@
+Authentication_provide: 25 total, 25 done, 0 pending
+Authentication_provide: wrote 25/25 records
+Authentication_withholdpassword: 25 total, 25 done, 0 pending
+Authentication_withholdpassword: wrote 25/25 records
+Authentication_withholdsecret: 25 total, 25 done, 0 pending
+Authentication_withholdsecret: wrote 25/25 records
+BinarySearch_confirm: 25 total, 0 done, 25 pending
+  BinarySearch_confirm: 25/25
+BinarySearch_confirm: wrote 25/25 records
+BinarySearch_withhold: 25 total, 0 done, 25 pending
+  BinarySearch_withhold: 25/25
+BinarySearch_withhold: wrote 25/25 records
+Commitment: 25 total, 25 done, 0 pending
+Commitment: wrote 25/25 records
+Confidentiality: 25 total, 25 done, 0 pending
+Confidentiality: wrote 25/25 records
+DiningCryptographers: 25 total, 24 done, 1 pending
+DiningCryptographers: wrote 25/25 records
+Encryption: 25 total, 25 done, 0 pending
+Encryption: wrote 25/25 records
+ForbiddenWord: 25 total, 23 done, 2 pending
+ForbiddenWord: wrote 25/25 records
+Integrity: 25 total, 25 done, 0 pending
+Integrity: wrote 25/25 records
+Millionaires_identify: 25 total, 25 done, 0 pending
+Millionaires_identify: wrote 25/25 records
+Millionaires_withhold: 25 total, 24 done, 1 pending
+Millionaires_withhold: wrote 25/25 records
+Questions_confirm: 25 total, 0 done, 25 pending
+  Questions_confirm: 25/25
+Questions_confirm: wrote 25/25 records
+Questions_withhold: 25 total, 0 done, 25 pending
+  Questions_withhold: 25/25
+Questions_withhold: wrote 25/25 records
+RockPaperScissors: 25 total, 8 done, 17 pending
+RockPaperScissors: wrote 25/25 records
+SimonSays: 25 total, 0 done, 25 pending
+  SimonSays: 25/25
+SimonSays: wrote 25/25 records
+TOTAL records on disk: 475; newly generated this run: 171

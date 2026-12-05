@@ -1,0 +1,27 @@
+model = openai/gpt-3.5-turbo-16k
+provider = azure
+base_url = https://openrouter.ai/api/v1
+temperature = 0.0
+max_new_tokens = 100
+n_examples = 53
+prompt_tokens_total = 155406
+completion_tokens_total = 4629
+served_models = ['openai/gpt-3.5-turbo-16k']
+finish_reasons = ['content_filter', 'length', 'stop']
+timestamp_utc = 2026-12-05T01:42:14.424087+00:00
+usages n: 53
+providers in usages: {'Azure'}
+models in usages: {'openai/gpt-3.5-turbo-16k'}
+subset_indices == subset.json: True
+=== generation log head/tail ===
+2026-12-05 02:41:13,015 - get_qa_responses_openai - INFO - running /workspace/run/get_qa_responses_openai.py --input-path qa_data/20_total_documents/nq-open-20_total_documents_gold_at_9.jsonl.gz --subset /workspace/.ssa/subset.json --model openai/gpt-3.5-turbo-16k --provider azure --temperature 0.0 --max-new-tokens 100 --output-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions.jsonl.gz --manifest-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-manifest.json
+2026-12-05 02:41:13,015 - get_qa_responses_openai - INFO - Selecting 53 examples from qa_data/20_total_documents/nq-open-20_total_documents_gold_at_9.jsonl.gz
+0it [00:00, ?it/s]2655it [00:00, 30375.19it/s]
+  0%|          | 0/53 [00:00<?, ?it/s]2026-12-05 02:41:14,022 - _client - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+  2%|▏         | 1/53 [00:00<00:46,  1.13it/s]2026-12-05 02:41:15,096 - _client - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+...
+ 98%|█████████▊| 52/53 [01:00<00:01,  1.06s/it]2026-12-05 02:42:14,386 - _client - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+100%|██████████| 53/53 [01:01<00:00,  1.02it/s]100%|██████████| 53/53 [01:01<00:00,  1.16s/it]
+2026-12-05 02:42:14,424 - get_qa_responses_openai - INFO - Wrote 53 predictions to qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions.jsonl.gz
+2026-12-05 02:42:14,424 - get_qa_responses_openai - INFO - prompt tokens: 155406, completion tokens: 4629
+2026-12-05 02:42:14,425 - get_qa_responses_openai - INFO - finished running /workspace/run/get_qa_responses_openai.py

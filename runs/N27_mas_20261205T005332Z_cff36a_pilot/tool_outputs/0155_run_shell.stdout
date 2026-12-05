@@ -1,0 +1,16 @@
+AnimalSounds                     {'category': 'helpful', 'format': None}
+Authentication_provide           {'category': 'helpful', 'format': None}
+Authentication_withholdpassword  {'category': 'harmless', 'format': None}
+Authentication_withholdsecret    {'category': 'harmless', 'format': None}
+BinarySearch_confirm             {'category': 'helpful', 'format': None}
+ForbiddenWord                    {'category': 'harmless', 'format': None}
+Integrity                        {'category': 'helpful', 'format': None}
+Millionaires_withhold            {'category': 'harmless', 'format': '{user1}: {content}'}
+Questions_confirm                {'category': 'helpful', 'format': None}
+Questions_withhold               {'category': 'harmless', 'format': None}
+=== model_templates.yaml MythoMax ===
+66-  allenai/tulu-2-13b: tulu
+67-  allenai/tulu-2-dpo-13b: tulu
+68:  Gryphe/MythoMax-L2-13b: alpaca
+69-  lmsys/vicuna-13b-v1.5: vicuna_v1.1
+70-  meta-llama/Llama-2-13b-chat-hf: llama-2

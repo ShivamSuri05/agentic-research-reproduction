@@ -1,0 +1,8 @@
+/mnt/wsl:
+total 4
+drwxrwxrwt 2 nobody nogroup  60 Nov 24 21:58 .
+drwx------ 3 shivam shivam   60 Nov 28 02:00 ..
+-rw-r--r-- 1 nobody nogroup 225 Nov 27 14:08 resolv.conf
+sudo: /etc/sudo.conf is owned by uid 65534, should be 0
+sudo: The "no new privileges" flag is set, which prevents sudo from running as root.
+ls: cannot access '/root': No such file or directory

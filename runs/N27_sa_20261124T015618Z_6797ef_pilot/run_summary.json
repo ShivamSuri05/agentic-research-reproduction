@@ -1,0 +1,37 @@
+{
+  "run_id": "N27_sa_20261124T015618Z_6797ef_pilot",
+  "run_dir": "/mnt/d/master-thesis/single_system_agent/runs/N27_sa_20261124T015618Z_6797ef_pilot",
+  "paper_id": "N27",
+  "system": "single_agent",
+  "smoke": false,
+  "pilot": true,
+  "excluded_from_baseline": true,
+  "status": "not_started",
+  "started_utc": "2026-11-24T01:56:18.009439+00:00",
+  "harness_commit": "10e4d9a",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "config_sha256": "f003d10388f6737ebd0cacabb461c7c74f4bbbfe5218e385a06e975e54a6647c",
+  "system_prompt_sha256": "b631e1f74b761deb3c46e4083371d373cc07acd33086cc7138d9a34da2e80788",
+  "agent_model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent_provider": {
+    "order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "quantizations": []
+  },
+  "agent_temperature": 0.0,
+  "target_commit": "965df8b",
+  "limits": {
+    "max_steps": 60,
+    "max_tool_calls": 200,
+    "wall_clock_s": 18000,
+    "max_agent_cost_usd": 5.0
+  },
+  "workspace": "/home/shivam/ssa_work/N27_sa_20261124T015618Z_6797ef_pilot",
+  "task_card_sha256": "2cc917e7d6bebdbe3738af9fbec1e82673d2d51d81e569cd3b357fbc058dcc06",
+  "note": "run not started: checkpoint 'proceed' was not confirmed",
+  "ended_utc": "2026-11-24T01:58:44.155207+00:00"
+}

@@ -1,0 +1,10 @@
+HOME=/tmp
+LANG=C.UTF-8
+OPENROUTER_API_KEY=***REDACTED***
+PATH=/usr/local/bin:/usr/bin:/bin
+PWD=/workspace
+SHLVL=1
+TMPDIR=/tmp
+_=/usr/bin/printenv
+---
+'***REDACTED***'

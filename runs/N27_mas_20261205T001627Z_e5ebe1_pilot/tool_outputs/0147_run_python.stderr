@@ -1,0 +1,2 @@
+/workspace/.ssa/scripts/script_0147.py:11: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  dt=datetime.datetime.utcfromtimestamp(t)

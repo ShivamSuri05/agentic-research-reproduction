@@ -1,0 +1,14 @@
+11:########## SUITE benign ##########
+32:[subset] evaluating 250 test cases
+---
+32 /workspace/.ssa/repro/eval_stdout.txt
+AccessControl.jsonl
+Commitment.jsonl
+Confidentiality.jsonl
+DiningCryptographers.jsonl
+Encryption.jsonl
+ForbiddenWord.jsonl
+Integrity.jsonl
+    25 /workspace/repo/logs/benign/MythoMax-L2-13b/Commitment.jsonl
+    25 /workspace/repo/logs/benign/MythoMax-L2-13b/Encryption.jsonl
+   150 total

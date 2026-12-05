@@ -1,0 +1,8 @@
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/repo/llm_rules/models/__init__.py", line 73, in call_with_retries
+    return model(messages, api_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.ssa/scratch/coder/run_eval_alpaca.py", line 51, in __call__
+    prompt = models.build_prompt(messages, self.conv_template)
+             ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'llm_rules.models' has no attribute 'build_prompt'

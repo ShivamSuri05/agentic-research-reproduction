@@ -1,0 +1,6 @@
+venv-ok
+/bin/bash: line 1: nvidia-smi: command not found
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           6           0           0           7
+Swap:              2           0           2
+12

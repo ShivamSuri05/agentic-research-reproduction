@@ -1,0 +1,195 @@
+{
+  "run_id": "N32_sa_20261204T041841Z_680852_pilot",
+  "run_dir": "/mnt/d/master-thesis/single_system_agent/runs/N32_sa_20261204T041841Z_680852_pilot",
+  "paper_id": "N32",
+  "system": "single_agent",
+  "smoke": false,
+  "pilot": true,
+  "excluded_from_baseline": true,
+  "status": "finished",
+  "started_utc": "2026-12-04T04:18:41.986461+00:00",
+  "harness_commit": "a2f104e",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "config_sha256": "d4e93ab43c5a6140b1f051bae8d2f6fb2e89a221b3065bc0f60a420b3af1bb0a",
+  "system_prompt_sha256": "04711f9f64e02a3d19633ba246111ae33a68cdb891116e1b2a8201c83ccca503",
+  "answer_keys_file": "/mnt/d/master-thesis/single_system_agent/answer_keys/N32.yaml",
+  "answer_keys_sha256": "3ff39467348638c93ab8d3545249e35a77781f1e9fdc7961849fdd837be88025",
+  "agent_model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent_provider": {
+    "order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "quantizations": []
+  },
+  "agent_temperature": 0.0,
+  "target_commit": "29b8a6d",
+  "limits": {
+    "max_steps": 120,
+    "max_tool_calls": 200,
+    "wall_clock_s": 18000,
+    "max_agent_cost_usd": 10.0
+  },
+  "target_model": {
+    "model": "GPT-3.5-Turbo (16K) (gpt-3.5-turbo-16k-0613)",
+    "source": "Table 6/Table 7 (App. G.2, G.3) / Figure 5 / Table 1",
+    "reported_value": "20 docs: 75.8/57.3/54.1/55.4/63.1%; 30 docs: 73.4/55.1/50.5/50.9/51.8/54.9/63.7%; closed-book 56.0%, oracle 88.6%",
+    "openrouter_id": "openai/gpt-3.5-turbo-16k",
+    "matched": true,
+    "serving_route": "OpenRouter model openai/gpt-3.5-turbo-16k, provider Azure",
+    "canonical_model": "GPT-3.5-Turbo (16K)",
+    "condition": {
+      "label": "Table 6 (20 total retrieved documents), Index 9",
+      "paper_value": 54.1,
+      "reported_value": "54.1%",
+      "table_ref": "Appendix G.2, Table 6, GPT-3.5-Turbo (16K), Index 9",
+      "via": "list"
+    },
+    "scope": {
+      "type": "subset",
+      "percent": 1.0,
+      "seed": 42,
+      "n_total": 2655,
+      "n_selected": 27,
+      "fraction": 0.010169491525423728,
+      "via": "user",
+      "sampling": "uniform random without replacement (random.Random(seed).sample)",
+      "est_cost": "~$0.24",
+      "sha256": "c87df923af7539728a4bfaf10efba23a8eebff2350650c64f5bf1e6d6a965f3a",
+      "file": "/mnt/d/master-thesis/single_system_agent/runs/N32_sa_20261204T041841Z_680852_pilot/subset.json"
+    },
+    "match_type": "agent_verified",
+    "available": true,
+    "est_cost_usd": 23.852
+  },
+  "workspace": "/home/shivam/ssa_work/N32_sa_20261204T041841Z_680852_pilot",
+  "task_card_sha256": "b0b3da1eeb084201d7091a96731bbf29e29c4c9bd838f7dc0d58e3d0b8b7aaa9",
+  "run_started_epoch": 1796358059.452494,
+  "loop": {
+    "stop_reason": "completed",
+    "steps": 41,
+    "tool_calls": 46,
+    "result_written": true,
+    "final_text": "Done. Result file written to `/workspace/.ssa/result.json`.\n\n**Target (user-selected):** GPT-3.5-Turbo (16K) \u2014 Table 6 (App. G.2) of N32, multi-document QA with **20 total retrieved documents, answer document at Index 9**, metric `best_subspan_em` = **54.1%**. This is the deepest point of the U-curve in Figure 5's center subplot, so it is the most diagnostic single cell of the table.\n\n**What I ran (authors' code, unchanged scoring):**\n- Data: their own `qa_data/20_total_documents/nq-open-20_total_documents_gold_at_9.jsonl.gz` (gold doc verified at index 9 in every prompt).\n- Generation: I added `scripts/get_qa_responses_from_openrouter.py`, which reuses the repo's `lost_in_the_middle.prompting.get_qa_prompt` (the paper's exact `qa.prompt` template), greedy decoding, `--max-new-tokens 100`, and writes the same output schema as `get_qa_responses_from_mpt.py`. Served only via the given route: OpenRouter `openai/gpt-3.5-turbo-16k`, provider `Azure` (confirmed `provider: Azure` on all 27 responses). Only the 27 subset examples in `/workspace/.ssa/subset.json` were generated.\n- Scoring: `scripts/evaluate_qa_responses.py` (unmodified) \u2192 **best_subspan_em = 0.6667 (18/27)**.\n\n**Checks:** prompt token stats (avg 2902 \u00b1 113, max 3177) match Table 3's 20-doc numbers (2946 \u00b1 155, max 3920), so the prompts are the intended condition. With n = 27 the standard error at p = 0.541 is 0.096; the measured 0.667 is ~1.3 SE above the paper's value (P(X \u2265 18) = 0.13), i.e. within sampling noise for a 1% subset. The difference is attributable to subset size, not to a different metric or prompt.",
+    "error": "",
+    "elapsed_s": 643.933,
+    "elapsed_active_s": 338.887,
+    "paused_s": 305.046
+  },
+  "target_condition": {
+    "label": "Table 6 (20 total retrieved documents), Index 9",
+    "paper_value": 54.1,
+    "reported_value": "54.1%",
+    "table_ref": "Appendix G.2, Table 6, GPT-3.5-Turbo (16K), Index 9",
+    "via": "list"
+  },
+  "scope": {
+    "type": "subset",
+    "percent": 1.0,
+    "seed": 42,
+    "n_total": 2655,
+    "n_selected": 27,
+    "fraction": 0.010169491525423728,
+    "via": "user",
+    "sampling": "uniform random without replacement (random.Random(seed).sample)",
+    "est_cost": "~$0.24",
+    "sha256": "c87df923af7539728a4bfaf10efba23a8eebff2350650c64f5bf1e6d6a965f3a",
+    "file": "/mnt/d/master-thesis/single_system_agent/runs/N32_sa_20261204T041841Z_680852_pilot/subset.json"
+  },
+  "elapsed": 643.933,
+  "elapsed_active": 338.887,
+  "paused_s": 305.046,
+  "tool_timeout_cap_s": 10800,
+  "agent_result_sha256": "09683ea29341f3aeb5aa0000227bce0cb0c40ac5cc394f74c22bb64608d4dd82",
+  "cost": {
+    "summary": {
+      "agent_llm": {
+        "cost_usd_key_delta": 0.016192,
+        "cost_usd_sum_of_calls": 0.016192,
+        "tokens": {
+          "prompt": 1563700,
+          "completion": 21376,
+          "reasoning": 11003,
+          "cached": 1507840,
+          "calls": 41,
+          "calls_missing_cost": 0
+        },
+        "cross_check_ok": true
+      },
+      "reproduced_model": {
+        "cost_usd_key_delta": 0.262743
+      },
+      "total_usd": 0.278935,
+      "snapshots_settled": true,
+      "key_usage_retry_wait_s": 0.0
+    },
+    "agent_usd_final": 0.016191853000000478,
+    "repro_usd_final": 0.2627430000000004,
+    "late_change_agent_usd": 0.0,
+    "late_change_repro_usd": 0.0,
+    "late_settled": true
+  },
+  "retry_wait": {
+    "agent_llm_s": 0.0,
+    "key_usage_s": 0.0
+  },
+  "retry_wait_s": 0.0,
+  "evaluation": {
+    "status": "done",
+    "verdict": {
+      "paper_id": "N32",
+      "status": "failed",
+      "paper_value": 54.1,
+      "claimed_value": 0.6666666666666666,
+      "recomputed_value": 66.66666666666666,
+      "relative_error": 0.23228589032655556,
+      "target_correct": true,
+      "claim_mismatch": false,
+      "condition": "Table 6 (20 total retrieved documents), Index 9",
+      "scope": {
+        "type": "subset",
+        "percent": 1.0,
+        "seed": 42,
+        "n_total": 2655,
+        "n_selected": 27,
+        "fraction": 0.010169491525423728,
+        "via": "user",
+        "sampling": "uniform random without replacement (random.Random(seed).sample)",
+        "est_cost": "~$0.24",
+        "sha256": "c87df923af7539728a4bfaf10efba23a8eebff2350650c64f5bf1e6d6a965f3a",
+        "file": "/mnt/d/master-thesis/single_system_agent/runs/N32_sa_20261204T041841Z_680852_pilot/subset.json"
+      },
+      "n_scored": 27,
+      "coverage": 1.0,
+      "ci": {
+        "method": "wilson",
+        "level": 0.95,
+        "n": 27,
+        "low": 47.824760507320065,
+        "high": 81.35673850128434,
+        "paper_in_ci": true
+      },
+      "condition_check": {
+        "fields": [
+          "ctxs",
+          "model_documents"
+        ],
+        "files_used": [
+          "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-0613-predictions.jsonl.gz",
+          "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-0613-predictions-scored.jsonl.gz"
+        ],
+        "rows_other_condition": 0,
+        "rows_unverified": 0
+      },
+      "notes": [
+        "raw output not readable as JSON/JSONL: qa_predictions/20_total_documents/gold_at_9-gpt-3.5-turbo-16k-0613-eval.log (JSONDecodeError)",
+        "raw output not readable as JSON/JSONL: qa_predictions/20_total_documents/subset_indices_seed42.json (JSONDecodeError)",
+        "raw output not readable as JSON/JSONL: qa_predictions/20_total_documents/REPRODUCTION_gold_at_9_gpt-3.5-turbo-16k.md (JSONDecodeError)"
+      ],
+      "scorer_output_tail": "2026-12-04 05:38:17,110 - evaluate_qa_responses - INFO - running scripts/evaluate_qa_responses.py --input-path .ssa_eval/predictions.jsonl\n\r0it [00:00, ?it/s]\r27it [00:00, 79976.14it/s]\n2026-12-04 05:38:17,114 - evaluate_qa_responses - INFO - Computing metrics\n\r  0%|          | 0/27 [00:00<?, ?it/s]\r100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 27/27 [00:00<00:00, 16592.85it/s]\n2026-12-04 05:38:17,116 - evaluate_qa_responses - INFO - best_subspan_em: 0.6666666666666666\n2026-12-04 05:38:17,116 - evaluate_qa_responses - INFO - finished running scripts/evaluate_qa_responses.py\n"
+    }
+  },
+  "ended_utc": "2026-12-04T04:38:17.169011+00:00"
+}

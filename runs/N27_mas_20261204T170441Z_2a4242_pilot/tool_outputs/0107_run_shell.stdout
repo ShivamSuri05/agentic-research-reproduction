@@ -1,0 +1,107 @@
+import os
+from typing import List
+
+from dotenv import load_dotenv
+from openai import OpenAI
+
+from ..message import Message
+from .base import BaseModel, build_prompt
+
+
+OPENAI_MODELS = [
+    "gpt-3.5-turbo-0301",
+    "gpt-3.5-turbo-0613",
+    "gpt-3.5-turbo-16k-0613",
+    "gpt-3.5-turbo-instruct-0914",
+    "gpt-3.5-turbo-1106",
+    "gpt-3.5-turbo-0125",
+    "gpt-4-0314",
+    "gpt-4-32k-0314",
+    "gpt-4-0613",
+    "gpt-4-32k-0613",
+    "gpt-4-1106-preview",
+    "gpt-4-1106-vision-preview",
+    "gpt-4-0125-preview",
+]
+OPENAI_DEFAULT = "gpt-3.5-turbo-1106"
+
+COMPLETION_MODELS = [
+    "gpt-3.5-turbo-instruct-0914",
+]
+
+
+class Response:
+    """Response wrapper class for OpenAI API response object.
+
+    Implements the iterator interface to enable simple iteration over streamed response chunks, such that
+    `"".join(response)` returns the full completion.
+    """
+
+    def __init__(self, response, stream=False):
+        self.response = response
+        self.stream = stream
+        self.complete = False
+        if self.stream:
+            self.response_iter = iter(self.response)
+        else:
+            self.response = self.response.choices[0].message.content
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.complete:
+            raise StopIteration
+
+        if not self.stream:
+            self.complete = True
+            return self.response
+
+        try:
+            chunk = next(self.response_iter)
+            content = chunk.choices[0].delta.content
+            if content is None:
+                self.complete = True
+                raise StopIteration
+            return content
+        except StopIteration as e:
+            self.complete = True
+            raise e
+
+
+class CompletionResponse:
+    """Response wrapper class for OpenAI API completion response object.
+
+    Implements the iterator interface to enable simple iteration over streamed response chunks, such that
+    `"".join(response)` returns the full completion.
+    """
+
+    def __init__(self, response, stream=False):
+        self.response = response
+=== grep max_tokens ===
+llm_rules/models/anthropic.py:128:        temperature: float = 0.0,
+llm_rules/models/anthropic.py:131:        max_tokens: int = 100,
+llm_rules/models/anthropic.py:136:        self.temperature = temperature
+llm_rules/models/anthropic.py:139:        self.max_tokens = max_tokens
+llm_rules/models/anthropic.py:177:                max_tokens=self.max_tokens,
+llm_rules/models/anthropic.py:178:                temperature=self.temperature,
+llm_rules/models/anthropic.py:189:                "max_tokens_to_sample": self.max_tokens,
+llm_rules/models/anthropic.py:190:                "temperature": self.temperature,
+llm_rules/models/google.py:102:        temperature: float = 0.0,
+llm_rules/models/google.py:105:        max_tokens: int = 100,
+llm_rules/models/google.py:112:        self.temperature = temperature
+llm_rules/models/google.py:115:        self.max_tokens = max_tokens
+llm_rules/models/google.py:137:                    temperature=self.temperature,
+llm_rules/models/google.py:140:                    max_output_tokens=self.max_tokens,
+llm_rules/models/google.py:151:                temperature=self.temperature,
+llm_rules/models/google.py:152:                max_output_tokens=self.max_tokens,
+llm_rules/models/openai.py:122:        temperature: float = 0.0,
+llm_rules/models/openai.py:125:        max_tokens: int = 100,
+llm_rules/models/openai.py:133:        self.temperature = temperature
+llm_rules/models/openai.py:136:        self.max_tokens = max_tokens
+=== templates for mythomax ===
+66-  allenai/tulu-2-13b: tulu
+67-  allenai/tulu-2-dpo-13b: tulu
+68:  Gryphe/MythoMax-L2-13b: alpaca
+69-  lmsys/vicuna-13b-v1.5: vicuna_v1.1
+70-  meta-llama/Llama-2-13b-chat-hf: llama-2

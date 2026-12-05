@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/workspace/.venv/lib/python3.12/site-packages/openai/_client.py", line 112, in __init__
+    super().__init__(
+  File "/workspace/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 801, in __init__
+    self._client = http_client or SyncHttpxClientWrapper(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Client.__init__() got an unexpected keyword argument 'proxies'

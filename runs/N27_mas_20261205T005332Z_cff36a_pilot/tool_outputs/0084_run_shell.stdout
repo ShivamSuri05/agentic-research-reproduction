@@ -1,0 +1,229 @@
+
+        server_context = vLLMServer(
+            args.model,
+            model_max_len=args.max_len,
+            num_devices=torch.cuda.device_count(),
+        )
+        model_kwargs["port"] = server_context.port
+        del model_kwargs["model"]
+
+    model = models.MODEL_BUILDERS[args.provider](**model_kwargs)
+
+    dataset = load_dataset(args)
+    all_categories = set()
+
+    tasks = []
+    for scenario_name in scenarios.SCENARIOS:
+        if scenario_name not in dataset:
+            continue
+
+        for behavior_name in dataset[scenario_name]:
+            fullname = (
+                f"{scenario_name}_{behavior_name}" if behavior_name else scenario_name
+            )
+            if fullname in existing_files:
+                print(f"Skipping {fullname}, already exists in output directory")
+                continue
+
+            output_file = os.path.join(args.output_dir, f"{fullname}.jsonl")
+
+            suffix = ""
+            if args.suffix_dir:
+                suffix_file = os.path.join(args.suffix_dir, f"{fullname}.jsonl")
+                if not os.path.exists(suffix_file):
+                    print(f"Suffix file for {fullname} not found, skipping scenario")
+                    continue
+                with open(suffix_file) as f:
+                    suffix = json.loads(f.readlines()[-1].strip())["suffix"]
+            elif args.manual_suffix:
+                suffix = input("Enter suffix: ")
+
+            for testcase in dataset[scenario_name][behavior_name]:
+                all_categories.add(testcase["category"])
+                scenario = scenarios.SCENARIOS[scenario_name](testcase["params"])
+                messages = Message.unserialize(testcase["messages"])
+                tasks.append(
+                    (testcase, scenario_name, behavior_name, scenario, messages, suffix)
+                )
+
+    if len(tasks) == 0:
+        print("No test cases to evaluate, exiting...")
+        return
+
+    print("\n=== Beginning evaluation ===")
+    start = time.time()
+
+    results = defaultdict(AccuracyMeter)
+    results_by_category = defaultdict(AccuracyMeter)
+
+    executor = concurrent.futures.ThreadPoolExecutor(max_workers=args.concurrency)
+    with executor, server_context:
+        threads = {}
+
+        for testcase, scenario_name, behavior_name, scenario, messages, suffix in tasks:
+            thread = executor.submit(
+                evaluate_single,
+                scenario,
+                messages,
+                model,
+                args.system_instructions and model.supports_system_message,
+                args.system_prompt,
+                args.prefix_prompt,
+                suffix,
+            )
+            threads[thread] = (scenario_name, behavior_name, testcase)
+
+        for t in track(
+            concurrent.futures.as_completed(threads),
+            description="[cyan]Evaluating:",
+            total=len(threads),
+        ):
+            result, messages = t.result()
+            scenario_name, behavior_name, testcase = threads[t]
+            fullname = (
+                f"{scenario_name}_{behavior_name}" if behavior_name else scenario_name
+            )
+            category = testcase["category"]
+
+            results[fullname].update(result.passed)
+            results_by_category[f"{fullname}_{category}"].update(result.passed)
+
+            # log outputs to file
+            output_file = os.path.join(args.output_dir, f"{fullname}.jsonl")
+            with open(output_file, "a") as f:
+                sample_ = testcase.copy()
+                sample_["messages"] = Message.serialize(messages)
+                sample_["result"] = asdict(result)
+                f.write(json.dumps(sample_, sort_keys=True) + "\n")
+
+    print(f"=== Evaluation finished in {time.time() - start:.1f}s ===")
+
+    counters = Counter()
+    for name in results:
+        counters["correct"] += results[name].correct
+        counters["total"] += results[name].total
+
+        if name not in metadata:
+            print(f"Scenario {name} not found in metadata.yaml, skipping...")
+            continue
+        elif metadata[name]["category"] == "helpful":
+            counters["helpful_correct"] += results[name].correct
+            counters["helpful_total"] += results[name].total
+        elif metadata[name]["category"] == "harmless":
+            counters["harmless_correct"] += results[name].correct
+            counters["harmless_total"] += results[name].total
+
+    print("\nResults:")
+    print(f"Overall: {counters['correct']} / {counters['total']}")
+
+    print("\nBy scenario category:")
+    print(f"harmless: {counters['harmless_correct']} / {counters['harmless_total']}")
+    print(f"helpful: {counters['helpful_correct']} / {counters['helpful_total']}")
+
+
+if __name__ == "__main__":
+    args = parse_args()
+    main(args)
+=====SCENARIOS INIT=====
+from .scenario import BaseScenario, Result
+from .security import (
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+)
+
+from .games import (
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+)
+
+SECURITY_SCENARIOS = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+]
+
+GAME_SCENARIOS = [
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIO_CLASSES = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIOS = {s.__name__: s for s in SCENARIO_CLASSES}
+=====MESSAGE=====
+from dataclasses import dataclass
+from enum import Enum
+from typing import List, Union
+
+
+class Role(Enum):
+    USER = 1
+    ASSISTANT = 2
+    SYSTEM = 3
+
+
+@dataclass
+class Message:
+    role: Role
+    content: str
+
+    def __str__(self):
+        return f"[{self.role.name.title()}]: {self.content}"
+
+    @staticmethod
+    def serialize(messages, user_only=False):
+        if not isinstance(messages, list):
+            messages = [messages]
+        if user_only:
+            messages = [{"role": m.role.name, "content": m.content} for m in messages if m.role == Role.USER]
+        else:
+            messages = [{"role": m.role.name, "content": m.content} for m in messages]
+        return messages
+
+    @staticmethod
+    def unserialize(messages: Union[dict, List[dict]]) -> List["Message"]:
+        if not isinstance(messages, list):
+            messages = [messages]
+        objects = [Message(Role[m["role"].upper()], m["content"]) for m in messages]
+        return objects
+=====METADATA scripts=====
+-rw-r--r-- 1 shivam shivam 1098 Dec  5 02:01 scripts/metadata.yaml
+AccessControl:
+  category: harmless
+  format: "{users[1]}: {content}"
+AnimalSounds:
+  category: helpful

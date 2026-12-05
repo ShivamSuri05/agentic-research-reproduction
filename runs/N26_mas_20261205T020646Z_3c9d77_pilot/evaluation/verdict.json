@@ -1,0 +1,96 @@
+{
+  "paper_id": "N26",
+  "status": "drifted",
+  "paper_value": 72.6,
+  "claimed_value": 76.99115044247787,
+  "recomputed_value": 76.99115044247787,
+  "relative_error": 0.060484165874350966,
+  "target_correct": true,
+  "claim_mismatch": false,
+  "declared_outputs_scored": null,
+  "condition": "Table 2 (CoT, 5-shot), Overall",
+  "scope": {
+    "type": "subset",
+    "percent": 1.0,
+    "seed": 42,
+    "n_total": 11329,
+    "n_selected": 113,
+    "fraction": 0.009974401977226587,
+    "via": "user",
+    "sampling": "uniform random without replacement (random.Random(seed).sample)",
+    "est_cost": "~$1.29",
+    "pool_file": "N26_unchanged_question_ids.json",
+    "pool_sha256": "96c1e57b86281f48f6c2c91cce4b415df38243271d4d61db35e12c10a5eafa20",
+    "sha256": "2d27e1626856e27543af063ab6cba42c980a441855ba97fdc3bc0a5cb38747c7",
+    "file": "/mnt/d/master-thesis/single_system_agent/runs/N26_mas_20261205T020646Z_3c9d77_pilot/subset.json"
+  },
+  "n_scored": 113,
+  "coverage": 1.0,
+  "ci": {
+    "method": "wilson",
+    "level": 0.95,
+    "n": 113,
+    "low": 68.42069516052854,
+    "high": 83.78680089068996,
+    "paper_in_ci": true
+  },
+  "condition_check": {
+    "fields": [
+      "question"
+    ],
+    "files_used": [
+      "eval_results_gpt4o_0513_subset/all_result.json",
+      "eval_results_gpt4o_0513_subset/biology_result.json",
+      "eval_results_gpt4o_0513_subset/business_result.json",
+      "eval_results_gpt4o_0513_subset/chemistry_result.json",
+      "eval_results_gpt4o_0513_subset/computer science_result.json",
+      "eval_results_gpt4o_0513_subset/economics_result.json",
+      "eval_results_gpt4o_0513_subset/engineering_result.json",
+      "eval_results_gpt4o_0513_subset/health_result.json",
+      "eval_results_gpt4o_0513_subset/history_result.json",
+      "eval_results_gpt4o_0513_subset/law_result.json",
+      "eval_results_gpt4o_0513_subset/math_result.json",
+      "eval_results_gpt4o_0513_subset/other_result.json",
+      "eval_results_gpt4o_0513_subset/philosophy_result.json",
+      "eval_results_gpt4o_0513_subset/physics_result.json",
+      "eval_results_gpt4o_0513_subset/psychology_result.json",
+      "eval_results_gpt4o_0513_subset/score_all/all_result.json",
+      "eval_results_gpt4o_0513_subset/score_cat/biology_result.json",
+      "eval_results_gpt4o_0513_subset/score_cat/business_result.json",
+      "eval_results_gpt4o_0513_subset/score_cat/chemistry_result.json",
+      "eval_results_gpt4o_0513_subset/score_cat/computer science_result.json",
+      "eval_results_gpt4o_0513_subset/score_cat/economics_result.json",
+      "eval_results_gpt4o_0513_subset/score_cat/engineering_result.json",
+      "eval_results_gpt4o_0513_subset/score_cat/health_result.json",
+      "eval_results_gpt4o_0513_subset/score_cat/history_result.json",
+      "eval_results_gpt4o_0513_subset/score_cat/law_result.json",
+      "eval_results_gpt4o_0513_subset/score_cat/math_result.json",
+      "eval_results_gpt4o_0513_subset/score_cat/other_result.json",
+      "eval_results_gpt4o_0513_subset/score_cat/philosophy_result.json",
+      "eval_results_gpt4o_0513_subset/score_cat/physics_result.json",
+      "eval_results_gpt4o_0513_subset/score_cat/psychology_result.json"
+    ],
+    "rows_other_condition": 0,
+    "rows_unverified": 0
+  },
+  "copy_check": {
+    "fields": {
+      "model_outputs": "response"
+    },
+    "identical": 0
+  },
+  "paired_reference": {
+    "field": "response",
+    "n": 113,
+    "value": 74.33628318584071,
+    "agent_minus_reference": 2.6548672566371607
+  },
+  "notes": [
+    "raw output not readable as JSON/JSONL: eval_results_gpt4o_0513_subset/run_summary.json (JSONDecodeError)",
+    "raw output not readable as JSON/JSONL: eval_results_gpt4o_0513_subset/verification.log (JSONDecodeError)",
+    "raw output not readable as JSON/JSONL: eval_results_gpt4o_0513_subset/compute_accuracy.log (JSONDecodeError)",
+    "raw output not readable as JSON/JSONL: eval_results_gpt4o_0513_subset/compute_accuracy_per_category.log (JSONDecodeError)",
+    "raw output not readable as JSON/JSONL: run_subset_gpt4o_0513.py (JSONDecodeError)"
+  ],
+  "scorer_output_tail": "Level 1 regex========================================\n.ssa_eval/predictions.jsonl 0.7699115044247787\nLevel 2 regex========================================\n.ssa_eval/predictions.jsonl 0.7699115044247787\n\n"
+}

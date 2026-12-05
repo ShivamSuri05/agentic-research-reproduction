@@ -1,0 +1,12 @@
+=== dirs newer
+.
+./data_subset
+./llm_rules
+./llm_rules/__pycache__
+./llm_rules/models
+./llm_rules/scenarios
+./logs_subset
+./scripts
+./scripts/__pycache__
+./scripts/metadata.yaml
+./scripts_subset

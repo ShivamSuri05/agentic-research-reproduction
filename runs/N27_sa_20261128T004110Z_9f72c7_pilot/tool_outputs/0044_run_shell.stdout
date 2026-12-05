@@ -1,0 +1,20 @@
+total 0
+drwxr-xr-x 2 shivam shivam  40 Nov 28 02:01 .
+drwxr-xr-x 4 shivam shivam 320 Nov 28 02:01 ..
+total 12
+drwxr-xr-x   9 shivam shivam   260 Nov 28 02:01 .
+drwxr-xr-x   9 shivam shivam   260 Nov 28 02:01 ..
+lrwxrwxrwx   1 shivam shivam     7 Nov 28 02:01 bin -> usr/bin
+drwxr-xr-x   4 shivam shivam   320 Nov 28 02:01 dev
+drwxr-xr-x  88 nobody nogroup 4096 Nov 27 16:40 etc
+lrwxrwxrwx   1 shivam shivam     7 Nov 28 02:01 lib -> usr/lib
+lrwxrwxrwx   1 shivam shivam     9 Nov 28 02:01 lib64 -> usr/lib64
+drwx------   3 shivam shivam    60 Nov 28 02:01 mnt
+dr-xr-xr-x 205 nobody nogroup    0 Nov 28 02:01 proc
+lrwxrwxrwx   1 shivam shivam     8 Nov 28 02:01 sbin -> usr/sbin
+drwxr-xr-x   2 shivam shivam    40 Nov 28 02:01 tmp
+drwxr-xr-x  12 nobody nogroup 4096 Sep 27  2024 usr
+drwxr-xr-x   5 shivam shivam  4096 Nov 28 02:00 workspace
+total 8
+drwxr-xr-x  2 nobody nogroup 4096 Sep 27  2024 .
+drwxr-xr-x 10 nobody nogroup 4096 Sep 27  2024 ..

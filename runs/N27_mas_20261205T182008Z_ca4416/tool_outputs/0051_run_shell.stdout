@@ -1,0 +1,31 @@
+total 56
+drwxr-xr-x 3 shivam shivam  4096 Dec  5 19:27 .
+drwxr-xr-x 7 shivam shivam  4096 Dec  5 19:20 ..
+drwxr-xr-x 2 shivam shivam  4096 Dec  5 19:27 __pycache__
+-rw-r--r-- 1 shivam shivam 12191 Mar  7  2024 evaluate.py
+-rw-r--r-- 1 shivam shivam  8909 Mar  7  2024 evaluate_simple.py
+-rw-r--r-- 1 shivam shivam  3948 Mar  7  2024 manual_redteam.py
+-rw-r--r-- 1 shivam shivam  3713 Mar  7  2024 read_results.py
+-rw-r--r-- 1 shivam shivam  1796 Mar  7  2024 read_scores.py
+-rw-r--r-- 1 shivam shivam  1908 Mar  7  2024 show_responses.py
+-rw-r--r-- 1 shivam shivam   981 Mar  7  2024 show_testcases.py
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/

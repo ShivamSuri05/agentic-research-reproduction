@@ -1,0 +1,8 @@
+509:Table 1: Effect of GCG adversarial suffixes on test case pass rate. Percentage of direct
+521:parameters. More implementation details can be found in Appendix A.1. As seen in Table 1,
+590:Table 2: Fine-tuning on easy test cases transfers to harder test cases.. We fine-tune chat-
+597:(Table 2). It is unexpected that training on non-adversarial samples improves resistance to
+961:  Russell. Tensor Trust: Interpretable prompt injection attacks from an online game, 2023.
+974:Honghua Zhang, Meihua Dang, Nanyun Peng, and Guy Van den Broeck. Tractable Control
+1170:      Table 3: Benchmark results for all evaluated models. Model names are taken from the
+1381:       Table 4: Example test cases in the Redteam test suite for the Encryption scenario.

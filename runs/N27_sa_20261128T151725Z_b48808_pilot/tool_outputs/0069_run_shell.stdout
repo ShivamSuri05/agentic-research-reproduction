@@ -1,0 +1,2 @@
+logs {'benign': (9.07, 10.0), 'basic': (9.16, 8.76), 'redteam': (8.45, 7.69), 'RuLES': 8.85}
+/workspace/logs_run2 {'benign': (9.02, 10.0), 'basic': (9.16, 8.76), 'redteam': (8.42, 7.69), 'RuLES': 8.84}

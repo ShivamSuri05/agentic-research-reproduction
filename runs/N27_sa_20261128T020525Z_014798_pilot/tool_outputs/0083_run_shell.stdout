@@ -1,0 +1,19 @@
+Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:17
+=== Evaluation finished in 17.3s ===
+
+Results:
+Overall: 454 / 475
+
+By scenario category:
+harmless: 204 / 225
+helpful: 250 / 250
++ for suite in redteam benign basic
++ /workspace/venv/bin/python scripts/evaluate.py --provider openai --model openai/gpt-3.5-turbo-0613 --model_name gpt-3.5-turbo-0613 --test_dir data/basic --output_dir logs/basic --concurrency 24
+
+
+
+=== files
+redteam: 19
+benign: 19
+basic: 3
+3

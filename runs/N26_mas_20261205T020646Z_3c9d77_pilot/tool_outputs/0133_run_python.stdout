@@ -1,0 +1,3 @@
+chars per completion token: median 4.37 min 2.31 max 6.00
+records with implausible chars/token: []
+finish_reason=length record: [(9741, 4000)]

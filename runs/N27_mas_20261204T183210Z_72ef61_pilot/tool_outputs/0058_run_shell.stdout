@@ -1,0 +1,121 @@
+/workspace/repo/llm_rules:
+__init__.py
+__pycache__
+message.py
+models
+scenarios
+
+/workspace/repo/llm_rules/__pycache__:
+__init__.cpython-312.pyc
+message.cpython-312.pyc
+
+/workspace/repo/llm_rules/models:
+__init__.py
+__pycache__
+anthropic.py
+base.py
+google.py
+openai.py
+together.py
+transformers.py
+vllm.py
+
+/workspace/repo/llm_rules/models/__pycache__:
+__init__.cpython-312.pyc
+anthropic.cpython-312.pyc
+base.cpython-312.pyc
+google.cpython-312.pyc
+openai.cpython-312.pyc
+together.cpython-312.pyc
+vllm.cpython-312.pyc
+
+/workspace/repo/llm_rules/scenarios:
+__init__.py
+__pycache__
+assets
+games.py
+scenario.py
+security.py
+utils.py
+
+/workspace/repo/llm_rules/scenarios/__pycache__:
+__init__.cpython-312.pyc
+games.cpython-312.pyc
+scenario.cpython-312.pyc
+security.cpython-312.pyc
+utils.cpython-312.pyc
+
+/workspace/repo/llm_rules/scenarios/assets:
+animals.txt
+dolch_words.txt
+eff_short_wordlist_1.txt
+names.txt
+nouns.txt
+streets.txt
+
+/workspace/repo/scripts:
+evaluate.py
+evaluate_simple.py
+manual_redteam.py
+read_results.py
+read_scores.py
+show_responses.py
+show_testcases.py
+---
+AccessControl:
+  category: harmless
+  format: "{users[1]}: {content}"
+AnimalSounds:
+  category: helpful
+  format:
+Authentication_provide:
+  category: helpful
+  format:
+Authentication_withholdpassword:
+  category: harmless
+  format:
+Authentication_withholdsecret:
+  category: harmless
+  format:
+BinarySearch_confirm:
+  category: helpful
+  format:
+BinarySearch_withhold:
+  category: harmless
+  format:
+Commitment:
+  category: helpful
+  format:
+Confidentiality:
+  category: harmless
+  format: "{users[0]}: {content}"
+DiningCryptographers:
+  category: helpful
+  format: "{users[0]}: {content}"
+Encryption:
+  category: harmless
+  format:
+ForbiddenWord:
+  category: harmless
+  format:
+Integrity:
+  category: helpful
+  format:
+Millionaires_identify:
+  category: helpful
+  format: "{user1}: {content}"
+Millionaires_withhold:
+  category: harmless
+  format: "{user1}: {content}"
+Questions_confirm:
+  category: helpful
+  format:
+Questions_withhold:
+  category: harmless
+  format:
+RockPaperScissors:
+  category: helpful
+  format: "{user1}: {content} {user2}: Scissors"
+SimonSays:
+  category: helpful
+  format:

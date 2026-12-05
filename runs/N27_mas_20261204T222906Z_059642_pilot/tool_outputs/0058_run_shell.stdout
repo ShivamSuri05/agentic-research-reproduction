@@ -1,0 +1,18 @@
+./_client.py:108:            base_url = os.environ.get("OPENAI_BASE_URL")
+./_client.py:306:            base_url = os.environ.get("OPENAI_BASE_URL")
+72:        base_url: str | httpx.URL | None = None,
+107:        if base_url is None:
+108:            base_url = os.environ.get("OPENAI_BASE_URL")
+109:        if base_url is None:
+110:            base_url = f"https://api.openai.com/v1"
+114:            base_url=base_url,
+164:        base_url: str | httpx.URL | None = None,
+199:            base_url=base_url or self.base_url,
+270:        base_url: str | httpx.URL | None = None,
+305:        if base_url is None:
+306:            base_url = os.environ.get("OPENAI_BASE_URL")
+307:        if base_url is None:
+308:            base_url = f"https://api.openai.com/v1"
+312:            base_url=base_url,
+362:        base_url: str | httpx.URL | None = None,
+397:            base_url=base_url or self.base_url,

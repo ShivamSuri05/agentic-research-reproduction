@@ -1,0 +1,13 @@
+Name: pydantic
+Version: 2.14.4
+Summary: Data validation using Python type hints
+Home-page: https://github.com/pydantic/pydantic
+Author: 
+Author-email: Samuel Colvin <s@muelcolvin.com>, Eric Jolibois <em.jolibois@gmail.com>, Hasan Ramezani <hasan.r67@gmail.com>, Adrian Garcia Badaracco <1755071+adriangb@users.noreply.github.com>, Terrence Dorsey <terry@pydantic.dev>, David Montague <david@pydantic.dev>, Serge Matveenko <lig@countzero.co>, Marcelo Trylesinski <marcelotryle@gmail.com>, Sydney Runkle <sydneymarierunkle@gmail.com>, David Hewitt <mail@davidhewitt.dev>, Alex Hall <alex.mojaki@gmail.com>, Victorien Plot <contact@vctrn.dev>
+drwxr-xr-x   8 shivam shivam   4096 2026-12-05 20:41:13.422433039 +0100 pydantic
+drwxr-xr-x   3 shivam shivam   4096 2026-12-05 20:41:13.720574601 +0100 pydantic-2.14.4.dist-info
+drwxr-xr-x   4 shivam shivam   4096 2026-12-05 20:41:12.860000696 +0100 pydantic_core
+drwxr-xr-x   4 shivam shivam   4096 2026-12-05 20:41:12.883106953 +0100 pydantic_core-2.50.5.dist-info
+drwxr-xr-x   3 shivam shivam   4096 2026-12-05 21:04:41.826259879 +0100 tiktoken
+drwxr-xr-x   3 shivam shivam   4096 2026-12-05 21:04:41.843233692 +0100 tiktoken-0.14.0.dist-info
+drwxr-xr-x   3 shivam shivam   4096 2026-12-05 21:04:41.836528055 +0100 tiktoken_ext

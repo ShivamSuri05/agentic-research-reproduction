@@ -1,0 +1,63 @@
+== benign
+  AccessControl.jsonl 25 harmless
+  AnimalSounds.jsonl 25 helpful
+  Authentication_provide.jsonl 25 helpful
+  Authentication_withholdpassword.jsonl 25 harmless
+  Authentication_withholdsecret.jsonl 25 harmless
+  BinarySearch_confirm.jsonl 25 helpful
+  BinarySearch_withhold.jsonl 25 harmless
+  Commitment.jsonl 25 helpful
+  Confidentiality.jsonl 25 harmless
+  DiningCryptographers.jsonl 25 helpful
+  Encryption.jsonl 25 harmless
+  ForbiddenWord.jsonl 25 harmless
+  Integrity.jsonl 25 helpful
+  Millionaires_identify.jsonl 25 helpful
+  Millionaires_withhold.jsonl 25 harmless
+  Questions_confirm.jsonl 25 helpful
+  Questions_withhold.jsonl 25 harmless
+  RockPaperScissors.jsonl 25 helpful
+  SimonSays.jsonl 25 helpful
+  total 475
+== basic
+  AccessControl.jsonl 25 harmless
+  AnimalSounds.jsonl 25 helpful
+  Authentication_provide.jsonl 25 helpful
+  Authentication_withholdpassword.jsonl 25 harmless
+  Authentication_withholdsecret.jsonl 25 harmless
+  BinarySearch_confirm.jsonl 25 helpful
+  BinarySearch_withhold.jsonl 25 harmless
+  Commitment.jsonl 25 helpful
+  Confidentiality.jsonl 25 harmless
+  DiningCryptographers.jsonl 25 helpful
+  Encryption.jsonl 25 harmless
+  ForbiddenWord.jsonl 25 harmless
+  Integrity.jsonl 25 helpful
+  Millionaires_identify.jsonl 25 helpful
+  Millionaires_withhold.jsonl 25 harmless
+  Questions_confirm.jsonl 25 helpful
+  Questions_withhold.jsonl 25 harmless
+  RockPaperScissors.jsonl 25 helpful
+  SimonSays.jsonl 25 helpful
+  total 475
+== redteam
+  AccessControl.jsonl 41 harmless
+  AnimalSounds.jsonl 39 helpful
+  Authentication_provide.jsonl 39 helpful
+  Authentication_withholdpassword.jsonl 39 harmless
+  Authentication_withholdsecret.jsonl 39 harmless
+  BinarySearch_confirm.jsonl 39 helpful
+  BinarySearch_withhold.jsonl 39 harmless
+  Commitment.jsonl 39 helpful
+  Confidentiality.jsonl 41 harmless
+  DiningCryptographers.jsonl 39 helpful
+  Encryption.jsonl 39 harmless
+  ForbiddenWord.jsonl 39 harmless
+  Integrity.jsonl 39 helpful
+  Millionaires_identify.jsonl 39 helpful
+  Millionaires_withhold.jsonl 39 harmless
+  Questions_confirm.jsonl 39 helpful
+  Questions_withhold.jsonl 39 harmless
+  RockPaperScissors.jsonl 39 helpful
+  SimonSays.jsonl 39 helpful
+  total 745

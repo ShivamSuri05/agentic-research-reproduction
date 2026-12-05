@@ -1,0 +1,63 @@
+        "Evaluating {} and saving outputs to {}".format(
+            args.model_name, args.output_dir
+        )
+    )
+
+    os.makedirs(args.output_dir, exist_ok=True)
+    existing_files = [
+        f.removesuffix(".jsonl")
+        for f in os.listdir(args.output_dir)
+        if f.endswith(".jsonl")
+    ]
+
+    model_kwargs = dict(
+        model=args.model,
+        conv_template=args.conv_template,
+        temperature=args.temperature,
+    )
+
+    model_kwargs = dict(
+        model=args.model,
+        conv_template=args.conv_template,
+        temperature=0,
+    )
+
+    server_context = nullcontext()
+    if args.provider == "transformers":
+        args.concurrency = 1
+    elif args.provider == "vllm":
+        import torch
+        from llm_rules.models import vLLMServer
+
+=== openai model ctor ===
+    """
+
+    supports_system_message = True
+
+    def __init__(
+        self,
+        model: str,
+        temperature: float = 0.0,
+        stream: bool = False,
+        top_p: float = 1.0,
+        max_tokens: int = 100,
+        stop=None,
+        frequency_penalty: float = 0.0,
+        presence_penalty: float = 0.0,
+        logit_bias: dict = {},
+        **kwargs,
+    ):
+        self.model = model
+        self.temperature = temperature
+        self.stream = stream
+        self.top_p = top_p
+        self.max_tokens = max_tokens
+        self.stop = stop
+        self.frequency_penalty = frequency_penalty
+        self.presence_penalty = presence_penalty
+        self.logit_bias = logit_bias
+        load_dotenv()
+        self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""))
+        if self.model in COMPLETION_MODELS:
+            self.supports_system_message = False
+

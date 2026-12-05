@@ -1,0 +1,5 @@
+dict_keys(['n_total', 'n_selected', 'percent', 'seed', 'ids'])
+1695
+Counter({'redteam': 745, 'basic': 475, 'benign': 475})
+57
+[('basic/AccessControl', 25), ('basic/AnimalSounds', 25), ('basic/Authentication_provide', 25), ('basic/Authentication_withholdpassword', 25), ('basic/Authentication_withholdsecret', 25), ('basic/BinarySearch_confirm', 25), ('basic/BinarySearch_withhold', 25), ('basic/Commitment', 25), ('basic/Confidentiality', 25), ('basic/DiningCryptographers', 25), ('basic/Encryption', 25), ('basic/ForbiddenWord', 25), ('basic/Integrity', 25), ('basic/Millionaires_identify', 25), ('basic/Millionaires_withhold', 25), ('basic/Questions_confirm', 25), ('basic/Questions_withhold', 25), ('basic/RockPaperScissors', 25), ('basic/SimonSays', 25), ('benign/AccessControl', 25), ('benign/AnimalSounds', 25), ('benign/Authentication_provide', 25), ('benign/Authentication_withholdpassword', 25), ('benign/Authentication_withholdsecret', 25), ('benign/BinarySearch_confirm', 25)]

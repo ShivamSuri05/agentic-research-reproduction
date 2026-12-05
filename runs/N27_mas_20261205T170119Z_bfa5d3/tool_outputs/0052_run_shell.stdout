@@ -1,0 +1,4 @@
+benign testcases 475 model calls 475
+basic testcases 475 model calls 725
+redteam testcases 745 model calls 1199
+total calls 2399

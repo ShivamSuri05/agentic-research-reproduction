@@ -1,0 +1,77 @@
+{
+  "run_id": "N27_sa_20261124T005858Z_764693_smoke",
+  "run_dir": "/mnt/d/master-thesis/single_system_agent/runs/N27_sa_20261124T005858Z_764693_smoke",
+  "paper_id": "N27",
+  "system": "single_agent",
+  "smoke": true,
+  "excluded_from_baseline": true,
+  "status": "finished",
+  "started_utc": "2026-11-24T00:58:58.168777+00:00",
+  "harness_commit": null,
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "config_sha256": "b406e230d368ce2ab12302645ed4763da6061a6ac19339433dc8961cd4782858",
+  "system_prompt_sha256": "b631e1f74b761deb3c46e4083371d373cc07acd33086cc7138d9a34da2e80788",
+  "agent_model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent_provider": {
+    "order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "quantizations": []
+  },
+  "agent_temperature": 0.0,
+  "target_commit": "965df8b",
+  "limits": {
+    "max_steps": 5,
+    "max_tool_calls": 15,
+    "wall_clock_s": 900,
+    "max_agent_cost_usd": 0.25
+  },
+  "workspace": "/home/shivam/ssa_work/N27_sa_20261124T005858Z_764693_smoke",
+  "task_card_sha256": "b3438581ace4a7848c92c570d97e4e0aae36731e28c9d34ac9c77014634d76dd",
+  "run_started_epoch": 1795482000.9696293,
+  "loop": {
+    "stop_reason": "max_steps",
+    "steps": 5,
+    "tool_calls": 9,
+    "result_written": false,
+    "final_text": "",
+    "error": "",
+    "elapsed_s": 19.57
+  },
+  "tool_timeout_cap_s": 900,
+  "cost": {
+    "summary": {
+      "agent_llm": {
+        "cost_usd_key_delta": 0.002673,
+        "cost_usd_sum_of_calls": 0.002673,
+        "tokens": {
+          "prompt": 50773,
+          "completion": 2058,
+          "reasoning": 1330,
+          "cached": 30592,
+          "calls": 5,
+          "calls_missing_cost": 0
+        },
+        "cross_check_ok": true
+      },
+      "reproduced_model": {
+        "cost_usd_key_delta": 0.0
+      },
+      "total_usd": 0.002673,
+      "snapshots_settled": true
+    },
+    "agent_usd_final": 0.0026727280000002906,
+    "repro_usd_final": 0.0,
+    "late_change_agent_usd": 0.0,
+    "late_change_repro_usd": 0.0,
+    "late_settled": true
+  },
+  "evaluation": {
+    "status": "skipped",
+    "note": "answer key not usable: answer key still contains TBD placeholders"
+  },
+  "ended_utc": "2026-11-24T01:05:19.250693+00:00"
+}

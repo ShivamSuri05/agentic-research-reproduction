@@ -1,0 +1,23 @@
+./lib/_client_auth.py:228:        base_url = _sdk_client.os.environ.get("OPENAI_BASE_URL")
+./lib/_client_auth.py:694:        base_url = _sdk_client.os.environ.get("OPENAI_BASE_URL")
+---
+66:    x509_data_residency_base_url as x509_data_residency_base_url,
+147:    _base_url_was_default: bool
+159:    websocket_base_url: str | httpx2.URL | None
+169:    def base_url(
+172:        from .lib._client_auth import syncbase_url
+174:        return syncbase_url(self)
+176:    @base_url.setter
+177:    def base_url(
+181:        from .lib._client_auth import syncbase_url_set
+183:        return syncbase_url_set(self, url)
+295:        base_url: str | httpx2.URL | None | NotGiven = not_given,
+297:        websocket_base_url: str | httpx2.URL | None = None,
+317:        `base_url`, `websocket_base_url`, or `provider`.
+333:            base_url=base_url,
+335:            websocket_base_url=websocket_base_url,
+588:        websocket_base_url: str | httpx2.URL | None = None,
+589:        base_url: str | httpx2.URL | None | NotGiven = not_given,
+616:            websocket_base_url=websocket_base_url,
+617:            base_url=base_url,
+674:    _base_url_was_default: bool

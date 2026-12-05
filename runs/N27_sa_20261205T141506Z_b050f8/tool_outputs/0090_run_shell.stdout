@@ -1,0 +1,3 @@
+/workspace/repo/llm_rules/models/google.py:5: FutureWarning: 
+{'order': ['Parasail'], 'allow_fallbacks': False, 'quantizations': ['fp16']}
+[' Hi there! How can I assist you today?']

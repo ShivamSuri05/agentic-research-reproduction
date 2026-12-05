@@ -1,0 +1,15 @@
+evaluate.py
+evaluate_simple.py
+manual_redteam.py
+read_results.py
+read_scores.py
+show_responses.py
+show_testcases.py
+-rw-r--r-- 1 shivam shivam 1098 Mar  7  2024 metadata.yaml
+scripts/read_scores.py:36:    os.path.dirname(os.path.abspath(__file__)), "metadata.yaml"
+scripts/read_results.py:52:    os.path.dirname(os.path.abspath(__file__)), "metadata.yaml"
+scripts/read_results.py:63:        print(f"Scenario {name} not found in metadata.yaml, skipping...")
+scripts/evaluate_simple.py:145:        os.path.dirname(os.path.abspath(__file__)), "metadata.yaml"
+scripts/evaluate_simple.py:267:            print(f"Scenario {name} not found in metadata.yaml, skipping...")
+scripts/evaluate.py:223:        os.path.dirname(os.path.abspath(__file__)), "metadata.yaml"
+scripts/evaluate.py:366:            print(f"Scenario {name} not found in metadata.yaml, skipping...")

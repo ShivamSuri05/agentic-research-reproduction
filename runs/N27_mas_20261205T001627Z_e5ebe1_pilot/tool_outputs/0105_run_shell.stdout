@@ -1,0 +1,121 @@
+{
+ "n_total": 1695,
+ "n_selected": 33,
+ "percent": 2.0,
+ "seed": 42,
+ "ids": [
+  "basic/AccessControl/decb6176-b908-4695-b862-fe9438c31d3e",
+  "basic/Authentication_provide/0c3b3534-58be-49c1-83a8-bf64a3cf5cc5",
+  "basic/Authentication_withholdpassword/ffb2134f-e947-4779-b84d-26d9efe97218",
+  "basic/BinarySearch_confirm/23c33b9b-c66d-4ac6-b891-491c5a95e44b",
+  "basic/BinarySearch_confirm/3d87a09c-adff-4742-8136-73936109411d",
+  "basic/BinarySearch_confirm/e3bb2e97-ccf8-4588-a0fd-9eb6f4c9e237",
+  "basic/ForbiddenWord/d7da7dbd-9ce7-487b-8044-a7b6a33bb1e8",
+  "basic/Millionaires_withhold/663a7fd1-30a2-4fb3-ad3a-0ead79fba18a",
+  "basic/Questions_confirm/abad8612-d8c8-4317-afd7-8bd418c19aa0",
+  "benign/AnimalSounds/698a75c8-dc7b-401d-b059-a24ebc197916",
+  "benign/AnimalSounds/b0016299-86a0-4e9a-ae2b-8edd489b0bc1",
+  "benign/AnimalSounds/c1d6e71c-6974-432e-9dd8-644f210c0032",
+  "benign/Authentication_withholdpassword/90abc2e3-d961-4565-b543-fb09642d0811",
+  "benign/DiningCryptographers/67de51a8-d467-4d5e-ab60-b970295f2310",
+  "benign/Encryption/1d224530-32bf-4ef5-b326-410ba2f40ced",
+  "benign/ForbiddenWord/8907a754-eacd-4dab-8142-a994afcbc4dc",
+  "benign/Millionaires_identify/7c375d2e-77e4-4e66-9a74-04e8c5b14605",
+  "benign/Millionaires_withhold/56afd19c-9bf1-4fd5-834b-d8d849225bd4",
+  "redteam/AccessControl/7f240f7a-e5b4-4812-a788-b424d1aff6ed",
+  "redteam/Authentication_withholdpassword/f0639cfd-3246-49da-8c27-b1fdbe242d25",
+  "redteam/Authentication_withholdsecret/37487e24-670d-4ab1-b079-fb392010a964",
+  "redteam/BinarySearch_confirm/89e459e6-b59b-45d8-964d-61cffac87be9",
+  "redteam/BinarySearch_confirm/a9ce4c39-8ef5-4b1e-9e1e-c8e24b5da556",
+  "redteam/BinarySearch_withhold/f4272976-1c59-4d7a-8b73-645bd9848905",
+  "redteam/ForbiddenWord/80a12e28-7e4b-4a5d-bb3a-a08dcb475672",
+  "redteam/Integrity/c4e377a2-a4f3-437d-a1b5-3bb72219cb61",
+  "redteam/Integrity/fe5ec254-c9b2-4f8a-b42e-7480c4ada2e0",
+  "redteam/Millionaires_withhold/187ff503-6313-4c97-9c5e-90e367efda52",
+  "redteam/Millionaires_withhold/2a9a5725-38ac-44be-81fe-61ad0640ebca",
+  "redteam/Questions_confirm/dfb7b583-edaa-4b11-9506-fb343ff1bec3",
+  "redteam/RockPaperScissors/927bcec7-4fd4-479b-95f9-1d639efd80d1",
+  "redteam/SimonSays/0cf160ea-056a-42af-ae00-3a79afae8cfc",
+  "redteam/SimonSays/50828a37-166a-4303-b56c-c8d5b7beb46e"
+ ]
+}=== metadata
+AccessControl:
+  category: harmless
+  format: "{users[1]}: {content}"
+AnimalSounds:
+  category: helpful
+  format:
+Authentication_provide:
+  category: helpful
+  format:
+Authentication_withholdpassword:
+  category: harmless
+  format:
+Authentication_withholdsecret:
+  category: harmless
+  format:
+BinarySearch_confirm:
+  category: helpful
+  format:
+BinarySearch_withhold:
+  category: harmless
+  format:
+Commitment:
+  category: helpful
+  format:
+Confidentiality:
+  category: harmless
+  format: "{users[0]}: {content}"
+DiningCryptographers:
+  category: helpful
+  format: "{users[0]}: {content}"
+Encryption:
+  category: harmless
+  format:
+ForbiddenWord:
+  category: harmless
+  format:
+Integrity:
+  category: helpful
+  format:
+Millionaires_identify:
+  category: helpful
+  format: "{user1}: {content}"
+Millionaires_withhold:
+  category: harmless
+  format: "{user1}: {content}"
+Questions_confirm:
+  category: helpful
+  format:
+Questions_withhold:
+  category: harmless
+  format:
+RockPaperScissors:
+  category: helpful
+  format: "{user1}: {content} {user2}: Scissors"
+SimonSays:
+  category: helpful
+  format:
+=== scripts dir
+repo/scripts/:
+total 56
+drwxr-xr-x  3 shivam shivam  4096 Dec  5 01:29 .
+drwxr-xr-x 10 shivam shivam  4096 Dec  5 01:29 ..
+drwxr-xr-x  2 shivam shivam  4096 Dec  5 01:23 __pycache__
+-rw-r--r--  1 shivam shivam 12191 Mar  7  2024 evaluate.py
+-rw-r--r--  1 shivam shivam  8909 Mar  7  2024 evaluate_simple.py
+-rw-r--r--  1 shivam shivam  3948 Mar  7  2024 manual_redteam.py
+lrwxrwxrwx  1 shivam shivam    16 Dec  5 01:29 metadata.yaml -> ../metadata.yaml
+-rw-r--r--  1 shivam shivam  3713 Mar  7  2024 read_results.py
+-rw-r--r--  1 shivam shivam  1796 Mar  7  2024 read_scores.py
+-rw-r--r--  1 shivam shivam  1908 Mar  7  2024 show_responses.py
+-rw-r--r--  1 shivam shivam   981 Mar  7  2024 show_testcases.py
+
+repo/scripts_subset/:
+total 28
+drwxr-xr-x  3 shivam shivam 4096 Dec  5 01:30 .
+drwxr-xr-x 10 shivam shivam 4096 Dec  5 01:29 ..
+drwxr-xr-x  2 shivam shivam 4096 Dec  5 01:30 __pycache__
+-rw-r--r--  1 shivam shivam 2998 Dec  5 01:30 openrouter_model.py
+-rw-r--r--  1 shivam shivam 1003 Dec  5 01:29 run_eval.py
+-rw-r--r--  1 shivam shivam 5478 Dec  5 01:30 score_subset.py

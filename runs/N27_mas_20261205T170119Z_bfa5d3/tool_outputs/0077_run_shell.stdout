@@ -1,0 +1,5 @@
+    ev.main(args)
+  File "/workspace/repo/scripts/evaluate.py", line 225, in main
+    with open(metadata_file) as f:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repo/scripts/metadata.yaml'

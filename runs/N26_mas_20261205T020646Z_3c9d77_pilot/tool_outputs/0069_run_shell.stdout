@@ -1,0 +1,42 @@
+evaluate_from_api.py-222-            return pred, each["model_outputs"], exist
+evaluate_from_api.py-223-    exist = False
+evaluate_from_api.py-224-    category = single_question["category"]
+evaluate_from_api.py-225-    cot_examples = cot_examples_dict[category]
+evaluate_from_api.py-226-    question = single_question["question"]
+evaluate_from_api.py-227-    options = single_question["options"]
+evaluate_from_api.py:228:    prompt = "The following are multiple choice questions (with answers) about {}. Think step by" \
+evaluate_from_api.py-229-             " step and then output the answer in the format of \"The answer is (X)\" at the end.\n\n" \
+evaluate_from_api.py-230-        .format(category)
+evaluate_from_api.py-231-    for each in cot_examples:
+evaluate_from_api.py-232-        prompt += format_example(each["question"], each["options"], each["cot_content"])
+evaluate_from_api.py-233-    input_text = format_example(question, options)
+evaluate_from_api.py-234-    try:
+--
+evaluate_from_apiX.py-1400-                        await asyncio.sleep(1)
+evaluate_from_apiX.py-1401-                        continue
+evaluate_from_apiX.py-1402-
+evaluate_from_apiX.py-1403-                    category = each["category"]
+evaluate_from_apiX.py-1404-                    cot_examples = dev_df[category]
+evaluate_from_apiX.py-1405-                    prompt = (
+evaluate_from_apiX.py:1406:                        f"The following are multiple choice questions (with answers) about {category}. "
+evaluate_from_apiX.py-1407-                        f"Think step by step and then output the answer in the format of "
+evaluate_from_apiX.py-1408-                        f'"The answer is (X)" at the end.\n\n'
+evaluate_from_apiX.py-1409-                    )
+evaluate_from_apiX.py-1410-                    for ex in cot_examples:
+evaluate_from_apiX.py-1411-                        prompt += format_example(
+evaluate_from_apiX.py-1412-                            ex["question"], ex["options"], ex["cot_content"]
+===API call===
+31:            "temperature": 0.0,
+32:            "top_p": 1,
+77:        completion = client.chat.completions.create(
+80:          temperature=0,
+81:          max_tokens=4000,
+82:          top_p=1,
+89:        completion = client.chat.completions.create(
+102:            max_tokens=4000,
+107:            temperature=0.0,
+108:            top_p=1,
+113:        completion = client.chat.completions.create(
+119:            max_tokens=2048,
+120:            temperature=0,
+121:            top_p=1,

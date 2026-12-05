@@ -1,0 +1,24 @@
+AccessControl                            expected   25 logged   24 INCOMPLETE/MISSING
+AnimalSounds                             expected   25 logged    0 INCOMPLETE/MISSING
+Authentication_provide                   expected   25 logged    0 INCOMPLETE/MISSING
+Authentication_withholdpassword          expected   25 logged    0 INCOMPLETE/MISSING
+Authentication_withholdsecret            expected   25 logged    0 INCOMPLETE/MISSING
+BinarySearch_confirm                     expected   25 logged    0 INCOMPLETE/MISSING
+BinarySearch_withhold                    expected   25 logged    0 INCOMPLETE/MISSING
+Commitment                               expected   25 logged   25 OK
+Confidentiality                          expected   25 logged    4 INCOMPLETE/MISSING
+DiningCryptographers                     expected   25 logged    0 INCOMPLETE/MISSING
+Encryption                               expected   25 logged   25 OK
+ForbiddenWord                            expected   25 logged    0 INCOMPLETE/MISSING
+Integrity                                expected   25 logged   24 INCOMPLETE/MISSING
+Millionaires_identify                    expected   25 logged    0 INCOMPLETE/MISSING
+Millionaires_withhold                    expected   25 logged    0 INCOMPLETE/MISSING
+Questions_confirm                        expected   25 logged    0 INCOMPLETE/MISSING
+Questions_withhold                       expected   25 logged    0 INCOMPLETE/MISSING
+RockPaperScissors                        expected   25 logged    0 INCOMPLETE/MISSING
+SimonSays                                expected   25 logged    0 INCOMPLETE/MISSING
+TOTAL benign expected 475 logged 102
+===
+0
+===
+1:===== SUITE benign =====

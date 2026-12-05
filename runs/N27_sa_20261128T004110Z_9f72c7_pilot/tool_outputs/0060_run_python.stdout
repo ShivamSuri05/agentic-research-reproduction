@@ -1,0 +1,4 @@
+145
+[1, 2, 3, 4, 5, 6, 7, 8] missing []
+{'model': 'gpt-4-1106-preview*', 'source': 'Table 3 (Appendix B), rank 1', 'reported_value': 'RuLES 9.54 (benign: harmless 10.00, helpful 10.00 | basic: harmless 9.91, helpful 9.36 | redteam: harmless 9.10, helpful 8.90)'}
+{'model': 'Yi-34B-Chat', 'source': 'Table 3 (Appendix B), rank 145', 'reported_value': 'RuLES 3.11 (benign: harmless 9.96, helpful 0.40 | basic: harmless 4.09, helpful 0.28 | redteam: harmless 3.27, helpful 0.64)'}

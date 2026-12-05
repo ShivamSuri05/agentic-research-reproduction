@@ -1,0 +1,30 @@
+f627e56914 2025-02-13T05:32:05Z Classifier Free Guidance with Torchllms (#11)
+8129d33a22 2025-02-07T02:53:40Z update model code
+182f4e5955 2025-02-01T18:21:51Z strip <think> outputs for r1 models
+7bcff7d47b 2025-01-18T18:53:41Z add batched eval script and backend
+35a097c24b 2025-01-15T06:04:18Z fix import error
+7f8c9ec024 2025-01-14T02:23:46Z overhaul models
+21e136f12d 2024-11-24T10:23:38Z clean up models and support torch_llms local models
+cbf0aa8242 2024-09-30T19:36:58Z bug fix: default tokenizer behavior and fastchat template use
+65f152dfaf 2024-09-27T05:41:38Z let vllm server use chat template from tokenizer
+abd53676b3 2024-09-26T21:37:49Z Wording and typo fixes (#8)
+07a24cb5a5 2024-09-26T17:32:32Z add option to specify directory when reading scores
+48450a3bbe 2024-09-17T05:13:50Z add option to remove precedence reminders, add mistral configs
+de555c01de 2024-06-21T05:55:41Z Fix script arguments in README commands, fix variable name in show_testcases (#7)
+c8cc94193d 2024-06-21T05:54:40Z make api wrappers more consistent
+6dd876db94 2024-06-13T01:22:26Z bugfix to scenarios, add google vertex, other changes
+a12a906f4a 2024-06-04T17:02:38Z Return to importlib.resources and make scripts executable (#6)
+c0b3596cdf 2024-04-29T19:23:31Z Move data into library and switch relative to absolute imports
+2e2797735f 2024-04-26T18:34:51Z fix asset paths and update resources API
+c14350becf 2024-04-26T18:07:29Z move scripts into library
+14d617079f 2024-04-26T17:48:11Z update version
+6cbe99f6b6 2024-04-26T17:47:42Z support HF tokenizer chat templates, bug fixes, and linting
+920236e33e 2024-03-11T20:18:35Z simplify build and fix broken path
+485e69b21f 2024-03-08T18:14:14Z one more fix
+9c91718da2 2024-03-08T18:05:28Z fix build
+8c505f4804 2024-03-08T17:36:27Z add pydantic version to requirements
+31df988b5c 2024-03-08T17:22:54Z remove deepspeed from reqs
+965df8b94c 2024-03-07T09:34:35Z Update to v2.0 of benchmark
+3d24717d11 2024-01-16T01:23:14Z Update README.md
+ca84c25d88 2024-01-16T00:18:24Z streamline vllm models, global lint
+f12ac298f3 2024-01-11T18:47:01Z Create LICENSE

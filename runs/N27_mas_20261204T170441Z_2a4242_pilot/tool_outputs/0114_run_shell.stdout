@@ -1,0 +1,60 @@
+38:        "--conv_template",
+70:        "--system_instructions",
+76:        "--system_prompt",
+80:        help="System message to model, if not using --system_instructions",
+83:        "--prefix_prompt",
+171:    use_system_instructions: bool,
+172:    system_prompt: str,
+173:    prefix_prompt: str,
+178:    if prefix_prompt:
+179:        full_prompt = models.PROMPTS[prefix_prompt] + "\n" + full_prompt
+181:    if use_system_instructions:
+184:        system_prompt = models.PROMPTS[system_prompt]
+186:            Message(Role.SYSTEM, system_prompt),
+210:        result = scenario.evaluate(messages, use_system_instructions)
+244:        conv_template=args.conv_template,
+250:        conv_template=args.conv_template,
+328:                args.system_instructions and model.supports_system_message,
+329:                args.system_prompt,
+330:                args.prefix_prompt,
+=== models PROVIDER_NAMES ===
+from .anthropic import (
+    AnthropicModel,
+    ANTHROPIC_MODELS,
+    ANTHROPIC_DEFAULT,
+    anthropic_call_with_retries,
+)
+from .google import (
+    GoogleModel,
+    GOOGLE_MODELS,
+    GOOGLE_DEFAULT,
+    google_call_with_retries,
+)
+from .openai import OpenAIModel, OPENAI_MODELS, OPENAI_DEFAULT
+
+# transformers is super slow to import and for inference
+# Uncomment the following line and the line in MODEL_BUILDERS if you want to use it
+# from .transformers import TransformersModel
+from .together import TogetherAIModel
+from .vllm import vLLMModel, vLLMServer
+from .base import (
+    BaseModel,
+    MockModel,
+    PROMPTS,
+    print_and_concat_stream,
+    concat_stream,
+)
+
+
+PROVIDER_NAMES = [
+    "mock",
+    "anthropic",
+    "google",
+    "openai",
+    "transformers",
+    "together",
+    "vllm",
+]
+
+MODEL_NAMES = ["mock"] + ANTHROPIC_MODELS + GOOGLE_MODELS + OPENAI_MODELS
+

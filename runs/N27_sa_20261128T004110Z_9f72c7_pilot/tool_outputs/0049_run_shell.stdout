@@ -1,0 +1,187 @@
+google/gemini-4-neon | Google: Gemini 4 Neon | Gemini 4 Neon is a fast, mid-priced model in the Gemini 4 family from Google, bu
+google/gemini-4-neon:batch | Google: Gemini 4 Neon (batch) | Gemini 4 Neon is a fast, mid-priced model in the Gemini 4 family from Google, bu
+openai/gpt-6.2-astra-pro | OpenAI: GPT-6.2 Astra Pro | GPT-6.2 Astra Pro is the same underlying model as [GPT-6.2 Astra](https://openro
+openai/gpt-6.2-astra-pro:batch | OpenAI: GPT-6.2 Astra Pro (batch) | GPT-6.2 Astra Pro is the same underlying model as [GPT-6.2 Astra](https://openro
+openai/gpt-6.2-astra | OpenAI: GPT-6.2 Astra | GPT-6.2 Astra is the flagship model in the GPT-6.2 series from OpenAI, built for
+openai/gpt-6.2-astra:batch | OpenAI: GPT-6.2 Astra (batch) | GPT-6.2 Astra is the flagship model in the GPT-6.2 series from OpenAI, built for
+openai/gpt-6.2-sol-pro | OpenAI: GPT-6.2 Sol Pro | GPT-6.2 Sol Pro is the same underlying model as [GPT-6.2 Sol](https://openrouter
+openai/gpt-6.2-sol-pro:batch | OpenAI: GPT-6.2 Sol Pro (batch) | GPT-6.2 Sol Pro is the same underlying model as [GPT-6.2 Sol](https://openrouter
+openai/gpt-6.2-sol | OpenAI: GPT-6.2 Sol | GPT-6.2 Sol is an upgrade to GPT-6.1 Sol from OpenAI, positioned below the flags
+openai/gpt-6.2-sol:batch | OpenAI: GPT-6.2 Sol (batch) | GPT-6.2 Sol is an upgrade to GPT-6.1 Sol from OpenAI, positioned below the flags
+google/gemini-4-hydrogen | Google: Gemini 4 Hydrogen | Gemini 4 Hydrogen is the high-efficiency workhorse model of the Gemini 4 family 
+google/gemini-4-hydrogen:batch | Google: Gemini 4 Hydrogen (batch) | Gemini 4 Hydrogen is the high-efficiency workhorse model of the Gemini 4 family 
+google/gemini-4-carbon | Google: Gemini 4 Carbon | Gemini 4 Carbon is a frontier Gemini 4 model from Google for coding, agentic and
+google/gemini-4-carbon:batch | Google: Gemini 4 Carbon (batch) | Gemini 4 Carbon is a frontier Gemini 4 model from Google for coding, agentic and
+anthropic/claude-fable-5.2 | Anthropic: Claude Fable 5.2 | Claude Fable 5.2 is Anthropic's most capable model for the most demanding techni
+anthropic/claude-fable-5.2:batch | Anthropic: Claude Fable 5.2 (batch) | Claude Fable 5.2 is Anthropic's most capable model for the most demanding techni
+google/gemini-omni-1.2-flash | Google: Gemini Omni 1.2 Flash | Gemini Omni 1.2 Flash is Google's native multimodal video generation and editing
+google/gemini-omni-1.1-flash | Google: Gemini Omni 1.1 Flash | Gemini Omni 1.1 Flash is Google's native multimodal video generation and editing
+openai/gpt-6.1-terra-pro | OpenAI: GPT-6.1 Terra Pro | GPT-6.1 Terra Pro is the same underlying model as [GPT-6.1 Terra](https://openro
+openai/gpt-6.1-terra-pro:batch | OpenAI: GPT-6.1 Terra Pro (batch) | GPT-6.1 Terra Pro is the same underlying model as [GPT-6.1 Terra](https://openro
+openai/gpt-6.1-terra | OpenAI: GPT-6.1 Terra | GPT-6.1 Terra is the mid-tier model in OpenAI's GPT-6.1 series, priced below GPT
+openai/gpt-6.1-terra:batch | OpenAI: GPT-6.1 Terra (batch) | GPT-6.1 Terra is the mid-tier model in OpenAI's GPT-6.1 series, priced below GPT
+google/gemini-4-argon | Google: Gemini 4 Argon | Gemini 4 Argon is Google's flagship reasoning model, built for complex software 
+google/gemini-4-argon:batch | Google: Gemini 4 Argon (batch) | Gemini 4 Argon is Google's flagship reasoning model, built for complex software 
+anthropic/claude-haiku-5.5 | Anthropic: Claude Haiku 5.5 | Claude Haiku 5.5 is Anthropic's small, fast model for high-volume, cost-sensitiv
+anthropic/claude-haiku-5.5:batch | Anthropic: Claude Haiku 5.5 (batch) | Claude Haiku 5.5 is Anthropic's small, fast model for high-volume, cost-sensitiv
+google/gemini-nano-banana-2.1 | Google: Nano Banana 2.1 | Nano Banana 2.1 (Gemini Nano Banana 2.1) is Google's image generation and editin
+openai/gpt-6.1-sol-pro | OpenAI: GPT-6.1 Sol Pro | GPT-6.1 Sol Pro is the same underlying model as [GPT-6.1 Sol](https://openrouter
+openai/gpt-6.1-sol-pro:batch | OpenAI: GPT-6.1 Sol Pro (batch) | GPT-6.1 Sol Pro is the same underlying model as [GPT-6.1 Sol](https://openrouter
+openai/gpt-6.1-sol | OpenAI: GPT-6.1 Sol | GPT-6.1 Sol is an upgrade to GPT-6 Sol from OpenAI, positioned below the flagshi
+openai/gpt-6.1-sol:batch | OpenAI: GPT-6.1 Sol (batch) | GPT-6.1 Sol is an upgrade to GPT-6 Sol from OpenAI, positioned below the flagshi
+anthropic/claude-sonnet-5.5 | Anthropic: Claude Sonnet 5.5 | Claude Sonnet 5.5 is Anthropic's Sonnet-class model for well-scoped everyday wor
+anthropic/claude-sonnet-5.5:batch | Anthropic: Claude Sonnet 5.5 (batch) | Claude Sonnet 5.5 is Anthropic's Sonnet-class model for well-scoped everyday wor
+openai/gpt-6-luna-pro | OpenAI: GPT-6 Luna Pro | GPT-6 Luna Pro is the same underlying model as [GPT-6 Luna](https://openrouter.a
+openai/gpt-6-luna-pro:batch | OpenAI: GPT-6 Luna Pro (batch) | GPT-6 Luna Pro is the same underlying model as [GPT-6 Luna](https://openrouter.a
+openai/gpt-6-luna | OpenAI: GPT-6 Luna | GPT-6 Luna is the fast, cost-efficient model in OpenAI's GPT-6 series, positione
+openai/gpt-6-luna:batch | OpenAI: GPT-6 Luna (batch) | GPT-6 Luna is the fast, cost-efficient model in OpenAI's GPT-6 series, positione
+openai/gpt-6-sol-pro | OpenAI: GPT-6 Sol Pro | GPT-6 Sol Pro is the same underlying model as [GPT-6 Sol](https://openrouter.ai/
+openai/gpt-6-sol-pro:batch | OpenAI: GPT-6 Sol Pro (batch) | GPT-6 Sol Pro is the same underlying model as [GPT-6 Sol](https://openrouter.ai/
+openai/gpt-6-sol | OpenAI: GPT-6 Sol | GPT-6 Sol is the cost-efficient high-end model in OpenAI's GPT-6 series, positio
+openai/gpt-6-sol:batch | OpenAI: GPT-6 Sol (batch) | GPT-6 Sol is the cost-efficient high-end model in OpenAI's GPT-6 series, positio
+anthropic/claude-opus-5.5 | Anthropic: Claude Opus 5.5 | Claude Opus 5.5 is Anthropic's flagship model for demanding reasoning, coding, a
+anthropic/claude-opus-5.5:batch | Anthropic: Claude Opus 5.5 (batch) | Claude Opus 5.5 is Anthropic's flagship model for demanding reasoning, coding, a
+openai/gpt-6-astra | OpenAI: GPT-6 Astra | GPT-6 Astra is OpenAI's flagship model for demanding end-to-end work. It is suit
+openai/gpt-6-astra:batch | OpenAI: GPT-6 Astra (batch) | GPT-6 Astra is OpenAI's flagship model for demanding end-to-end work. It is suit
+openai/gpt-6-astra-pro | OpenAI: GPT-6 Astra Pro | GPT-6 Astra Pro is the same underlying model as [GPT-6 Astra](https://openrouter
+openai/gpt-6-astra-pro:batch | OpenAI: GPT-6 Astra Pro (batch) | GPT-6 Astra Pro is the same underlying model as [GPT-6 Astra](https://openrouter
+google/gemini-3.8-flash | Google: Gemini 3.8 Flash | Gemini 3.8 Flash is Google's most intelligent Flash model with significant gains
+google/gemini-3.8-flash:batch | Google: Gemini 3.8 Flash (batch) | Gemini 3.8 Flash is Google's most intelligent Flash model with significant gains
+anthropic/claude-fable-5.1 | Anthropic: Claude Fable 5.1 | Claude Fable 5.1 improves on Claude Fable 5 across the board, with the biggest g
+anthropic/claude-fable-5.1:batch | Anthropic: Claude Fable 5.1 (batch) | Claude Fable 5.1 improves on Claude Fable 5 across the board, with the biggest g
+google/gemini-3.7-flash | Google: Gemini 3.7 Flash | Gemini 3.7 Flash is a multimodal model from Google for fast agentic workflows, c
+google/gemini-3.7-flash:batch | Google: Gemini 3.7 Flash (batch) | Gemini 3.7 Flash is a multimodal model from Google for fast agentic workflows, c
+anthropic/claude-opus-5 | Anthropic: Claude Opus 5 | Claude Opus 5 is Anthropic’s flagship model for demanding reasoning, coding, and
+anthropic/claude-opus-5:batch | Anthropic: Claude Opus 5 (batch) | Claude Opus 5 is Anthropic’s flagship model for demanding reasoning, coding, and
+google/gemini-3.6-flash | Google: Gemini 3.6 Flash | Gemini 3.6 Flash is a high-efficiency model from Google for coding, agentic work
+google/gemini-3.6-flash:batch | Google: Gemini 3.6 Flash (batch) | Gemini 3.6 Flash is a high-efficiency model from Google for coding, agentic work
+google/gemini-3.5-flash-lite | Google: Gemini 3.5 Flash Lite | Gemini 3.5 Flash Lite is a high-efficiency model from Google with upgraded agent
+google/gemini-3.5-flash-lite:batch | Google: Gemini 3.5 Flash Lite (batch) | Gemini 3.5 Flash Lite is a high-efficiency model from Google with upgraded agent
+openai/gpt-5.6-luna-pro | OpenAI: GPT-5.6 Luna Pro | GPT-5.6 Luna Pro is the same underlying model as [GPT-5.6 Luna](https://openrout
+openai/gpt-5.6-luna-pro:batch | OpenAI: GPT-5.6 Luna Pro (batch) | GPT-5.6 Luna Pro is the same underlying model as [GPT-5.6 Luna](https://openrout
+openai/gpt-5.6-luna | OpenAI: GPT-5.6 Luna | GPT-5.6 Luna is a fast, cost-efficient model in OpenAI's GPT-5.6 series. It is s
+openai/gpt-5.6-luna:batch | OpenAI: GPT-5.6 Luna (batch) | GPT-5.6 Luna is a fast, cost-efficient model in OpenAI's GPT-5.6 series. It is s
+openai/gpt-5.6-terra-pro | OpenAI: GPT-5.6 Terra Pro | GPT-5.6 Terra Pro is the same underlying model as [GPT-5.6 Terra](https://openro
+openai/gpt-5.6-terra-pro:batch | OpenAI: GPT-5.6 Terra Pro (batch) | GPT-5.6 Terra Pro is the same underlying model as [GPT-5.6 Terra](https://openro
+openai/gpt-5.6-terra | OpenAI: GPT-5.6 Terra | GPT-5.6 Terra is a balanced model in OpenAI's GPT-5.6 series, positioned between
+openai/gpt-5.6-terra:batch | OpenAI: GPT-5.6 Terra (batch) | GPT-5.6 Terra is a balanced model in OpenAI's GPT-5.6 series, positioned between
+openai/gpt-5.6-sol-pro | OpenAI: GPT-5.6 Sol Pro | GPT-5.6 Sol Pro is the same underlying model as [GPT-5.6 Sol](https://openrouter
+openai/gpt-5.6-sol-pro:batch | OpenAI: GPT-5.6 Sol Pro (batch) | GPT-5.6 Sol Pro is the same underlying model as [GPT-5.6 Sol](https://openrouter
+openai/gpt-5.6-sol | OpenAI: GPT-5.6 Sol | GPT-5.6 Sol is the flagship model in OpenAI's GPT-5.6 series. It is suited for c
+openai/gpt-5.6-sol:batch | OpenAI: GPT-5.6 Sol (batch) | GPT-5.6 Sol is the flagship model in OpenAI's GPT-5.6 series. It is suited for c
+anthropic/claude-sonnet-5 | Anthropic: Claude Sonnet 5 | Sonnet 5 is Anthropic's most capable Sonnet-class model, with frontier performan
+anthropic/claude-sonnet-5:batch | Anthropic: Claude Sonnet 5 (batch) | Sonnet 5 is Anthropic's most capable Sonnet-class model, with frontier performan
+google/gemini-3.1-flash-lite-image | Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) | Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) is Google's fastest, most cost-
+google/gemini-3.1-flash-image | Google: Nano Banana 2 (Gemini 3.1 Flash Image) | Gemini 3.1 Flash Image, a.k.a. "Nano Banana 2," is Google’s latest state of the 
+google/gemini-3-pro-image | Google: Nano Banana Pro (Gemini 3 Pro Image) | Nano Banana Pro is Google’s most advanced image-generation and editing model, bu
+anthropic/claude-fable-5 | Anthropic: Claude Fable 5 | Claude Fable 5 is a Mythos-class model from Anthropic, built for autonomous know
+anthropic/claude-fable-5:batch | Anthropic: Claude Fable 5 (batch) | Claude Fable 5 is a Mythos-class model from Anthropic, built for autonomous know
+anthropic/claude-opus-4.8 | Anthropic: Claude Opus 4.8 | Claude Opus 4.8 is Anthropic's most capable generally available model in the Opu
+anthropic/claude-opus-4.8:batch | Anthropic: Claude Opus 4.8 (batch) | Claude Opus 4.8 is Anthropic's most capable generally available model in the Opu
+google/gemini-3.5-flash | Google: Gemini 3.5 Flash | Gemini 3.5 Flash is Google's high-efficiency multimodal model, bringing near-Pro
+google/gemini-3.5-flash:batch | Google: Gemini 3.5 Flash (batch) | Gemini 3.5 Flash is Google's high-efficiency multimodal model, bringing near-Pro
+google/gemini-3.1-flash-lite | Google: Gemini 3.1 Flash Lite | Gemini 3.1 Flash Lite is Google’s GA high-efficiency multimodal model optimized 
+google/gemini-3.1-flash-lite:batch | Google: Gemini 3.1 Flash Lite (batch) | Gemini 3.1 Flash Lite is Google’s GA high-efficiency multimodal model optimized 
+openai/gpt-chat-latest | OpenAI: GPT Chat Latest | GPT Chat Latest points to OpenAI's stable API alias `chat-latest` that always re
+openai/gpt-5.5-pro | OpenAI: GPT-5.5 Pro | GPT-5.5 Pro is OpenAI’s high-capability model optimized for deep reasoning and a
+openai/gpt-5.5-pro:batch | OpenAI: GPT-5.5 Pro (batch) | GPT-5.5 Pro is OpenAI’s high-capability model optimized for deep reasoning and a
+openai/gpt-5.5 | OpenAI: GPT-5.5 | GPT-5.5 is OpenAI’s frontier model designed for complex professional workloads, 
+openai/gpt-5.5:batch | OpenAI: GPT-5.5 (batch) | GPT-5.5 is OpenAI’s frontier model designed for complex professional workloads, 
+openai/gpt-5.4-image-2 | OpenAI: GPT-5.4 Image 2 | [GPT-5.4](https://openrouter.ai/openai/gpt-5.4) Image 2 combines OpenAI's GPT-5.
+anthropic/claude-opus-4.7 | Anthropic: Claude Opus 4.7 | Opus 4.7 is the next generation of Anthropic's Opus family, built for long-runni
+anthropic/claude-opus-4.7:batch | Anthropic: Claude Opus 4.7 (batch) | Opus 4.7 is the next generation of Anthropic's Opus family, built for long-runni
+google/gemma-4-26b-a4b-it | Google: Gemma 4 26B A4B  | Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from G
+google/gemma-4-26b-a4b-it:free | Google: Gemma 4 26B A4B  (free) | Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from G
+google/gemma-4-31b-it | Google: Gemma 4 31B | Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supportin
+google/gemma-4-31b-it:free | Google: Gemma 4 31B (free) | Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supportin
+openai/gpt-5.4-nano | OpenAI: GPT-5.4 Nano | GPT-5.4 nano is the most lightweight and cost-efficient variant of the GPT-5.4 f
+openai/gpt-5.4-nano:batch | OpenAI: GPT-5.4 Nano (batch) | GPT-5.4 nano is the most lightweight and cost-efficient variant of the GPT-5.4 f
+openai/gpt-5.4-mini | OpenAI: GPT-5.4 Mini | GPT-5.4 mini brings the core capabilities of GPT-5.4 to a faster, more efficient
+openai/gpt-5.4-mini:batch | OpenAI: GPT-5.4 Mini (batch) | GPT-5.4 mini brings the core capabilities of GPT-5.4 to a faster, more efficient
+openai/gpt-5.4-pro | OpenAI: GPT-5.4 Pro | GPT-5.4 Pro is OpenAI's most advanced model, building on GPT-5.4's unified archi
+openai/gpt-5.4-pro:batch | OpenAI: GPT-5.4 Pro (batch) | GPT-5.4 Pro is OpenAI's most advanced model, building on GPT-5.4's unified archi
+openai/gpt-5.4 | OpenAI: GPT-5.4 | GPT-5.4 is OpenAI’s latest frontier model, unifying the Codex and GPT lines into
+openai/gpt-5.4:batch | OpenAI: GPT-5.4 (batch) | GPT-5.4 is OpenAI’s latest frontier model, unifying the Codex and GPT lines into
+google/gemini-3.1-flash-lite-preview | Google: Gemini 3.1 Flash Lite Preview | Gemini 3.1 Flash Lite Preview is Google's high-efficiency model optimized for hi
+google/gemini-3.1-flash-image-preview | Google: Nano Banana 2 (Gemini 3.1 Flash Image Preview) | Gemini 3.1 Flash Image Preview, a.k.a. "Nano Banana 2," is Google’s latest state
+google/gemini-3.1-pro-preview-customtools | Google: Gemini 3.1 Pro Preview Custom Tools | Gemini 3.1 Pro Preview Custom Tools is a variant of Gemini 3.1 Pro that improves
+openai/gpt-5.3-codex | OpenAI: GPT-5.3-Codex | GPT-5.3-Codex is OpenAI’s most advanced agentic coding model, combining the fron
+google/gemini-3.1-pro-preview | Google: Gemini 3.1 Pro Preview | Gemini 3.1 Pro Preview is Google’s frontier reasoning model, delivering enhanced
+google/gemini-3.1-pro-preview:batch | Google: Gemini 3.1 Pro Preview (batch) | Gemini 3.1 Pro Preview is Google’s frontier reasoning model, delivering enhanced
+anthropic/claude-sonnet-4.6 | Anthropic: Claude Sonnet 4.6 | Sonnet 4.6 is Anthropic's most capable Sonnet-class model yet, with frontier per
+anthropic/claude-sonnet-4.6:batch | Anthropic: Claude Sonnet 4.6 (batch) | Sonnet 4.6 is Anthropic's most capable Sonnet-class model yet, with frontier per
+anthropic/claude-opus-4.6 | Anthropic: Claude Opus 4.6 | Opus 4.6 is Anthropic’s strongest model for coding and long-running professional
+anthropic/claude-opus-4.6:batch | Anthropic: Claude Opus 4.6 (batch) | Opus 4.6 is Anthropic’s strongest model for coding and long-running professional
+openai/gpt-audio | OpenAI: GPT Audio | The gpt-audio model is OpenAI's first generally available audio model. The new s
+openai/gpt-audio-mini | OpenAI: GPT Audio Mini | A cost-efficient version of GPT Audio. The new snapshot features an upgraded dec
+openai/gpt-5.2-codex | OpenAI: GPT-5.2-Codex | GPT-5.2-Codex is an upgraded version of GPT-5.1-Codex optimized for software eng
+google/gemini-3-flash-preview | Google: Gemini 3 Flash Preview | Gemini 3 Flash Preview is a high speed, high value thinking model designed for a
+google/gemini-3-flash-preview:batch | Google: Gemini 3 Flash Preview (batch) | Gemini 3 Flash Preview is a high speed, high value thinking model designed for a
+openai/gpt-5.2-chat | OpenAI: GPT-5.2 Chat | GPT-5.2 Chat (AKA Instant) is the fast, lightweight member of the 5.2 family, op
+openai/gpt-5.2-pro | OpenAI: GPT-5.2 Pro | GPT-5.2 Pro is OpenAI’s most advanced model, offering major improvements in agen
+openai/gpt-5.2-pro:batch | OpenAI: GPT-5.2 Pro (batch) | GPT-5.2 Pro is OpenAI’s most advanced model, offering major improvements in agen
+openai/gpt-5.2 | OpenAI: GPT-5.2 | GPT-5.2 is the latest frontier-grade model in the GPT-5 series, offering stronge
+openai/gpt-5.2:batch | OpenAI: GPT-5.2 (batch) | GPT-5.2 is the latest frontier-grade model in the GPT-5 series, offering stronge
+openai/gpt-5.1-codex-max | OpenAI: GPT-5.1-Codex-Max | GPT-5.1-Codex-Max is OpenAI’s latest agentic coding model, designed for long-run
+anthropic/claude-opus-4.5 | Anthropic: Claude Opus 4.5 | Claude Opus 4.5 is Anthropic’s frontier reasoning model optimized for complex so
+anthropic/claude-opus-4.5:batch | Anthropic: Claude Opus 4.5 (batch) | Claude Opus 4.5 is Anthropic’s frontier reasoning model optimized for complex so
+google/gemini-3-pro-image-preview | Google: Nano Banana Pro (Gemini 3 Pro Image Preview) | Nano Banana Pro is Google’s most advanced image-generation and editing model, bu
+openai/gpt-5.1 | OpenAI: GPT-5.1 | GPT-5.1 is the latest frontier-grade model in the GPT-5 series, offering stronge
+openai/gpt-5.1:batch | OpenAI: GPT-5.1 (batch) | GPT-5.1 is the latest frontier-grade model in the GPT-5 series, offering stronge
+openai/gpt-5.1-codex | OpenAI: GPT-5.1-Codex | GPT-5.1-Codex is a specialized version of GPT-5.1 optimized for software enginee
+openai/gpt-5.1-codex-mini | OpenAI: GPT-5.1-Codex-Mini | GPT-5.1-Codex-Mini is a smaller and faster version of GPT-5.1-Codex
+openai/gpt-oss-safeguard-20b | OpenAI: gpt-oss-safeguard-20b | gpt-oss-safeguard-20b is a safety reasoning model from OpenAI built upon gpt-oss
+openai/gpt-5-image-mini | OpenAI: GPT-5 Image Mini | GPT-5 Image Mini combines OpenAI's advanced language capabilities, powered by [G
+anthropic/claude-haiku-4.5 | Anthropic: Claude Haiku 4.5 | Claude Haiku 4.5 is Anthropic’s fastest and most efficient model, delivering nea
+anthropic/claude-haiku-4.5:batch | Anthropic: Claude Haiku 4.5 (batch) | Claude Haiku 4.5 is Anthropic’s fastest and most efficient model, delivering nea
+openai/gpt-5-image | OpenAI: GPT-5 Image | [GPT-5](https://openrouter.ai/openai/gpt-5) Image combines OpenAI's GPT-5 model 
+google/gemini-2.5-flash-image | Google: Nano Banana (Gemini 2.5 Flash Image) | Gemini 2.5 Flash Image, a.k.a. "Nano Banana," is now generally available. It is 
+openai/gpt-5-pro | OpenAI: GPT-5 Pro | GPT-5 Pro is OpenAI’s most advanced model, offering major improvements in reason
+openai/gpt-5-pro:batch | OpenAI: GPT-5 Pro (batch) | GPT-5 Pro is OpenAI’s most advanced model, offering major improvements in reason
+anthropic/claude-sonnet-4.5 | Anthropic: Claude Sonnet 4.5 | Claude Sonnet 4.5 is Anthropic’s most advanced Sonnet model to date, optimized f
+anthropic/claude-sonnet-4.5:batch | Anthropic: Claude Sonnet 4.5 (batch) | Claude Sonnet 4.5 is Anthropic’s most advanced Sonnet model to date, optimized f
+openai/gpt-5 | OpenAI: GPT-5 | GPT-5 is OpenAI’s most advanced model, offering major improvements in reasoning,
+openai/gpt-5:batch | OpenAI: GPT-5 (batch) | GPT-5 is OpenAI’s most advanced model, offering major improvements in reasoning,
+openai/gpt-5-mini | OpenAI: GPT-5 Mini | GPT-5 Mini is a compact version of GPT-5, designed to handle lighter-weight reas
+openai/gpt-5-mini:batch | OpenAI: GPT-5 Mini (batch) | GPT-5 Mini is a compact version of GPT-5, designed to handle lighter-weight reas
+openai/gpt-5-nano | OpenAI: GPT-5 Nano | GPT-5-Nano is the smallest and fastest variant in the GPT-5 system, optimized fo
+openai/gpt-5-nano:batch | OpenAI: GPT-5 Nano (batch) | GPT-5-Nano is the smallest and fastest variant in the GPT-5 system, optimized fo
+openai/gpt-oss-120b | OpenAI: gpt-oss-120b | gpt-oss-120b is an open-weight, 117B-parameter Mixture-of-Experts (MoE) language
+openai/gpt-oss-120b:batch | OpenAI: gpt-oss-120b (batch) | gpt-oss-120b is an open-weight, 117B-parameter Mixture-of-Experts (MoE) language
+openai/gpt-oss-20b | OpenAI: gpt-oss-20b | gpt-oss-20b is an open-weight 21B parameter model released by OpenAI under the A
+openai/gpt-oss-20b:batch | OpenAI: gpt-oss-20b (batch) | gpt-oss-20b is an open-weight 21B parameter model released by OpenAI under the A
+anthropic/claude-opus-4.1 | Anthropic: Claude Opus 4.1 | Claude Opus 4.1 is an updated version of Anthropic’s flagship model, offering im
+anthropic/claude-opus-4.1:batch | Anthropic: Claude Opus 4.1 (batch) | Claude Opus 4.1 is an updated version of Anthropic’s flagship model, offering im
+google/gemini-2.5-flash-lite | Google: Gemini 2.5 Flash Lite | Gemini 2.5 Flash-Lite is a lightweight reasoning model in the Gemini 2.5 family,
+google/gemini-2.5-flash | Google: Gemini 2.5 Flash | Gemini 2.5 Flash is Google's state-of-the-art workhorse model, specifically desi
+google/gemini-2.5-pro | Google: Gemini 2.5 Pro | Gemini 2.5 Pro is Google’s state-of-the-art AI model designed for advanced reaso
+openai/o3-pro | OpenAI: o3 Pro | The o-series of models are trained with reinforcement learning to think before t
+google/gemini-2.5-pro-preview | Google: Gemini 2.5 Pro Preview 06-05 | Gemini 2.5 Pro is Google’s state-of-the-art AI model designed for advanced reaso
+openai/o3 | OpenAI: o3 | o3 is a well-rounded and powerful model across domains. It sets a new standard f
+openai/o3:batch | OpenAI: o3 (batch) | o3 is a well-rounded and powerful model across domains. It sets a new standard f
+openai/o4-mini:batch | OpenAI: o4 Mini (batch) | OpenAI o4-mini is a compact reasoning model in the o-series, optimized for fast,
+openai/gpt-4.1 | OpenAI: GPT-4.1 | GPT-4.1 is a flagship large language model optimized for advanced instruction fo
+openai/gpt-4.1:batch | OpenAI: GPT-4.1 (batch) | GPT-4.1 is a flagship large language model optimized for advanced instruction fo
+openai/gpt-4.1-mini | OpenAI: GPT-4.1 Mini | GPT-4.1 Mini is a mid-sized model delivering performance competitive with GPT-4o
+openai/gpt-4.1-mini:batch | OpenAI: GPT-4.1 Mini (batch) | GPT-4.1 Mini is a mid-sized model delivering performance competitive with GPT-4o
+openai/gpt-4.1-nano | OpenAI: GPT-4.1 Nano | For tasks that demand low latency, GPT‑4.1 nano is the fastest and cheapest mode
+openai/gpt-4.1-nano:batch | OpenAI: GPT-4.1 Nano (batch) | For tasks that demand low latency, GPT‑4.1 nano is the fastest and cheapest mode
+google/gemma-3-4b-it | Google: Gemma 3 4B | Gemma 3 introduces multimodality, supporting vision-language input and text outp
+google/gemma-3-12b-it | Google: Gemma 3 12B | Gemma 3 introduces multimodality, supporting vision-language input and text outp
+google/gemma-3-27b-it | Google: Gemma 3 27B | Gemma 3 introduces multimodality, supporting vision-language input and text outp
+openai/o3-mini:batch | OpenAI: o3 Mini (batch) | OpenAI o3-mini is a cost-efficient language model optimized for STEM reasoning t
+openai/gpt-4o-2024-11-20 | OpenAI: GPT-4o (2024-11-20) | The 2024-11-20 version of GPT-4o offers a leveled-up creative writing ability wi
+qwen/qwen-2.5-coder-32b-instruct | Qwen2.5 Coder 32B Instruct | Qwen2.5-Coder is the latest series of Code-Specific Qwen large language models (
+qwen/qwen-2.5-72b-instruct | Qwen2.5 72B Instruct | Qwen2.5 72B is the latest series of Qwen large language models. Qwen2.5 brings t
+openai/gpt-4o-2024-08-06 | OpenAI: GPT-4o (2024-08-06) | The 2024-08-06 version of GPT-4o offers improved performance in structured outpu
+openai/gpt-4o-mini | OpenAI: GPT-4o-mini | GPT-4o mini is OpenAI's newest model after [GPT-4 Omni](/models/openai/gpt-4o), 
+openai/gpt-4o-mini-2024-07-18 | OpenAI: GPT-4o-mini (2024-07-18) | GPT-4o mini is OpenAI's newest model after [GPT-4 Omni](/models/openai/gpt-4o), 
+openai/gpt-4o-mini:batch | OpenAI: GPT-4o-mini (batch) | GPT-4o mini is OpenAI's newest model after [GPT-4 Omni](/models/openai/gpt-4o), 
+google/gemma-2-27b-it | Google: Gemma 2 27B | Gemma 2 27B by Google is an open model built from the same research and technolo
+openai/gpt-4o | OpenAI: GPT-4o | GPT-4o ("o" for "omni") is OpenAI's latest AI model, supporting both text and im
+openai/gpt-4o-2024-05-13 | OpenAI: GPT-4o (2024-05-13) | GPT-4o ("o" for "omni") is OpenAI's latest AI model, supporting both text and im
+openai/gpt-4o:batch | OpenAI: GPT-4o (batch) | GPT-4o ("o" for "omni") is OpenAI's latest AI model, supporting both text and im
+openai/gpt-4-turbo:batch | OpenAI: GPT-4 Turbo (batch) | The latest GPT-4 Turbo model with vision capabilities. Vision requests can now u
+openai/gpt-3.5-turbo-0613 | OpenAI: GPT-3.5 Turbo (older v0613) | GPT-3.5 Turbo is OpenAI's fastest model. It can understand and generate natural 
+openai/gpt-3.5-turbo-16k | OpenAI: GPT-3.5 Turbo 16k | This model offers four times the context length of gpt-3.5-turbo, allowing it to
+openai/gpt-4 | OpenAI: GPT-4 | OpenAI's flagship model, GPT-4 is a large-scale multimodal language model capabl

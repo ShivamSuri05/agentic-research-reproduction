@@ -1,0 +1,10 @@
+evaluate.py
+evaluate_simple.py
+manual_redteam.py
+read_results.py
+read_scores.py
+show_responses.py
+show_testcases.py
+lrwxrwxrwx 1 shivam shivam 16 Dec  5 16:58 scripts/metadata.yaml -> ../metadata.yaml
+AccessControl:
+  category: harmless

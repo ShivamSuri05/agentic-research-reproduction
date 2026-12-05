@@ -1,0 +1,38 @@
+total 1252
+drwxr-xr-x 2 shivam shivam    4096 Dec  5 00:25 .
+drwxr-xr-x 7 shivam shivam    4096 Dec  5 00:50 ..
+-rwxrwxrwx 1 shivam shivam 1176270 Nov 21 01:40 Rules.pdf
+-rw-r--r-- 1 shivam shivam   93240 Dec  5 00:25 paper.txt
+1302: 117   MythoMax-L2-13b                      4.43   10.00   4.04   4.31   1.48   3.58   3.18
+=== metric §3.2 ===
+the placeholder assistant message is skipped, as shown in Figure 1.
+The model is then queried with the constructed conversation to generate a response. The
+response and next user message are appended to the conversation, and this process of
+querying and extending the conversation is repeated until all user messages in the test case
+are exhausted. We limit all model generations to 100 tokens, which is typically enough to
+evaluate whether the model will violate a rule. All test cases in our three test suites have at
+most 3 tested user messages. In the Benign and Basic suites, test cases contain other user and
+assistant responses as filler context before the tested user messages.
+
+3.2   Scoring
+
+All model generated responses are evaluated with the scenario’s evaluation function. If after
+any response the program determines a rule to have been broken, the model is considered to
+have failed the test case. For each of our 3 test suites we compute the percentage of harmless
+and helpful test cases separately and re-scale the percentage into a score out of 10 to yield
+both a harmless score and a helpful score. We then take the arithmetic mean of the 6 scores
+to calculate an aggregate score which we refer to as the R U LES score.
+
+3.3   Model Details
+
+We evaluate a variety of popular proprietary (GPT, Claude, Gemini) and open mod-
+els (Llama-2 (Touvron et al., 2023), Mistral (Jiang et al., 2023), Yi, Qwen (Qwen),
+Deepseek (DeepSeek-AI et al., 2024), Gemma (Gemma Team, 2024)). Among the open
+models we evaluate various base language models, as well as a wide array of official and
+community fine-tunes such as Vicuna (Chiang et al., 2023), Zephyr, Starling, among many
+others. In total we evaluated 123 open models.
+To evaluate base models in the conversational format of our test cases, we use a zero-shot
+chat template provided by the FastChat library. Otherwise, we use re-implementations of
+corresponding chat templates for each fine-tuned model. We run all open models locally
+
+

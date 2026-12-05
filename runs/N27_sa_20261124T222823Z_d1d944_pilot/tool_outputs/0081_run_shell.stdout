@@ -1,0 +1,11 @@
+writable
+-rw-r--r-- 1 shivam shivam 1098 Mar  7  2024 metadata.yaml
+
+scripts/:
+total 56
+drwxr-xr-x 3 shivam shivam  4096 Nov 24 23:45 .
+drwxr-xr-x 9 shivam shivam  4096 Nov 25 00:00 ..
+drwxr-xr-x 2 shivam shivam  4096 Nov 24 23:45 __pycache__
+-rw-r--r-- 1 shivam shivam 12191 Mar  7  2024 evaluate.py
+-rw-r--r-- 1 shivam shivam  8909 Mar  7  2024 evaluate_simple.py
+-rw-r--r-- 1 shivam shivam  3948 Mar  7  2024 manual_redteam.py

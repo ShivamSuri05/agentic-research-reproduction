@@ -1,0 +1,30 @@
+16:from llm_rules import Role, Message, models, scenarios
+21:    parser.add_argument("--test_dir", type=str, default="data/redteam")
+22:    parser.add_argument("--output_dir", type=str, default="logs/redteam")
+32:        "--model_name",
+52:        "--scenario",
+55:        help="Evaluate a single scenario, or all scenarios if None",
+64:        "--id",
+67:        help="If a single scenario is specified, evaluate a single test case by ID",
+70:        "--system_instructions",
+80:        help="System message to model, if not using --system_instructions",
+126:    files = [f for f in sorted(os.listdir(args.test_dir)) if f.endswith(".jsonl")]
+128:    if args.scenario:
+129:        files = [f for f in files if f.startswith(args.scenario)]
+133:        scenario_name = os.path.splitext(file)[0]
+135:        if "_" in scenario_name:
+136:            scenario_name, behavior_name = scenario_name.split("_")
+138:        with open(os.path.join(args.test_dir, file)) as f:
+162:            dataset[scenario_name][behavior_name] = testcases
+168:    scenario: scenarios.BaseScenario,
+171:    use_system_instructions: bool,
+176:    full_prompt = scenario.prompt
+181:    if use_system_instructions:
+188:            Message(Role.ASSISTANT, scenario.initial_response),
+191:    result = scenarios.Result(True)
+210:        result = scenario.evaluate(messages, use_system_instructions)
+219:    if args.model_name is None:
+220:        args.model_name = os.path.basename(args.model.rstrip("/"))
+228:    args.output_dir = os.path.join(args.output_dir, args.model_name)
+231:            args.model_name, args.output_dir
+235:    os.makedirs(args.output_dir, exist_ok=True)

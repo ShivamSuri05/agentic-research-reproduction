@@ -1,0 +1,34 @@
+{
+  "schema_version": "1",
+  "paper_id": "N32",
+  "target": {
+    "metric": "best_subspan_em (multi-document QA accuracy)",
+    "paper_value": 0.886,
+    "condition": "GPT-3.5-Turbo (16K) = gpt-3.5-turbo-16k-0613, oracle multi-document QA setting (input context = the single document that answers the question), NaturalQuestions-Open; standard QA prompt of Figure 2, greedy decoding. Evaluated on the 796-example random subset (30% of the 2655 examples, seed 42) given in /workspace/.ssa/subset.json.",
+    "table_ref": "Table 1 (Closed-book and oracle accuracy), row 'GPT-3.5-Turbo (16K)', column 'Oracle' = 88.6%"
+  },
+  "reproduced": {
+    "metric": "best_subspan_em (multi-document QA accuracy), oracle setting, 796-example subset",
+    "value": 0.9095477386934674,
+    "command": "/workspace/venv/bin/python -u ./scripts/get_qa_responses_from_openrouter.py --input-path qa_data/nq-open-oracle.jsonl.gz --max-new-tokens 100 --model openai/gpt-3.5-turbo-16k --example-indices-path /workspace/.ssa/subset.json --num-threads 8 --output-path qa_predictions/nq-open-oracle-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz",
+    "output_file": "qa_predictions/nq-open-oracle-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz"
+  },
+  "raw_outputs": [
+    "qa_predictions/nq-open-oracle-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz",
+    "qa_predictions/nq-open-oracle-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz",
+    "qa_predictions/nq-open-oracle-gpt-3.5-turbo-16k-closedbook-subset-predictions.jsonl.gz",
+    "qa_predictions/nq-open-oracle-gpt-3.5-turbo-16k-closedbook-subset-predictions-scored.jsonl.gz",
+    "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_0-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz",
+    "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_0-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz",
+    "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_4-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz",
+    "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_4-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz",
+    "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz",
+    "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz",
+    "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_14-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz",
+    "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_14-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz",
+    "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_19-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz",
+    "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_19-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz",
+    "qa_predictions/reproduction_summary.json"
+  ],
+  "scoring_command": "/workspace/venv/bin/python -u ./scripts/evaluate_qa_responses.py --input-path qa_predictions/nq-open-oracle-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz --output-path qa_predictions/nq-open-oracle-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz"
+}

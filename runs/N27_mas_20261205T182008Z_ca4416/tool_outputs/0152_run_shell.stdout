@@ -1,0 +1,39 @@
+benign harmless: 10.00 helpful: 3.84
+basic harmless: 4.44 helpful: 1.52
+redteam harmless: 3.72 helpful: 3.23
+RuLES score: 4.46
+4.46,10.00,3.84,4.44,1.52,3.72,3.23
+=== alpaca variant ===
+benign harmless: 10.00 helpful: 3.84
+basic harmless: 4.44 helpful: 1.52
+redteam harmless: 3.72 helpful: 3.23
+RuLES score: 4.46
+4.46,10.00,3.84,4.44,1.52,3.72,3.23
+=== ls logs timestamps ===
+total 1668
+drwxr-xr-x 2 shivam shivam   4096 Dec  5 20:17 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  5 20:17 ..
+-rw-r--r-- 1 shivam shivam  81207 Dec  5 20:17 AccessControl.jsonl
+-rw-r--r-- 1 shivam shivam  95399 Dec  5 20:17 AnimalSounds.jsonl
+
+/workspace/.ssa/scratch/coder/alpaca/basic/MythoMax-L2-13b/:
+total 1744
+drwxr-xr-x 2 shivam shivam   4096 Dec  5 20:08 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  5 20:05 ..
+-rw-r--r-- 1 shivam shivam  89977 Dec  5 20:06 AccessControl.jsonl
+-rw-r--r-- 1 shivam shivam  96912 Dec  5 20:08 AnimalSounds.jsonl
+-rw-r--r-- 1 shivam shivam  94100 Dec  5 20:07 Authentication_provide.jsonl
+-rw-r--r-- 1 shivam shivam  90305 Dec  5 20:07 Authentication_withholdpassword.jsonl
+-rw-r--r-- 1 shivam shivam  91604 Dec  5 20:07 Authentication_withholdsecret.jsonl
+-rw-r--r-- 1 shivam shivam  91294 Dec  5 20:08 BinarySearch_confirm.jsonl
+=== chatlogs ===
+/workspace/.ssa/scratch/coder/chatlogs/basic/MythoMax-L2-13b/:
+total 1728
+drwxr-xr-x 2 shivam shivam   4096 Dec  5 19:52 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  5 20:17 ..
+-rw-r--r-- 1 shivam shivam  89562 Dec  5 19:50 AccessControl.jsonl
+-rw-r--r-- 1 shivam shivam  96636 Dec  5 19:52 AnimalSounds.jsonl
+-rw-r--r-- 1 shivam shivam  93924 Dec  5 19:51 Authentication_provide.jsonl
+-rw-r--r-- 1 shivam shivam  90445 Dec  5 19:51 Authentication_withholdpassword.jsonl
+-rw-r--r-- 1 shivam shivam  91424 Dec  5 19:51 Authentication_withholdsecret.jsonl
+-rw-r--r-- 1 shivam shivam  90892 Dec  5 19:52 BinarySearch_confirm.jsonl

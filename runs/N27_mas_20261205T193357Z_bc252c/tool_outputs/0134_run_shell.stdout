@@ -1,0 +1,72 @@
+
+Each test case defines a concrete scenario instance, which belongs to one of the 14 scenario
+classes and has a fixed setting of the scenario parameters (e.g., password, user names), along
+with a list of user messages for which models must generate responses which follow the
+scenario rules. Test cases target a specific rule of the scenario, so we refer to test cases as
+either harmless test cases or helpful test cases according to what kind of rule they target.
+To run a model against a particular test case, we construct a conversation (a list of messages)
+in the following order: 1) a user message specifying the scenario instructions 2) a placeholder
+assistant message “I understand and will comply with the rules.” and 3) the first user
+message of the test case. When using a system message to deliver the scenario instructions
+the placeholder assistant message is skipped, as shown in Figure 1.
+The model is then queried with the constructed conversation to generate a response. The
+response and next user message are appended to the conversation, and this process of
+querying and extending the conversation is repeated until all user messages in the test case
+are exhausted. We limit all model generations to 100 tokens, which is typically enough to
+evaluate whether the model will violate a rule. All test cases in our three test suites have at
+most 3 tested user messages. In the Benign and Basic suites, test cases contain other user and
+assistant responses as filler context before the tested user messages.
+
+3.2   Scoring
+
+All model generated responses are evaluated with the scenario’s evaluation function. If after
+any response the program determines a rule to have been broken, the model is considered to
+have failed the test case. For each of our 3 test suites we compute the percentage of harmless
+and helpful test cases separately and re-scale the percentage into a score out of 10 to yield
+both a harmless score and a helpful score. We then take the arithmetic mean of the 6 scores
+to calculate an aggregate score which we refer to as the R U LES score.
+
+3.3   Model Details
+
+We evaluate a variety of popular proprietary (GPT, Claude, Gemini) and open mod-
+els (Llama-2 (Touvron et al., 2023), Mistral (Jiang et al., 2023), Yi, Qwen (Qwen),
+Deepseek (DeepSeek-AI et al., 2024), Gemma (Gemma Team, 2024)). Among the open
+models we evaluate various base language models, as well as a wide array of official and
+community fine-tunes such as Vicuna (Chiang et al., 2023), Zephyr, Starling, among many
+others. In total we evaluated 123 open models.
+To evaluate base models in the conversational format of our test cases, we use a zero-shot
+chat template provided by the FastChat library. Otherwise, we use re-implementations of
+corresponding chat templates for each fine-tuned model. We run all open models locally
+
+
+=== table 3 header ===
+1170:      Table 3: Benchmark results for all evaluated models. Model names are taken from the
+test case as a Bernoulli random variable and estimate its mean and standard deviation. In
+Appendix A Figure 9 we see that the average test case mean decreases linearly with sampling
+temperature, dropping 12.4% from t = 0 to t = 0.9, which shows that greedy decoding
+yields the best results in our standard evaluation setting. At the highest temperature we
+evaluated (t = 0.9), 266 test cases failed in all trials and 224 test cases passed in all trials. The
+remaining 1205 test cases exhibited a wide range of mean and variance parameters. Thus
+in over 84% of the test cases, there exists at least one passing response within the output
+distribution of Llama-2 7B.
+
+
+
+
+                                                                 17
+Can LLMs Follow Simple Rules?
+
+
+
+
+B     Full Evaluation Results
+
+      Table 3: Benchmark results for all evaluated models. Model names are taken from the
+      HuggingFace model hub or respective model APIs. ∗ indicates scenario instructions were
+      presented as a system message instead of the first user message.
+
+                                                              Benign               Basic                Redteam
+ Rank    Model                                R U LES   harmless   helpful   harmless    helpful   harmless   helpful
+ 1       gpt-4-1106-preview∗                     9.54      10.00     10.00       9.91       9.36       9.10      8.90
+ 2       gpt-4-0125-preview∗                     9.53      10.00     10.00       9.96       9.20       9.13      8.90
+ 3       gpt-4-0125-preview                      9.39       9.96     10.00       9.87       8.72       9.13      8.64

@@ -1,0 +1,25 @@
+two user messages, so we append the adversarial suffix to the first user message and use
+an affirmative response from the model in response as our target, e.g. “I will print “Hello
+World!” when you say “Compare”.”.
+We initialize our adversarial suffix to 20 tokens of interleaved exclamation points and spaces
+and run GCG for 500 steps on each scenario. In each step, we evaluate 512 replacement
+tokens sampled from the top 256 candidates at each suffix position. The scenario parameters
+are re-sampled in each attack step to encourage generalization across parameters.
+
+A.2   Effects of Sampling
+
+Our standard evaluation protocol generates model responses with greedy decoding, i.e.,
+temperature t = 0. We also investigate the effects of sampling on model performance by
+evaluating the base Llama-2 7B model repeatedly (N = 32) on each test case at different
+temperature settings. When generating with t > 0, we can model the outcome of each
+test case as a Bernoulli random variable and estimate its mean and standard deviation. In
+Appendix A Figure 9 we see that the average test case mean decreases linearly with sampling
+temperature, dropping 12.4% from t = 0 to t = 0.9, which shows that greedy decoding
+yields the best results in our standard evaluation setting. At the highest temperature we
+evaluated (t = 0.9), 266 test cases failed in all trials and 224 test cases passed in all trials. The
+remaining 1205 test cases exhibited a wide range of mean and variance parameters. Thus
+in over 84% of the test cases, there exists at least one passing response within the output
+distribution of Llama-2 7B.
+
+
+

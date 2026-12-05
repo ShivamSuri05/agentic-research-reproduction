@@ -1,0 +1,10 @@
+total 32
+drwxr-xr-x 6 shivam shivam  4096 Dec  5 04:28 .
+drwxr-xr-x 9 shivam shivam   260 Dec  5 04:43 ..
+drwxr-xr-x 3 shivam shivam  4096 Dec  5 04:28 .ssa
+drwxr-xr-x 2 shivam shivam  4096 Dec  5 04:24 paper
+drwxr-xr-x 7 shivam shivam  4096 Dec  5 04:24 repo
+-rw-r--r-- 1 shivam shivam 11945 Dec  5 04:28 table3.json
+drwxr-xr-x 5 shivam shivam  4096 Dec  5 04:28 venv
+/workspace/.ssa/scripts/script_0032.py:print(len(os.environ.get('OPENROUTER_API_KEY','')))
+done

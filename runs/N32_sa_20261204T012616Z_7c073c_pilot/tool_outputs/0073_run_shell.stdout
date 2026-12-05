@@ -1,0 +1,14 @@
+Q: when is the next deadpool movie being released | gold: ['May 18, 2018'] | pred: The next Deadpool movie, Deadpool 2, was scheduled to be released in t | score: 1.0
+Q: the south west wind blows across nigeria between | gold: ['till September'] | pred: The south west wind, also known as the Maritime Tropical air mass, blo | score: 0.0
+Q: when is the last time the philadelphia won the superbowl | gold: ['Super Bowl LII,', '2017'] | pred: The last time the Philadelphia Eagles won the Super Bowl was in Super  | score: 1.0
+Q: who designed the garden city of new earswick | gold: ['planner Raymond Unwin', 'architect Barry Parker', 'Raymond Unwin'] | pred: The garden city of New Earswick was designed by the planner Raymond Un | score: 1.0
+Q: what is the main mineral in lithium batteries | gold: ['Lithium', 'lithium'] | pred: The main mineral in lithium batteries is lithium, which is used in the | score: 1.0
+Q: right to property according to the constitution of india is a | gold: ['constitutional right'] | pred: According to the Constitution of India, the right to property is no lo | score: 1.0
+
+Q: the south west wind blows across nigeria between | gold: ['till September'] | pred: The south west wind, also known as the Maritime Tropical air mass, blows across Nigeria pr
+Q: what type of car is a jeep considered | gold: ['off-road vehicles', 'light utility vehicles', 'sport utility vehicles'] | pred: A Jeep is considered a sport utility vehicle (SUV) and off-road vehicle. While Jeep's curr
+Q: where is the protien made in the cell | gold: ['in the cell nucleus', 'cell nucleus'] | pred: Protein is made in the cell's cytoplasm, specifically on the ribosomes. While transcriptio
+Q: where are unipolar neurons found in spinal cord | gold: ['the distal dorsal root'] | pred: Unipolar neurons, more specifically pseudounipolar neurons, are found with their cell bodi
+Q: who did cora marry in once upon a time | gold: ['Henry'] | pred: In *Once Upon a Time*, Cora married King Xavier. This is evident from the context in which
+
+n_prompts_match_first_line: Write a high-quality answer for the given question using only the provided searc

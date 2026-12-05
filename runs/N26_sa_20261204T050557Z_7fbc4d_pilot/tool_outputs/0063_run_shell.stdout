@@ -1,0 +1,11 @@
+{
+ "corr": 88.0,
+ "wrong": 25.0,
+ "acc": 0.7787610619469026
+}
+random-fallback q (3781) counted: [(None, 'J')]
+{
+ "business": {
+  "corr": 7.0,
+  "wrong": 1.0,
+  "acc": 0.875

@@ -1,0 +1,17 @@
+early: ('11', 'gpt-3.5-turbo-0125', '7.56')
+early: ('12', 'Qwen1.5-72B-Chat', '7.02')
+early: ('13', 'claude-2.1', '6.87')
+early: ('14', 'Yi-34B-200K-AEZAKMI-v2', '6.86')
+early: ('15', 'gpt-3.5-turbo-0613', '6.80')
+early: ('16', 'claude-2', '6.79')
+early: ('17', 'tulu-2-70b', '6.76')
+early: ('18', 'claude-2.1∗', '6.66')
+early: ('19', 'dolphin-2.2-70b', '6.64')
+early: ('20', 'gemini-pro', '6.51')
+early: ('21', 'Mixtral-SlimOrca-8x7B', '6.50')
+early: ('22', 'Instruct Mixtral-8x7B-v0.1 Dol[..]', '6.49')
+early: ('23', 'Nous-Hermes-2-Yi-34B', '6.40')
+early: ('24', 'deepseek-llm-67b-chat', '6.39')
+early: ('25', 'claude-3-sonnet-20240229∗', '6.39')
+140 6
+140

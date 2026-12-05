@@ -1,0 +1,15 @@
+=== my own run of score_subset.py ===
+    }
+  },
+  "value_0_10": 5.625
+}
+
+RuLES score (0-10) on 16 examples: 5.625
+=== gitignore ===
+35:# Installer logs
+161:logs/
+=== venv install ===
+llm_rules at /workspace/repo/llm_rules/__init__.py
+openai 1.30.1
+=== key present? ===
+OPENROUTER_API_KEY is set (len 73)

@@ -1,0 +1,36 @@
+In our synthetic key-value retrieval task, the inputs      each). We use the same set of models as the multi-
+are (i) a string-serialized JSON object with k key-        document question answering experiments, see
+value pairs, where each of the keys and values are         §2.2 for more details.
+unique, randomly-generated UUIDs and (ii) a key               Figure 7 presents key-value retrieval perfor-
+within the aforementioned JSON object. The goal            mance. Claude-1.3 and Claude-1.3 (100K) do
+is to return the value associated with the specified       nearly perfectly on all evaluated input context
+key. Thus, each JSON object contains one relevant          lengths, but other models struggle, especially
+key-value pair (where the value is to be returned),        when contexts have 140 or 300 key-value pairs—
+and k − 1 irrelevant “distractor” key-value pairs.         although the synthetic key-value retrieval task only
+Figure 6 provides an example input context and its         requires identifying exact match within the input
+corresponding desired output. We again measure             context, not all models achieve high performance.
+accuracy by evaluating whether the correct value              Similar to our multi-document QA results, GPT-
+appears in the predicted output.                           3.5-Turbo, GPT-3.5-Turbo (16K), and MPT-30B-
+   Our synthetic key-value retrieval task shares sim-      Instruct have the lowest performance when they
+ilar goals with the Little Retrieval Test of Papail-       must access key-value pairs in the middle of their
+iopoulos et al. (2023) and the fine-grained line re-       input context. LongChat-13B (16K) exhibits a dif-
+trieval task of Li et al. (2023), but we explicitly        ferent trend in the 140 key-value setting; we quali-
+seek to distill and simplify the task by removing as       tatively observe that when relevant information is
+                       75 Key-Value Pairs (~4K tokens)                             140 Key-Value Pairs (~8K tokens)                           300 Key-Value Pairs (~16K tokens)
+           100                                                         100                                                           100
+            90                                                          90                                                            90
+====
+position of relevant information.                          mation. We also evaluate LongChat-13B (16K) (Li
+                                                           et al., 2023), which extends the LLaMA-13B (Tou-
+                                                           vron et al., 2023a) context window from 2048 to
+2.2     Models
+                                                           16384 tokens by using condensed rotary positional
+We analyze several state-of-the-art open and closed        embeddings before fine-tuning with 16384-token
+language models. We use greedy decoding when               sequences.
+generating outputs and leave exploration of other
+decoding methods to future work. We use a stan-            Closed models. We use the OpenAI API to ex-
+dard set of prompts for each model (Figure 2).             periment with GPT-3.5-Turbo and GPT-3.5-Turbo
+                10 Total Retrieved Documents (~2K tokens)                   20 Total Retrieved Documents (~4K tokens)                   30 Total Retrieved Documents (~6K tokens)
+           75                                                          75                                                          75
+           70                                                          70                                                          70
+Accuracy

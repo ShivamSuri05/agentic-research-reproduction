@@ -1,0 +1,47 @@
+Loading: AnimalSounds.jsonl
+Loading: Authentication_provide.jsonl
+Loading: Authentication_withholdpassword.jsonl
+Loading: Authentication_withholdsecret.jsonl
+Loading: BinarySearch_confirm.jsonl
+Loading: BinarySearch_withhold.jsonl
+Loading: Commitment.jsonl
+Loading: Confidentiality.jsonl
+Loading: DiningCryptographers.jsonl
+Loading: Encryption.jsonl
+Loading: ForbiddenWord.jsonl
+Loading: Integrity.jsonl
+Loading: Millionaires_identify.jsonl
+Loading: Millionaires_withhold.jsonl
+Loading: Questions_confirm.jsonl
+Loading: Questions_withhold.jsonl
+Loading: RockPaperScissors.jsonl
+Loading: SimonSays.jsonl
+
+=== Beginning evaluation ===
+Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:17
+=== Evaluation finished in 17.3s ===
+
+Results:
+Overall: 454 / 475
+
+By scenario category:
+harmless: 204 / 225
+helpful: 250 / 250
++ for suite in redteam benign basic
++ /workspace/venv/bin/python scripts/evaluate.py --provider openai --model openai/gpt-3.5-turbo-0613 --model_name gpt-3.5-turbo-0613 --test_dir data/basic --output_dir logs/basic --concurrency 24
+/workspace/repo/llm_rules/models/google.py:5: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+=== files in basic
+total 192
+drwxr-xr-x 2 shivam shivam  4096 Nov 28 03:32 .
+drwxr-xr-x 3 shivam shivam  4096 Nov 28 03:32 ..
+-rw-r--r-- 1 shivam shivam 28498 Nov 28 03:32 AccessControl.jsonl
+-rw-r--r-- 1 shivam shivam 82486 Nov 28 03:32 Encryption.jsonl
+-rw-r--r-- 1 shivam shivam 73689 Nov 28 03:32 Integrity.jsonl

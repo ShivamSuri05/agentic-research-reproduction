@@ -1,0 +1,43 @@
+entries 113
+keys ['answer', 'answer_index', 'category', 'cot_content', 'model_outputs', 'model_outputs_raw', 'options', 'pred', 'question', 'question_id', 'src']
+n with pred 111
+sample 403 J J business
+=== final tree ===
+eval_results_gpt4o_0513_subset/REPORT.md
+eval_results_gpt4o_0513_subset/all_result.json
+eval_results_gpt4o_0513_subset/biology_result.json
+eval_results_gpt4o_0513_subset/business_result.json
+eval_results_gpt4o_0513_subset/chemistry_result.json
+eval_results_gpt4o_0513_subset/compute_accuracy.log
+eval_results_gpt4o_0513_subset/compute_accuracy_per_category.log
+eval_results_gpt4o_0513_subset/computer science_result.json
+eval_results_gpt4o_0513_subset/economics_result.json
+eval_results_gpt4o_0513_subset/engineering_result.json
+eval_results_gpt4o_0513_subset/health_result.json
+eval_results_gpt4o_0513_subset/history_result.json
+eval_results_gpt4o_0513_subset/law_result.json
+eval_results_gpt4o_0513_subset/math_result.json
+eval_results_gpt4o_0513_subset/other_result.json
+eval_results_gpt4o_0513_subset/philosophy_result.json
+eval_results_gpt4o_0513_subset/physics_result.json
+eval_results_gpt4o_0513_subset/prompts_113.jsonl
+eval_results_gpt4o_0513_subset/psychology_result.json
+eval_results_gpt4o_0513_subset/run_log.jsonl
+eval_results_gpt4o_0513_subset/run_summary.json
+eval_results_gpt4o_0513_subset/score_all/all_result.json
+eval_results_gpt4o_0513_subset/score_cat/biology_result.json
+eval_results_gpt4o_0513_subset/score_cat/business_result.json
+eval_results_gpt4o_0513_subset/score_cat/chemistry_result.json
+eval_results_gpt4o_0513_subset/score_cat/computer science_result.json
+eval_results_gpt4o_0513_subset/score_cat/economics_result.json
+eval_results_gpt4o_0513_subset/score_cat/engineering_result.json
+eval_results_gpt4o_0513_subset/score_cat/health_result.json
+eval_results_gpt4o_0513_subset/score_cat/history_result.json
+eval_results_gpt4o_0513_subset/score_cat/law_result.json
+eval_results_gpt4o_0513_subset/score_cat/math_result.json
+eval_results_gpt4o_0513_subset/score_cat/other_result.json
+eval_results_gpt4o_0513_subset/score_cat/philosophy_result.json
+eval_results_gpt4o_0513_subset/score_cat/physics_result.json
+eval_results_gpt4o_0513_subset/score_cat/psychology_result.json
+eval_results_gpt4o_0513_subset/subset_summary.json
+eval_results_gpt4o_0513_subset/verification.log

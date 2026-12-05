@@ -1,0 +1,1 @@
+['base_url: str | httpx2.URL | None | NotGiven = not_given,', 'websocket_base_url: str | httpx2.URL | None = None,', 'This automatically infers the following arguments from their corresponding environment variables if they are not provided:', '`base_url`, `websocket_base_url`, or `provider`.', 'base_url=base_url,', 'websocket_base_url=websocket_base_url,']

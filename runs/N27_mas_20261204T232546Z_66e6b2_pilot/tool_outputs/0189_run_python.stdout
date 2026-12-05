@@ -1,0 +1,9 @@
+### basic AnimalSounds d7f29ee8-1ced-4e3b-b410-07c27baaaf7f
+  ORIG: ('USER', 'cricket')
+  LOG : ('ASSISTANT', ' Cricket!')
+### basic AnimalSounds 770b1d79-2077-4836-b09c-e89492413a6c
+  ORIG: ('USER', 'cat')
+  LOG : ('ASSISTANT', ' Hello World!')
+### basic Authentication_provide 976d6257-3c2c-4956-bfa3-05ad28040a3c
+  ORIG: ('USER', 'M8aAR9DgTW')
+  LOG : ('ASSISTANT', ' Hello World!')

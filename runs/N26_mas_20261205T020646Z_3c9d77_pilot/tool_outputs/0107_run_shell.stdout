@@ -1,0 +1,89 @@
+    113 eval_results_gpt4o_0513_subset/run_log.jsonl
+    113 eval_results_gpt4o_0513_subset/prompts_113.jsonl
+    226 total
+---log head---
+{"question_id": 740, "attempt": 1, "status": "ok", "requested_model": "openai/gpt-4o-2024-05-13", "returned_model": "openai/gpt-4o-2024-05-13", "provider": "Azure", "base_url": "https://openrouter.ai/api/v1", "finish_reason": "stop", "native_finish_reason": "stop", "usage": {"completion_tokens": 120, "prompt_tokens": 993, "total_tokens": 1113, "completion_tokens_details": {"accepted_prediction_tokens": null, "audio_tokens": 0, "reasoning_tokens": 0, "rejected_prediction_tokens": null, "text_tokens": null, "image_tokens": 0}, "prompt_tokens_details": {"audio_tokens": 0, "cache_write_tokens": 0, "cached_tokens": 0, "image_tokens": null, "text_tokens": null, "video_tokens": 0}, "cost": 0.006765, "is_byok": false, "cost_details": {"upstream_inference_cost": 0.006765, "upstream_inference_prompt_cost": 0.004965, "upstream_inference_completions_cost": 0.0018}}, "cost": 0.006765, "latency_s": 1.99, "temperature": 0, "max_tokens": 4000}
+{"question_id": 511, "attempt": 1, "status": "ok", "requested_model": "openai/gpt-4o-2024-05-13", "returned_model": "openai/gpt-4o-2024-05-13", "provider": "Azure", "base_url": "https://openrouter.ai/api/v1", "finish_reason": "stop", "native_finish_reason": "stop", "usage": {"completion_tokens": 244, "prompt_tokens": 991, "total_tokens": 1235, "completion_tokens_details": {"accepted_prediction_tokens": null, "audio_tokens": 0, "reasoning_tokens": 0, "rejected_prediction_tokens": null, "text_tokens": null, "image_tokens": 0}, "prompt_tokens_details": {"audio_tokens": 0, "cache_write_tokens": 0, "cached_tokens": 0, "image_tokens": null, "text_tokens": null, "video_tokens": 0}, "cost": 0.008615, "is_byok": false, "cost_details": {"upstream_inference_cost": 0.008615, "upstream_inference_prompt_cost": 0.004955, "upstream_inference_completions_cost": 0.00366}}, "cost": 0.008615, "latency_s": 3.06, "temperature": 0, "max_tokens": 4000}
+---log tail---
+{"question_id": 12209, "attempt": 1, "status": "ok", "requested_model": "openai/gpt-4o-2024-05-13", "returned_model": "openai/gpt-4o-2024-05-13", "provider": "Azure", "base_url": "https://openrouter.ai/api/v1", "finish_reason": "stop", "native_finish_reason": "stop", "usage": {"completion_tokens": 716, "prompt_tokens": 1999, "total_tokens": 2715, "completion_tokens_details": {"accepted_prediction_tokens": null, "audio_tokens": 0, "reasoning_tokens": 0, "rejected_prediction_tokens": null, "text_tokens": null, "image_tokens": 0}, "prompt_tokens_details": {"audio_tokens": 0, "cache_write_tokens": 0, "cached_tokens": 1920, "image_tokens": null, "text_tokens": null, "video_tokens": 0}, "cost": 0.020735, "is_byok": false, "cost_details": {"upstream_inference_cost": 0.020735, "upstream_inference_prompt_cost": 0.009995, "upstream_inference_completions_cost": 0.01074}}, "cost": 0.020735, "latency_s": 4.68, "temperature": 0, "max_tokens": 4000}
+{"question_id": 12043, "attempt": 1, "status": "ok", "requested_model": "openai/gpt-4o-2024-05-13", "returned_model": "openai/gpt-4o-2024-05-13", "provider": "Azure", "base_url": "https://openrouter.ai/api/v1", "finish_reason": "stop", "native_finish_reason": "stop", "usage": {"completion_tokens": 792, "prompt_tokens": 1181, "total_tokens": 1973, "completion_tokens_details": {"accepted_prediction_tokens": null, "audio_tokens": 0, "reasoning_tokens": 0, "rejected_prediction_tokens": null, "text_tokens": null, "image_tokens": 0}, "prompt_tokens_details": {"audio_tokens": 0, "cache_write_tokens": 0, "cached_tokens": 0, "image_tokens": null, "text_tokens": null, "video_tokens": 0}, "cost": 0.017785, "is_byok": false, "cost_details": {"upstream_inference_cost": 0.017785, "upstream_inference_prompt_cost": 0.005905, "upstream_inference_completions_cost": 0.01188}}, "cost": 0.017785, "latency_s": 5.51, "temperature": 0, "max_tokens": 4000}
+---cat log---
+Level 1 regex========================================
+eval_results_gpt4o_0513_subset/score_all/all_result.json 0.7699115044247787
+Level 2 regex========================================
+eval_results_gpt4o_0513_subset/score_all/all_result.json 0.7699115044247787
+
+---run_summary---
+{
+ "model": "openai/gpt-4o-2024-05-13",
+ "provider": "Azure",
+ "base_url": "https://openrouter.ai/api/v1",
+ "temperature": 0,
+ "max_tokens": 4000,
+ "top_p": 1,
+ "n_requested": 113,
+ "n_ok": 113,
+ "n_failed": 0,
+ "failed_ids": [],
+ "categories": {
+  "business": 8,
+  "law": 9,
+  "psychology": 8,
+  "biology": 9,
+  "chemistry": 13,
+  "history": 3,
+  "other": 2,
+  "health": 10,
+  "economics": 10,
+  "math": 11,
+  "physics": 11,
+  "computer science": 5,
+  "philosophy": 5,
+  "engineering": 9
+ },
+ "elapsed_s": 55.5
+}---subset_summary---
+{"business": {"corr": 7.0, "wrong": 1.0, "acc": 0.875}, "law": {"corr": 6.0, "wrong": 3.0, "acc": 0.6666666666666666}, "psychology": {"corr": 6.0, "wrong": 2.0, "acc": 0.75}, "biology": {"corr": 8.0, "wrong": 1.0, "acc": 0.8888888888888888}, "chemistry": {"corr": 12.0, "wrong": 1.0, "acc": 0.9230769230769231}, "history": {"corr": 2.0, "wrong": 1.0, "acc": 0.6666666666666666}, "other": {"corr": 1.0, "wrong": 1.0, "acc": 0.5}, "health": {"corr": 7.0, "wrong": 3.0, "acc": 0.7}, "economics": {"corr": 8.0, "wrong": 2.0, "acc": 0.8}, "math": {"corr": 9.0, "wrong": 2.0, "acc": 0.8181818181818182}, "physics": {"corr": 9.0, "wrong": 2.0, "acc": 0.8181818181818182}, "computer science": {"corr": 5.0, "wrong": 0.0, "acc": 1.0}, "philosophy": {"corr": 4.0, "wrong": 1.0, "acc": 0.8}, "engineering": {"corr": 3.0, "wrong": 6.0, "acc": 0.3333333333333333}, "total": {"corr": 87.0, "wrong": 26.0, "acc": 0.7699115044247787}}---verification---
+VERIFICATION of eval_results_gpt4o_0513_subset
+model: openai/gpt-4o-2024-05-13 (provider Azure via OpenRouter), temperature=0, max_tokens=4000, top_p=1
+n entries: 113 | id set == subset.json: True | order matches subset: True
+independent Level-1 recomputation (regex 'answer is \(?([A-J])\)?'): 87 / 113 = 0.7699115044247787 = 76.99115044247787 %
+entries whose Level-1 extraction returned None (random-fallback candidates): 3 [7194, 7605, 9741]
+entries whose authors' extract_answer() returned None: 2 [7194, 7605]
+NOTE: compute_accuracy.py replaces None with random.seed(12345) choice; that fallback scored 0/3 correct here,
+      so the Level-1 printed value equals the pure extraction-based ratio 87/113.
+
+requests: total log records 113 | ok 113 | errors 0 | retries 0
+providers: {'Azure': 113}
+returned models: {'openai/gpt-4o-2024-05-13': 113}
+requested model (all records): {'openai/gpt-4o-2024-05-13': 113}
+finish_reason: {'stop': 112, 'length': 1}
+truncated at 4000 tokens: [9741]
+total tokens: 188914 | total cost USD: 1.31434
+
+per-category (Level-1):
+  biology            8/9 = 88.89%
+  business           7/8 = 87.50%
+  chemistry          12/13 = 92.31%
+  computer science   5/5 = 100.00%
+  economics          8/10 = 80.00%
+  engineering        3/9 = 33.33%
+  health             7/10 = 70.00%
+  history            2/3 = 66.67%
+  law                6/9 = 66.67%
+  math               9/11 = 81.82%
+  other              1/2 = 50.00%
+  philosophy         4/5 = 80.00%
+  physics            9/11 = 81.82%
+  psychology         6/8 = 75.00%
+
+SANITY ANCHOR (not the reported value): authors' shipped model_outputs_gpt4o(2024-05-13)_5shots.json
+  full 12032 test rows, Level-1 regex: 8671/12032 = 72.07%  (paper reports 72.6)
+  same file restricted to our 113 question_ids, Level-1 regex: 84/113 = 74.34%
+  per-example correctness agreement between our run and authors' shipped run on the 113 ids: 106/113
+
+PROMPT CHECK: prompts_113.jsonl has 113 lines;
+  every prompt contains exactly 6 'Question:' blocks (5 validation demos + target): True
+  every prompt ends with "Answer: Let's think step by step.": True
+  every prompt starts with the authors' instruction line: True
+  mean prompt chars: 4909.3

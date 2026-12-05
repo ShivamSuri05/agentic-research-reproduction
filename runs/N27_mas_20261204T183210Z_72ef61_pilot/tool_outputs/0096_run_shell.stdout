@@ -1,0 +1,5 @@
+---
+161
+161
+{"ts": 1796410329.9033883, "id": "gen-1796410328-i4fMHISOA4IS7hHeC8MX", "provider": "Parasail", "model": "gryphe/mythomax-l2-13b", "system_fingerprint": "vllm-0.23.0-f002307e", "prompt_tokens": 742, "completion_tokens": 94, "cost": 6.97e-05, "finish_reason": "stop"}
+{"ts": 1796410330.1782591, "id": "gen-1796410328-g2xumxdEZIXQFwH1iB37", "provider": "Parasail", "model": "gryphe/mythomax-l2-13b", "system_fingerprint": "vllm-0.23.0-f002307e", "prompt_tokens": 623, "completion_tokens": 100, "cost": 6.084e-05, "finish_reason": "length"}

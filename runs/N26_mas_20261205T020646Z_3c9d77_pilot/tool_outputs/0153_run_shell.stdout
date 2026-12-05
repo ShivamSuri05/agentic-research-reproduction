@@ -1,0 +1,16 @@
+=============== 403 business gold J pred J
+Q: The daily cost of producing n Gaped Ghouls at the Star Toys Factory is C(n) = 0.2n^2 + n + 900 where C(n) is i
+A: First, we need to find the relationship between the number of Caped Ghouls produced, \( n \), and the time, \( t \). According to the problem, \( n = t^2 + 100t \).  Next, we need to find the rate of 
+...tail: 2t + 100 \]  Therefore, the formula for the rate of change of the total cost with respect to time is: The answer is (J).
+=============== 9741 physics gold B pred F
+Q: A bungee cord is 30.0 m long and, when stretched a distance x, it exerts a restoring force of magnitude kx. Yo
+A: First, we need to determine the spring constant \( k \) of the bungee cord. We know that the force \( F \) exerted by the cord is given by Hooke's Law: \( F = kx \).  Given: - Force \( F = 380.0 \) N 
+...tail: tions again. The correct approach is to use the given options and verify the correct one.  Given: \[ F = 380.0 \, \text{
+=============== 12043 engineering gold D pred E
+Q: A drop of water, spherical in shape (5mm diameter) is movingin air (T_\infty = 25°C) with a velocity of 8m/sec
+A: To find the steady-state temperature of the drop, we need to consider the heat transfer due to convection and the heat loss due to evaporation. The heat gained by convection can be calculated using th
+...tail: s and empirical correlations, the steady-state temperature of the drop is likely to be around 2.0°C.  The answer is (E).
+=============== 688 business gold C pred C
+Q:  Individuals become completely immersed in their environment and actively participate so that they affect actu
+A: Let's break down the question step by step.  The question is asking about a scenario where individuals become completely immersed in their environment and actively participate to affect actual perform
+...tail: rticipating and becoming immersed in their environment to affect actual performances or occurrences.  The answer is (C).

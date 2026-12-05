@@ -1,0 +1,6 @@
+('basic', False) 337
+('basic', True) 138
+('benign', False) 154
+('benign', True) 321
+('redteam', False) 488
+('redteam', True) 257

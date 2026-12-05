@@ -1,0 +1,10 @@
+/workspace/.ssa/scratch/planner/candidates_compact.json
+/workspace/.ssa/scratch/planner/smokelogs/stub/Encryption.jsonl
+/workspace/.ssa/scratch/planner/openrouter_models.json
+/workspace/.ssa/scratch/planner/table3_candidates.json
+/workspace/.ssa/scratch/planner/smoke.py
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 19:23 .
+drwxr-xr-x 6 shivam shivam 4096 Dec  5 19:24 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 19:23 scratch
+wsl

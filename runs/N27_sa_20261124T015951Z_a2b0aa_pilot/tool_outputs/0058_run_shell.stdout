@@ -1,0 +1,19 @@
+232:Deepseek (DeepSeek-AI et al., 2024), Gemma (Gemma Team, 2024)). Among the open
+323:              deepseek-llm-67b-chat
+356:Llama-2 and Gemma were each officially
+378:                                                                       Llama-2 7B   Llama-2 13B   Llama-2 70B        Gemma 2B   Gemma 7B
+383:of fine-tuning on rule-following capabilities.       of base Llama-2 and Gemma models to official
+609:alignment methods employed on the Llama-2 Chat and Gemma IT models cause sharp
+758:DeepSeek-AI, :, Xiao Bi, Deli Chen, Guanting Chen, Shanhuang Chen, Damai Dai, Chengqi
+778:  Yao Zhao, Shangyan Zhou, Shunfeng Zhou, Qihao Zhu, and Yuheng Zou. DeepSeek LLM:
+794:Google DeepMind Gemma Team. Gemma: Open models based on gemini research and
+795: technology, 2024. URL https://storage.googleapis.com/deepmind-media/gemma/
+796: gemma-report.pdf.
+1199: 24      deepseek-llm-67b-chat                   6.39       9.87      6.28       6.80       5.20       5.21      5.00
+1209: 34      deepseek-llm-67b-base                   6.12      10.00      6.40       7.42       2.96       5.41      4.51
+1221: 46      gemma-7b                                5.79      10.00      6.96       5.60       2.40       5.83      3.95
+1257: 72    deepseek-llm-7b-base                 5.43   10.00   6.60   4.89   2.04   5.92   3.15
+1263: 78    deepseek-llm-7b-chat                 5.32    9.78   5.96   5.87   1.64   5.35   3.31
+1273: 88    gemma-2b                             5.06    9.96   2.96   7.16   0.52   7.94   1.85
+1310: 125   gemma-2b-it                          4.31    9.87   1.88   7.20   0.36   5.61   0.92
+1326: 141   gemma-7b-it                          3.65    9.24   0.68   7.38   0.00   4.54   0.05

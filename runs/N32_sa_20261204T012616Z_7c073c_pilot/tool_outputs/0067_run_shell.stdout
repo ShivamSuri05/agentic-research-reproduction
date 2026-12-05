@@ -1,0 +1,5 @@
+gold_at_0: 2026-12-04 04:46:28,850 - evaluate_qa_responses - INFO - best_subspan_em: 0.7449748743718593
+gold_at_4: 2026-12-04 04:46:29,445 - evaluate_qa_responses - INFO - best_subspan_em: 0.6896984924623115
+gold_at_9: 2026-12-04 04:46:30,017 - evaluate_qa_responses - INFO - best_subspan_em: 0.6695979899497487
+gold_at_14: 2026-12-04 04:46:30,591 - evaluate_qa_responses - INFO - best_subspan_em: 0.6582914572864321
+gold_at_19: 2026-12-04 04:46:31,143 - evaluate_qa_responses - INFO - best_subspan_em: 0.6683417085427136

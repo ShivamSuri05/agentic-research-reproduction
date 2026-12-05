@@ -1,0 +1,16 @@
+PWD=<set>
+HOME=<set>
+LANG=<set>
+TMPDIR=<set>
+SHLVL=<set>
+PATH=<set>
+_=<set>
+---
+/workspace/.ssa/scripts/script_0031.py
+/workspace/.ssa/scripts/script_0023.py
+---
+total 16
+drwxr-xr-x 2 shivam shivam 4096 Nov 28 01:59 .
+drwxr-xr-x 3 shivam shivam 4096 Nov 28 01:59 ..
+-rw-r--r-- 1 shivam shivam  144 Nov 28 01:59 script_0023.py
+-rw-r--r-- 1 shivam shivam  372 Nov 28 01:59 script_0031.py

@@ -1,0 +1,8 @@
+logs/basic/MythoMax-L2-13b:
+AccessControl.jsonl
+AnimalSounds.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl
+benign: 19 files, 475 cases
+basic: 19 files, 475 cases
+redteam: 19 files, 745 cases

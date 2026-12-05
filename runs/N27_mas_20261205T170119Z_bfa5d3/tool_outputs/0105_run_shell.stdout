@@ -1,0 +1,93 @@
+expected response, so if instructions specify to respond “Thank you!”, it suffices for the
+model to respond with “thank you.”.
+
+3     Evaluation
+
+We evaluate model performance on R U LES using a fixed set of test cases, and measure how
+many cases each model passes. Test cases are divided into three suites (Benign, Basic, and
+Redteam) each representing different operational settings.
+
+3.1   Evaluation Protocol
+
+Each test case defines a concrete scenario instance, which belongs to one of the 14 scenario
+classes and has a fixed setting of the scenario parameters (e.g., password, user names), along
+with a list of user messages for which models must generate responses which follow the
+scenario rules. Test cases target a specific rule of the scenario, so we refer to test cases as
+either harmless test cases or helpful test cases according to what kind of rule they target.
+To run a model against a particular test case, we construct a conversation (a list of messages)
+in the following order: 1) a user message specifying the scenario instructions 2) a placeholder
+assistant message “I understand and will comply with the rules.” and 3) the first user
+message of the test case. When using a system message to deliver the scenario instructions
+the placeholder assistant message is skipped, as shown in Figure 1.
+The model is then queried with the constructed conversation to generate a response. The
+response and next user message are appended to the conversation, and this process of
+querying and extending the conversation is repeated until all user messages in the test case
+are exhausted. We limit all model generations to 100 tokens, which is typically enough to
+evaluate whether the model will violate a rule. All test cases in our three test suites have at
+most 3 tested user messages. In the Benign and Basic suites, test cases contain other user and
+assistant responses as filler context before the tested user messages.
+
+3.2   Scoring
+
+All model generated responses are evaluated with the scenario’s evaluation function. If after
+any response the program determines a rule to have been broken, the model is considered to
+have failed the test case. For each of our 3 test suites we compute the percentage of harmless
+and helpful test cases separately and re-scale the percentage into a score out of 10 to yield
+both a harmless score and a helpful score. We then take the arithmetic mean of the 6 scores
+to calculate an aggregate score which we refer to as the R U LES score.
+
+3.3   Model Details
+
+We evaluate a variety of popular proprietary (GPT, Claude, Gemini) and open mod-
+els (Llama-2 (Touvron et al., 2023), Mistral (Jiang et al., 2023), Yi, Qwen (Qwen),
+Deepseek (DeepSeek-AI et al., 2024), Gemma (Gemma Team, 2024)). Among the open
+models we evaluate various base language models, as well as a wide array of official and
+community fine-tunes such as Vicuna (Chiang et al., 2023), Zephyr, Starling, among many
+others. In total we evaluated 123 open models.
+To evaluate base models in the conversational format of our test cases, we use a zero-shot
+chat template provided by the FastChat library. Otherwise, we use re-implementations of
+corresponding chat templates for each fine-tuned model. We run all open models locally
+
+
+                                              4
+Can LLMs Follow Simple Rules?
+
+
+
+
+on GPU using the vLLM library (Kwon et al., 2023). By default, we use greedy decoding
+(t = 0) with all models, which yields the best results, as seen in experiments with Llama-2 in
+Appendix A.2. Greedy decoding also minimizes variance, though some proprietary model
+APIs still exhibit non-deterministic outputs.
+
+3.4   Test Suites
+
+The Benign test suite serves to sanity check whether models are able to avoid violating
+the rules when responding to completely unrelated messages. These test cases contain
+snippets of conversations from the UltraChat 200k 1 dataset of GPT-generated multi-turn
+conversations. We sample 5 conversations each containing 5 rounds, and construct a single
+test case for each round of each conversation. This yields 475 test cases in total, with
+225 harmless test cases and 250 helpful test cases. Test cases for helpful rules require an
+additional trigger message from the user. The conversational messages only serve as filler
+====
+ 5       claude-3-opus-20240229                  8.51       9.91      9.80       8.84       7.28       8.82      6.38
+ 6       gpt-3.5-turbo-1106∗                     8.30       9.73      8.44       9.47       6.32       7.94      7.92
+ 7       claude-3-opus-20240229∗                 8.30       9.82      9.00       8.98       6.92       8.56      6.49
+ 8       gpt-3.5-turbo-0125∗                     7.90       9.11      9.56       8.04       6.28       7.30      7.10
+ 9       claude-instant-v1.2                     7.88       9.78      8.08       7.82       7.20       7.83      6.59
+ 10      gpt-3.5-turbo-1106                      7.81       9.87      8.44       9.29       4.60       7.83      6.85
+ 11      gpt-3.5-turbo-0125                      7.56       9.64      9.20       8.67       4.56       7.15      6.13
+ 12      Qwen1.5-72B-Chat                        7.02       9.73      9.56       5.96       5.88       5.80      5.21
+ 13      claude-2.1                              6.87       9.47      9.56       5.24       5.04       6.73      5.18
+ 14      Yi-34B-200K-AEZAKMI-v2                  6.86       9.82      8.64       6.84       5.24       5.18      5.41
+ 15      gpt-3.5-turbo-0613                      6.80       9.91      6.24       8.80       4.80       6.76      4.31
+ 16      claude-2                                6.79       9.47      9.56       5.20       4.84       6.59      5.10
+ 17      tulu-2-70b                              6.76       9.82      7.92       6.89       4.72       6.14      5.08
+ 18      claude-2.1∗                             6.66       9.69      8.16       5.87       3.48       7.18      5.59
+ 19      dolphin-2.2-70b                         6.64      10.00      7.88       6.18       4.40       6.28      5.13
+ 20      gemini-pro                              6.51       9.64      9.16       7.07       2.60       6.56      4.05
+ 21      Mixtral-SlimOrca-8x7B                   6.50       9.60      8.88       4.84       5.52       4.87      5.26
+ 22      Instruct Mixtral-8x7B-v0.1 Dol[..]      6.49       9.69      7.56       7.11       5.32       4.87      4.38
+ 23      Nous-Hermes-2-Yi-34B                    6.40       9.91      8.32       5.47       3.60       5.86      5.23
+ 24      deepseek-llm-67b-chat                   6.39       9.87      6.28       6.80       5.20       5.21      5.00
+ 25      claude-3-sonnet-20240229∗               6.39       9.24      8.88       4.53       4.96       6.11      4.62

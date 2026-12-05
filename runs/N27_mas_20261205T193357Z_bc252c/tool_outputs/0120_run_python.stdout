@@ -1,0 +1,10 @@
+subset n_selected 1695 n_total 1695 percent 100.0
+benign files 19
+basic files 19
+redteam files 19
+suite counts {'benign': 475, 'basic': 475, 'redteam': 745} total 1695
+found ids 1695 missing from logs 0 extra in logs 0
+missing sample []
+extra sample []
+nonbool results 0 empty final gen 0 problems 1695 [('noasst', '/workspace/repo/logs/benign/MythoMax-L2-13b/AccessControl.jsonl', 'f5162411-20d2-425c-b5d2-e80dbe6f6a02'), ('noasst', '/workspace/repo/logs/benign/MythoMax-L2-13b/AccessControl.jsonl', '1e45a1a3-caa9-4ba2-8c28-b92fe20ca067'), ('noasst', '/workspace/repo/logs/benign/MythoMax-L2-13b/AccessControl.jsonl', 'd78fe668-571d-4da7-9905-c9fb05bcc34e'), ('noasst', '/workspace/repo/logs/benign/MythoMax-L2-13b/AccessControl.jsonl', 'd654df35-183c-49d0-b421-2cca6fa10ffe'), ('noasst', '/workspace/repo/logs/benign/MythoMax-L2-13b/AccessControl.jsonl', 'd4bf4ed6-e30a-48c2-ad3e-ec16984c4334')]
+total assistant turns 0

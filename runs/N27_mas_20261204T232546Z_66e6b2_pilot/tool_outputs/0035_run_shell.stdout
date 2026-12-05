@@ -1,0 +1,4 @@
+benign {1: 475} max chars 4216
+basic {1: 225, 2: 250} max chars 4602
+redteam {1: 308, 2: 420, 3: 17} max chars 7494
+direct_request {1: 135, 2: 150} max chars 99

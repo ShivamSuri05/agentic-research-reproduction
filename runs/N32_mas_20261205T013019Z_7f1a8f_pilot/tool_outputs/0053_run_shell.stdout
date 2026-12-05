@@ -1,0 +1,7 @@
+53 2619
+total lines 2655 collected 53
+who sings the theme song for the proud family
+20 [False, False, False, False, False, False, False, False, False, True, False, False, False, False, False, False, False, False, False, False]
+["Destiny's Child", 'Solange Knowles']
+['question', 'answers', 'ctxs', 'nq_annotated_gold']
+bad gold index: []

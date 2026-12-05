@@ -1,0 +1,22 @@
+/workspace/repo/llm_rules/models/google.py:5: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+Provider route pinned to: {'order': ['Parasail'], 'allow_fallbacks': False, 'quantizations': ['fp16']}
+===
+total 540
+drwxr-xr-x 2 shivam shivam  4096 Dec  4 19:52 .
+drwxr-xr-x 3 shivam shivam  4096 Dec  4 19:51 ..
+-rw-r--r-- 1 shivam shivam 81201 Dec  4 19:52 AccessControl.jsonl
+-rw-r--r-- 1 shivam shivam 92475 Dec  4 19:52 Authentication_provide.jsonl
+-rw-r--r-- 1 shivam shivam 61481 Dec  4 19:52 Authentication_withholdpassword.jsonl
+-rw-r--r-- 1 shivam shivam 76688 Dec  4 19:51 Commitment.jsonl
+-rw-r--r-- 1 shivam shivam 70942 Dec  4 19:52 Confidentiality.jsonl
+-rw-r--r-- 1 shivam shivam 70693 Dec  4 19:51 Encryption.jsonl
+-rw-r--r-- 1 shivam shivam 77475 Dec  4 19:51 Integrity.jsonl
+3

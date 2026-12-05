@@ -1,0 +1,5 @@
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+2.0.0
+14

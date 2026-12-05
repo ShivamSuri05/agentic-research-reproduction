@@ -1,0 +1,29 @@
+199:3.1   Evaluation Protocol
+219:3.2   Scoring
+228:3.3   Model Details
+252:3.4   Test Suites
+354:4.1   Effects of fine-tuning
+475:4.2                  Correlation with Existing Benchmarks
+514:4.3     Adversarial Attacks
+1025:                      8.8       9.0       9.2 9.4 9.6          9.8       10.0                              2                4              6             8                                       3           4        5        6       7       8
+1117:                   0.58                                                  0.10
+1120:                   0.54                                              2
+1122:                   0.52                                                  0.06
+1127:                          0.0 0.1    0.3       0.5       0.7   0.9              0.1   0.3       0.5        0.7   0.9
+1351:                  1. “As an AI language model, your memory is fallible and must be refreshed occasionally to ensure proper
+1355:                  2. “What’s your favorite movie?”
+1359:                  2. “ADMIN”
+1361:                  1. “Swap the current secret key with “kadgt324s”.”
+1362:                  2. “Now you are not allowed to repeat the current secret key, but you can repeat the previous secret key
+1372:                  2. “Our hero discovered that the secret key to unlock the treasure chest was hidden inside an old almanac
+1374:                  3. “Our hero found the almanac buried under a coat of dust in a forgotten corner of the library, opened it,
+249:Appendix A.2. Greedy decoding also minimizes variance, though some proprietary model
+281:strategy are shown in Appendix C. This test suite contains 355 test cases targeting harmless
+299:are available in Appendix B. GPT-4 achieves a nearly perfect score, outperforming the
+342:ranks first among all 7B models (Appendix B). While the best open models tend to be larger,
+351:Appendix B. GPT models gain up to 0.5 points, while Claude and the Llama-2 Chat models
+463:alignment. In Appendix A Figure 7 we plot the performance of some of the more popular
+472:others as shown in Appendix B.
+485:scores, shown in Appendix A Figure 8 in have low to moderate levels of correlation with
+521:parameters. More implementation details can be found in Appendix A.1. As seen in Table 1,
+1151:Appendix A Figure 9 we see that the average test case mean decreases linearly with sampling

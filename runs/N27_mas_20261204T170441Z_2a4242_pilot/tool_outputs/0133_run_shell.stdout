@@ -1,0 +1,3 @@
+determinism probe, logged: ' Certainly! Some fun outdoor activities that can be enjoyed '
+  parasail: uniq=1 provider=Parasail sample=[' Certainly! Some fun outdoor activities ', ' Certainly! Some fun outdoor activities ', ' Certainly! Some fun outdoor activities ']
+  mancer: uniq=2 provider=Mancer 2 sample=[' Certainly! Some fun outdoor activities ', ' Certainly! Some fun outdoor activities ', ' Certainly! Some fun outdoor activities ']

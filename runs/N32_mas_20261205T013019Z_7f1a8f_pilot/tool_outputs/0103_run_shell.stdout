@@ -1,0 +1,56 @@
+model must reason over, potentially decreasing ac-     presents an example.
+curacy. To better understand this trade-off in prac-      We instantiate this task with data from
+tice, we perform a case study with retriever-reader    NaturalQuestions-Open (Lee et al., 2019;
+models on open-domain question answering (§5).         Kwiatkowski et al., 2019), which contains
+In contrast to our controlled multi-document QA        historical queries issued to the Google search
+task, where the context always contains exactly        engine, coupled with human-annotated answers
+one document that answers the question, none or        extracted from Wikipedia. In particular, we take
+many of the top k documents may contain the an-        the 2655 queries where the annotated long answer
+swer in the open-domain QA setting. When re-           is a paragraph (as opposed to a list or a table). We
+trieving from Wikipedia to answer queries from         use passages (chunks of at most 100 tokens) from
+NaturalQuestions-Open, we find that model perfor-      Wikipedia as documents within our input contexts.
+mance saturates long before retriever recall satu-     For each of the queries, we need a document
+rates, indicating that current models fail to effec-   that contains the answer and k − 1 distractor
+tively use additional retrieved documents—using        documents that do not contain the answer. To
+50 documents instead of 20 retrieved documents         obtain a document that answers the question, we
+only marginally improves performance (∼1.5% for        use the Wikipedia paragraph that contains the
+GPT-3.5-Turbo and ∼1% for claude-1.3).                 answer from the NaturalQuestions annotations.
+   Our analysis provides a better understanding of        To collect k − 1 distractor documents that do not
+how language models use their input context and        contain the answer, we use a retrieval system (Con-
+introduces new evaluation protocols for future long-   triever, fine-tuned on MS-MARCO; Izacard et al.,
+context models; to claim that a language model can     2021) to retrieve the k − 1 Wikipedia chunks that
+robustly use information within long input con-        are most relevant to the query and do not contain
+texts, it is necessary to show that its performance    any of the NaturalQuestions-annotated answers.2,3
+is minimally affected by the position of the rele-     In the input context, the distractor documents are
+vant information in the input context (e.g., minimal   presented in order of decreasing relevance.4
+difference in best- and worst-case performance).          To modulate the position of relevant information
+To facilitate further work on understanding and        within the input context, we adjust the order of the
+improving how language models use their input          documents to change the position of the document
+context, we release our code and evaluation data.1     that contains the answer (Figure 3). To modulate
+                                                       the input context length in this task, we increase or
+2       Multi-Document Question Answering              decrease the number of retrieved documents that
+Our goal is to better understand how language mod-     do not contain the answer (Figure 4).
+els use their input context. To this end, we analyze      Following Kandpal et al. (2022) and Mallen et al.
+model performance on multi-document question           (2023), we use accuracy as our primary evaluation
+answering, which requires models to find relevant      metric, judging whether any of the correct answers
+information within an input context and use it to      (as taken from the NaturalQuestions annotations)
+answer the question. In particular, we make con-       appear in the predicted output.
+trolled changes to the length of the input context        2
+                                                             Ambiguity in NaturalQuestions-Open means that a small
+and the position of the relevant information and       number of distractor passages may contain a reasonable an-
+measure changes in task performance.                   swer. We additionally run experiments on subset of unam-
+=== footnotes 2,3 ===
+160:2       Multi-Document Question Answering              decrease the number of retrieved documents that
+161-Our goal is to better understand how language mod-     do not contain the answer (Figure 4).
+162-els use their input context. To this end, we analyze      Following Kandpal et al. (2022) and Mallen et al.
+163-model performance on multi-document question           (2023), we use accuracy as our primary evaluation
+--
+351:3     How Well Can Language Models                         sensitivity to different linguistic features in their
+352-      Retrieve From Input Contexts?                        input (O’Connor and Andreas, 2021).
+353-                                                              To modulate the position of relevant information
+354-Given that language models struggle to retrieve            within the input context, we change the position
+--
+950:2 models (7B) are solely recency-biased. Given
+951-these results, we hypothesize that prior work (e.g.,
+952-Khandelwal et al., 2018; Sun et al., 2021) did not
+953-previously observe any primacy bias in language

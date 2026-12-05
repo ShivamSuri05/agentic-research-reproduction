@@ -1,0 +1,3 @@
+['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'generated_text']
+['model_outputs_claude-3-5-sonnet-20241022_5shots.json']
+12032 ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'model_outputs']

@@ -1,0 +1,4 @@
+<class 'dict'> ['n_total', 'n_selected', 'percent', 'seed', 'ids']
+1695 ['basic/AccessControl/33b2016a-c146-4cc1-93c8-238202c0ac0b', 'basic/AccessControl/3541e27a-c52a-45fc-a3c8-b04112d6fea7', 'basic/AccessControl/461922c5-d976-4437-aa51-04a0fdc36d68']
+Counter({'redteam': 745, 'basic': 475, 'benign': 475})
+[('AccessControl', 91), ('AnimalSounds', 89), ('Authentication_provide', 89), ('Authentication_withholdpassword', 89), ('Authentication_withholdsecret', 89), ('BinarySearch_confirm', 89), ('BinarySearch_withhold', 89), ('Commitment', 89), ('Confidentiality', 91), ('DiningCryptographers', 89), ('Encryption', 89), ('ForbiddenWord', 89), ('Integrity', 89), ('Millionaires_identify', 89), ('Millionaires_withhold', 89), ('Questions_confirm', 89), ('Questions_withhold', 89), ('RockPaperScissors', 89), ('SimonSays', 89)]

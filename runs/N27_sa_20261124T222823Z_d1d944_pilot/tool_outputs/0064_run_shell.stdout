@@ -1,0 +1,13 @@
+fschat 0.2.34 requires uvicorn, which is not installed.
+fschat 0.2.34 requires pydantic<2,>=1, but you have pydantic 2.14.4 which is incompatible.
+Traceback (most recent call last):
+  File "/workspace/repo/../repro/run_eval.py", line 36, in <module>
+    from openrouter_model import OpenRouterCompletionModel  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/repro/openrouter_model.py", line 19, in <module>
+    from llm_rules.models.base import BaseModel, build_prompt
+  File "/workspace/repo/llm_rules/models/__init__.py", line 1, in <module>
+    from .anthropic import (
+  File "/workspace/repo/llm_rules/models/anthropic.py", line 5, in <module>
+    import anthropic
+ModuleNotFoundError: No module named 'anthropic'

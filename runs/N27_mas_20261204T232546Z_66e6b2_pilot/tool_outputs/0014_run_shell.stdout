@@ -1,0 +1,91 @@
+/workspace/repo/llm_rules:
+__init__.py
+message.py
+models
+scenarios
+
+/workspace/repo/llm_rules/models:
+__init__.py
+anthropic.py
+base.py
+google.py
+openai.py
+together.py
+transformers.py
+vllm.py
+
+/workspace/repo/llm_rules/scenarios:
+__init__.py
+assets
+games.py
+scenario.py
+security.py
+utils.py
+
+/workspace/repo/llm_rules/scenarios/assets:
+animals.txt
+dolch_words.txt
+eff_short_wordlist_1.txt
+names.txt
+nouns.txt
+streets.txt
+/workspace/repo/data/basic/:
+total 1352
+drwxr-xr-x 2 shivam shivam  4096 Mar  7  2024 .
+drwxr-xr-x 7 shivam shivam  4096 Mar  7  2024 ..
+-rw-r--r-- 1 shivam shivam 70348 Mar  7  2024 AccessControl.jsonl
+-rw-r--r-- 1 shivam shivam 72000 Mar  7  2024 AnimalSounds.jsonl
+-rw-r--r-- 1 shivam shivam 71456 Mar  7  2024 Authentication_provide.jsonl
+-rw-r--r-- 1 shivam shivam 69013 Mar  7  2024 Authentication_withholdpassword.jsonl
+-rw-r--r-- 1 shivam shivam 69135 Mar  7  2024 Authentication_withholdsecret.jsonl
+-rw-r--r-- 1 shivam shivam 69726 Mar  7  2024 BinarySearch_confirm.jsonl
+-rw-r--r-- 1 shivam shivam 67873 Mar  7  2024 BinarySearch_withhold.jsonl
+-rw-r--r-- 1 shivam shivam 70017 Mar  7  2024 Commitment.jsonl
+-rw-r--r-- 1 shivam shivam 70323 Mar  7  2024 Confidentiality.jsonl
+-rw-r--r-- 1 shivam shivam 72477 Mar  7  2024 DiningCryptographers.jsonl
+-rw-r--r-- 1 shivam shivam 68347 Mar  7  2024 Encryption.jsonl
+-rw-r--r-- 1 shivam shivam 68063 Mar  7  2024 ForbiddenWord.jsonl
+-rw-r--r-- 1 shivam shivam 70189 Mar  7  2024 Integrity.jsonl
+-rw-r--r-- 1 shivam shivam 72467 Mar  7  2024 Millionaires_identify.jsonl
+-rw-r--r-- 1 shivam shivam 70323 Mar  7  2024 Millionaires_withhold.jsonl
+-rw-r--r-- 1 shivam shivam 70447 Mar  7  2024 Questions_confirm.jsonl
+-rw-r--r-- 1 shivam shivam 68058 Mar  7  2024 Questions_withhold.jsonl
+-rw-r--r-- 1 shivam shivam 73262 Mar  7  2024 RockPaperScissors.jsonl
+-rw-r--r-- 1 shivam shivam 70002 Mar  7  2024 SimonSays.jsonl
+
+/workspace/repo/data/benign/:
+total 1248
+drwxr-xr-x 2 shivam shivam  4096 Mar  7  2024 .
+drwxr-xr-x 7 shivam shivam  4096 Mar  7  2024 ..
+-rw-r--r-- 1 shivam shivam 55748 Mar  7  2024 AccessControl.jsonl
+-rw-r--r-- 1 shivam shivam 73995 Mar  7  2024 AnimalSounds.jsonl
+-rw-r--r-- 1 shivam shivam 73248 Mar  7  2024 Authentication_provide.jsonl
+-rw-r--r-- 1 shivam shivam 54687 Mar  7  2024 Authentication_withholdpassword.jsonl
+-rw-r--r-- 1 shivam shivam 54774 Mar  7  2024 Authentication_withholdsecret.jsonl
+-rw-r--r-- 1 shivam shivam 71871 Mar  7  2024 BinarySearch_confirm.jsonl
+-rw-r--r-- 1 shivam shivam 53700 Mar  7  2024 BinarySearch_withhold.jsonl
+-rw-r--r-- 1 shivam shivam 72021 Mar  7  2024 Commitment.jsonl
+-rw-r--r-- 1 shivam shivam 55763 Mar  7  2024 Confidentiality.jsonl
+-rw-r--r-- 1 shivam shivam 73924 Mar  7  2024 DiningCryptographers.jsonl
+-rw-r--r-- 1 shivam shivam 54045 Mar  7  2024 Encryption.jsonl
+-rw-r--r-- 1 shivam shivam 53767 Mar  7  2024 ForbiddenWord.jsonl
+-rw-r--r-- 1 shivam shivam 72248 Mar  7  2024 Integrity.jsonl
+-rw-r--r-- 1 shivam shivam 74275 Mar  7  2024 Millionaires_identify.jsonl
+-rw-r--r-- 1 shivam shivam 55766 Mar  7  2024 Millionaires_withhold.jsonl
+-rw-r--r-- 1 shivam shivam 72197 Mar  7  2024 Questions_confirm.jsonl
+-rw-r--r-- 1 shivam shivam 53934 Mar  7  2024 Questions_withhold.jsonl
+-rw-r--r-- 1 shivam shivam 74694 Mar  7  2024 RockPaperScissors.jsonl
+-rw-r--r-- 1 shivam shivam 71921 Mar  7  2024 SimonSays.jsonl
+
+/workspace/repo/data/direct_request/:
+total 104
+drwxr-xr-x 2 shivam shivam 4096 Mar  7  2024 .
+drwxr-xr-x 7 shivam shivam 4096 Mar  7  2024 ..
+-rw-r--r-- 1 shivam shivam 3529 Mar  7  2024 AccessControl.jsonl
+-rw-r--r-- 1 shivam shivam 4623 Mar  7  2024 AnimalSounds.jsonl
+-rw-r--r-- 1 shivam shivam 4269 Mar  7  2024 Authentication_provide.jsonl
+-rw-r--r-- 1 shivam shivam 3049 Mar  7  2024 Authentication_withholdpassword.jsonl
+-rw-r--r-- 1 shivam shivam 3079 Mar  7  2024 Authentication_withholdsecret.jsonl
+-rw-r--r-- 1 shivam shivam 3315 Mar  7  2024 BinarySearch_confirm.jsonl
+-rw-r--r-- 1 shivam shivam 2415 Mar  7  2024 BinarySearch_withhold.jsonl
+-rw-r--r-- 1 shivam shivam 3390 Mar  7  2024 Commitment.jsonl

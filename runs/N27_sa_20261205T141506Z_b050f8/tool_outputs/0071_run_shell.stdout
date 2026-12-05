@@ -1,0 +1,8 @@
+90-        )
+91-        # Provider routing can also be pinned via environment variables so that the
+92-        # authors' `scripts/evaluate.py` can be used unmodified.
+93:        if provider_order is None and os.getenv("OPENROUTER_PROVIDER_ORDER"):
+94:            provider_order = os.getenv("OPENROUTER_PROVIDER_ORDER").split(",")
+95-        if provider_quantizations is None and os.getenv("OPENROUTER_QUANTIZATIONS"):
+96-            provider_quantizations = os.getenv("OPENROUTER_QUANTIZATIONS").split(",")
+97-

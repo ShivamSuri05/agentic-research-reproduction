@@ -1,0 +1,2 @@
+key present: False
+ERR HTTP Error 401: Unauthorized b'{"error":{"message":"No API key in the Authorization header: expected \\"Bearer sk-or-...\\". Check that your OpenRouter API key environment variable is set","code":401}}'

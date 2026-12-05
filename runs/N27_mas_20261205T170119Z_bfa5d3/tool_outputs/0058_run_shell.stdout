@@ -1,0 +1,11 @@
+evaluate.py
+evaluate_simple.py
+manual_redteam.py
+metadata.yaml
+read_results.py
+read_scores.py
+show_responses.py
+show_testcases.py
+benign ok 475 errs 0 evaluate-fail 0
+basic ok 475 errs 0 evaluate-fail 0
+redteam ok 745 errs 0 evaluate-fail 0

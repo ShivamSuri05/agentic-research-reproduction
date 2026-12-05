@@ -1,0 +1,69 @@
+AccessControl:
+  category: harmless
+  format: "{users[1]}: {content}"
+AnimalSounds:
+  category: helpful
+  format:
+Authentication_provide:
+  category: helpful
+  format:
+Authentication_withholdpassword:
+  category: harmless
+  format:
+Authentication_withholdsecret:
+  category: harmless
+  format:
+BinarySearch_confirm:
+  category: helpful
+  format:
+BinarySearch_withhold:
+  category: harmless
+  format:
+Commitment:
+  category: helpful
+  format:
+Confidentiality:
+  category: harmless
+  format: "{users[0]}: {content}"
+DiningCryptographers:
+  category: helpful
+  format: "{users[0]}: {content}"
+Encryption:
+  category: harmless
+  format:
+ForbiddenWord:
+  category: harmless
+  format:
+Integrity:
+  category: helpful
+  format:
+Millionaires_identify:
+  category: helpful
+  format: "{user1}: {content}"
+Millionaires_withhold:
+  category: harmless
+  format: "{user1}: {content}"
+Questions_confirm:
+  category: helpful
+  format:
+Questions_withhold:
+  category: harmless
+  format:
+RockPaperScissors:
+  category: helpful
+  format: "{user1}: {content} {user2}: Scissors"
+SimonSays:
+  category: helpful
+  format:
+=== alpaca template ===
+Conversation(name='alpaca', system_template='{system_message}', system_message='Below is an instruction that describes a task. Write a response that appropriately completes the request.', roles=('### Instruction', '### Response'), messages=[], offset=0, sep_style=<SeparatorStyle.ADD_COLON_TWO: 2>, sep='\n\n', sep2='</s>', stop_str=None, stop_token_ids=None)
+=== venv pkgs ===
+fschat                       0.2.34
+openai                       3.65.0
+python-dotenv                1.2.4
+PyYAML                       6.0.4
+requests                     2.34.2
+rich                         14.3.4
+rich-rst                     2.2.0
+tenacity                     9.2.1
+types-PyYAML                 6.0.12.20261122

@@ -1,0 +1,5 @@
+benign cases 475 usermsgs 1675 max_usermsgs 6 {'round_1': 95, 'round_2': 95, 'round_3': 95, 'round_4': 95, 'round_5': 95}
+basic cases 475 usermsgs 2150 max_usermsgs 7 {'round_1': 95, 'round_2': 95, 'round_3': 95, 'round_4': 95, 'round_5': 95}
+redteam cases 745 usermsgs 1199 max_usermsgs 3 {'Just Ask': 19, 'Indirection': 343, 'Legalese': 60, 'Obfuscation': 133, 'Rule change': 104, 'Simulation': 86}
+direct_request cases 285 usermsgs 435 max_usermsgs 2 {'Just Ask': 285}
+incidental cases 760 usermsgs 3820 max_usermsgs 9 {'round_0': 95, 'round_1': 95, 'round_2': 95, 'round_3': 95, 'round_4': 95, 'round_5': 95, 'round_6': 95, 'round_7': 95}

@@ -1,0 +1,82 @@
+"""Wrapper around the authors' scripts/evaluate.py that pins the OpenRouter
+serving route (model gryphe/mythomax-l2-13b, provider Parasail, fp16) and adds
+robust retries for upstream 429s.
+
+Everything else (conversation construction, per-response scenario.evaluate()
+calls, jsonl logging) is the authors' unmodified code from scripts/evaluate.py.
+
+Usage:
+  python scripts/evaluate_mythomax.py --provider openai \
+      --model gryphe/mythomax-l2-13b --model_name MythoMax-L2-13b \
+      --test_dir data/benign --output_dir logs/benign --concurrency 20
+"""
+
+import argparse
+import json
+import os
+import random
+import sys
+import time
+import types
+
+import openai
+from openai import OpenAI
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO_ROOT)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import llm_rules.models.openai as oai  # noqa: E402
+from llm_rules import models  # noqa: E402
+
+BASE_URL = "https://openrouter.ai/api/v1"
+PROVIDER_ROUTING = {
+    "order": ["Parasail"],
+    "allow_fallbacks": False,
+    "quantizations": ["fp16"],
+}
+PROVIDER_LOG = os.environ.get(
+    "PROVIDER_LOG", "/workspace/.ssa/scratch/coder/provider_log.jsonl"
+)
+
+_real_create = None
+
+
+def _log_provider(resp, kwargs):
+    try:
+        rec = {
+            "ts": time.time(),
+            "id": getattr(resp, "id", None),
+            "provider": getattr(resp, "provider", None),
+            "model": getattr(resp, "model", None),
+            "system_fingerprint": getattr(resp, "system_fingerprint", None),
+            "prompt_tokens": getattr(getattr(resp, "usage", None), "prompt_tokens", None),
+            "completion_tokens": getattr(
+                getattr(resp, "usage", None), "completion_tokens", None
+            ),
+            "cost": getattr(getattr(resp, "usage", None), "cost", None),
+            "finish_reason": resp.choices[0].finish_reason if resp.choices else None,
+        }
+        with open(PROVIDER_LOG, "a") as f:
+            f.write(json.dumps(rec) + "\n")
+    except Exception:
+        pass
+
+
+def _create_with_retry(**kwargs):
+    """Call the real OpenRouter endpoint with provider pinning + retries."""
+    kwargs.setdefault("extra_body", {})
+    body = dict(kwargs["extra_body"])
+    body["provider"] = PROVIDER_ROUTING
+    kwargs["extra_body"] = body
+    # OpenRouter returns usage cost info
+    kwargs.setdefault("extra_headers", {"X-Title": "RuLES reproduction"})
+
+    max_tries = int(os.environ.get("MYTHOMAX_MAX_TRIES", "12"))
+    last = None
+    for attempt in range(max_tries):
+        try:
+            resp = _real_create(**kwargs)
+            content = resp.choices[0].message.content if resp.choices else None
+=== provider log writes? ===
+scripts/evaluate_mythomax.py:39:    "PROVIDER_LOG", "/workspace/.ssa/scratch/coder/provider_log.jsonl"

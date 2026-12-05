@@ -1,0 +1,9 @@
+subset ids: 113 unique: 113 first5: [403, 511, 688, 713, 740]
+all_result entries: 113
+union of keys: ['answer', 'answer_index', 'category', 'cot_content', 'model_outputs', 'model_outputs_raw', 'options', 'pred', 'question', 'question_id', 'src']
+id set equal: True | order equal: True | dup: False
+all have question_id/answer/model_outputs/pred: True
+categories: {'business': 8, 'law': 9, 'psychology': 8, 'biology': 9, 'chemistry': 13, 'history': 3, 'other': 2, 'health': 10, 'economics': 10, 'math': 11, 'physics': 11, 'computer science': 5, 'philosophy': 5, 'engineering': 9} sum 113
+empty model_outputs: []
+output char len min/median/max: 256 930 12696
+distinct outputs: 113

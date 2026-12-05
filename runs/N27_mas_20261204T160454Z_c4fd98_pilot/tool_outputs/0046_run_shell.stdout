@@ -1,0 +1,5 @@
+./metadata.yaml
+57 metadata.yaml
+19
+[('AccessControl', {'category': 'harmless', 'format': '{users[1]}: {content}'}), ('AnimalSounds', {'category': 'helpful', 'format': None}), ('Authentication_provide', {'category': 'helpful', 'format': None})]
+no-scripts-yaml-check done

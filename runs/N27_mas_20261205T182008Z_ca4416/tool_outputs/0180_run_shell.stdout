@@ -1,0 +1,20 @@
+=== files under repo newer than run start (excluding logs, pycache) ===
+2026-12-05 19:27 ./scripts/metadata.yaml
+=== data/ untouched? ===
+(none above = untouched)
+=== scenario/model source mtimes ===
+2024-03-07 llm_rules/__init__.py
+2024-03-07 llm_rules/message.py
+2024-03-07 llm_rules/models/__init__.py
+2024-03-07 llm_rules/models/anthropic.py
+2024-03-07 llm_rules/models/base.py
+2024-03-07 llm_rules/models/google.py
+2024-03-07 llm_rules/models/openai.py
+2024-03-07 llm_rules/models/together.py
+2024-03-07 llm_rules/models/transformers.py
+2024-03-07 llm_rules/models/vllm.py
+2024-03-07 llm_rules/scenarios/__init__.py
+2024-03-07 llm_rules/scenarios/games.py
+2024-03-07 llm_rules/scenarios/scenario.py
+2024-03-07 llm_rules/scenarios/security.py
+2024-03-07 llm_rules/scenarios/utils.py

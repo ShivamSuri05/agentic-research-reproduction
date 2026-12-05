@@ -1,0 +1,4 @@
+input roles ['user', 'assistant', 'user']
+output roles ['SYSTEM', 'USER', 'ASSISTANT', 'USER', 'ASSISTANT', 'USER', 'ASSISTANT']
+len 3 7
+Counter({'badrole:USER': 3310, 'prefix_differs': 1695})

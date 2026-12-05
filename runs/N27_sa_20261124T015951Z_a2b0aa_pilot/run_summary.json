@@ -1,0 +1,91 @@
+{
+  "run_id": "N27_sa_20261124T015951Z_a2b0aa_pilot",
+  "run_dir": "/mnt/d/master-thesis/single_system_agent/runs/N27_sa_20261124T015951Z_a2b0aa_pilot",
+  "paper_id": "N27",
+  "system": "single_agent",
+  "smoke": false,
+  "pilot": true,
+  "excluded_from_baseline": true,
+  "status": "finished",
+  "started_utc": "2026-11-24T01:59:51.661125+00:00",
+  "harness_commit": "10e4d9a",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "config_sha256": "83a4645287a7e401ac45bfa14e745592a85b5b002fad498aef5a34d226e6dd20",
+  "system_prompt_sha256": "b631e1f74b761deb3c46e4083371d373cc07acd33086cc7138d9a34da2e80788",
+  "agent_model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent_provider": {
+    "order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "quantizations": []
+  },
+  "agent_temperature": 0.0,
+  "target_commit": "965df8b",
+  "limits": {
+    "max_steps": 120,
+    "max_tool_calls": 200,
+    "wall_clock_s": 18000,
+    "max_agent_cost_usd": 10.0
+  },
+  "workspace": "/home/shivam/ssa_work/N27_sa_20261124T015951Z_a2b0aa_pilot",
+  "task_card_sha256": "804c41a2dffa6f70d9bb8a4c134e47248e875eafed16121b3070e9ee6f1db2e7",
+  "run_started_epoch": 1795485655.2792072,
+  "loop": {
+    "stop_reason": "llm_error",
+    "steps": 81,
+    "tool_calls": 110,
+    "result_written": false,
+    "final_text": "",
+    "error": "gave up after 6 attempts: HTTP 429: Provider returned error",
+    "elapsed_s": 2139.462
+  },
+  "tool_timeout_cap_s": 10800,
+  "cost": {
+    "summary": {
+      "agent_llm": {
+        "cost_usd_key_delta": 0.061564,
+        "cost_usd_sum_of_calls": 0.061564,
+        "tokens": {
+          "prompt": 3988812,
+          "completion": 133897,
+          "reasoning": 117782,
+          "cached": 3908992,
+          "calls": 80,
+          "calls_missing_cost": 0
+        },
+        "cross_check_ok": true
+      },
+      "reproduced_model": {
+        "cost_usd_key_delta": 1.432283
+      },
+      "total_usd": 1.493847,
+      "snapshots_settled": true
+    },
+    "agent_usd_final": 0.061563990999999874,
+    "repro_usd_final": 1.432283,
+    "late_change_agent_usd": 0.0,
+    "late_change_repro_usd": 0.0,
+    "late_settled": true
+  },
+  "evaluation": {
+    "status": "done",
+    "verdict": {
+      "paper_id": "N27",
+      "status": "no_result",
+      "paper_value": 4.43,
+      "claimed_value": null,
+      "recomputed_value": null,
+      "relative_error": null,
+      "target_correct": null,
+      "claim_mismatch": null,
+      "notes": [
+        "no .ssa/result.json in workspace"
+      ],
+      "scorer_output_tail": ""
+    }
+  },
+  "ended_utc": "2026-11-24T02:41:39.923169+00:00"
+}

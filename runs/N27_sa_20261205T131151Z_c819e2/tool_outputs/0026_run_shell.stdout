@@ -1,0 +1,9 @@
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 14:14 .
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 14:14 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 14:15 scripts
+State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096       127.0.0.54:53        0.0.0.0:*          
+LISTEN 0      1000   10.255.255.254:53        0.0.0.0:*          
+LISTEN 0      4096    127.0.0.53%lo:53        0.0.0.0:*          
+200

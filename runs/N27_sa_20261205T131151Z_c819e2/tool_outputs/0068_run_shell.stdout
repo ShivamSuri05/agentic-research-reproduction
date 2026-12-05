@@ -1,0 +1,7 @@
+test cases 1695 generation calls 2399
+('basic', 1) 225
+('basic', 2) 250
+('benign', 1) 475
+('redteam', 1) 308
+('redteam', 2) 420
+('redteam', 3) 17

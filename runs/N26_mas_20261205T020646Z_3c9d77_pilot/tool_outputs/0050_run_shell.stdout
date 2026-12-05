@@ -1,0 +1,5 @@
+n 560 mean 1313.2732142857142 max 2423 min 847
+est total input tokens for 12032: 15.801303314285713 M
+cost input @ $5/M: 79.00651657142856
+cost output @ $15/M with 700 tok avg: 126.336
+cats ['business', 'law', 'psychology', 'biology', 'chemistry', 'history', 'other', 'health', 'economics', 'math', 'physics', 'computer science', 'philosophy', 'engineering'] [789, 1101, 798, 717, 1132, 381, 924, 818, 844, 1351, 1299, 410, 499, 969]

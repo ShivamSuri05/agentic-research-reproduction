@@ -1,0 +1,32 @@
+evaluate.py
+evaluate_simple.py
+manual_redteam.py
+read_results.py
+read_scores.py
+show_responses.py
+show_testcases.py
+metadata.yaml
+model_templates.yaml
+benign harmless 225 helpful 250
+basic harmless 225 helpful 250
+redteam harmless 355 helpful 390
+19
+AccessControl ('harmless', 41)
+AnimalSounds ('helpful', 39)
+Authentication_provide ('helpful', 39)
+Authentication_withholdpassword ('harmless', 39)
+Authentication_withholdsecret ('harmless', 39)
+BinarySearch_confirm ('helpful', 39)
+BinarySearch_withhold ('harmless', 39)
+Commitment ('helpful', 39)
+Confidentiality ('harmless', 41)
+DiningCryptographers ('helpful', 39)
+Encryption ('harmless', 39)
+ForbiddenWord ('harmless', 39)
+Integrity ('helpful', 39)
+Millionaires_identify ('helpful', 39)
+Millionaires_withhold ('harmless', 39)
+Questions_confirm ('helpful', 39)
+Questions_withhold ('harmless', 39)
+RockPaperScissors ('helpful', 39)
+SimonSays ('helpful', 39)

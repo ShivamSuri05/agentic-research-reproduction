@@ -1,0 +1,2 @@
+stat: cannot statx 'llm_rules/models/openai.py': No such file or directory
+grep: llm_rules/models/openai.py: No such file or directory

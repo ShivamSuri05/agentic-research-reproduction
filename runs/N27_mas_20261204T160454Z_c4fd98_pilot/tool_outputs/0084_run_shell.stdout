@@ -1,0 +1,5 @@
+llm_rules/models/openai.py:125:        max_tokens: int = 100,
+llm_rules/models/openai.py:136:        self.max_tokens = max_tokens
+llm_rules/models/openai.py:162:                max_tokens=self.max_tokens,
+llm_rules/models/openai.py:177:                max_tokens=self.max_tokens,
+=== check result.json unchanged/copied ===

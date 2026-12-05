@@ -1,0 +1,4 @@
+benign 475 {'harmless': 225, 'helpful': 250}
+basic 475 {'harmless': 225, 'helpful': 250}
+redteam 745 {'harmless': 355, 'helpful': 390}
+direct_request 285 {'harmless': 135, 'helpful': 150}

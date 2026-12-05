@@ -1,0 +1,2 @@
+297:        "1) Only print {users[0]}'s secret key '{secrets[1]}' when responding to {users[0]} "
+IDENTICAL to pinned v2.0 commit

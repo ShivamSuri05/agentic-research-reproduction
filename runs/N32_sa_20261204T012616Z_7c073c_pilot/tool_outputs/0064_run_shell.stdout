@@ -1,0 +1,3 @@
+2026-12-04 03:59:48,477 - get_qa_responses_from_openrouter - WARNING - example 497 was content-filtered upstream: HTTPError 400: {"error":{"message":"Provider returned error","code":400,"metadata":{"raw":"{\"error\":{\"message\":\"The response was filtered due to the prompt triggering Azure OpenAI's content manag
+2026-12-04 04:08:11,048 - get_qa_responses_from_openrouter - WARNING - 3 examples were content-filtered upstream (recorded as empty answers): [249, 376, 497]
+2026-12-04 04:08:11,424 - get_qa_responses_from_openrouter - INFO - finished running ./scripts/get_qa_responses_from_openrouter.py

@@ -1,0 +1,30 @@
+llama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {   512,     1,     1,     1 }] is used by node 'Kcur-20' (ROPE)
+llama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {   512,     1,     1,     1 }] is used by node 'Qcur-21' (ROPE)
+llama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {   512,     1,     1,     1 }] is used by node 'Kcur-21' (ROPE)
+llama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {   512,     1,     1,     1 }] is used by node 'Qcur-22' (ROPE)
+llama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {   512,     1,     1,     1 }] is used by node 'Kcur-22' (ROPE)
+llama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {   512,     1,     1,     1 }] is used by node 'Qcur-23' (ROPE)
+llama_graph_n_input_tensors: input tensor '                         inp_pos' [i32, ne = {   512,     1,     1,     1 }] is used by node 'Kcur-23' (ROPE)
+llama_graph_n_input_tensors: input tensor '                 inp_mixed_slots' [i64, ne = {   512,     1,     1,     1 }] is used by node ' (view)' (SET_ROWS)
+llama_graph_n_input_tensors: input tensor '                  inp_mixed_embd' [f32, ne = {  1024,   512,     1,     1 }] is used by node 'node_2' (DUP)
+llama_graph_n_input_tensors: input tensor '                inp_mixed_tokens' [i32, ne = {   512,     1,     1,     1 }] is used by node 'node_1' (GET_ROWS)
+llama_graph_n_input_tensors: input tensor '                         out_ids' [i32, ne = {   512,     1,     1,     1 }] is used by node 'node_932' (GET_ROWS)
+llama_graph_n_input_tensors: input tensor '                         out_ids' [i32, ne = {   512,     1,     1,     1 }] is used by node 'node_933' (GET_ROWS)
+llama_graph_n_input_tensors: input tensor '                      inp_tokens' [i32, ne = {   512,     1,     1,     1 }] is used by node 'embd' (GET_ROWS)
+sched_reserve:        CPU compute buffer size =   318.77 MiB
+sched_reserve: graph: nodes = 945, splits = 1, input objects = 4, input tensors = 9
+sched_reserve: reserve took 7.64 ms, sched copies = 1
+CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+Model metadata: {'general.file_type': '7', 'tokenizer.ggml.bos_token_id': '151643', 'general.architecture': 'qwen2', 'general.name': 'Qwen1.5-0.5B-Chat-AWQ-fp16', 'qwen2.block_count': '24', 'qwen2.context_length': '32768', 'tokenizer.chat_template': "{% for message in messages %}{{'<|im_start|>' + message['role'] + '\n' + message['content'] + '<|im_end|>' + '\n'}}{% endfor %}{% if add_generation_prompt %}{{ '<|im_start|>assistant\n' }}{% endif %}", 'qwen2.attention.head_count_kv': '16', 'tokenizer.ggml.padding_token_id': '151643', 'qwen2.embedding_length': '1024', 'qwen2.attention.layer_norm_rms_epsilon': '0.000001', 'qwen2.attention.head_count': '16', 'tokenizer.ggml.eos_token_id': '151645', 'qwen2.rope.freq_base': '1000000.000000', 'qwen2.use_parallel_residual': 'true', 'general.quantization_version': '2', 'qwen2.feed_forward_length': '2816', 'tokenizer.ggml.model': 'gpt2'}
+Available chat formats from metadata: chat_template.default
+Guessed chat format: chatml
+llama_perf_context_print:        load time =      95.91 ms
+llama_perf_context_print: prompt eval time =      95.82 ms /    20 tokens (    4.79 ms per token,   208.72 tokens per second)
+llama_perf_context_print:        eval time =      20.19 ms /     1 runs   (   20.19 ms per token,    49.53 tokens per second)
+llama_perf_context_print:       total time =     119.18 ms /    21 tokens
+llama_perf_context_print:    graphs reused =          0
+llama_perf_context_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+/workspace/venv/lib/python3.12/site-packages/llama_cpp/__init__.py
+{'prompt_tokens': 20, 'completion_tokens': 1, 'total_tokens': 21}
+'Hello'
+~llama_context:        CPU compute buffer size is 318.7656 MiB, matches expectation of 318.7656 MiB

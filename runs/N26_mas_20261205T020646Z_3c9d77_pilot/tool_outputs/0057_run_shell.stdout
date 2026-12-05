@@ -1,0 +1,13 @@
+model                                   paper  stored     L1r     L2r
+Meta-Llama-3-8B-Instruct                 41.0   40.12   40.80   40.71
+Meta-Llama-3-70B-Instruct                56.2   55.58   56.05   56.21
+Phi-3-mini-4k-instruct                   45.7   41.48   43.18   43.30
+Mistral-7B-v0.1                          30.9   29.77   30.94   30.95
+gpt4o(2024-05-13)                        72.6   72.07   72.45   74.09
+gemma-7b                                 33.7   32.36   33.62   33.80
+Qwen1.5-72B-Chat                         52.6   47.15   49.07   49.95
+Meta-Llama-3-70B                         52.8   52.01   52.72   52.76
+Mixtral-8x7B-Instruct-v0.1               43.3   41.89   43.11   43.09
+Llama-2-70b-hf                           37.5   36.29   37.51   37.55
+c4ai-command-r-v01                       37.9   36.59   38.02   38.63
+Yi-34B                                   43.0   42.08   42.95   43.03

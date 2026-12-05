@@ -1,0 +1,10 @@
+2026-12-04 03:19:55,453 - get_qa_responses_from_openrouter - WARNING - example 455 was content-filtered upstream: HTTPError 400: {"error":{"message":"Provider returned error","code":400,"metadata":{"raw":"{\"error\":{\"message\":\"The response was filtered due to the prompt triggering Azure OpenAI's content manag
+2026-12-04 03:20:41,430 - get_qa_responses_from_openrouter - WARNING - example 487 was content-filtered upstream: HTTPError 400: {"error":{"message":"Provider returned error","code":400,"metadata":{"raw":"{\"error\":{\"message\":\"The response was filtered due to the prompt triggering Azure OpenAI's content manag
+2026-12-04 03:25:15,331 - get_qa_responses_from_openrouter - WARNING - example 675 was content-filtered upstream: HTTPError 400: {"error":{"message":"Provider returned error","code":400,"metadata":{"raw":"{\"error\":{\"message\":\"The response was filtered due to the prompt triggering Azure OpenAI's content manag
+2026-12-04 03:29:09,030 - get_qa_responses_from_openrouter - WARNING - 3 examples were content-filtered upstream (recorded as empty answers): [455, 487, 675]
+2026-12-04 03:29:09,218 - get_qa_responses_from_openrouter - INFO - finished running ./scripts/get_qa_responses_from_openrouter.py
+total 6312
+drwxr-xr-x 2 shivam shivam    4096 Dec  4 03:29 .
+drwxr-xr-x 3 shivam shivam    4096 Dec  4 03:06 ..
+-rw-r--r-- 1 shivam shivam 6098502 Dec  4 03:29 nq-open-20_total_documents_gold_at_0-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz
+-rw-r--r-- 1 shivam shivam  351767 Dec  4 03:29 nq-open-20_total_documents_gold_at_0-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz.partial.jsonl

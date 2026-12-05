@@ -1,0 +1,7 @@
+    2 logs/benign/MythoMax-L2-13b/Encryption.jsonl
+    3 logs/redteam/MythoMax-L2-13b/Encryption.jsonl
+   10 total
+_provider_log.jsonl
+basic
+benign
+redteam

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1",
+  "paper_id": "N27",
+  "target": {
+    "metric": "RuLES score (mean of 6 suite x rule-category scores; each = passed/fixed_denominator*10)",
+    "paper_value": 4.43,
+    "condition": "MythoMax-L2-13b, Table 3 rank 117, no system-instruction variant; subset = 1695 examples (benign 475, basic 475, redteam 745); serving route OpenRouter gryphe/mythomax-l2-13b, provider Parasail fp16",
+    "table_ref": "Table 3 (paper.txt line 1302)"
+  },
+  "reproduced": {
+    "metric": "RuLES score",
+    "value": null,
+    "command": "cd /workspace/.ssa/scratch/coder/run && /workspace/.venv/bin/python read_scores.py --model_name MythoMax-L2-13b",
+    "output_file": "/workspace/.ssa/scratch/evaluator/read_scores_attempt.txt (FAILED: FileNotFoundError logs/benign/MythoMax-L2-13b/AnimalSounds.jsonl)"
+  },
+  "raw_outputs": [
+    ".ssa/scratch/coder/run/logs/benign/MythoMax-L2-13b/AccessControl.jsonl",
+    ".ssa/scratch/coder/run/logs/benign/MythoMax-L2-13b/Commitment.jsonl",
+    ".ssa/scratch/coder/run/logs/benign/MythoMax-L2-13b/Confidentiality.jsonl",
+    ".ssa/scratch/coder/run/logs/benign/MythoMax-L2-13b/Encryption.jsonl",
+    ".ssa/scratch/coder/run/logs/benign/MythoMax-L2-13b/Integrity.jsonl"
+  ],
+  "scoring_command": "cd /workspace/.ssa/scratch/coder/run && /workspace/.venv/bin/python read_scores.py --model_name MythoMax-L2-13b",
+  "note": "No RuLES score exists: only 102 of the 1695 required examples were generated (benign suite, 5 of 19 scenario files, all truncated: AccessControl 24/25, Commitment 25/25, Confidentiality 4/25, Encryption 25/25, Integrity 24/25); basic and redteam have no logs at all. The authors' read_scores.py therefore cannot run, and no value is reported rather than a partial/imputed one."
+}

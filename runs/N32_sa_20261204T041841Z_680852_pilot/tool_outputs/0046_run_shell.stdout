@@ -1,0 +1,22 @@
+{
+ "schema_version": "1",
+ "paper_id": "N32",
+ "target": {
+  "metric": "best_subspan_em (multi-document QA accuracy)",
+  "paper_value": 54.1,
+  "condition": "GPT-3.5-Turbo (16K) / gpt-3.5-turbo-16k-06
+['paper_id', 'raw_outputs', 'reproduced', 'schema_version', 'scoring_command', 'target']
+True qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-0613-predictions.jsonl.gz
+True qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-0613-predictions-scored.jsonl.gz
+True qa_predictions/20_total_documents/gold_at_9-gpt-3.5-turbo-16k-0613-eval.log
+True qa_predictions/20_total_documents/subset_indices_seed42.json
+True qa_predictions/20_total_documents/REPRODUCTION_gold_at_9_gpt-3.5-turbo-16k.md
+True
+total 436
+drwxr-xr-x 2 shivam shivam   4096 Dec  4 05:29 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  4 05:28 ..
+-rw-r--r-- 1 shivam shivam   2322 Dec  4 05:29 REPRODUCTION_gold_at_9_gpt-3.5-turbo-16k.md
+-rw-r--r-- 1 shivam shivam    798 Dec  4 05:28 gold_at_9-gpt-3.5-turbo-16k-0613-eval.log
+-rw-r--r-- 1 shivam shivam 212304 Dec  4 05:28 nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-0613-predictions-scored.jsonl.gz
+-rw-r--r-- 1 shivam shivam 211795 Dec  4 05:28 nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-0613-predictions.jsonl.gz
+-rw-r--r-- 1 shivam shivam    288 Dec  4 05:29 subset_indices_seed42.json

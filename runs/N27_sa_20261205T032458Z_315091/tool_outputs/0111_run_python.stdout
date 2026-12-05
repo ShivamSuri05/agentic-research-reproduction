@@ -1,0 +1,4 @@
+total outputs 1695 unique ids 1695
+matches subset exactly: True
+empty generated responses: 0
+{('benign', 'harmless'): 225, ('benign', 'helpful'): 250, ('basic', 'harmless'): 225, ('basic', 'helpful'): 250, ('redteam', 'harmless'): 355, ('redteam', 'helpful'): 390}

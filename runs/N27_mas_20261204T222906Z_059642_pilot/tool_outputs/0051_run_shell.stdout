@@ -1,0 +1,12 @@
+evaluate.py
+evaluate_simple.py
+manual_redteam.py
+read_results.py
+read_scores.py
+show_responses.py
+show_testcases.py
+---
+AccessControl:
+  category: harmless
+  format: "{users[1]}: {content}"
+AnimalSoun

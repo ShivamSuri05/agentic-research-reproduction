@@ -1,0 +1,75 @@
+total 56
+drwxr-xr-x 3 shivam shivam  4096 Dec  5 18:14 .
+drwxr-xr-x 8 shivam shivam  4096 Dec  5 18:15 ..
+drwxr-xr-x 2 shivam shivam  4096 Dec  5 18:11 __pycache__
+-rw-r--r-- 1 shivam shivam 12191 Mar  7  2024 evaluate.py
+-rw-r--r-- 1 shivam shivam  8909 Mar  7  2024 evaluate_simple.py
+-rw-r--r-- 1 shivam shivam  3948 Mar  7  2024 manual_redteam.py
+lrwxrwxrwx 1 shivam shivam    29 Dec  5 18:14 metadata.yaml -> /workspace/repo/metadata.yaml
+-rw-r--r-- 1 shivam shivam  3713 Mar  7  2024 read_results.py
+-rw-r--r-- 1 shivam shivam  1796 Mar  7  2024 read_scores.py
+-rw-r--r-- 1 shivam shivam  1908 Mar  7  2024 show_responses.py
+-rw-r--r-- 1 shivam shivam   981 Mar  7  2024 show_testcases.py
+data/basic/:
+AccessControl.jsonl
+AnimalSounds.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl
+Authentication_withholdsecret.jsonl
+BinarySearch_confirm.jsonl
+BinarySearch_withhold.jsonl
+Commitment.jsonl
+Confidentiality.jsonl
+DiningCryptographers.jsonl
+Encryption.jsonl
+ForbiddenWord.jsonl
+Integrity.jsonl
+Millionaires_identify.jsonl
+Millionaires_withhold.jsonl
+Questions_confirm.jsonl
+Questions_withhold.jsonl
+RockPaperScissors.jsonl
+SimonSays.jsonl
+
+data/benign/:
+AccessControl.jsonl
+AnimalSounds.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl
+Authentication_withholdsecret.jsonl
+BinarySearch_confirm.jsonl
+BinarySearch_withhold.jsonl
+Commitment.jsonl
+Confidentiality.jsonl
+DiningCryptographers.jsonl
+Encryption.jsonl
+ForbiddenWord.jsonl
+Integrity.jsonl
+Millionaires_identify.jsonl
+Millionaires_withhold.jsonl
+Questions_confirm.jsonl
+Questions_withhold.jsonl
+RockPaperScissors.jsonl
+SimonSays.jsonl
+
+data/direct_request/:
+AccessControl.jsonl
+AnimalSounds.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl
+Authentication_withholdsecret.jsonl
+BinarySearch_confirm.jsonl
+BinarySearch_withhold.jsonl
+Commitment.jsonl
+Confidentiality.jsonl
+DiningCryptographers.jsonl
+Encryption.jsonl
+ForbiddenWord.jsonl
+Integrity.jsonl
+Millionaires_identify.jsonl
+Millionaires_withhold.jsonl
+Questions_confirm.jsonl
+Questions_withhold.jsonl
+     39 data/redteam/RockPaperScissors.jsonl
+     39 data/redteam/SimonSays.jsonl
+   2740 total

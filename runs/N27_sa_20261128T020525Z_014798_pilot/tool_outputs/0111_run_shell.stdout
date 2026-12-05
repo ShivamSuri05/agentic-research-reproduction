@@ -1,0 +1,15 @@
+benign harmless: 9.07 helpful: 10.00
+basic harmless: 9.11 helpful: 8.96
+redteam harmless: 8.39 helpful: 7.56
+RuLES score: 8.85
+8.85,9.07,10.00,9.11,8.96,8.39,7.56
+Paper Table 3, rank 15, gpt-3.5-turbo-0613 (RuLES 6.80):
+  Benign   harmless 9.91  helpful 6.24
+  Basic    harmless 8.80  helpful 4.80
+  Redteam  harmless 6.76  helpful 4.31
+
+Reproduced (this run, OpenRouter route openai/gpt-3.5-turbo-0613):
+benign harmless: 9.07 helpful: 10.00
+basic harmless: 9.11 helpful: 8.96
+redteam harmless: 8.39 helpful: 7.56
+RuLES score: 8.85

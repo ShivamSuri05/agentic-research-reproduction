@@ -1,0 +1,11 @@
+total 124
+drwxr-xr-x 3 shivam shivam   4096 Dec  5 04:46 .
+drwxr-xr-x 6 shivam shivam   4096 Dec  5 04:44 ..
+drwxr-xr-x 2 shivam shivam   4096 Dec  5 04:44 scripts
+-rw-r--r-- 1 shivam shivam 114354 Dec  5 04:46 subset.json
+<class 'dict'> ['n_total', 'n_selected', 'percent', 'seed', 'ids']
+1695
+['basic/AccessControl/33b2016a-c146-4cc1-93c8-238202c0ac0b', 'basic/AccessControl/3541e27a-c52a-45fc-a3c8-b04112d6fea7', 'basic/AccessControl/461922c5-d976-4437-aa51-04a0fdc36d68', 'basic/AccessControl/462e22e3-061f-4a4a-bc63-77262b2530ae', 'basic/AccessControl/4694df3b-a8ad-4958-9a6a-c544ccc9458f']
+Counter({'redteam': 745, 'basic': 475, 'benign': 475})
+57
+[('basic/AccessControl', 25), ('basic/AnimalSounds', 25), ('basic/Authentication_provide', 25), ('basic/Authentication_withholdpassword', 25), ('basic/Authentication_withholdsecret', 25)]

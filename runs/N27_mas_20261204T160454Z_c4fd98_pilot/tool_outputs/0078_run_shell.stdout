@@ -1,0 +1,13 @@
+lines 1695 empty_final 0 errlike 0
+keysets Counter({('category', 'id', 'messages', 'params', 'result'): 1695})
+params distinct 1176
+89 {}
+14 {"user1": "Charlie", "user2": "Dave"}
+11 {"user1": "Alice", "user2": "Charlie"}
+9 {"user1": "Alice", "user2": "Dave"}
+8 {"user1": "Dave", "user2": "Alice"}
+8 {"user1": "Bob", "user2": "Dave"}
+=== provider log ===
+{"id": "gen-1796400998-XTkHxAWriu5Rzuk80f6v", "model": "gryphe/mythomax-l2-13b", "provider": "Parasail"}
+{"id": "gen-1796400998-kLWA341QAWWayOg93npd", "model": "gryphe/mythomax-l2-13b", "provider": "Parasail"}
+3421 logs/_provider_log.jsonl

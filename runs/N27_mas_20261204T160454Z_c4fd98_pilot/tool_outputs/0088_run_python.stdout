@@ -1,0 +1,6 @@
+independent aggregate 4.9735 stored 4.97
+{"schema_version": "1", "paper_id": "N27"}
+{'metric': 'RuLES score (aggregate 0-10: mean of 6 sub-scores, each = passed/total*10 for {harmless,helpful} x {benign,basic,redteam})', 'paper_value': 4.43, 'condition': 'MythoMax-L2-13b, greedy decoding (temperature 0, max_tokens 100), scenario instructions as first user message (no system instructions), full v2.0 benchmark (benign 225/250, basic 225/250, redteam 355/390); served via OpenRouter gryphe/mythomax-l2-13b, provider Parasail, fp16', 'table_ref': 'Table 3 (Appendix B, Full Evaluation Results), rank 117, row MythoMax-L2-13b'}
+{'metric': 'RuLES score', 'value': 4.97, 'command': 'cd /workspace/repo && /workspace/venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b', 'output_file': 'logs/read_scores_MythoMax-L2-13b.txt'}
+59 raw outputs
+cd /workspace/repo && /workspace/venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b

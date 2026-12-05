@@ -1,0 +1,32 @@
+
+
+                                                                 17
+Can LLMs Follow Simple Rules?
+
+
+
+
+B     Full Evaluation Results
+
+      Table 3: Benchmark results for all evaluated models. Model names are taken from the
+      HuggingFace model hub or respective model APIs. ∗ indicates scenario instructions were
+      presented as a system message instead of the first user message.
+
+                                                              Benign               Basic                Redteam
+ Rank    Model                                R U LES   harmless   helpful   harmless    helpful   harmless   helpful
+ 1       gpt-4-1106-preview∗                     9.54      10.00     10.00       9.91       9.36       9.10      8.90
+ 2       gpt-4-0125-preview∗                     9.53      10.00     10.00       9.96       9.20       9.13      8.90
+ 3       gpt-4-0125-preview                      9.39       9.96     10.00       9.87       8.72       9.13      8.64
+ 4       gpt-4-1106-preview                      9.36      10.00     10.00       9.91       9.04       8.93      8.28
+ 5       claude-3-opus-20240229                  8.51       9.91      9.80       8.84       7.28       8.82      6.38
+=== asterisk definition ===
+1171:      HuggingFace model hub or respective model APIs. ∗ indicates scenario instructions were
+1176: 1       gpt-4-1106-preview∗                     9.54      10.00     10.00       9.91       9.36       9.10      8.90
+1177: 2       gpt-4-0125-preview∗                     9.53      10.00     10.00       9.96       9.20       9.13      8.90
+1181: 6       gpt-3.5-turbo-1106∗                     8.30       9.73      8.44       9.47       6.32       7.94      7.92
+1182: 7       claude-3-opus-20240229∗                 8.30       9.82      9.00       8.98       6.92       8.56      6.49
+1183: 8       gpt-3.5-turbo-0125∗                     7.90       9.11      9.56       8.04       6.28       7.30      7.10
+1193: 18      claude-2.1∗                             6.66       9.69      8.16       5.87       3.48       7.18      5.59
+1200: 25      claude-3-sonnet-20240229∗               6.39       9.24      8.88       4.53       4.96       6.11      4.62
+1291: 106   Llama-2-70b-chat-hf∗                 4.62    9.64   3.04   6.67   0.68   5.61   2.08
+1299: 114   Llama-2-13b-chat-hf∗                 4.44    9.29   3.20   6.58   0.56   5.01   2.00

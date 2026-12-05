@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0089.py", line 9, in <module>
+    exp=get_qa_prompt(question=r['question'], docs=docs, mention_random_ordering=False, query_aware_contextualization=False)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: get_qa_prompt() got an unexpected keyword argument 'docs'

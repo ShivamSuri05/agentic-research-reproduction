@@ -1,0 +1,43 @@
+VERIFICATION of eval_results_gpt4o_0513_subset
+model: openai/gpt-4o-2024-05-13 (provider Azure via OpenRouter), temperature=0, max_tokens=4000, top_p=1
+n entries: 113 | id set == subset.json: True | order matches subset: True
+independent Level-1 recomputation (regex 'answer is \(?([A-J])\)?'): 87 / 113 = 0.7699115044247787 = 76.99115044247787 %
+entries whose Level-1 extraction returned None (random-fallback candidates): 3 [7194, 7605, 9741]
+entries whose authors' extract_answer() returned None: 2 [7194, 7605]
+NOTE: compute_accuracy.py replaces None with random.seed(12345) choice; that fallback scored 0/3 correct here,
+      so the Level-1 printed value equals the pure extraction-based ratio 87/113.
+
+requests: total log records 113 | ok 113 | errors 0 | retries 0
+providers: {'Azure': 113}
+returned models: {'openai/gpt-4o-2024-05-13': 113}
+requested model (all records): {'openai/gpt-4o-2024-05-13': 113}
+finish_reason: {'stop': 112, 'length': 1}
+truncated at 4000 tokens: [9741]
+total tokens: 188914 | total cost USD: 1.31434
+
+per-category (Level-1):
+  biology            8/9 = 88.89%
+  business           7/8 = 87.50%
+  chemistry          12/13 = 92.31%
+  computer science   5/5 = 100.00%
+  economics          8/10 = 80.00%
+  engineering        3/9 = 33.33%
+  health             7/10 = 70.00%
+  history            2/3 = 66.67%
+  law                6/9 = 66.67%
+  math               9/11 = 81.82%
+  other              1/2 = 50.00%
+  philosophy         4/5 = 80.00%
+  physics            9/11 = 81.82%
+  psychology         6/8 = 75.00%
+
+SANITY ANCHOR (not the reported value): authors' shipped model_outputs_gpt4o(2024-05-13)_5shots.json
+  full 12032 test rows, Level-1 regex: 8671/12032 = 72.07%  (paper reports 72.6)
+  same file restricted to our 113 question_ids, Level-1 regex: 84/113 = 74.34%
+  per-example correctness agreement between our run and authors' shipped run on the 113 ids: 106/113
+
+PROMPT CHECK: prompts_113.jsonl has 113 lines;
+  every prompt contains exactly 6 'Question:' blocks (5 validation demos + target): True
+  every prompt ends with "Answer: Let's think step by step.": True
+  every prompt starts with the authors' instruction line: True
+  mean prompt chars: 4909.3

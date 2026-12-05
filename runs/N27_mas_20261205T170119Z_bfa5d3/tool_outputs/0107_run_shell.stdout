@@ -1,0 +1,35 @@
+{
+ "id": "gryphe/mythomax-l2-13b",
+ "name": "MythoMax 13B",
+ "context_length": 4096,
+ "architecture": {
+  "modality": "text->text",
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "tokenizer": "Llama2",
+  "instruct_type": "alpaca"
+ },
+ "supported_parameters": [
+  "frequency_penalty",
+  "logit_bias",
+  "logprobs",
+  "max_tokens",
+  "presence_penalty",
+  "repetition_penalty",
+  "seed",
+  "stop",
+  "structured_outputs",
+  "temperature",
+  "top_k",
+  "top_logprobs",
+  "top_p"
+ ],
+ "pricing": {
+  "prompt": "0.00000008",
+  "completion": "0.00000011"
+ }
+}

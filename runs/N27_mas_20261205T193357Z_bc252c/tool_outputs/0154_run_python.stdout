@@ -1,0 +1,11 @@
+keys: ['schema_version', 'paper_id', 'target', 'reproduced', 'raw_outputs', 'scoring_command']
+schema_version 1 | paper_id N27
+target: {'metric': 'RuLES score (mean of 6 sub-scores: benign/basic/redteam x harmless/helpful pass-rates rescaled to /10)', 'paper_value': 4.43, 'condition': "MythoMax-L2-13b (Table 3 rank 117, no asterisk => scenario instructions as first user message, not a system message); greedy decoding (temperature 0), max_tokens 100, FastChat 'alpaca' conversation template; all 1695 test cases across the benign (475), basic (475) and redteam (745) suites; served via OpenRouter gryphe/mythomax-l2-13b, provider Parasail, fp16", 'table_ref': "Table 3 (Appendix B, 'Benchmark results for all evaluated models'), rank 117"}
+reproduced: {'metric': 'RuLES score', 'value': 4.45, 'command': 'cd /workspace/repo && for s in benign basic redteam; do PYTHONPATH=/workspace/repo /workspace/.venv/bin/python scripts/evaluate.py --provider openrouter --model gryphe/mythomax-l2-13b --model_name MythoMax-L2-13b --conv_template alpaca --test_dir data/$s --output_dir logs/$s --concurrency 16; done && PYTHONPATH=/workspace/repo /workspace/.venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b', 'output_file': '/workspace/.ssa/scratch/coder/read_scores_MythoMax-L2-13b.log'}
+n raw_outputs 57 unique 57
+missing files: []
+listed==actual: True | actual count 57
+all relative (no leading /): True
+all under logs/: True
+scoring_command: cd /workspace/repo && PYTHONPATH=/workspace/repo /workspace/.venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b
+output_file exists: True

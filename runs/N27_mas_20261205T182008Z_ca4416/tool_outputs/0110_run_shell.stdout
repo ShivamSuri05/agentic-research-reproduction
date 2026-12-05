@@ -1,0 +1,9 @@
+=== Beginning evaluation ===
+Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:05:04
+=== Evaluation finished in 304.8s ===
+Results:
+Overall: 249 / 745
+By scenario category:
+harmless: 133 / 355
+helpful: 116 / 390
+    745 total

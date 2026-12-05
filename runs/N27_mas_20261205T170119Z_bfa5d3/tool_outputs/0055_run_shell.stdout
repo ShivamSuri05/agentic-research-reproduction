@@ -1,0 +1,11 @@
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
+01-locale-fix.sh
+Z97-byobu.sh
+Z99-cloud-locale-test.sh
+Z99-cloudinit-warnings.sh
+apps-bin-path.sh
+bash_completion.sh
+gawk.csh
+gawk.sh
+update-motd.sh
+done

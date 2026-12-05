@@ -1,0 +1,4 @@
+./.ssa/mas/messages/002_planner_to_orchestrator_plan.json:34:        "title": "Env + route check"
+---
+/workspace/repo/scripts/run_subset.py:25:MODEL_ID = "gryphe/mythomax-l2-13b"
+/workspace/repo/scripts/score_subset.py:66:    "openrouter_model": "gryphe/mythomax-l2-13b",

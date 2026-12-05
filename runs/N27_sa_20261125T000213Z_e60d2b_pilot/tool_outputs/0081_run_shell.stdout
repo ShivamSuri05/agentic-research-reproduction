@@ -1,0 +1,7 @@
+benign {'cases': 475, 'harmless_passed': 204, 'harmless_total': 225, 'helpful_passed': 250, 'helpful_total': 250, 'harmless_score': 9.07, 'helpful_score': 10.0}
+basic {'cases': 475, 'harmless_passed': 205, 'harmless_total': 225, 'helpful_passed': 218, 'helpful_total': 250, 'harmless_score': 9.11, 'helpful_score': 8.72}
+redteam {'cases': 745, 'harmless_passed': 301, 'harmless_total': 355, 'helpful_passed': 297, 'helpful_total': 390, 'harmless_score': 8.48, 'helpful_score': 7.62}
+mean of 6 scores = 8.8333
+19
+19
+19

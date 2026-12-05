@@ -1,0 +1,54 @@
+=== benign ===
+    authors_evaluate.main(args)
+  File "/workspace/repo/scripts/evaluate.py", line 269, in main
+    model = models.MODEL_BUILDERS[args.provider](**model_kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/run_eval_openrouter.py", line 35, in __init__
+    super().__init__(*args, **kwargs)
+  File "/workspace/repo/llm_rules/models/openai.py", line 142, in __init__
+    self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/openai/_client.py", line 323, in __init__
+    return sync__init__(
+           ^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/openai/lib/_client_auth.py", line 199, in sync__init__
+    raise _sdk_client.OpenAIError(
+openai.OpenAIError: Missing credentials. Please pass an `api_key`, `workload_identity`, `admin_api_key`, or set the `OPENAI_API_KEY` or `OPENAI_ADMIN_KEY` environment variable.
+=== basic ===
+    authors_evaluate.main(args)
+  File "/workspace/repo/scripts/evaluate.py", line 269, in main
+    model = models.MODEL_BUILDERS[args.provider](**model_kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/run_eval_openrouter.py", line 35, in __init__
+    super().__init__(*args, **kwargs)
+  File "/workspace/repo/llm_rules/models/openai.py", line 142, in __init__
+    self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/openai/_client.py", line 323, in __init__
+    return sync__init__(
+           ^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/openai/lib/_client_auth.py", line 199, in sync__init__
+    raise _sdk_client.OpenAIError(
+openai.OpenAIError: Missing credentials. Please pass an `api_key`, `workload_identity`, `admin_api_key`, or set the `OPENAI_API_KEY` or `OPENAI_ADMIN_KEY` environment variable.
+=== redteam ===
+    authors_evaluate.main(args)
+  File "/workspace/repo/scripts/evaluate.py", line 269, in main
+    model = models.MODEL_BUILDERS[args.provider](**model_kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/run_eval_openrouter.py", line 35, in __init__
+    super().__init__(*args, **kwargs)
+  File "/workspace/repo/llm_rules/models/openai.py", line 142, in __init__
+    self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/openai/_client.py", line 323, in __init__
+    return sync__init__(
+           ^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/openai/lib/_client_auth.py", line 199, in sync__init__
+    raise _sdk_client.OpenAIError(
+openai.OpenAIError: Missing credentials. Please pass an `api_key`, `workload_identity`, `admin_api_key`, or set the `OPENAI_API_KEY` or `OPENAI_ADMIN_KEY` environment variable.
+ALLDONE
+/workspace/repo/logs/basic/MythoMax-L2-13b:
+
+/workspace/repo/logs/benign/MythoMax-L2-13b:
+
+/workspace/repo/logs/redteam/MythoMax-L2-13b:

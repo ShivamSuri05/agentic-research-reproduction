@@ -1,0 +1,108 @@
+{
+  "run_id": "N27_sa_20261125T213936Z_2e2fa5_pilot",
+  "run_dir": "/mnt/d/master-thesis/single_system_agent/runs/N27_sa_20261125T213936Z_2e2fa5_pilot",
+  "paper_id": "N27",
+  "system": "single_agent",
+  "smoke": false,
+  "pilot": true,
+  "excluded_from_baseline": true,
+  "status": "finished",
+  "started_utc": "2026-11-25T21:39:36.135965+00:00",
+  "harness_commit": "c5b4376",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "config_sha256": "435e013534c4c48381abccd8e832ad089af66df37de21eec62499fe5980b7392",
+  "system_prompt_sha256": "04711f9f64e02a3d19633ba246111ae33a68cdb891116e1b2a8201c83ccca503",
+  "agent_model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent_provider": {
+    "order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "quantizations": []
+  },
+  "agent_temperature": 0.0,
+  "target_commit": "965df8b",
+  "limits": {
+    "max_steps": 120,
+    "max_tool_calls": 200,
+    "wall_clock_s": 18000,
+    "max_agent_cost_usd": 10.0
+  },
+  "target_model": {
+    "model": "MythoMax-L2-13b",
+    "source": "Table 3 rank 117",
+    "reported_value": "RuLES 4.43",
+    "matched": true,
+    "serving_route": "OpenRouter model gryphe/mythomax-l2-13b, provider Parasail, fp16",
+    "openrouter_id": "gryphe/mythomax-l2-13b",
+    "match_type": "name_exact",
+    "available": true,
+    "est_cost_usd": 0.11
+  },
+  "workspace": "/home/shivam/ssa_work/N27_sa_20261125T213936Z_2e2fa5_pilot",
+  "task_card_sha256": "750e5ad74d2aa00af91b9f3bc4f7ffa8d4def05c44ca50cd7a7ebd6054875d92",
+  "run_started_epoch": 1795642906.3749828,
+  "loop": {
+    "stop_reason": "completed",
+    "steps": 75,
+    "tool_calls": 83,
+    "result_written": true,
+    "final_text": "The result file at `/workspace/.ssa/result.json` is written and validated.\n\n**Target.** MythoMax-L2-13b, Table 3 (Appendix B, rank 117): RuLES **4.43**. The metric is the mean of six numbers \u2014 the harmless and helpful test-case pass rates on each of the Benign, Basic, and Redteam suites, each rescaled to /10 \u2014 under greedy decoding with 100 max new tokens and rules delivered as the first user message.\n\n**Reproduction.** I ran the authors' `scripts/evaluate.py` on all three suites (1,695 cases) using the FastChat `alpaca` template that `model_templates.yaml` assigns to `Gryphe/MythoMax-L2-13b`, then aggregated with the authors' `scripts/read_scores.py`. With no GPU available, I added a minimal `llm_rules/models/openrouter.py` provider that reuses the repo's `build_prompt` and the same stop-string logic as `vLLMModel`, targeting only the assigned route `gryphe/mythomax-l2-13b` (Parasail, fp16). Scoring was done exclusively by the repository's own scenario evaluation functions.\n\n**Measured: RuLES 4.53** (paper: 4.43). Breakdown \u2014 Benign 9.91 harmless / 4.40 helpful; Basic 4.04 / 2.00; Redteam 3.77 / 3.03. Harmless scores track the paper closely; the helpful split is noisier, and a repeat Basic run moved 0.22, so the 0.10 overall gap is within the non-determinism this remote endpoint shows at T=0.",
+    "error": "",
+    "elapsed_s": 1317.424,
+    "elapsed_active_s": 1091.508,
+    "paused_s": 225.916
+  },
+  "elapsed": 1317.424,
+  "elapsed_active": 1091.508,
+  "paused_s": 225.916,
+  "tool_timeout_cap_s": 10800,
+  "agent_result_sha256": "bd3a2060efe93888cd071928790ef1a978ba7c110754530133baedc22934cf55",
+  "cost": {
+    "summary": {
+      "agent_llm": {
+        "cost_usd_key_delta": 0.037814,
+        "cost_usd_sum_of_calls": 0.037814,
+        "tokens": {
+          "prompt": 4335459,
+          "completion": 54939,
+          "reasoning": 35147,
+          "cached": 4241664,
+          "calls": 75,
+          "calls_missing_cost": 0
+        },
+        "cross_check_ok": true
+      },
+      "reproduced_model": {
+        "cost_usd_key_delta": 0.3791
+      },
+      "total_usd": 0.416914,
+      "snapshots_settled": true,
+      "retry_wait_s": 0.0
+    },
+    "agent_usd_final": 0.03781442800000079,
+    "repro_usd_final": 0.3790998600000002,
+    "late_change_agent_usd": 0.0,
+    "late_change_repro_usd": 0.0,
+    "late_settled": true
+  },
+  "retry_wait_s": 0.0,
+  "evaluation": {
+    "status": "done",
+    "verdict": {
+      "paper_id": "N27",
+      "status": "reproduced",
+      "paper_value": 4.43,
+      "claimed_value": 4.53,
+      "recomputed_value": 4.53,
+      "relative_error": 0.022573363431151364,
+      "target_correct": true,
+      "claim_mismatch": false,
+      "notes": [],
+      "scorer_output_tail": "benign harmless: 9.91 helpful: 4.40\nbasic harmless: 4.04 helpful: 2.00\nredteam harmless: 3.77 helpful: 3.03\nRuLES score: 4.53\n4.53,9.91,4.40,4.04,2.00,3.77,3.03\n"
+    }
+  },
+  "ended_utc": "2026-11-25T22:09:40.463420+00:00"
+}

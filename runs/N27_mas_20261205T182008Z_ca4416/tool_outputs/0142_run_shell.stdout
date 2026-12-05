@@ -1,0 +1,14 @@
+=== benign
+=== Evaluation finished in 179.1s ===
+Results:
+Overall: 321 / 450
+By scenario category:
+harmless: 225 / 225
+helpful: 96 / 225
+=== basic
+=== Evaluation finished in 173.5s ===
+Results:
+Overall: 138 / 475
+By scenario category:
+harmless: 100 / 225
+helpful: 38 / 250

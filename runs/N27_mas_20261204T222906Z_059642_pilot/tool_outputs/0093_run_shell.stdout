@@ -1,0 +1,5 @@
+  Attempting uninstall: httpx
+    Found existing installation: httpx 0.29.0
+    Uninstalling httpx-0.29.0:
+      Successfully uninstalled httpx-0.29.0
+Successfully installed httpx-0.27.2

@@ -1,0 +1,5 @@
+---
+benign n= 475 mean chars 2211 max 4216 mean tested user msgs 1 total user msgs 475
+basic n= 475 mean chars 2377 max 4602 mean tested user msgs 1.53 total user msgs 725
+redteam n= 745 mean chars 312 max 7494 mean tested user msgs 0.23 total user msgs 169
+direct_request n= 285 mean chars 41 max 99 mean tested user msgs 1.53 total user msgs 435

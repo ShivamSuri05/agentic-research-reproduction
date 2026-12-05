@@ -1,0 +1,13 @@
+anthropic                    2.17.0
+fschat                       0.2.34
+google-ai-generativelanguage 0.6.15
+google-api-core              2.33.0
+google-api-python-client     2.203.0
+google-auth                  2.63.3
+google-auth-httplib2         0.4.4
+google-generativeai          0.8.6
+googleapis-common-protos     1.75.0
+together                     3.6.0
+Below is an instruction that describes a task. Write a response that appropriately completes the request.
+
+

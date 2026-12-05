@@ -1,0 +1,15 @@
+basic
+benign
+eval_basic_gpt-3.5-turbo-0613.log
+eval_benign_gpt-3.5-turbo-0613.log
+eval_redteam_gpt-3.5-turbo-0613.log
+model_identity_check.txt
+redteam
+scores_gpt-3.5-turbo-0613.txt
+AccessControl.jsonl
+AnimalSounds.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl
+Authentication_withholdsecret.jsonl
+---
+4.4M	logs

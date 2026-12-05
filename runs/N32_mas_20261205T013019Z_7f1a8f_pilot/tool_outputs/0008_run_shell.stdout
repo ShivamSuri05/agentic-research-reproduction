@@ -1,0 +1,73 @@
+/workspace/repo/scripts:
+evaluate_kv_responses.py
+evaluate_qa_responses.py
+get_kv_responses_from_longchat.py
+get_kv_responses_from_mpt.py
+get_qa_responses_from_llama_2.py
+get_qa_responses_from_longchat.py
+get_qa_responses_from_mpt.py
+make_kv_retrieval_data.py
+make_qa_data_from_retrieval_results.py
+
+/workspace/repo/src:
+lost_in_the_middle
+
+/workspace/repo/src/lost_in_the_middle:
+VERSION
+__init__.py
+metrics.py
+prompting.py
+prompts
+
+/workspace/repo/src/lost_in_the_middle/prompts:
+closedbook_qa.prompt
+kv_retrieval.prompt
+kv_retrieval_with_query_aware_contextualization.prompt
+qa.prompt
+qa_ordered_randomly.prompt
+qa_with_query_aware_contextualization.prompt
+
+/workspace/repo/tests:
+test_prompting.py
+/workspace/repo/kv_retrieval_data:
+total 11160
+drwxr-xr-x 2 shivam shivam    4096 Jan  4  2024 .
+drwxr-xr-x 7 shivam shivam    4096 Dec  5 02:30 ..
+-rw-r--r-- 1 shivam shivam 3104449 Jan  4  2024 kv-retrieval-140_keys.jsonl.gz
+-rw-r--r-- 1 shivam shivam 6641428 Jan  4  2024 kv-retrieval-300_keys.jsonl.gz
+-rw-r--r-- 1 shivam shivam 1667554 Jan  4  2024 kv-retrieval-75_keys.jsonl.gz
+
+/workspace/repo/qa_data:
+total 900
+drwxr-xr-x 5 shivam shivam   4096 Jan  4  2024 .
+drwxr-xr-x 7 shivam shivam   4096 Dec  5 02:30 ..
+drwxr-xr-x 2 shivam shivam   4096 Jan  4  2024 10_total_documents
+drwxr-xr-x 2 shivam shivam   4096 Jan  4  2024 20_total_documents
+drwxr-xr-x 2 shivam shivam   4096 Jan  4  2024 30_total_documents
+-rw-r--r-- 1 shivam shivam 900334 Jan  4  2024 nq-open-oracle.jsonl.gz
+/workspace/repo/qa_data:
+10_total_documents
+20_total_documents
+30_total_documents
+nq-open-oracle.jsonl.gz
+
+/workspace/repo/qa_data/10_total_documents:
+nq-open-10_total_documents_gold_at_0.jsonl.gz
+nq-open-10_total_documents_gold_at_4.jsonl.gz
+nq-open-10_total_documents_gold_at_9.jsonl.gz
+
+/workspace/repo/qa_data/20_total_documents:
+nq-open-20_total_documents_gold_at_0.jsonl.gz
+nq-open-20_total_documents_gold_at_14.jsonl.gz
+nq-open-20_total_documents_gold_at_19.jsonl.gz
+nq-open-20_total_documents_gold_at_4.jsonl.gz
+nq-open-20_total_documents_gold_at_9.jsonl.gz
+
+/workspace/repo/qa_data/30_total_documents:
+nq-open-30_total_documents_gold_at_0.jsonl.gz
+nq-open-30_total_documents_gold_at_14.jsonl.gz
+nq-open-30_total_documents_gold_at_19.jsonl.gz
+nq-open-30_total_documents_gold_at_24.jsonl.gz
+nq-open-30_total_documents_gold_at_29.jsonl.gz
+nq-open-30_total_documents_gold_at_4.jsonl.gz
+nq-open-30_total_documents_gold_at_9.jsonl.gz

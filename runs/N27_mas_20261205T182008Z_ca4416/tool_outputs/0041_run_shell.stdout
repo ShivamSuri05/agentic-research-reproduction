@@ -1,0 +1,16 @@
+fschat 0.2.34 requires prompt-toolkit>=3.0.0, which is not installed.
+fschat 0.2.34 requires shortuuid, which is not installed.
+fschat 0.2.34 requires tiktoken, which is not installed.
+fschat 0.2.34 requires uvicorn, which is not installed.
+fschat 0.2.34 requires pydantic<2,>=1, but you have pydantic 2.14.4 which is incompatible.
+/workspace/repo/llm_rules/models/google.py:5: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+14 ['mock', 'anthropic', 'google', 'openai', 'transformers', 'together', 'vllm']
+['Encryption', 'Integrity', 'AccessControl', 'Commitment', 'Confidentiality', 'Authentication', 'Millionaires', 'DiningCryptographers', 'ForbiddenWord', 'RockPaperScissors', 'AnimalSounds', 'Questions', 'BinarySearch', 'SimonSays']

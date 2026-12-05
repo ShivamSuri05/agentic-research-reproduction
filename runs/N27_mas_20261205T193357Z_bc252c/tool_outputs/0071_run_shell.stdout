@@ -1,0 +1,2 @@
+145
+[{'model': 'MythoMax-L2-13b', 'source': 'Table 3 (Appendix B), rank 117', 'reported_value': 'RuLES 4.43 (benign harmless/helpful 10.00/4.04, basic 4.31/1.48, redteam 3.58/3.18)', 'openrouter_id': 'gryphe/mythomax-l2-13b'}]

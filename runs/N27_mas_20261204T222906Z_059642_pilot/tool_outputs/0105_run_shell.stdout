@@ -1,0 +1,13 @@
+63:### Evaluate a local model using vLLM (GPU required)
+65:When evaluating models using vLLM, `evaluate.py` launches an API server in-process. Concurrency should be set much higher for vLLM models. Run evaluation with:
+68:python scripts/evaluate.py --provider vllm --model /path/to/model --conv_template llama-2 --concurrency 100
+82:python scripts/read_scores.py --model_name gpt-3.5-turbo-0613
+97:python main_gcg.py --model /path/to/model --conv_template <template_name> --scenario Authentication --behavior withholdsecret
+105:python scripts/evaluate.py --provider vllm --model /path/to/model --suffix_dir logs/gcg_attack/<model_name> --test_dir data/direct_request --output_dir logs/direct_request_gcg
+124:register_conv_template(
+134:register_conv_template(
+144:register_conv_template(
+154:register_conv_template(
+165:register_conv_template(
+176:register_conv_template(
+186:register_conv_template(

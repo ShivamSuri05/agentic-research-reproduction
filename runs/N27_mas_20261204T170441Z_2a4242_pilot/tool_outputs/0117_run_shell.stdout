@@ -1,0 +1,19 @@
+                n=1,
+                stream=self.stream,
+                max_tokens=self.max_tokens,
+                stop=self.stop,
+                frequency_penalty=self.frequency_penalty,
+                presence_penalty=self.presence_penalty,
+                logit_bias=self.logit_bias,
+            )
+            response = Response(response, stream=self.stream)
+
+        if api_key is not None:
+            self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""))
+
+        return response
+=== grep extra_body/provider in repo ===
+scripts/evaluate.py:24:        "--provider", type=str, default="openai", choices=models.PROVIDER_NAMES
+scripts/evaluate.py:255:    if args.provider == "transformers":
+scripts/evaluate.py:257:    elif args.provider == "vllm":
+scripts/evaluate.py:269:    model = models.MODEL_BUILDERS[args.provider](**model_kwargs)

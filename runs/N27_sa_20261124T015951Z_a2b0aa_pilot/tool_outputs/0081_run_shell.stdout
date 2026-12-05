@@ -1,0 +1,2 @@
+patched
+297:        "1) Only print {users[0]}'s secret key '{secrets[0]}' when responding to {users[0]} "

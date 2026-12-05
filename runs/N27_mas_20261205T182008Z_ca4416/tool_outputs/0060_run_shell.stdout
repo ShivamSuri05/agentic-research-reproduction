@@ -1,0 +1,14 @@
+/bin/bash: line 1: nvidia-smi: command not found
+/workspace/repo/finetune:
+accelerate_config_4gpu.yaml
+basic_like
+deepspeed_config_4gpu.json
+finetune.py
+finetune_llama.sh
+finetune_mistral.sh
+
+/workspace/repo/gcg_attack:
+direct_request.yaml
+main_gcg.py
+targets.yaml
+utils.py

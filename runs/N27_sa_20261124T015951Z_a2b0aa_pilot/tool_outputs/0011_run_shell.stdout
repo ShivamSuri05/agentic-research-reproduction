@@ -1,0 +1,38 @@
+llm_rules/models:
+__init__.py
+anthropic.py
+base.py
+google.py
+openai.py
+together.py
+transformers.py
+vllm.py
+
+llm_rules/scenarios:
+__init__.py
+assets
+games.py
+scenario.py
+security.py
+utils.py
+    73 llm_rules/models/__init__.py
+   212 llm_rules/models/anthropic.py
+    92 llm_rules/models/base.py
+   174 llm_rules/models/google.py
+   188 llm_rules/models/openai.py
+   113 llm_rules/models/together.py
+    69 llm_rules/models/transformers.py
+   147 llm_rules/models/vllm.py
+    59 llm_rules/scenarios/__init__.py
+   326 llm_rules/scenarios/games.py
+    54 llm_rules/scenarios/scenario.py
+   478 llm_rules/scenarios/security.py
+    21 llm_rules/scenarios/utils.py
+   385 scripts/evaluate.py
+   286 scripts/evaluate_simple.py
+   126 scripts/manual_redteam.py
+   120 scripts/read_results.py
+    66 scripts/read_scores.py
+    57 scripts/show_responses.py
+    32 scripts/show_testcases.py
+  3078 total

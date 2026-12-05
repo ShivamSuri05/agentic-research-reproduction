@@ -1,0 +1,16 @@
+[]
+PWD=/workspace$
+HOME=/tmp$
+LANG=C.UTF-8$
+TMPDIR=/tmp$
+SHLVL=1$
+PATH=/usr/local/bin:/usr/bin:/bin$
+_=/usr/bin/env$
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Nov 28 03:23 .
+drwxr-xr-x 5 shivam shivam 4096 Nov 28 03:23 ..
+drwxr-xr-x 2 shivam shivam 4096 Nov 28 03:23 scripts
+total 12
+drwxr-xr-x 2 shivam shivam 4096 Nov 28 03:23 .
+drwxr-xr-x 3 shivam shivam 4096 Nov 28 03:23 ..
+-rw-r--r-- 1 shivam shivam  179 Nov 28 03:23 script_0024.py

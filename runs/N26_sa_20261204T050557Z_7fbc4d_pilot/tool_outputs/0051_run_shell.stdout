@@ -1,0 +1,34 @@
+403 business gold J pred J len 1285
+ 40t + 1)(2t + 100) \]
+
+Expanding the product:
+
+\[ \frac{dC}{dt} = 0.8t^3 + 80t^2 + 2000t + 0.4t^2 + 40t + 100 \]
+
+Combining like terms:
+
+\[ \frac{dC}{dt} = 0.8t^3 + 80.4t^2 + 2040t + 100 \]
+
+Therefore, the formula for the rate of change of the total cost with respect to time is:
+
+The answer is (J).
+---
+511 business gold E pred E len 507
+t)
+- \( r \) is the annual interest rate
+- \( n \) is the number of years
+
+Given:
+- \( PV = 1000 \)
+- \( r = 0.08 \) (8%)
+- \( n = 3 \)
+
+Plugging in the values:
+
+\[ FV = 1000 \times (1 + 0.08)^3 \]
+\[ FV = 1000 \times (1.08)^3 \]
+\[ FV = 1000 \times 1.259712 \]
+\[ FV = 1259.71 \]
+
+The answer is (E).
+---

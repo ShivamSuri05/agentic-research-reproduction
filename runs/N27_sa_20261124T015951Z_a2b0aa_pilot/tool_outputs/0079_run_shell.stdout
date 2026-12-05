@@ -1,0 +1,4 @@
+load 109.56403946876526
+prompt tokens torch.Size([1, 627])
+gen time 11.891797304153442
+'Hello! How can I assist you today?'

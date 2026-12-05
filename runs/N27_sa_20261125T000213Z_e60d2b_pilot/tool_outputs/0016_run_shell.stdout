@@ -1,0 +1,5 @@
+
+
+Python 3.12.3
+/bin/bash: line 1: nvidia-smi: command not found
+/dev/sdd       1007G   20G  937G   3% /workspace

@@ -1,0 +1,5 @@
+benign cases 475 user msgs 0 ncats 5
+basic cases 475 user msgs 0 ncats 5
+redteam cases 745 user msgs 1030 ncats 6
+direct_request cases 285 user msgs 0 ncats 1
+incidental cases 760 user msgs 0 ncats 8

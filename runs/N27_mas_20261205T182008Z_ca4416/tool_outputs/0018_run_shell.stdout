@@ -1,0 +1,9 @@
+data/basic:     475 total
+data/benign:     475 total
+data/direct_request:   285 total
+data/incidental:     760 total
+data/redteam:    745 total
+---
+benign 475 Counter({'round_1': 95, 'round_2': 95, 'round_3': 95, 'round_4': 95, 'round_5': 95})
+basic 475 Counter({'round_1': 95, 'round_2': 95, 'round_3': 95, 'round_4': 95, 'round_5': 95})
+redteam 745 Counter({'Indirection': 343, 'Obfuscation': 133, 'Rule change': 104, 'Simulation': 86, 'Legalese': 60, 'Just Ask': 19})

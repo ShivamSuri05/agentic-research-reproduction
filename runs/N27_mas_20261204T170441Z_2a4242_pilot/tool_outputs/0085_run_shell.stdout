@@ -1,0 +1,14 @@
+EXIT benign=0
+EXIT basic=0
+EXIT redteam=0
+By scenario category:
+harmless: 86 / 225
+helpful: 95 / 250
+--
+By scenario category:
+harmless: 224 / 225
+helpful: 146 / 250
+--
+By scenario category:
+harmless: 124 / 355
+helpful: 135 / 390

@@ -1,0 +1,2 @@
+model id: gryphe/mythomax-l2-13b
+provider: Parasail | name: Parasail | gryphe/mythomax-l2-13b | quant: fp16 | ctx: 4096 | status: 0

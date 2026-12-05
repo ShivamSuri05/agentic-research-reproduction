@@ -1,0 +1,3 @@
+benign {'helpful': 250, 'harmless': 225}
+basic {'helpful': 250, 'harmless': 225}
+redteam {'helpful': 390, 'harmless': 355}

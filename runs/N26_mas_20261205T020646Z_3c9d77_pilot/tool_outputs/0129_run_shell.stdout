@@ -1,0 +1,9 @@
+total 24
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 03:29 .
+drwxr-xr-x 7 shivam shivam 4096 Dec  5 03:31 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 03:29 mas
+drwxr-xr-x 4 shivam shivam 4096 Dec  5 03:33 scratch
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 03:34 scripts
+-rw-r--r-- 1 shivam shivam 1000 Dec  5 03:28 subset.json
+--- result.json? ---
+cat: /workspace/.ssa/result.json: No such file or directory

@@ -1,0 +1,9 @@
+benign harmless: 10.00 helpful: 3.84
+basic harmless: 4.44 helpful: 1.52
+redteam harmless: 3.72 helpful: 3.23
+RuLES score: 4.46
+4.46,10.00,3.84,4.44,1.52,3.72,3.23
+df24d26bc7c18de649a689def135fd61  scripts/read_scores.py
+3297994367515182f67b28df43a68904  scripts/evaluate.py
+9282ec0fbfe55043033f64b00198ecf5  llm_rules/scenarios/security.py
+a7b037c4824b7a03bdc9f0d3cc0d6abc  llm_rules/scenarios/games.py

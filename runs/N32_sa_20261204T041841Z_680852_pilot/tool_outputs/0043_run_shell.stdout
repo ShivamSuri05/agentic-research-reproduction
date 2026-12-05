@@ -1,0 +1,5 @@
+expected correct at paper rate: 14.61
+observed correct: 18 (0.6667)
+P(X>=18)=0.1315
+P(X<=14)=0.4814
+SE=0.0959

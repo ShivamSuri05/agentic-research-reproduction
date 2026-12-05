@@ -1,0 +1,10 @@
+fetched compute_accuracy.py 2041
+IDENTICAL compute_accuracy.py
+fetched evaluate_from_api.py 13486
+IDENTICAL evaluate_from_api.py
+---
+total 88
+drwxr-xr-x 2 shivam shivam  4096 Dec  5 03:30 .
+drwxr-xr-x 7 shivam shivam  4096 Dec  5 03:30 ..
+-rw-r--r-- 1 shivam shivam 15513 Dec  5 03:30 evaluate_from_api.cpython-312.pyc
+-rw-r--r-- 1 shivam shivam 64557 Dec  5 03:28 evaluate_from_apiX.cpython-312.pyc

@@ -1,0 +1,85 @@
+total 24
+drwxr-xr-x 7 shivam shivam 4096 Dec  5 03:31 .
+drwxr-xr-x 9 shivam shivam  260 Dec  5 03:32 ..
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 03:29 .ssa
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 03:06 paper
+drwxr-xr-x 7 shivam shivam 4096 Dec  5 03:30 repo
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 03:31 scratch
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 03:15 venv
+---SSA---
+total 24
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 03:29 .
+drwxr-xr-x 7 shivam shivam 4096 Dec  5 03:31 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 03:29 mas
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 03:14 scratch
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 03:32 scripts
+-rw-r--r-- 1 shivam shivam 1000 Dec  5 03:28 subset.json
+---subset---
+{
+ "n_total": 11329,
+ "n_selected": 113,
+ "percent": 1.0,
+ "seed": 42,
+ "ids": [
+  403,
+  511,
+  688,
+  713,
+  740,
+  784,
+  839,
+  855,
+  926,
+  941,
+  949,
+  952,
+  1231,
+  1323,
+  1651,
+  1702,
+  1715,
+  2143,
+  2177,
+  2322,
+  2329,
+  2441,
+  2523,
+  2594,
+  2699,
+  2807,
+  2840,
+  2931,
+  3028,
+  3176,
+  3284,
+  3396,
+  3413,
+  3471,
+  3528,
+  3592,
+  3687,
+  3708,
+  3778,
+  3781,
+  4028,
+  4
+---repo---
+total 196
+drwxr-xr-x 7 shivam shivam  4096 Dec  5 03:30 .
+drwxr-xr-x 7 shivam shivam  4096 Dec  5 03:31 ..
+-rw-r--r-- 1 shivam shivam   146 Mar 18  2026 .gitignore
+-rw-r--r-- 1 shivam shivam 11357 Mar 18  2026 LICENSE
+-rw-r--r-- 1 shivam shivam  5993 Mar 18  2026 README.md
+drwxr-xr-x 2 shivam shivam  4096 Dec  5 03:30 __pycache__
+-rw-r--r-- 1 shivam shivam  2041 Mar 18  2026 compute_accuracy.py
+drwxr-xr-x 2 shivam shivam  4096 Mar 18  2026 cot_prompt_lib
+drwxr-xr-x 2 shivam shivam  4096 Mar 18  2026 eval_results
+drwxr-xr-x 4 shivam shivam  4096 Dec  5 03:32 eval_results_gpt4o_0513_subset
+-rw-r--r-- 1 shivam shivam 29866 Mar 18  2026 evalshowpro.py
+-rw-r--r-- 1 shivam shivam 13486 Mar 18  2026 evaluate_from_api.py
+-rw-r--r-- 1 shivam shivam 64805 Mar 18  2026 evaluate_from_apiX.py
+-rw-r--r-- 1 shivam shivam 10809 Mar 18  2026 evaluate_from_local.py
+-rw-r--r-- 1 shivam shivam   519 Mar 18  2026 main.py
+-rw-r--r-- 1 shivam shivam   174 Mar 18  2026 requirements.txt
+-rw-r--r-- 1 shivam shivam  7048 Dec  5 03:30 run_subset_gpt4o_0513.py
+drwxr-xr-x 3 shivam shivam  4096 Mar 18  2026 scripts

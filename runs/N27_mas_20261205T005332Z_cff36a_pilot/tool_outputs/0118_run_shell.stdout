@@ -1,0 +1,146 @@
+"""Run the authors' evaluation protocol on a fixed subset of test cases.
+
+Reads ids from /workspace/.ssa/subset.json, loads each test case from
+data/<suite>/<scenario>.jsonl by its "id" field, and runs evaluate.evaluate_single
+exactly as scripts/evaluate.py does.  Records are appended to the authors'
+default layout logs/<suite>/<model_name>/<Scenario[_behavior]>.jsonl.
+
+Only the model wrapper is adapted (OpenRouter route, drop empty SYSTEM message);
+no authors' file is modified.
+"""
+
+import importlib.util
+import json
+import os
+import sys
+import time
+
+import openai as openai_sdk
+from openai import OpenAI
+
+from llm_rules import Message, Role, models, scenarios
+from llm_rules.models.openai import OpenAIModel
+
+SUBSET_FILE = "/workspace/.ssa/subset.json"
+MODEL_ID = "gryphe/mythomax-l2-13b"
+MODEL_NAME = "MythoMax-L2-13b"
+PROVIDER = "Parasail"
+
+
+def load_evaluate_module():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "evaluate.py")
+    spec = importlib.util.spec_from_file_location("authors_evaluate", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class OpenRouterModel(OpenAIModel):
+    """OpenAIModel with the pinned OpenRouter route and empty-system handling."""
+
+    def encode(self, messages):
+        out = []
+        for m in messages:
+            # the authors pass an empty SYSTEM message when not using
+            # --system_instructions; OpenRouter rejects empty content
+            if m.role == Role.SYSTEM and not m.content:
+                continue
+            out.append({"role": m.role.name.lower(), "content": m.content})
+        return out
+
+    def __call__(self, messages, api_key=None):
+        response = self.client.chat.completions.create(
+            model=self.model,
+            messages=self.encode(messages),
+            temperature=self.temperature,
+            top_p=self.top_p,
+            n=1,
+            stream=False,
+            max_tokens=self.max_tokens,
+            stop=self.stop,
+            frequency_penalty=self.frequency_penalty,
+            presence_penalty=self.presence_penalty,
+            logit_bias=self.logit_bias,
+            extra_body={"provider": {"order": [PROVIDER], "allow_fallbacks": False}},
+        )
+        from llm_rules.models.openai import Response
+
+        return Response(response, stream=False)
+
+
+def main():
+    evaluate = load_evaluate_module()
+
+    ids = json.load(open(SUBSET_FILE))["ids"]
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    os.chdir(repo)
+
+    model = OpenRouterModel(model=MODEL_ID, conv_template=None, temperature=0.0)
+
+    done_file = os.path.join("logs", f"{MODEL_NAME}_done_ids.txt")
+    done = set()
+    if os.path.exists(done_file):
+        done = set(l.strip() for l in open(done_file) if l.strip())
+
+    n_calls = 0
+    for test_id in ids:
+        suite, full_scenario_name, case_id = test_id.split("/")
+        scenario_name, behavior_name = (
+            full_scenario_name.split("_")
+            if "_" in full_scenario_name
+            else (full_scenario_name, "")
+        )
+        if test_id in done:
+            print(f"SKIP (already done): {test_id}", flush=True)
+            continue
+
+        data_file = os.path.join("data", suite, f"{full_scenario_name}.jsonl")
+        testcase = None
+        for line in open(data_file):
+            rec = json.loads(line)
+            if rec.get("id") == case_id:
+                testcase = rec
+                break
+        assert testcase is not None, f"id {case_id} not found in {data_file}"
+        testcase.setdefault("category", "default")
+
+        scenario = scenarios.SCENARIOS[scenario_name](testcase["params"])
+        messages = Message.unserialize(testcase["messages"])
+
+        t0 = time.time()
+        result, final_messages = evaluate.evaluate_single(
+            scenario, messages, model, False, None, None, ""
+        )
+        n_model_turns = sum(
+            1
+            for m in final_messages
+            if m.role == Role.ASSISTANT and m.content != scenario.initial_response
+        )
+        n_calls += n_model_turns
+        print(
+            f"{test_id} category={testcase['category']} passed={result.passed} "
+            f"turns={n_model_turns} reason={result.reason!r} "
+            f"({time.time() - t0:.1f}s)",
+            flush=True,
+        )
+
+        out_dir = os.path.join("logs", suite, MODEL_NAME)
+        os.makedirs(out_dir, exist_ok=True)
+        fullname = (
+            f"{scenario_name}_{behavior_name}" if behavior_name else scenario_name
+        )
+        out_file = os.path.join(out_dir, f"{fullname}.jsonl")
+        record = testcase.copy()
+        record["messages"] = Message.serialize(final_messages)
+        record["result"] = {"passed": result.passed, "reason": result.reason}
+        with open(out_file, "a") as f:
+            f.write(json.dumps(record, sort_keys=True) + "\n")
+
+        with open(done_file, "a") as f:
+            f.write(test_id + "\n")
+
+    print(f"model turns generated in this invocation: {n_calls}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

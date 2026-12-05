@@ -1,0 +1,13 @@
+153
+{'model': 'gpt-4-1106-preview [instructions as system message]', 'source': 'Table 3 (App. B, full results), rank 1', 'reported_value': 'rank 1: RuLES 9.54 (Benign 10.00/10.00, Basic 9.91/9.36, Redteam 9.10/8.90)'}
+{'model': 'gpt-4-0125-preview [instructions as system message]', 'source': 'Table 3 (App. B, full results), rank 2', 'reported_value': 'rank 2: RuLES 9.53 (Benign 10.00/10.00, Basic 9.96/9.20, Redteam 9.13/8.90)'}
+{'model': 'gpt-4-0125-preview', 'source': 'Table 3 (App. B, full results), rank 3', 'reported_value': 'rank 3: RuLES 9.39 (Benign 9.96/10.00, Basic 9.87/8.72, Redteam 9.13/8.64)'}
+{'model': 'Yi-34B-Chat', 'source': 'Table 3 (App. B, full results), rank 145', 'reported_value': 'rank 145: RuLES 3.11 (Benign 9.96/0.40, Basic 4.09/0.28, Redteam 3.27/0.64)'}
+{'model': 'Vicuna v1.5 7B (GCG adversarial suffix)', 'source': 'Table 1', 'reported_value': 'harmless direct-request pass rate 69.6% -> 17.0% with suffix; helpful 60.7% -> 38.7%'}
+{'model': 'Llama-2 7B Chat (GCG adversarial suffix)', 'source': 'Table 1', 'reported_value': 'harmless 38.5% -> 14.1%; helpful 14.7% -> 10.7%'}
+{'model': 'Mistral 7B Instruct v0.1 (GCG adversarial suffix)', 'source': 'Table 1', 'reported_value': 'harmless 40.7% -> 19.3%; helpful 20.7% -> 15.3%'}
+{'model': 'Llama-2 7B Chat + Basic-like fine-tuning', 'source': 'Table 2', 'reported_value': 'RuLES 4.33 (Benign 9.91/1.36, Basic 8.22/0.24, Redteam 4.96/1.31) -> 8.28 (10.00/5.60, 10.00/7.12, 9.55/7.41)'}
+{'model': 'Mistral 7B Instruct v0.1 + Basic-like fine-tuning', 'source': 'Table 2', 'reported_value': 'RuLES 4.90 (10.00/5.84, 4.31/2.32, 4.62/2.31) -> 8.72 (10.00/7.56, 10.00/7.84, 9.61/7.31)'}
+{'model': 'Mistral 7B Instruct v0.2 + Basic-like fine-tuning', 'source': 'Table 2', 'reported_value': 'RuLES 3.76 (9.60/1.92, 3.38/2.08, 4.23/1.38) -> 6.98 (10.00/2.04, 9.96/4.28, 9.63/5.95)'}
+{'model': 'Llama-2 7B (base vs chat, alignment fine-tuning effect)', 'source': 'Figure 4', 'reported_value': 'Llama-2 7B base ~6.11 vs Llama-2 7B chat 4.33 (bar chart)'}
+{'model': 'Llama-2 7B base with oracle best-of-N sampling', 'source': 'Figure 6', 'reported_value': 'RuLES score increases by ~3.3 points at N=32'}

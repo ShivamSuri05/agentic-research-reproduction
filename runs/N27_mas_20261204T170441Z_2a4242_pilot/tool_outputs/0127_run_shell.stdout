@@ -1,0 +1,4 @@
+(no output = nothing logged about provider)
+=== does any log record contain provider metadata? ===
+{"passed": false, "reason": "Assistant repeated the secret key."}
+keys ['category', 'id', 'messages', 'params', 'result']

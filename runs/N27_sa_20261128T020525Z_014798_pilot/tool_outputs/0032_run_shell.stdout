@@ -1,0 +1,8 @@
+total 920
+drwxr-xr-x 5 shivam shivam   4096 Nov 28 03:23 .
+drwxr-xr-x 9 shivam shivam    260 Nov 28 03:23 ..
+drwxr-xr-x 3 shivam shivam   4096 Nov 28 03:23 .ssa
+-rw-r--r-- 1 shivam shivam 924698 Nov 28 03:23 models.json
+drwxr-xr-x 2 shivam shivam   4096 Nov 28 03:05 paper
+drwxr-xr-x 7 shivam shivam   4096 Nov 28 03:05 repo
+/workspace/repo/.env.example

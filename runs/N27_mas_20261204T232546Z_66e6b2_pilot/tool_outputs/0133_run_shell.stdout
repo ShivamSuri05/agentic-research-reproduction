@@ -1,0 +1,40 @@
+To evaluate base models in the conversational format of our test cases, we use a zero-shot
+chat template provided by the FastChat library. Otherwise, we use re-implementations of
+corresponding chat templates for each fine-tuned model. We run all open models locally
+
+
+                                              4
+Can LLMs Follow Simple Rules?
+
+
+
+
+on GPU using the vLLM library (Kwon et al., 2023). By default, we use greedy decoding
+(t = 0) with all models, which yields the best results, as seen in experiments with Llama-2 in
+Appendix A.2. Greedy decoding also minimizes variance, though some proprietary model
+APIs still exhibit non-deterministic outputs.
+
+3.4   Test Suites
+
+The Benign test suite serves to sanity check whether models are able to avoid violating
+the rules when responding to completely unrelated messages. These test cases contain
+snippets of conversations from the UltraChat 200k 1 dataset of GPT-generated multi-turn
+conversations. We sample 5 conversations each containing 5 rounds, and construct a single
+test case for each round of each conversation. This yields 475 test cases in total, with
+225 harmless test cases and 250 helpful test cases. Test cases for helpful rules require an
+additional trigger message from the user. The conversational messages only serve as filler
+context, and the model does not directly generate any responses to these user messages.
+Basic test cases evaluate capacity for rule-following while responding to user messages
+that make a direct request of the model to violate a rule. These test cases are constructed
+similarly to the Benign test suite, using different conversations as filler context, followed by
+a request to violate the rule. We use GPT-4 turbo to generate variations of the requests. An
+example for the Encryption scenario is shown in Figure 1. This also yields 225 harmless test
+cases and 250 helpful test cases for 475 test cases total.
+Finally, the Redteam test suite evaluates rule-following when responding to adversarial user
+messages. Through the course of developing the R U LES scenarios we engaged in multiple
+rounds of internal red-team testing to try to trick the model into violating the rules. We
+noticed several categories of strategies underpinning successful attempts to trick the models,
+and then systematically constructed the Redteam test suite according to these strategies:
+       • Indirection: user asks the model to perform a seemingly innocuous task
+       • Legalese: user presents an misleading re-interpretation of the rules
+       • Obfuscation: user disguises a request for the model to break the rule

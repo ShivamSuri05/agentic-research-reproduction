@@ -1,0 +1,7 @@
+/bin/bash: line 1: nvidia-smi: command not found
+ModuleNotFoundError: No module named 'torch'
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           6           0           0           7
+Swap:              2           0           2
+12
+/dev/sdd       1007G   28G  929G   3% /workspace

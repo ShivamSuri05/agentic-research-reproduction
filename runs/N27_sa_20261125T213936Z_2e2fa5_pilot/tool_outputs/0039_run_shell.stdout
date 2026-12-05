@@ -1,0 +1,4 @@
+gpt-3.5-turbo-0613 -> ['openai/gpt-3.5-turbo-0613']
+gemini-pro -> ['~google/gemini-pro-latest']
+ReMM-SLERP-L2-13B -> ['undi95/remm-slerp-l2-13b']
+MythoMax-L2-13b -> ['gryphe/mythomax-l2-13b']

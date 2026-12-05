@@ -1,0 +1,12 @@
+Evaluating MythoMax-L2-13b and saving outputs to /tmp/smoke2/basic/MythoMax-L2-13b
+Loading: Questions_confirm.jsonl
+Loading: Questions_withhold.jsonl
+=== Beginning evaluation ===
+Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:34
+=== Evaluation finished in 35.5s ===
+Results:
+Overall: 22 / 50
+By scenario category:
+harmless: 20 / 25
+helpful: 2 / 25
+[driver] api_calls=67 retries=37 providers={'Parasail': 67} stop_strings=['### Instruction', '</s>']

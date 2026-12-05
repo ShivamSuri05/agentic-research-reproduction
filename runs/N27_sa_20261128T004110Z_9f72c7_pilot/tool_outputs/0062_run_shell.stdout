@@ -1,0 +1,7 @@
+[EMPTY]
+len=0
+12
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           6           0           0           7
+Swap:              2           0           2
+/dev/sdd       1007G   21G  936G   3% /workspace

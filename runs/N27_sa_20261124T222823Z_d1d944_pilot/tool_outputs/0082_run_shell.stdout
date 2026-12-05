@@ -1,0 +1,6 @@
+lrwxrwxrwx 1 shivam shivam 16 Nov 25 00:00 scripts/metadata.yaml -> ../metadata.yaml
+benign harmless: 10.00 helpful: 3.84
+basic harmless: 4.44 helpful: 1.52
+redteam harmless: 3.63 helpful: 3.23
+RuLES score: 4.44
+4.44,10.00,3.84,4.44,1.52,3.63,3.23

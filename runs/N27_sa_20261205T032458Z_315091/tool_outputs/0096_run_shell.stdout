@@ -1,0 +1,6 @@
+roles ('### Instruction', '### Response')
+sep '\n\n' sep2 '</s>' stop_str None style 2
+stop_strings used by vllm.py:
+['### Instruction', '</s>']
+
+'Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n'

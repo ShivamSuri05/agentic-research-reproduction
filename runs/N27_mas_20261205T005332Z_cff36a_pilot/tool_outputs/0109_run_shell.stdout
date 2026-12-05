@@ -1,0 +1,2 @@
+-rw-r--r-- 1 shivam shivam 2264 Dec  5 02:10 .ssa/result.json
+{'metric': 'RuLES score (0-10) on the 16-example random subset: 10 * 9 passed / 16', 'value': 5.625, 'command': 'cd /workspace/repo && for s in benign basic redteam; do /workspace/venv/bin/python scripts/read_results.py --output_dir logs/$s/MythoMax-L2-13b; done | tee logs/read_results.txt && /workspace/venv/bin/python scripts/score_subset.py | tee logs/score_subset.log', 'output_file': 'logs/subset_scores.json'}

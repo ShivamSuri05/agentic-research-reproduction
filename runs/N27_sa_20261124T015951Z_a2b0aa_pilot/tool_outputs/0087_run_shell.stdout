@@ -1,0 +1,4 @@
+mem ok
+bs 1 prompt_tok 145 time 6.7 s  per-call 6.74
+bs 8 prompt_tok 145 time 37.7 s  per-call 4.71
+bs 16 prompt_tok 145 time 91.6 s  per-call 5.72

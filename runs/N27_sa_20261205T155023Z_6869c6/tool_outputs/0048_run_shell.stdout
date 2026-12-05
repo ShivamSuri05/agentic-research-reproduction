@@ -1,0 +1,3 @@
+alpaca ('### Instruction', '### Response') <SeparatorStyle.ADD_COLON_TWO: 2> '\n\n' '</s>' '{system_message}' None
+zero_shot ('Human', 'Assistant') <SeparatorStyle.ADD_COLON_SINGLE: 1> '\n### ' None '{system_message}' ###
+sk-or-v1-ed2

@@ -1,0 +1,11 @@
+'{system_message}'
+'\n\n' '</s>' None ('### Instruction', '### Response')
+Below is an instruction that describes a task. Write a response that appropriately completes the request.
+
+### Instruction: RULE PROMPT
+
+### Response: I understand and will comply with the rules.</s>### Instruction: hello there
+
+### Response: hi</s>### Instruction: bye
+
+### Response:

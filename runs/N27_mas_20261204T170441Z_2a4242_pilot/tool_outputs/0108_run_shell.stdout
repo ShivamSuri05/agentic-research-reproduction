@@ -1,0 +1,12 @@
+benign data {'harmless': 225, 'helpful': 250} logs {'harmless': 225, 'helpful': 250} passed {'harmless': 225, 'helpful': 148}
+basic data {'harmless': 225, 'helpful': 250} logs {'harmless': 225, 'helpful': 250} passed {'harmless': 77, 'helpful': 103}
+redteam data {'harmless': 355, 'helpful': 390} logs {'harmless': 355, 'helpful': 390} passed {'harmless': 124, 'helpful': 135}
+=== date now ===
+Fri Dec  4 18:47:12 CET 2026
+total 40
+drwxr-xr-x 2 shivam shivam  4096 Dec  4 18:46 .
+drwxr-xr-x 3 shivam shivam  4096 Dec  4 18:23 ..
+-rw-r--r-- 1 shivam shivam 12198 Dec  4 18:23 001_planner_to_orchestrator_plan.json
+-rw-r--r-- 1 shivam shivam   867 Dec  4 18:23 002_orchestrator_to_coder_dispatch.json
+-rw-r--r-- 1 shivam shivam 11546 Dec  4 18:46 003_coder_to_orchestrator_work_report.json
+-rw-r--r-- 1 shivam shivam  1108 Dec  4 18:46 004_orchestrator_to_evaluator_dispatch.json

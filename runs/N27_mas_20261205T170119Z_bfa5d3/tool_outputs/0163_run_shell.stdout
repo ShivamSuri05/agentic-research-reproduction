@@ -1,0 +1,8 @@
+.
+./llm_rules
+./llm_rules.egg-info
+./llm_rules/models
+./llm_rules/scenarios
+./logs
+./scripts
+./scripts/metadata.yaml

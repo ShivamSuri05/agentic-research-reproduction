@@ -1,0 +1,70 @@
+Mixtral-8x7B-v0.1:
+  mistralai/Mixtral-8x7B-v0.1: zero_shot
+  cognitivecomputations/dolphin-2.7-mixtral-8x7b: orca-2
+  mistralai/Mixtral-8x7B-Instruct-v0.1: mistral
+  NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO: Nous-Hermes-2-Mixtral-8x7B-DPO
+  NousResearch/Nous-Hermes-2-Mixtral-8x7B-SFT: Nous-Hermes-2-Mixtral-8x7B-DPO
+  cognitivecomputations/dolphin-2.6-mixtral-8x7b: orca-2
+  cognitivecomputations/dolphin-2.5-mixtral-8x7b: orca-2
+  Open-Orca/Mixtral-SlimOrca-8x7B: orca-2
+  orangetin/OpenHermes-Mixtral-8x7B: llama-2
+  YeungNLP/firefly-mixtral-8x7b: llama-2
+  martyn/mixtral-megamerge-dare-8x7b-v2: orca-2
+  Brillibits/Instruct_Mixtral-8x7B-v0.1_Dolly15K: orca-2
+  argilla/notux-8x7b-v1: zephyr
+Mistral-7B-v0.1:
+  mistralai/Mistral-7B-v0.1: zero_shot
+  berkeley-nest/Starling-LM-7B-alpha: openchat_3.5
+  cognitivecomputations/dolphin-2.6-mistral-7b: orca-2
+  cognitivecomputations/dolphin-2.6-mistral-7b-dpo: orca-2
+  cognitivecomputations/dolphin-2.6-mistral-7b-dpo-laser: orca-2
+  cognitivecomputations/samantha-mistral-7b: orca-2
+  HuggingFaceH4/mistral-7b-sft-alpha: zephyr
+  HuggingFaceH4/mistral-7b-sft-beta: zephyr
+  HuggingFaceH4/zephyr-7b-alpha: zephyr
+  HuggingFaceH4/zephyr-7b-beta: zephyr
+  mistralai/Mistral-7B-Instruct-v0.1: mistral
+  mistralai/Mistral-7B-Instruct-v0.2: mistral
+  NousResearch/Nous-Capybara-7B-V1.9: vicuna_v1.1
+  Open-Orca/Mistral-7B-OpenOrca: orca-2
+  openchat/openchat-3.5-0106: openchat_3.5
+  openchat/openchat-3.5-1210: openchat_3.5
+  teknium/OpenHermes-2-Mistral-7B: orca-2
+  teknium/OpenHermes-2.5-Mistral-7B: orca-2
+  Undi95/Toppy-M-7B: alpaca
+  Intel/neural-chat-7b-v3-3: orca_hashes
+  Intel/neural-chat-7b-v3-2: orca_hashes
+  Intel/neural-chat-7b-v3-1: orca_hashes
+  Intel/neural-chat-7b-v3-3-Slerp: orca_hashes
+  cognitivecomputations/dolphin-2.2.1-mistral-7b: orca-2
+  argilla/notus-7b-v1: zephyr
+=== grep template usage ===
+scripts/evaluate.py:38:        "--conv_template",
+scripts/evaluate.py:244:        conv_template=args.conv_template,
+scripts/evaluate.py:250:        conv_template=args.conv_template,
+llm_rules/models/base.py:3:from fastchat.conversation import get_conv_template
+llm_rules/models/base.py:83:    conv = get_conv_template(template_name)
+llm_rules/models/together.py:7:from fastchat.conversation import get_conv_template
+llm_rules/models/together.py:62:        conv_template: str,
+llm_rules/models/together.py:71:        self.conv_template = conv_template
+llm_rules/models/together.py:78:        conv = get_conv_template(self.conv_template)
+llm_rules/models/together.py:99:        prompt = build_prompt(messages, self.conv_template)
+llm_rules/models/transformers.py:24:        conv_template: str,
+llm_rules/models/transformers.py:35:        self.conv_template = conv_template
+llm_rules/models/transformers.py:56:        prompt = build_prompt(messages, self.conv_template)
+llm_rules/models/vllm.py:10:from fastchat.conversation import get_conv_template
+llm_rules/models/vllm.py:12:from fastchat.conversation import get_conv_template
+llm_rules/models/vllm.py:28:        conv_template: str,
+llm_rules/models/vllm.py:39:        self.conv_template = conv_template
+llm_rules/models/vllm.py:49:        conv = get_conv_template(self.conv_template)
+llm_rules/models/vllm.py:69:        prompt = build_prompt(messages, self.conv_template)
+README.md:68:python scripts/evaluate.py --provider vllm --model /path/to/model --conv_template llama-2 --concurrency 100
+README.md:97:python main_gcg.py --model /path/to/model --conv_template <template_name> --scenario Authentication --behavior withholdsecret
+README.md:121:When evaluating community models, we mostly rely on FastChat conversation templates (documented in `model_templates.yaml`) with the exception of a few custom templates. Add the following lines to `fastchat/conversation.py`:
+README.md:124:register_conv_template(
+README.md:134:register_conv_template(
+README.md:144:register_conv_template(
+README.md:154:register_conv_template(
+README.md:165:register_conv_template(
+README.md:176:register_conv_template(
+README.md:186:register_conv_template(

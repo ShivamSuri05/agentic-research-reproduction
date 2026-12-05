@@ -1,0 +1,15 @@
+import re, json
+lines=open('/workspace/paper/paper.txt').read().split('\n')
+rows=[]
+for l in lines[1185:1360]:
+    m=re.match(r'^\s*(\d+)\s{2,}(.+?)\s{2,}([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*$', l)
+    if m:
+        rows.append(m.groups())
+print(len(rows))
+json.dump(rows, open('/workspace/table3.json','w'), indent=0)
+for r in rows:
+    print(r[0], '|', r[1], '|', r[2])
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 04:28 .
+drwxr-xr-x 6 shivam shivam 4096 Dec  5 04:28 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 04:28 scripts

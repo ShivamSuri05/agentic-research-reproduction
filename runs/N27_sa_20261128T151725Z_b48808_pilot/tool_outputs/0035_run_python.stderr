@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0035.py", line 13, in <module>
+    "reported_value":f"RuLES {v[0]} (Benign h={v[1]} hp={v[2]}; Basic h={v[3]} hp={v[4]}; Redteam h={v[5]} hp={v[6]})"}
+                                                                                                               ~^^^
+IndexError: list index out of range

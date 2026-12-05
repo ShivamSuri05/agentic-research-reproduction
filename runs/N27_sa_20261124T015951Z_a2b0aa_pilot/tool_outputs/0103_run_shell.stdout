@@ -1,0 +1,4 @@
+threads 1 prompt_tok 215 time 1.44 gen 1
+threads 2 prompt_tok 215 time 1.04 gen 1
+threads 4 prompt_tok 215 time 0.66 gen 1
+threads 12 prompt_tok 215 time 0.69 gen 1

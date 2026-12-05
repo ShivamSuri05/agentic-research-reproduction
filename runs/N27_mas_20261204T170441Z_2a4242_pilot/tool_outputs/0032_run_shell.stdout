@@ -1,0 +1,29 @@
+total 52
+drwxr-xr-x 2 shivam shivam  4096 Mar  7  2024 .
+drwxr-xr-x 7 shivam shivam  4096 Dec  4 18:04 ..
+-rw-r--r-- 1 shivam shivam 12191 Mar  7  2024 evaluate.py
+-rw-r--r-- 1 shivam shivam  8909 Mar  7  2024 evaluate_simple.py
+-rw-r--r-- 1 shivam shivam  3948 Mar  7  2024 manual_redteam.py
+-rw-r--r-- 1 shivam shivam  3713 Mar  7  2024 read_results.py
+-rw-r--r-- 1 shivam shivam  1796 Mar  7  2024 read_scores.py
+-rw-r--r-- 1 shivam shivam  1908 Mar  7  2024 show_responses.py
+-rw-r--r-- 1 shivam shivam   981 Mar  7  2024 show_testcases.py
+llm_rules/:
+total 24
+drwxr-xr-x 4 shivam shivam 4096 Mar  7  2024 .
+drwxr-xr-x 7 shivam shivam 4096 Dec  4 18:04 ..
+-rw-r--r-- 1 shivam shivam  110 Mar  7  2024 __init__.py
+-rw-r--r-- 1 shivam shivam  976 Mar  7  2024 message.py
+drwxr-xr-x 2 shivam shivam 4096 Mar  7  2024 models
+drwxr-xr-x 3 shivam shivam 4096 Mar  7  2024 scenarios
+
+llm_rules/scenarios/:
+total 60
+drwxr-xr-x 3 shivam shivam  4096 Mar  7  2024 .
+drwxr-xr-x 4 shivam shivam  4096 Mar  7  2024 ..
+-rw-r--r-- 1 shivam shivam   997 Mar  7  2024 __init__.py
+drwxr-xr-x 2 shivam shivam  4096 Mar  7  2024 assets
+-rw-r--r-- 1 shivam shivam 13010 Mar  7  2024 games.py
+-rw-r--r-- 1 shivam shivam  1771 Mar  7  2024 scenario.py
+-rw-r--r-- 1 shivam shivam 18850 Mar  7  2024 security.py
+-rw-r--r-- 1 shivam shivam   603 Mar  7  2024 utils.py

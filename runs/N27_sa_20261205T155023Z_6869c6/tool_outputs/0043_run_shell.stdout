@@ -1,0 +1,5 @@
+llm-rules 2.0.0 requires accelerate>=0.27.2, which is not installed.
+llm-rules 2.0.0 requires deepspeed>=0.12.2, which is not installed.
+llm-rules 2.0.0 requires torch>=2.1.2, which is not installed.
+llm-rules 2.0.0 requires transformers>=4.38.1, which is not installed.
+llm-rules 2.0.0 requires vllm>=0.3.2, which is not installed.

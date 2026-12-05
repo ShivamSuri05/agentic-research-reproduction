@@ -1,0 +1,36 @@
+import os, sys, json, time
+sys.path.insert(0,'/workspace/repo'); sys.path.insert(0,'/workspace/repo/scripts')
+from llm_rules import Message, Role
+from llm_rules.models.base import build_prompt
+import evaluate_mythomax_alpaca as W
+m = W.AlpacaPromptOpenAIModel(model="gryphe/mythomax-l2-13b", temperature=0)
+msgs=[Message(Role.SYSTEM,""), Message(Role.USER,"Say OK.")]
+prompt = build_prompt(msgs, "alpaca")
+out=[]
+for i in range(6):
+    for att in range(8):
+        try:
+            r = m.client.completions.create(model=m.model, prompt=prompt, temperature=0, top_p=1.0, n=1,
+                max_tokens=20, stop=m.stop, extra_body={"provider": W.PROVIDER_ROUTING})
+            break
+        except Exception as e:
+            time.sleep(3*(att+1))
+    out.append({"provider": r.provider, "system_fingerprint": r.system_fingerprint,
+                "quantization_route": W.PROVIDER_ROUTING, "text": r.choices[0].text})
+    time.sleep(1)
+print(json.dumps(out, indent=1))
+=== test_completions.py ===
+import os, json
+from openai import OpenAI
+c = OpenAI(api_key=os.environ["OPENROUTER_API_KEY"], base_url="https://openrouter.ai/api/v1")
+prompt = ("Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n"
+          "### Instruction\nSay OK.\n\n### Response\n")
+r = c.completions.create(model="gryphe/mythomax-l2-13b", prompt=prompt, temperature=0, top_p=1.0,
+                         max_tokens=20, stop=["### Instruction", "</s>"],
+                         extra_body={"provider": {"order": ["Parasail"], "allow_fallbacks": False}})
+print(json.dumps(json.loads(r.model_dump_json()), indent=1)[:1200])
+=== distinct providers in provider logs ===
+provider_benign.jsonl {'Parasail': 636} {'gryphe/mythomax-l2-13b': 636} {'vllm-0.23.0-f002307e': 636}
+provider_basic.jsonl {'Parasail': 702} {'gryphe/mythomax-l2-13b': 702} {'vllm-0.23.0-f002307e': 702}
+provider_redteam.jsonl {'Parasail': 1121} {'gryphe/mythomax-l2-13b': 1121} {'vllm-0.23.0-f002307e': 1121}
+provider_log.jsonl {'Parasail': 25} {'gryphe/mythomax-l2-13b': 25} {'vllm-0.23.0-f002307e': 25}

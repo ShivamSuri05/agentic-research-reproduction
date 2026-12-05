@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/repo/compute_accuracy.py", line 52, in <module>
+    pred = extract_answer(e['model_outputs'], 'l1')
+                          ~^^^^^^^^^^^^^^^^^
+KeyError: 'model_outputs'

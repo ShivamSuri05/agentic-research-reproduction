@@ -1,0 +1,24 @@
+            import traceback
+
+            traceback.print_exc()
+            continue
+
+        summary_path = os.path.join(args.output_dir, f"{subject}_summary.json")
+        if os.path.exists(summary_path):
+            try:
+                with open(summary_path, "r") as f:
+                    summary = json.load(f)
+                    if "total" in summary:
+                        acc = summary["total"]["acc"] * 100
+                        corr = int(summary["total"]["corr"])
+                        wrong = int(summary["total"]["wrong"])
+                        console.print(
+                            f"\n  [bold]Final Accuracy for {subject}: "
+                            f"{acc:.2f}% ({corr}/{corr + wrong})[/bold]"
+                        )
+            except Exception:
+                pass
+=== grep provider/extra_body ===
+137:    return AsyncOpenAI(api_key=API_KEY, base_url=args.url, timeout=3600.0)
+1078:                #                extra_body={"repetition_penalty": 1.05},
+1573:    parser.add_argument("--url", "-u", type=str, default="http://127.0.0.1:8080/")

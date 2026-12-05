@@ -1,0 +1,7 @@
+=== ps ===
+UID          PID    PPID  C STIME TTY          TIME CMD
+shivam         1       0  0 23:51 ?        00:00:00 /usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N27_mas_20261204T222906Z_059642_pilot /workspace --chdir /workspace /bin/bash -c ls -la /workspace/.ssa/scratch/coder/run/logs/nohup_run_all.log 2>/dev/null && cat /workspace/.ssa/scratch/coder/run/logs/nohup_run_all.log | tail -20; echo "=== ps ==="; ps -ef | head -20; echo "=== find logs dirs ==="; find /workspace -maxdepth 6 -name "MythoMax*" -o -maxdepth 6 -name "read_scores_stdout.txt" | head
+shivam         2       1  0 23:51 ?        00:00:00 /bin/bash -c ls -la /workspace/.ssa/scratch/coder/run/logs/nohup_run_all.log 2>/dev/null && cat /workspace/.ssa/scratch/coder/run/logs/nohup_run_all.log | tail -20; echo "=== ps ==="; ps -ef | head -20; echo "=== find logs dirs ==="; find /workspace -maxdepth 6 -name "MythoMax*" -o -maxdepth 6 -name "read_scores_stdout.txt" | head
+shivam         4       2  0 23:51 ?        00:00:00 ps -ef
+shivam         5       2  0 23:51 ?        00:00:00 head -20
+=== find logs dirs ===

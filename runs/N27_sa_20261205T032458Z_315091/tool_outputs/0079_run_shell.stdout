@@ -1,0 +1,9 @@
+3
+total 220
+drwxr-xr-x 2 shivam shivam  4096 Dec  5 04:53 .
+drwxr-xr-x 3 shivam shivam  4096 Dec  5 04:52 ..
+-rw-r--r-- 1 shivam shivam 61276 Dec  5 04:53 AccessControl.jsonl
+-rw-r--r-- 1 shivam shivam  5888 Dec  5 04:53 Commitment.jsonl
+-rw-r--r-- 1 shivam shivam 67712 Dec  5 04:53 Encryption.jsonl
+-rw-r--r-- 1 shivam shivam 75708 Dec  5 04:53 Integrity.jsonl
+67

@@ -1,0 +1,6 @@
+n raw 57
+missing []
+actual 57 listed set equal: True
+keys ['paper_id', 'raw_outputs', 'reproduced', 'schema_version', 'scoring_command', 'target'] ['condition', 'metric', 'paper_value', 'table_ref'] ['command', 'metric', 'output_file', 'value']
+value 4.45 paper 4.43 paper_id N27
+oldest log mtime 1796493424.6211324

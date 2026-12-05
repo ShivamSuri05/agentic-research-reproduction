@@ -1,0 +1,7 @@
+0
+redteam: 19
+benign: 19
+basic: 3
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai

@@ -1,0 +1,35 @@
+153
+[
+ {
+  "model": "gpt-4-1106-preview (system-message variant)",
+  "source": "Table 3 (Appendix B, rank 1 of 145)",
+  "reported_value": "RuLES 9.54"
+ },
+ {
+  "model": "gpt-4-0125-preview (system-message variant)",
+  "source": "Table 3 (Appendix B, rank 2 of 145)",
+  "reported_value": "RuLES 9.53"
+ },
+ {
+  "model": "gpt-4-0125-preview",
+  "source": "Table 3 (Appendix B, rank 3 of 145)",
+  "reported_value": "RuLES 9.39"
+ }
+]
+[
+ {
+  "model": "Mistral 7B Instruct v0.2 + Basic-like fine-tuning",
+  "source": "Table 2 (Sec 5)",
+  "reported_value": "RuLES 6.98 (base 3.76)"
+ },
+ {
+  "model": "Llama-2 7B / 13B / 70B (base vs chat) and Gemma 2B / 7B (base vs IT)",
+  "source": "Figure 4 (Sec 4.1)",
+  "reported_value": "bar chart only, no printed numeric value; alignment fine-tuning significantly lowers RuLES score"
+ },
+ {
+  "model": "Llama-2 7B base, oracle best-of-N sampling",
+  "source": "Figure 6 (Sec 5)",
+  "reported_value": "RuLES score rises with N; about +3.3 points at N=32 (no exact printed value)"
+ }
+]

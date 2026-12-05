@@ -1,0 +1,4 @@
+qa_data/nq-open-oracle.jsonl.gz 2655 avg chars 571 est avg tokens 142
+qa_data/10_total_documents/nq-open-10_total_documents_gold_at_0.jsonl.gz 2655 avg chars 6482 est avg tokens 1620
+qa_data/20_total_documents/nq-open-20_total_documents_gold_at_9.jsonl.gz 2655 avg chars 13059 est avg tokens 3264
+qa_data/30_total_documents/nq-open-30_total_documents_gold_at_14.jsonl.gz 2655 avg chars 19642 est avg tokens 4910

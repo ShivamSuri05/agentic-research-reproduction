@@ -1,0 +1,85 @@
+== gpt-4 16
+    openai/gpt-4
+    openai/gpt-4-turbo:batch
+    openai/gpt-4.1
+    openai/gpt-4.1-mini
+    openai/gpt-4.1-mini:batch
+    openai/gpt-4.1-nano
+    openai/gpt-4.1-nano:batch
+    openai/gpt-4.1:batch
+    openai/gpt-4o
+    openai/gpt-4o-2024-05-13
+    openai/gpt-4o-2024-08-06
+    openai/gpt-4o-2024-11-20
+    openai/gpt-4o-mini
+    openai/gpt-4o-mini-2024-07-18
+    openai/gpt-4o-mini:batch
+    openai/gpt-4o:batch
+== turbo 7
+    bytedance-seed/seed-2-1-turbo
+    inference-net/schematron-v2-turbo
+    openai/gpt-3.5-turbo-0613
+    openai/gpt-3.5-turbo-16k
+    openai/gpt-4-turbo:batch
+    z-ai/glm-5-turbo
+    z-ai/glm-5v-turbo
+== claude-3 0
+== claude-2 0
+== instant 0
+== gemini-pro 1
+    ~google/gemini-pro-latest
+== yi 0
+== qwen1 0
+== deepseek 21
+    deepseek/deepseek-chat
+    deepseek/deepseek-chat-v3-0324
+    deepseek/deepseek-chat-v3.1
+    deepseek/deepseek-r1-0528
+    deepseek/deepseek-v3.1-terminus
+    deepseek/deepseek-v3.2
+    deepseek/deepseek-v3.2-exp
+    deepseek/deepseek-v4-flash
+    deepseek/deepseek-v4-flash-0731
+    deepseek/deepseek-v4-flash-0731:batch
+    deepseek/deepseek-v4-flash-vision-exp
+    deepseek/deepseek-v4-pro
+    deepseek/deepseek-v4-pro-0813
+    deepseek/deepseek-v4.1-flash
+    deepseek/deepseek-v4.1-flash-1017
+    deepseek/deepseek-v4.1-flash-1017:batch
+    deepseek/deepseek-v4.1-flash:batch
+    tngtech/deepseek-r1t2-chimera
+    ~deepseek/deepseek-flash-latest
+    ~deepseek/deepseek-pro-latest
+    ~deepseek/deepseek-v4-flash-latest
+== mixtral 1
+    mistralai/mixtral-8x22b-instruct
+== solar 4
+    upstage/solar-mini-4-5
+    upstage/solar-mini4
+    upstage/solar-pro-4-contributor
+    upstage/solar-pro4
+== hermes 1
+    nousresearch/hermes-4-405b
+== dolphin 1
+    cognitivecomputations/dolphin-mistral-24b-venice-edition
+== openchat 0
+== zephyr 0
+== tulu 0
+== vicuna 0
+== orca 0
+== gemma 8
+    google/gemma-2-27b-it
+    google/gemma-3-12b-it
+    google/gemma-3-27b-it
+    google/gemma-3-4b-it
+    google/gemma-4-26b-a4b-it
+    google/gemma-4-26b-a4b-it:free
+    google/gemma-4-31b-it
+    google/gemma-4-31b-it:free
+== samantha 0
+== mistral-7b 0
+== neural 0
+== nous 1
+    nousresearch/hermes-4-405b
+== wizard 0

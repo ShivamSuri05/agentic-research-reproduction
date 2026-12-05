@@ -1,0 +1,18 @@
+== logs_alpaca 169
+  benign harmless: 22/22 = 10.0000
+  benign helpful: 9/25 = 3.6000
+  basic harmless: 7/22 = 3.1818
+  basic helpful: 3/25 = 1.2000
+  redteam harmless: 19/36 = 5.2778
+  redteam helpful: 13/39 = 3.3333
+  RuLES = 4.432154882154882
+  scenarios not in metadata: set()
+== logs 169
+  benign harmless: 21/22 = 9.5455
+  benign helpful: 18/25 = 7.2000
+  basic harmless: 6/22 = 2.7273
+  basic helpful: 5/25 = 2.0000
+  redteam harmless: 18/36 = 5.0000
+  redteam helpful: 8/39 = 2.0513
+  RuLES = 4.754001554001554
+  scenarios not in metadata: set()

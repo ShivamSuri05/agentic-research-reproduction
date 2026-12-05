@@ -1,0 +1,33 @@
+2026-12-05 02:42:16,696 - evaluate_qa_responses - INFO - running ./scripts/evaluate_qa_responses.py --input-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions.jsonl.gz --output-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions-scored.jsonl.gz
+0it [00:00, ?it/s]53it [00:00, 5165.52it/s]
+2026-12-05 02:42:16,710 - evaluate_qa_responses - INFO - Computing metrics
+  0%|          | 0/53 [00:00<?, ?it/s]100%|██████████| 53/53 [00:00<00:00, 15864.84it/s]
+2026-12-05 02:42:16,714 - evaluate_qa_responses - INFO - best_subspan_em: 0.660377358490566
+2026-12-05 02:42:16,736 - evaluate_qa_responses - INFO - finished running ./scripts/evaluate_qa_responses.py
+=== SUMMARY ===
+{
+  "n_predictions": 53,
+  "n_scored": 53,
+  "mean_metric_from_scored_file": 0.660377358490566,
+  "n_correct": 35,
+  "gold_at_index_9_all": true,
+  "n_ctxs_all_20": true,
+  "empty_first_lines": [],
+  "finish_reason_counts": {
+    "stop": 18,
+    "length": 34,
+    "content_filter": 1
+  },
+  "prompt_tokens_mean": 2932.188679245283,
+  "prompt_tokens_min": 2678,
+  "prompt_tokens_max": 3478,
+  "served_models": [
+    "openai/gpt-3.5-turbo-16k"
+  ],
+  "providers": [
+    "Azure"
+  ],
+  "line_indices_match_subset": true,
+  "sensitivity_first_sentence_only": 0.5094339622641509,
+  "sensitivity_full_completion": 0.7169811320754716
+}

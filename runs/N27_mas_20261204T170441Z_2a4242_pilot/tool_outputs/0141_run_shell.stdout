@@ -1,0 +1,6 @@
+main/scripts/read_scores.py -> 404 14
+master/scripts/read_scores.py -> 404 14
+=== repo README origin hint ===
+/workspace/repo/setup.py:11:# Utilities from https://github.com/vllm-project/vllm/blob/main/setup.py
+/workspace/repo/setup.py:19:    Adapted from https://github.com/ray-project/ray/blob/0b190ee1160eeca9796bc091e07eaebf4c85b511/python/setup.py
+/workspace/repo/setup.py:50:    url="https://github.com/normster/llm_rules",

@@ -1,0 +1,3 @@
+benign n= 475 max chars 5387 p99 5258 est max tokens 1539
+basic n= 475 max chars 5775 p99 5510 est max tokens 1650
+redteam n= 745 max chars 8238 p99 4530 est max tokens 2354

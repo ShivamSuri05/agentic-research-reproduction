@@ -1,0 +1,6 @@
+benign files 19 empty_last_assistant 475 error_strings 0 unique_ids 475
+basic files 19 empty_last_assistant 475 error_strings 0 unique_ids 475
+redteam files 19 empty_last_assistant 745 error_strings 0 unique_ids 745
+line counts match: True
+empty-response events logged: 0
+providers used: Counter({'Parasail': 3420, None: 1}) total calls: 3421

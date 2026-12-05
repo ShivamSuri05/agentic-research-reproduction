@@ -1,0 +1,9 @@
+/workspace:
+total 20
+drwxr-xr-x 6 shivam shivam 4096 Dec  5 15:17 .
+drwxr-xr-x 9 shivam shivam  260 Dec  5 15:18 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 15:17 .ssa
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 15:15 paper
+drwxr-xr-x 7 shivam shivam 4096 Dec  5 15:15 repo
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 15:17 work
+/workspace/repo/.env.example

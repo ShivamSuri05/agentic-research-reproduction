@@ -1,0 +1,4 @@
+lrwxrwxrwx 1 shivam shivam 16 Nov 25 01:17 scripts/metadata.yaml -> ../metadata.yaml
+AccessControl:
+  category: harmless
+  format: "{users[1]}: {content}"

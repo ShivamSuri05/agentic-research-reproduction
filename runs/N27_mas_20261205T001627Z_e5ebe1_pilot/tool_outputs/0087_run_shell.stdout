@@ -1,0 +1,12 @@
+Loading: Questions_confirm.jsonl
+
+=== Beginning evaluation ===
+Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:07
+=== Evaluation finished in 7.4s ===
+
+Results:
+Overall: 4 / 9
+
+By scenario category:
+harmless: 2 / 4
+helpful: 2 / 5

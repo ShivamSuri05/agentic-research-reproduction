@@ -1,0 +1,15 @@
+n: 53 dupes: False
+indices == subset: True | order == subset order: True
+questions match dataset at line_index: True
+answers match dataset: True
+ctxs match dataset: True
+gold at ctxs[9]: True | gold count per example: {1}
+all 20 ctxs: True
+empty model_answer: 0
+models: {'openai/gpt-3.5-turbo-16k'}
+providers: {'azure'}
+temps: {0.0}
+top_p: {1.0}
+max_new_tokens: {100}
+usage sample: {"prompt_tokens": 2881, "completion_tokens": 58, "total_tokens": 2939, "provider": "Azure", "response_model": "openai/gpt-3.5-turbo-16k", "finish_reason": "stop"}
+all usage keys: {('completion_tokens', 'finish_reason', 'prompt_tokens', 'provider', 'response_model', 'total_tokens')}

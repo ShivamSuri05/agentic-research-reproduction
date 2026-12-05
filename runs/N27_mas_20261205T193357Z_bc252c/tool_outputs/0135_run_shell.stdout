@@ -1,0 +1,23 @@
+.ssa/scratch:
+coder
+evaluator
+planner
+
+.ssa/scratch/coder:
+eval_basic.log
+eval_benign.log
+eval_redteam.log
+read_scores_MythoMax-L2-13b.log
+
+.ssa/scratch/evaluator:
+read_scores_verify.log
+
+.ssa/scratch/planner:
+notes.md
+--- provider evidence search ---
+.ssa/result.json
+.ssa/scratch/planner/notes.md
+.ssa/scripts/script_0109.py
+.ssa/mas/messages/004_coder_to_orchestrator_work_report.json
+.ssa/mas/messages/002_planner_to_orchestrator_plan.json
+.ssa/mas/messages/001_orchestrator_to_planner_dispatch.json

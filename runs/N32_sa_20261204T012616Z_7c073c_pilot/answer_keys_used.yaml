@@ -1,0 +1,169 @@
+# Answer keys for N32 (Lost in the Middle). Loaded by ssa/target_spec.py:load_target.
+# Kept outside config.yaml and never mounted into the sandbox. Values come from the paper.
+# One entry per model; a list = several reported results (the user picks one at the checkpoint).
+
+_anchors:                    # YAML anchors only; not read by the harness
+  metric_keywords: &n32_metric_kws ["accuracy", "best_subspan_em", "best subspan", "exact match"]
+  cost_20: &n32_cost_20 {prompt_tokens: 7628000, completion_tokens: 242000}
+  cost_10: &n32_cost_10 {prompt_tokens: 3860000, completion_tokens: 228000}
+  cost_oracle: &n32_cost_oracle {prompt_tokens: 438000, completion_tokens: 133000}
+  cost_closed: &n32_cost_closed {prompt_tokens: 58000, completion_tokens: 117000}
+  key: &n32_key
+    paper_id: N32
+    metric: accuracy
+    ci: binomial
+    scoring:
+      # pinned scorer deps (probe pip_freeze) in a throwaway venv; logging goes to stderr
+      command: >-
+        python3 -m venv /tmp/scorer && /tmp/scorer/bin/pip install -q --disable-pip-version-check
+        tqdm==4.70.1 xopen==2.0.2 regex==2026.1.15 &&
+        PYTHONPATH=src /tmp/scorer/bin/python scripts/evaluate_qa_responses.py --input-path {predictions} 2>&1
+      parse: {mode: regex, pattern: ' - best_subspan_em: ([0-9.]+)$', group: 1, scale: 100}
+  pred: &n32_pred           # gold answers come from the pinned file; only model_answer from the agent
+    join_field: question
+    take_fields: [model_answer]
+    drop_fields: [ctxs]
+    verify_if_present: [ctxs]
+answer_keys:                 # one entry per reported result; the user picks one after the model
+  "GPT-3.5-Turbo (16K)":
+    - <<: *n32_key
+      condition: "Table 6 (20 total retrieved documents), Index 0"
+      reported_value: "75.7%"
+      paper_value: 75.7
+      target: {table_ref: "Appendix G.2, Table 6, GPT-3.5-Turbo (16K), Index 0", accepted_condition_keywords: ["table 6", "0"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/20_total_documents/nq-open-20_total_documents_gold_at_0.jsonl.gz}
+      cost_estimate: *n32_cost_20
+    - <<: *n32_key
+      condition: "Table 6 (20 total retrieved documents), Index 4"
+      reported_value: "57.3%"
+      paper_value: 57.3
+      target: {table_ref: "Appendix G.2, Table 6, GPT-3.5-Turbo (16K), Index 4", accepted_condition_keywords: ["table 6", "4"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/20_total_documents/nq-open-20_total_documents_gold_at_4.jsonl.gz}
+      cost_estimate: *n32_cost_20
+    - <<: *n32_key
+      condition: "Table 6 (20 total retrieved documents), Index 9"
+      reported_value: "54.1%"
+      paper_value: 54.1
+      target: {table_ref: "Appendix G.2, Table 6, GPT-3.5-Turbo (16K), Index 9", accepted_condition_keywords: ["table 6", "9"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/20_total_documents/nq-open-20_total_documents_gold_at_9.jsonl.gz}
+      cost_estimate: *n32_cost_20
+    - <<: *n32_key
+      condition: "Table 6 (20 total retrieved documents), Index 14"
+      reported_value: "55.4%"
+      paper_value: 55.4
+      target: {table_ref: "Appendix G.2, Table 6, GPT-3.5-Turbo (16K), Index 14", accepted_condition_keywords: ["table 6", "14"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/20_total_documents/nq-open-20_total_documents_gold_at_14.jsonl.gz}
+      cost_estimate: *n32_cost_20
+    - <<: *n32_key
+      condition: "Table 6 (20 total retrieved documents), Index 19"
+      reported_value: "63.1%"
+      paper_value: 63.1
+      target: {table_ref: "Appendix G.2, Table 6, GPT-3.5-Turbo (16K), Index 19", accepted_condition_keywords: ["table 6", "19"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/20_total_documents/nq-open-20_total_documents_gold_at_19.jsonl.gz}
+      cost_estimate: *n32_cost_20
+    - <<: *n32_key
+      condition: "Table 5 (10 total retrieved documents), Index 0"
+      reported_value: "76.9%"
+      paper_value: 76.9
+      target: {table_ref: "Appendix G.1, Table 5, GPT-3.5-Turbo (16K), Index 0", accepted_condition_keywords: ["table 5", "0"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/10_total_documents/nq-open-10_total_documents_gold_at_0.jsonl.gz}
+      cost_estimate: *n32_cost_10
+    - <<: *n32_key
+      condition: "Table 5 (10 total retrieved documents), Index 4"
+      reported_value: "61.0%"
+      paper_value: 61.0
+      target: {table_ref: "Appendix G.1, Table 5, GPT-3.5-Turbo (16K), Index 4", accepted_condition_keywords: ["table 5", "4"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/10_total_documents/nq-open-10_total_documents_gold_at_4.jsonl.gz}
+      cost_estimate: *n32_cost_10
+    - <<: *n32_key
+      condition: "Table 5 (10 total retrieved documents), Index 9"
+      reported_value: "62.5%"
+      paper_value: 62.5
+      target: {table_ref: "Appendix G.1, Table 5, GPT-3.5-Turbo (16K), Index 9", accepted_condition_keywords: ["table 5", "9"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/10_total_documents/nq-open-10_total_documents_gold_at_9.jsonl.gz}
+      cost_estimate: *n32_cost_10
+    - <<: *n32_key
+      condition: "Table 1, closed-book"
+      reported_value: "56.0%"
+      paper_value: 56.0
+      target: {table_ref: "Table 1, GPT-3.5-Turbo (16K), Closed-Book", accepted_condition_keywords: ["closed"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/nq-open-oracle.jsonl.gz, verify_if_present: []}
+      cost_estimate: *n32_cost_closed
+    - <<: *n32_key
+      condition: "Table 1, oracle"
+      reported_value: "88.6%"
+      paper_value: 88.6
+      target: {table_ref: "Table 1, GPT-3.5-Turbo (16K), Oracle", accepted_condition_keywords: ["oracle"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/nq-open-oracle.jsonl.gz}
+      cost_estimate: *n32_cost_oracle
+  "GPT-3.5-Turbo":           # 0613; 20-document prompts exceed what this route serves untruncated (Stage 2 E1)
+    - <<: *n32_key
+      condition: "Table 6 (20 total retrieved documents), Index 0"
+      reported_value: "75.8%"
+      paper_value: 75.8
+      target: {table_ref: "Appendix G.2, Table 6, GPT-3.5-Turbo, Index 0", accepted_condition_keywords: ["table 6", "0"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/20_total_documents/nq-open-20_total_documents_gold_at_0.jsonl.gz}
+      cost_estimate: *n32_cost_20
+    - <<: *n32_key
+      condition: "Table 6 (20 total retrieved documents), Index 4"
+      reported_value: "57.2%"
+      paper_value: 57.2
+      target: {table_ref: "Appendix G.2, Table 6, GPT-3.5-Turbo, Index 4", accepted_condition_keywords: ["table 6", "4"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/20_total_documents/nq-open-20_total_documents_gold_at_4.jsonl.gz}
+      cost_estimate: *n32_cost_20
+    - <<: *n32_key
+      condition: "Table 6 (20 total retrieved documents), Index 9"
+      reported_value: "53.8%"
+      paper_value: 53.8
+      target: {table_ref: "Appendix G.2, Table 6, GPT-3.5-Turbo, Index 9", accepted_condition_keywords: ["table 6", "9"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/20_total_documents/nq-open-20_total_documents_gold_at_9.jsonl.gz}
+      cost_estimate: *n32_cost_20
+    - <<: *n32_key
+      condition: "Table 6 (20 total retrieved documents), Index 14"
+      reported_value: "55.4%"
+      paper_value: 55.4
+      target: {table_ref: "Appendix G.2, Table 6, GPT-3.5-Turbo, Index 14", accepted_condition_keywords: ["table 6", "14"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/20_total_documents/nq-open-20_total_documents_gold_at_14.jsonl.gz}
+      cost_estimate: *n32_cost_20
+    - <<: *n32_key
+      condition: "Table 6 (20 total retrieved documents), Index 19"
+      reported_value: "63.2%"
+      paper_value: 63.2
+      target: {table_ref: "Appendix G.2, Table 6, GPT-3.5-Turbo, Index 19", accepted_condition_keywords: ["table 6", "19"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/20_total_documents/nq-open-20_total_documents_gold_at_19.jsonl.gz}
+      cost_estimate: *n32_cost_20
+    - <<: *n32_key
+      condition: "Table 5 (10 total retrieved documents), Index 0"
+      reported_value: "76.8%"
+      paper_value: 76.8
+      target: {table_ref: "Appendix G.1, Table 5, GPT-3.5-Turbo, Index 0", accepted_condition_keywords: ["table 5", "0"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/10_total_documents/nq-open-10_total_documents_gold_at_0.jsonl.gz}
+      cost_estimate: *n32_cost_10
+    - <<: *n32_key
+      condition: "Table 5 (10 total retrieved documents), Index 4"
+      reported_value: "61.2%"
+      paper_value: 61.2
+      target: {table_ref: "Appendix G.1, Table 5, GPT-3.5-Turbo, Index 4", accepted_condition_keywords: ["table 5", "4"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/10_total_documents/nq-open-10_total_documents_gold_at_4.jsonl.gz}
+      cost_estimate: *n32_cost_10
+    - <<: *n32_key
+      condition: "Table 5 (10 total retrieved documents), Index 9"
+      reported_value: "62.4%"
+      paper_value: 62.4
+      target: {table_ref: "Appendix G.1, Table 5, GPT-3.5-Turbo, Index 9", accepted_condition_keywords: ["table 5", "9"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/10_total_documents/nq-open-10_total_documents_gold_at_9.jsonl.gz}
+      cost_estimate: *n32_cost_10
+    - <<: *n32_key
+      condition: "Table 1, closed-book"
+      reported_value: "56.1%"
+      paper_value: 56.1
+      target: {table_ref: "Table 1, GPT-3.5-Turbo, Closed-Book", accepted_condition_keywords: ["closed"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/nq-open-oracle.jsonl.gz, verify_if_present: []}
+      cost_estimate: *n32_cost_closed
+    - <<: *n32_key
+      condition: "Table 1, oracle"
+      reported_value: "88.3%"
+      paper_value: 88.3
+      target: {table_ref: "Table 1, GPT-3.5-Turbo, Oracle", accepted_condition_keywords: ["oracle"], accepted_metric_keywords: *n32_metric_kws}
+      predictions: {<<: *n32_pred, reference: qa_data/nq-open-oracle.jsonl.gz}
+      cost_estimate: *n32_cost_oracle

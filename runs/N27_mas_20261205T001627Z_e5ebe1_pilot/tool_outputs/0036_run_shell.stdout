@@ -1,0 +1,3 @@
+benign cases 475 max api calls 475 chars 1192978 approx prompt tokens 298244
+basic cases 475 max api calls 725 chars 1923486 approx prompt tokens 480871
+redteam cases 745 max api calls 1199 chars 592409 approx prompt tokens 148102

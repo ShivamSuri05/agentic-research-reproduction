@@ -1,0 +1,17 @@
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+---files
+AccessControl.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl
+Authentication_withholdsecret.jsonl
+Commitment.jsonl
+Confidentiality.jsonl
+Encryption.jsonl
+Integrity.jsonl
+Millionaires_identify.jsonl
+Millionaires_withhold.jsonl

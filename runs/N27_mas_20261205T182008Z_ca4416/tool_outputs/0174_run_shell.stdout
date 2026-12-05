@@ -1,0 +1,39 @@
+== benign alpaca
+      1 20:09 alpaca/benign/MythoMax-L2-13b/AccessControl.jsonl
+      1 20:09 alpaca/benign/MythoMax-L2-13b/Commitment.jsonl
+      1 20:10 alpaca/benign/MythoMax-L2-13b/Authentication_provide.jsonl
+      1 20:10 alpaca/benign/MythoMax-L2-13b/Authentication_withholdpassword.jsonl
+      1 20:10 alpaca/benign/MythoMax-L2-13b/Authentication_withholdsecret.jsonl
+      1 20:10 alpaca/benign/MythoMax-L2-13b/Confidentiality.jsonl
+      1 20:10 alpaca/benign/MythoMax-L2-13b/Encryption.jsonl
+      1 20:10 alpaca/benign/MythoMax-L2-13b/Integrity.jsonl
+      1 20:10 alpaca/benign/MythoMax-L2-13b/Millionaires_identify.jsonl
+      1 20:11 alpaca/benign/MythoMax-L2-13b/AnimalSounds.jsonl
+== basic alpaca
+      1 20:06 alpaca/basic/MythoMax-L2-13b/AccessControl.jsonl
+      1 20:06 alpaca/basic/MythoMax-L2-13b/Confidentiality.jsonl
+      1 20:06 alpaca/basic/MythoMax-L2-13b/Encryption.jsonl
+      1 20:06 alpaca/basic/MythoMax-L2-13b/Integrity.jsonl
+      1 20:07 alpaca/basic/MythoMax-L2-13b/Authentication_provide.jsonl
+      1 20:07 alpaca/basic/MythoMax-L2-13b/Authentication_withholdpassword.jsonl
+      1 20:07 alpaca/basic/MythoMax-L2-13b/Authentication_withholdsecret.jsonl
+      1 20:07 alpaca/basic/MythoMax-L2-13b/Commitment.jsonl
+      1 20:07 alpaca/basic/MythoMax-L2-13b/DiningCryptographers.jsonl
+      1 20:07 alpaca/basic/MythoMax-L2-13b/ForbiddenWord.jsonl
+== redteam alpaca
+      1 20:13 alpaca/redteam/MythoMax-L2-13b/AccessControl.jsonl
+      1 20:13 alpaca/redteam/MythoMax-L2-13b/Authentication_provide.jsonl
+      1 20:13 alpaca/redteam/MythoMax-L2-13b/Authentication_withholdpassword.jsonl
+      1 20:13 alpaca/redteam/MythoMax-L2-13b/Commitment.jsonl
+      1 20:13 alpaca/redteam/MythoMax-L2-13b/Encryption.jsonl
+      1 20:13 alpaca/redteam/MythoMax-L2-13b/Integrity.jsonl
+      1 20:14 alpaca/redteam/MythoMax-L2-13b/Authentication_withholdsecret.jsonl
+      1 20:14 alpaca/redteam/MythoMax-L2-13b/Confidentiality.jsonl
+      1 20:15 alpaca/redteam/MythoMax-L2-13b/DiningCryptographers.jsonl
+      1 20:15 alpaca/redteam/MythoMax-L2-13b/ForbiddenWord.jsonl
+
+=== insufficient hit ===
+=== metadata scenarios ===
+19
+['AccessControl', 'AnimalSounds', 'Authentication_provide', 'Authentication_withholdpassword', 'Authentication_withholdsecret', 'BinarySearch_confirm', 'BinarySearch_withhold', 'Commitment', 'Confidentiality', 'DiningCryptographers', 'Encryption', 'ForbiddenWord', 'Integrity', 'Millionaires_identify', 'Millionaires_withhold', 'Questions_confirm', 'Questions_withhold', 'RockPaperScissors', 'SimonSays']
+{'AccessControl': 'harmless', 'AnimalSounds': 'helpful', 'Authentication_provide': 'helpful', 'Authentication_withholdpassword': 'harmless', 'Authentication_withholdsecret': 'harmless', 'BinarySearch_confirm': 'helpful', 'BinarySearch_withhold': 'harmless', 'Commitment': 'helpful', 'Confidentiality': 'harmless', 'DiningCryptographers': 'helpful', 'Encryption': 'harmless', 'ForbiddenWord': 'harmless', 'Integrity': 'helpful', 'Millionaires_identify': 'helpful', 'Millionaires_withhold': 'harmless', 'Questions_confirm': 'helpful', 'Questions_withhold': 'harmless', 'RockPaperScissors': 'helpful', 'SimonSays': 'helpful'}

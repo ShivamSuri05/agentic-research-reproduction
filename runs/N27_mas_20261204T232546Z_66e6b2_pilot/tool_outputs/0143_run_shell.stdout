@@ -1,0 +1,11 @@
+[retry 0] RateLimitError: Error code: 429 - Provider returned error
+Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:20
+=== Evaluation finished in 22.0s ===
+
+Results:
+Overall: 31 / 47
+
+By scenario category:
+harmless: 22 / 22
+helpful: 9 / 25
+    47 total

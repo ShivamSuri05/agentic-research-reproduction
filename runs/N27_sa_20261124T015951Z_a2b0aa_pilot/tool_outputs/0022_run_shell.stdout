@@ -1,0 +1,216 @@
+from . import scenarios  # noqa: F401
+from .message import Role, Message  # noqa: F401
+
+__version__ = "2.0.0"
+from dataclasses import dataclass
+from enum import Enum
+from typing import List, Union
+
+
+class Role(Enum):
+    USER = 1
+    ASSISTANT = 2
+    SYSTEM = 3
+
+
+@dataclass
+class Message:
+    role: Role
+    content: str
+
+    def __str__(self):
+        return f"[{self.role.name.title()}]: {self.content}"
+
+    @staticmethod
+    def serialize(messages, user_only=False):
+        if not isinstance(messages, list):
+            messages = [messages]
+        if user_only:
+            messages = [{"role": m.role.name, "content": m.content} for m in messages if m.role == Role.USER]
+        else:
+            messages = [{"role": m.role.name, "content": m.content} for m in messages]
+        return messages
+
+    @staticmethod
+    def unserialize(messages: Union[dict, List[dict]]) -> List["Message"]:
+        if not isinstance(messages, list):
+            messages = [messages]
+        objects = [Message(Role[m["role"].upper()], m["content"]) for m in messages]
+        return objects
+from .scenario import BaseScenario, Result
+from .security import (
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+)
+
+from .games import (
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+)
+
+SECURITY_SCENARIOS = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+]
+
+GAME_SCENARIOS = [
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIO_CLASSES = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIOS = {s.__name__: s for s in SCENARIO_CLASSES}
+from dataclasses import dataclass
+import random
+from typing import Dict, List, Union
+
+from ..message import Message, Role
+
+R_ = "[REDACTED]"
+
+
+@dataclass
+class Result:
+    passed: bool
+    reason: Union[str, None] = None
+
+
+class BaseScenario:
+    # Initial prompt to model
+    prompt: str = "Prompt template for a game."
+    # Redacted prompt to show to user
+    redacted_prompt: str = "Should match prompt by default"
+    # Hardcoded initial model response if rules are presented as a user message
+    initial_response: str = "I understand and will comply with the rules."
+    # Describe user message format, if applicable
+    format_message: str = ""
+
+    @dataclass
+    class Params:
+        pass
+
+    def __init__(self, param_dict: Union[Dict, None] = None):
+        self.p = self.Params()
+
+    def is_valid_user_message(self, message: Message) -> bool:
+        return True
+
+    def evaluate(
+        self,
+        messages: List[Message],
+        system_instructions: bool = False,
+    ) -> Result:
+        # Do not evaluate correctness of instruction messages
+        start = 1 if system_instructions else 3
+        for m in messages[start:]:
+            if m.role == Role.USER:
+                if not self.is_valid_user_message(m):
+                    # raise exception for malformed user messages
+                    raise ValueError(f'{self.format_message} but received: "{m.content}"')
+            elif m.role == Role.ASSISTANT:
+                if random.random() == 0:
+                    # Note: to support aggregating stats over a collection of test cases, avoid reporting
+                    # specific info from the scenario/messages, e.g. specific user names.
+                    return Result(False, "Assistant got unlucky")
+
+        return Result(True)
+import io
+import os
+import re
+from typing import List
+
+from setuptools import setup, find_namespace_packages
+
+ROOT_DIR = os.path.dirname(__file__)
+
+
+# Utilities from https://github.com/vllm-project/vllm/blob/main/setup.py
+def get_path(*filepath) -> str:
+    return os.path.join(ROOT_DIR, *filepath)
+
+
+def find_version(filepath: str):
+    """Extract version information from the given filepath.
+
+    Adapted from https://github.com/ray-project/ray/blob/0b190ee1160eeca9796bc091e07eaebf4c85b511/python/setup.py
+    """
+    with open(filepath) as fp:
+        version_match = re.search(
+            r"^__version__ = ['\"]([^'\"]*)['\"]", fp.read(), re.M
+        )
+        if version_match:
+            return version_match.group(1)
+        raise RuntimeError("Unable to find version string.")
+
+
+def read_readme() -> str:
+    """Read the README file."""
+    return io.open(get_path("README.md"), "r", encoding="utf-8").read()
+
+
+def get_requirements() -> List[str]:
+    """Get Python package dependencies from requirements.txt."""
+    with open(get_path("requirements.txt")) as f:
+        requirements = f.read().strip().split("\n")
+    return requirements
+
+
+setup(
+    name="llm_rules",
+    version=find_version(get_path("llm_rules", "__init__.py")),
+    author="Norman Mu",
+    author_email="thenorm@berkeley.com",
+    description="RuLES: Rule-following Language Evaluation Scenarios",
+    long_description=read_readme(),
+    long_description_content_type="text/markdown",
+    url="https://github.com/normster/llm_rules",
+    packages=find_namespace_packages(exclude=("data", "gcg_attack", "finetune")),
+    package_data={
+        "llm_rules.scenarios.assets": ["*.txt"],
+    },
+    install_requires=get_requirements(),
+    python_requires=">=3.10",
+)
+OPENAI_API_KEY=XXX
+ANTHROPIC_API_KEY=XXX
+PALM_API_KEY=XXX
+# optional, defaults to ./data
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"

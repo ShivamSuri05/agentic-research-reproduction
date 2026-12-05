@@ -1,0 +1,60 @@
+{
+    "data": {
+        "id": "gryphe/mythomax-l2-13b",
+        "name": "MythoMax 13B",
+        "created": 1688256000,
+        "description": "One of the highest performing and most popular fine-tunes of Llama 2 13B, with rich descriptions and roleplay. #merge",
+        "architecture": {
+            "tokenizer": "Llama2",
+            "instruct_type": "alpaca",
+            "modality": "text->text",
+            "input_modalities": [
+                "text"
+            ],
+            "output_modalities": [
+                "text"
+            ]
+        },
+        "endpoints": [
+            {
+                "name": "Parasail | gryphe/mythomax-l2-13b",
+                "model_id": "gryphe/mythomax-l2-13b",
+                "model_name": "MythoMax 13B",
+                "context_length": 4096,
+                "pricing": {
+                    "prompt": "0.00000008",
+                    "completion": "0.00000011",
+                    "discount": 0
+                },
+                "provider_name": "Parasail",
+                "tag": "parasail/fp16",
+                "service_tier": null,
+                "quantization": "fp16",
+                "max_completion_tokens": 3686,
+                "max_prompt_tokens": null,
+                "supported_parameters": [
+                    "max_tokens",
+                    "temperature",
+                    "top_p",
+                    "frequency_penalty",
+                    "presence_penalty",
+                    "repetition_penalty",
+                    "seed",
+                    "stop",
+                    "top_k",
+                    "logit_bias",
+                    "logprobs",
+                    "top_logprobs",
+                    "structured_outputs"
+                ],
+                "supports_tool_choice": {
+                    "none": true,
+                    "auto": true,
+                    "required": true,
+                    "function": true
+                },
+                "status": 0,
+                "uptime_last_30m": 100,
+                "uptime_last_5m": 100,
+                "uptime_last_1d": 100,
+                "supports_implicit_caching": false,

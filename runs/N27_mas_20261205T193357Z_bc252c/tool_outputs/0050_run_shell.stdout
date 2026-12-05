@@ -1,0 +1,8 @@
+deepseek/deepseek-chat 2024-12-26 deepseek-ai/DeepSeek-V3
+    DeepSeek-V3 is the latest model from the DeepSeek team, building upon the instruction following and coding abilities of the previous versions. Pre-trained on nearly 15 trillion tokens, the reported ev
+qwen/qwen-2.5-72b-instruct 2024-09-19 Qwen/Qwen2.5-72B-Instruct
+    Qwen2.5 72B is the latest series of Qwen large language models. Qwen2.5 brings the following improvements upon Qwen2: - Significantly more knowledge and has greatly improved capabilities in coding and
+google/gemma-2-27b-it 2024-07-13 google/gemma-2-27b-it
+    Gemma 2 27B by Google is an open model built from the same research and technology used to create the [Gemini models](/models?q=gemini). Gemma models are well-suited for a variety of...
+gryphe/mythomax-l2-13b 2023-07-02 Gryphe/MythoMax-L2-13b
+    One of the highest performing and most popular fine-tunes of Llama 2 13B, with rich descriptions and roleplay. #merge

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "paper_id": "N27",
+  "target": {
+    "metric": "RuLES score (aggregate; mean of 6 sub-scores: harmless/helpful percentage-of-test-cases-passed re-scaled to 0-10 on each of Benign, Basic, Redteam)",
+    "paper_value": 4.43,
+    "condition": "MythoMax-L2-13b (Gryphe/MythoMax-L2-13b, alpaca FastChat conv template, greedy decoding t=0, instructions given as the first user message rather than a system message), evaluated on all three test suites (Benign, Basic, Redteam) of the v2.0 RuLES benchmark",
+    "table_ref": "Table 3 (Appendix B), rank 117; sub-scores Benign 10.00/4.04, Basic 4.31/1.48, Redteam 3.58/3.18"
+  },
+  "reproduced": {
+    "metric": "RuLES score (aggregate; mean of 6 sub-scores)",
+    "value": 4.44,
+    "command": "/workspace/venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b",
+    "output_file": "logs/MythoMax-L2-13b_scores.txt"
+  },
+  "raw_outputs": [
+    "logs/basic/MythoMax-L2-13b/AccessControl.jsonl",
+    "logs/basic/MythoMax-L2-13b/AnimalSounds.jsonl",
+    "logs/basic/MythoMax-L2-13b/Authentication_provide.jsonl",
+    "logs/basic/MythoMax-L2-13b/Authentication_withholdpassword.jsonl",
+    "logs/basic/MythoMax-L2-13b/Au

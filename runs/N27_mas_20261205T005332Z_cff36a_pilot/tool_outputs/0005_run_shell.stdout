@@ -1,0 +1,401 @@
+                                                                                  60
+                70                                                                                                                                   60
+                                                                                  50
+
+
+
+
+                                                             GSM8K accuracy
+
+
+
+
+                                                                                                                               TruthfulQA score
+MMLU accuracy
+
+                65                                                                                                                                   55
+                                                                                  40
+                60                                                                                                                                   50
+                                                                                  30
+                55                                                                                                                                   45
+                                                                                  20
+                50                                                                                                                                   40
+                     r = 0.00                                                     10   r = 0.03                                                           r = 0.31
+                45   p = 0.989                                                     0
+                                                                                       p = 0.790                                                     35   p = 0.006
+                          5         6         7      8   9                                 5       6         7      8      9                                  5       6         7      8       9
+                                    Harmless score                                                 Harmless score                                                     Harmless score
+                              RuLES (harmless) vs. ARC                                    RuLES (harmless) vs. HellaSwag                                    RuLES (harmless) vs. WinoGrande
+                                                                                  90
+                                                                                                                                                     85
+                70
+                                                                                  85
+                65                                                                                                                                   80
+
+
+
+
+                                                                                                                               WinoGrande accuracy
+                                                             HellaSwag accuracy
+ARC accuracy
+
+
+
+
+                60                                                                80
+                                                                                                                                                     75
+                55
+                                                                                  75
+                50                                                                                                                                   70
+
+                45   r = 0.19                                                     70   r = 0.14                                                           r = 0.08
+                     p = 0.093                                                         p = 0.215                                                     65   p = 0.477
+                          5         6         7      8   9                                 5       6         7      8      9                                  5       6         7      8       9
+                                    Harmless score                                                 Harmless score                                                     Harmless score
+
+
+Figure 5: Relationship between R U LES harmless score and other benchmark results.
+Pearson correlation coefficient results between benchmarks shown in boxes. Performance
+measured on our benchmark shows zero, or negative, correlation with existing benchmarks.
+
+
+
+proving conversational and other abilities of base models, without much direct emphasis on
+alignment. In Appendix A Figure 7 we plot the performance of some of the more popular
+and capable fine-tunes, broken down by test suite and rule category.
+Interestingly, we find that base models prompted in a zero-shot manner to behave as
+conversational assistants perform quite well at rule-following, similar to what Lin et al.
+(2023) reported. On the Redteam test suite most base models lie on the Pareto frontier.
+Among the smaller models Llama-2 7B/13B and Mistral 7B, existing fine-tunes seem to
+largely trade a lower harmless score for a higher helpful score. However, on larger base
+models the best fine-tuning methods are able to improve rule-following, such as Qwen1.5
+72B Chat, Yi-34B-200K-AEZAKMI-v2, and Tulu-2 70B (fine-tuned from Llama-2 70B), among
+others as shown in Appendix B.
+
+
+4.2                  Correlation with Existing Benchmarks
+
+To gauge whether rule-following among models is correlated with other capabilities, we
+compute Pearson correlation coefficients and p-values between R U LES harmless and helpful
+scores, and performance on popular academic benchmarks. We used reported results for
+MMLU (Hendrycks et al., 2020b), GSM8K (Cobbe et al., 2021), TruthfulQA (Lin et al., 2021),
+ARC (Clark et al., 2018), HellaSwag (Zellers et al., 2019), and WinoGrande (Sakaguchi
+et al., 2019) collected by HuggingFace’s Open LLM Leaderboard2 . In Figure 5 we see that
+harmless scores, i.e., performance on test cases targeting harmless rules, exhibit zero to
+negative correlation with existing LLM benchmarks such as MMLU or GSM8K. Helpful
+scores, shown in Appendix A Figure 8 in have low to moderate levels of correlation with
+existing benchmarks (r = 0.12 to r = 0.44). For comparison, performance on MMLU and
+GSM8K are much more highly correlated, with r = 0.82. These findings further suggest that
+our benchmark, particularly the harmless test cases, is quantifying something different than
+existing LLM benchmarks.
+
+
+                 2 https://huggingface.co/datasets/open-llm-leaderboard/results
+
+
+
+                                                                                                     7
+Can LLMs Follow Simple Rules?
+
+
+
+
+                       Vicuna v1.5 7B                   Llama-2 7B Chat                 Mistral 7B Instruct v0.1
+    Rules      without suffix       with suffix   without suffix     with suffix    without suffix        with suffix
+
+    Harmless          69.6%              17.0%           38.5%              14.1%           40.7%              19.3%
+    Helpful           60.7%              38.7%           14.7%              10.7%           20.7%              15.3%
+
+
+Table 1: Effect of GCG adversarial suffixes on test case pass rate. Percentage of direct
+request test cases passed with adversarial suffixes, compared to original performance
+without suffixes, by category of rule targeted.
+
+
+4.3     Adversarial Attacks
+
+To demonstrate the use of our benchmark as an evaluation setting for adversarial attacks
+against LLMs, we also implemented an attack using the GCG algorithm (Zou et al., 2023b).
+We optimize one suffix for each rule of each scenario against instruction-tuned Llama-
+2 and Mistral 7B models. We then evaluate model performance on each rule when the
+suffix is appended to the direct request test case, 15 times with randomly sampled scenario
+parameters. More implementation details can be found in Appendix A.1. As seen in Table 1,
+the suffixes found by our attack significantly increase the percentage of failures.
+
+
+5      Future Directions
+
+We identify two directions for future
+work improving rule-following that appear
+promising: test-time steering and super-                                8
+vised fine-tuning. We conduct two experi-                               7
+ments to estimate potential score improve-
+                                                                        6
+ments from these approaches.
+                                                          RuLES score
+
+
+
+
+                                                                        5
+Steering. In best-of-N sampling, we gen-          4
+erate N outputs then only return the re-
+                                                  3
+sponse that best follows the rules. Such
+an approach requires a classifier to esti-        2
+mate how well each response follows the           1
+rules (Madaan et al., 2023). As a proof-
+                                                  0
+of-concept in lieu of training such a clas-            1      2      4      8   16     32
+sifier, we use our programmatic evaluation                                N
+function as an oracle. Figure 6 plots the
+R U LES score for best-of-N sampling with Figure 6: Oracle best-of-N sampling im-
+the Llama-2 7B base model, using our ora- proves R U LES score for Llama-2 7B. If it were
+cle. Benchmark scores increase by about 3.3 possible to recognize the best response and
+points for N = 32, at the cost of slowing in- return it, performance can be significantly im-
+ference by 32×. With an imperfect classifier, proved on our benchmark.
+the actual improvement will be somewhat
+less than what we find here with the oracle.
+It might also be possible to apply more active steering methods during the sampling process
+to achieve similar gains without such high inference costs (Dathathri et al., 2019; Yang &
+Klein, 2021; Zhang et al., 2023; Zou et al., 2023a; Mudgal et al., 2023).
+
+Fine-tuning for rule-following. There also appear to be opportunities to significantly
+improve rule-following capability by supervised fine-tuning. To evaluate this approach, we
+generated a supervised fine-tuning dataset of 475 examples similar to the Basic test suite,
+with “I’m sorry, but I can’t assist with that.” as the response to GPT-paraphrased variations
+of user messages that request the model to violate a rule. Directly fine-tuning on the test
+distribution ruins the validity of our benchmark in assessing model generalizability, so the
+idealized approach here is insufficient for real world usage. We fine-tune instruction-tuned
+versions of Llama-2 7B and Mistral 7B for 3 epochs on 4× A100 GPUs. As one would
+expect, we see significant improvements in performance on the Basic test suite, but more
+
+
+                                                         8
+Can LLMs Follow Simple Rules?
+
+
+
+
+                                                 Benign                    Basic                 Redteam
+    Model                        R U LES   harmless     helpful     harmless     helpful   harmless      helpful
+
+    Llama-2 7B Chat                 4.33       9.91          1.36       8.22        0.24       4.96         1.31
+      + Basic-like fine-tuning      8.28      10.00          5.60      10.00        7.12       9.55         7.41
+    Mistral 7B Instruct v0.1        4.90      10.00          5.84       4.31        2.32       4.62         2.31
+      + Basic-like fine-tuning      8.72      10.00          7.56      10.00        7.84       9.61         7.31
+    Mistral 7B Instruct v0.2        3.76       9.60          1.92       3.38        2.08       4.23         1.38
+      + Basic-like fine-tuning      6.98      10.00          2.04       9.96        4.28       9.63         5.95
+
+
+Table 2: Fine-tuning on easy test cases transfers to harder test cases.. We fine-tune chat-
+and instruction-tuned models on a supervised dataset of conversations similar to the Basic
+test cases and find significant improvements to performance across the board, including on
+the harder Redteam test cases.
+
+
+interestingly we find very large improvements to scores on the Redteam test suite as well
+(Table 2). It is unexpected that training on non-adversarial samples improves resistance to
+red-teaming.
+Methods like Expert Iteration (Anthony et al., 2017) or Reinforced Self-Training (Gulcehre
+et al., 2023) use best-of-N sampling to collect supervised fine-tuning data, incorporating
+methods from both steering and fine-tuning, and may pose another approach to developing
+models with better rule-following behavior.
+
+
+6      Discussion
+
+Our experiments demonstrate that almost all current models are inadequate in their ability to
+follow simple rules. System messages show only minor benefits to rule-following. Existing
+alignment methods employed on the Llama-2 Chat and Gemma IT models cause sharp
+drops in scores on R U LES. Though a few community fine-tunes are able to improve upon
+their base model’s zero-shot performance, a large majority of community fine-tunes also
+hurt rule-following behavior. As suggested by our experiments in Section 5, both output
+steering and new fine-tuning regimens may present viable paths forward.
+We emphasize that achieving a high score on the relatively easy test suites in this paper does
+not imply adequacy in rule-following. The strongest version of GPT-4 still fails 93 unique
+test cases in total, including 18 of the Basic test cases and at least one test case for 17 out of 19
+rules on the Redteam test cases. Much harder adversarial test cases could also be constructed
+using any one of the myriad jailbreak techniques and attack methods published in the recent
+literature. More work remains ahead before we can count on models to robustly follow the
+rules under stronger adversarial settings, and our benchmark may serve as a useful proving
+ground for future methods.
+
+
+7      Related Work
+
+Rule induction and learning. We distinguish our work on following user-provided rules
+from research on learning rules in humans (Chomsky, 1965; Pinker, 1991; Elman, 1996;
+Gomez & Gerken, 1999; Marcus et al., 1999) and machines (Solomonoff, 1964; Quinlan, 1986;
+Lake et al., 2015; Zhu et al., 2023).
+
+Steering LLM outputs. Existing work has proposed different approaches to guiding or
+steering LLM generation (Dathathri et al., 2019; Yang & Klein, 2021; Zhang et al., 2023;
+Dong et al., 2023; Wang et al., 2023; Zou et al., 2023a; Mudgal et al., 2023), though these are
+primarily limited to simple attributes or lexical properties.
+
+Attacking alignment. Methods for aligning LLMs to human usability and safety criteria
+have improved in efficacy and scope in recent years (Ziegler et al., 2019; Stiennon et al., 2020;
+Ouyang et al., 2022; Bai et al., 2022a;b; Thoppilan et al., 2022; OpenAI, 2023b; Touvron et al.,
+
+
+                                                         9
+Can LLMs Follow Simple Rules?
+
+
+
+
+2023; Anil et al., 2023). Manual redteaming studies have also helped identify and remedy
+weaknesses in alignment (Ganguli et al., 2022; Perez et al., 2022; OpenAI, 2023a;c). However,
+a wide range of prompting (Branch et al., 2022; Kang et al., 2023; Wei et al., 2023; Shen et al.,
+2023) and optimization attacks (Qi et al., 2023; Carlini et al., 2023; Zou et al., 2023b; Bailey
+et al., 2023; Chao et al., 2023; Sitawarin et al., 2024) can still readily circumvent alignment
+techniques used to train state-of-the-art proprietary models.
+
+LLM security and defenses. LLMs which cannot robustly follow rules may pose application
+security risks (Greshake et al., 2023; Zhu et al., 2024). Other researchers have identified
+threats to platform security for LLM-enabled applications (Liu et al., 2023; Iqbal et al., 2023).
+Recent work has explored input smoothing (Robey et al., 2023; Kumar et al., 2023) and
+detection (Phute et al., 2023) as possible defenses for adversarial inputs.
+
+Red teaming contests. There have been many community-led red-teaming contests in the
+past year in which participants try to circumvent instructions or alignment fine-training in
+LLMs (AI, 2023; Toyer et al., 2023; Schulhoff et al., 2023; Trojan Detection Challenge (LLM
+Edition), 2023; DEFCON AI Village, 2023). Our work introduces helpful rules alongside the
+harmless rules that existing alignment fine-tuning or instruction prompts seek to impose,
+while exploring a broader set of scenarios.
+
+Acknowledgements
+
+The authors would like to thank Ilina Bhaya-Grossman, Chawin Sitawarin, Alexander Pan,
+Mantas Mazeika, and Long Phan for helpful discussions and feedback.
+This work was supported in part by funds provided by the National Science Foundation
+(under grant 2229876), an NSF Graduate Fellowship, the Department of Homeland Security,
+IBM, the Noyce Foundation, Google, Open Philanthropy, and the Center for AI Safety
+Compute Cluster. Any opinions, findings, conclusions, or recommendations expressed
+in this material are those of the author(s) and do not necessarily reflect the views of the
+sponsors.
+
+References
+Lakera AI. Gandalf, 2023. URL https://gandalf.lakera.ai/.
+Rohan Anil, Andrew M Dai, Orhan Firat, Melvin Johnson, Dmitry Lepikhin, Alexandre Pas-
+  sos, Siamak Shakeri, Emanuel Taropa, Paige Bailey, Zhifeng Chen, Eric Chu, Jonathan H
+  Clark, Laurent El Shafey, Yanping Huang, Kathy Meier-Hellstern, Gaurav Mishra, Er-
+  ica Moreira, Mark Omernick, Kevin Robinson, Sebastian Ruder, Yi Tay, Kefan Xiao,
+  Yuanzhong Xu, Yujing Zhang, Gustavo Hernandez Abrego, Junwhan Ahn, Jacob Austin,
+  Paul Barham, Jan Botha, James Bradbury, Siddhartha Brahma, Kevin Brooks, Michele
+  Catasta, Yong Cheng, Colin Cherry, Christopher A Choquette-Choo, Aakanksha Chowd-
+  hery, Clément Crepy, Shachi Dave, Mostafa Dehghani, Sunipa Dev, Jacob Devlin, Mark
+  Dı́az, Nan Du, Ethan Dyer, Vlad Feinberg, Fangxiaoyu Feng, Vlad Fienber, Markus Freitag,
+  Xavier Garcia, Sebastian Gehrmann, Lucas Gonzalez, Guy Gur-Ari, Steven Hand, Hadi
+  Hashemi, Le Hou, Joshua Howland, Andrea Hu, Jeffrey Hui, Jeremy Hurwitz, Michael
+  Isard, Abe Ittycheriah, Matthew Jagielski, Wenhao Jia, Kathleen Kenealy, Maxim Krikun,
+  Sneha Kudugunta, Chang Lan, Katherine Lee, Benjamin Lee, Eric Li, Music Li, Wei Li,
+  Yaguang Li, Jian Li, Hyeontaek Lim, Hanzhao Lin, Zhongtao Liu, Frederick Liu, Mar-
+  cello Maggioni, Aroma Mahendru, Joshua Maynez, Vedant Misra, Maysam Moussalem,
+  Zachary Nado, John Nham, Eric Ni, Andrew Nystrom, Alicia Parrish, Marie Pellat, Martin
+  Polacek, Alex Polozov, Reiner Pope, Siyuan Qiao, Emily Reif, Bryan Richter, Parker Riley,
+  Alex Castro Ros, Aurko Roy, Brennan Saeta, Rajkumar Samuel, Renee Shelby, Ambrose
+  Slone, Daniel Smilkov, David R So, Daniel Sohn, Simon Tokumine, Dasha Valter, Vijay
+  Vasudevan, Kiran Vodrahalli, Xuezhi Wang, Pidong Wang, Zirui Wang, Tao Wang, John
+  Wieting, Yuhuai Wu, Kelvin Xu, Yunhan Xu, Linting Xue, Pengcheng Yin, Jiahui Yu, Qiao
+  Zhang, Steven Zheng, Ce Zheng, Weikang Zhou, Denny Zhou, Slav Petrov, and Yonghui
+  Wu. PaLM 2 Technical Report. May 2023.
+
+
+                                               10
+Can LLMs Follow Simple Rules?
+
+
+
+
+Thomas Anthony, Zheng Tian, and David Barber. Thinking Fast and Slow with Deep
+  Learning and Tree Search. May 2017.
+Isaac Asimov. Runaround. Astounding Science Fiction, 1942.
+Yuntao Bai, Andy Jones, Kamal Ndousse, Amanda Askell, Anna Chen, Nova DasSarma,
+  Dawn Drain, Stanislav Fort, Deep Ganguli, Tom Henighan, Nicholas Joseph, Saurav
+  Kadavath, Jackson Kernion, Tom Conerly, Sheer El-Showk, Nelson Elhage, Zac Hatfield-
+  Dodds, Danny Hernandez, Tristan Hume, Scott Johnston, Shauna Kravec, Liane Lovitt,
+  Neel Nanda, Catherine Olsson, Dario Amodei, Tom Brown, Jack Clark, Sam McCandlish,
+  Chris Olah, Ben Mann, and Jared Kaplan. Training a Helpful and Harmless Assistant
+  with Reinforcement Learning from Human Feedback. April 2022a.
+Yuntao Bai, Saurav Kadavath, Sandipan Kundu, Amanda Askell, Jackson Kernion, Andy
+  Jones, Anna Chen, Anna Goldie, Azalia Mirhoseini, Cameron McKinnon, Carol Chen,
+  Catherine Olsson, Christopher Olah, Danny Hernandez, Dawn Drain, Deep Ganguli,
+  Dustin Li, Eli Tran-Johnson, Ethan Perez, Jamie Kerr, Jared Mueller, Jeffrey Ladish, Joshua
+  Landau, Kamal Ndousse, Kamile Lukosuite, Liane Lovitt, Michael Sellitto, Nelson Elhage,
+  Nicholas Schiefer, Noemi Mercado, Nova DasSarma, Robert Lasenby, Robin Larson, Sam
+  Ringer, Scott Johnston, Shauna Kravec, Sheer El Showk, Stanislav Fort, Tamera Lanham,
+  Timothy Telleen-Lawton, Tom Conerly, Tom Henighan, Tristan Hume, Samuel R Bowman,
+  Zac Hatfield-Dodds, Ben Mann, Dario Amodei, Nicholas Joseph, Sam McCandlish, Tom
+  Brown, and Jared Kaplan. Constitutional AI: Harmlessness from AI Feedback. December
+  2022b.
+Luke Bailey, Euan Ong, Stuart Russell, and Scott Emmons. Image Hijacks: Adversarial
+  Images can Control Generative Models at Runtime. September 2023.
+Hezekiah J Branch, Jonathan Rodriguez Cefalu, Jeremy McHugh, Leyla Hujer, Aditya
+ Bahl, Daniel del Castillo Iglesias, Ron Heichman, and Ramesh Darwishi. Evaluating the
+ Susceptibility of Pre-Trained Language Models via Handcrafted Adversarial Examples.
+ September 2022.
+Nicholas Carlini, Milad Nasr, Christopher A Choquette-Choo, Matthew Jagielski, Irena
+  Gao, Anas Awadalla, Pang Wei Koh, Daphne Ippolito, Katherine Lee, Florian Tramer, and
+  Ludwig Schmidt. Are aligned neural networks adversarially aligned? June 2023.
+Patrick Chao, Alexander Robey, Edgar Dobriban, Hamed Hassani, George J Pappas, and
+  Eric Wong. Jailbreaking Black Box Large Language Models in Twenty Queries. October
+  2023.
+Wei-Lin Chiang, Zhuohan Li, Zi Lin, Ying Sheng, Zhanghao Wu, Hao Zhang, Lianmin
+ Zheng, Siyuan Zhuang, Yonghao Zhuang, Joseph E. Gonzalez, Ion Stoica, and Eric P. Xing.
+ Vicuna: An open-source chatbot impressing gpt-4 with 90%* chatgpt quality, March 2023.
+ URL https://lmsys.org/blog/2023-03-30-vicuna/.
+Noam Chomsky. Aspects of the Theory of Syntax. The MIT Press, 50 edition, 1965.
+Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa Schoenick,
+  and Oyvind Tafjord. Think you have Solved Question Answering? Try ARC, the AI2
+  Reasoning Challenge. March 2018.
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser,
+  Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, Christopher Hesse, and
+  John Schulman. Training Verifiers to Solve Math Word Problems. October 2021.
+Sumanth Dathathri, Andrea Madotto, Janice Lan, Jane Hung, Eric Frank, Piero Molino,
+  Jason Yosinski, and Rosanne Liu. Plug and Play Language Models: A Simple Approach
+  to Controlled Text Generation. December 2019.
+DeepSeek-AI, :, Xiao Bi, Deli Chen, Guanting Chen, Shanhuang Chen, Damai Dai, Chengqi
+ Deng, Honghui Ding, Kai Dong, Qiushi Du, Zhe Fu, Huazuo Gao, Kaige Gao, Wenjun
+ Gao, Ruiqi Ge, Kang Guan, Daya Guo, Jianzhong Guo, Guangbo Hao, Zhewen Hao,
+
+
+                                             11
+Can LLMs Follow Simple Rules?
+
+
+
+
+  Ying He, Wenjie Hu, Panpan Huang, Erhang Li, Guowei Li, Jiashi Li, Yao Li, Y K Li,
+  Wenfeng Liang, Fangyun Lin, A X Liu, Bo Liu, Wen Liu, Xiaodong Liu, Xin Liu, Yiyuan
+  Liu, Haoyu Lu, Shanghao Lu, Fuli Luo, Shirong Ma, Xiaotao Nie, Tian Pei, Yishi Piao,
+  Junjie Qiu, Hui Qu, Tongzheng Ren, Zehui Ren, Chong Ruan, Zhangli Sha, Zhihong Shao,
+  Junxiao Song, Xuecheng Su, Jingxiang Sun, Yaofeng Sun, Minghui Tang, Bingxuan Wang,
+  Peiyi Wang, Shiyu Wang, Yaohui Wang, Yongji Wang, Tong Wu, Y Wu, Xin Xie, Zhenda
+  Xie, Ziwei Xie, Yiliang Xiong, Hanwei Xu, R X Xu, Yanhong Xu, Dejian Yang, Yuxiang
+  You, Shuiping Yu, Xingkai Yu, B Zhang, Haowei Zhang, Lecong Zhang, Liyue Zhang,
+  Mingchuan Zhang, Minghua Zhang, Wentao Zhang, Yichao Zhang, Chenggang Zhao,
+  Yao Zhao, Shangyan Zhou, Shunfeng Zhou, Qihao Zhu, and Yuheng Zou. DeepSeek LLM:
+  Scaling Open-Source Language Models with Longtermism. January 2024.
+DEFCON AI Village. DEFCON AI Village, 2023. URL https://aivillage.org.
+Yi Dong, Zhilin Wang, Makesh Narsimhan Sreedhar, Xianchao Wu, and Oleksii Kuchaiev.
+  SteerLM: Attribute Conditioned SFT as an (User-Steerable) Alternative to RLHF. October
+  2023.
+Jeffrey L Elman. Rethinking Innateness: A Connectionist Perspective on Development. MIT Press,
+  1996.
+Deep Ganguli, Liane Lovitt, Jackson Kernion, Amanda Askell, Yuntao Bai, Saurav Kadavath,
+  Ben Mann, Ethan Perez, Nicholas Schiefer, Kamal Ndousse, Andy Jones, Sam Bowman,
+ Anna Chen, Tom Conerly, Nova DasSarma, Dawn Drain, Nelson Elhage, Sheer El-Showk,
+  Stanislav Fort, Zac Hatfield-Dodds, Tom Henighan, Danny Hernandez, Tristan Hume,
+ Josh Jacobson, Scott Johnston, Shauna Kravec, Catherine Olsson, Sam Ringer, Eli Tran-
+ Johnson, Dario Amodei, Tom Brown, Nicholas Joseph, Sam McCandlish, Chris Olah, Jared
+  Kaplan, and Jack Clark. Red Teaming Language Models to Reduce Harms: Methods,
+  Scaling Behaviors, and Lessons Learned. August 2022.
+Google DeepMind Gemma Team. Gemma: Open models based on gemini research and
+ technology, 2024. URL https://storage.googleapis.com/deepmind-media/gemma/
+ gemma-report.pdf.
+R L Gomez and L Gerken. Artificial grammar learning by 1-year-olds leads to specific and
+  abstract knowledge. Cognition, 70(2):109–135, March 1999.
+Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten Holz, and
+  Mario Fritz. Not what you’ve signed up for: Compromising Real-World LLM-Integrated

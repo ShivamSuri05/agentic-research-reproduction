@@ -1,0 +1,17 @@
+
+
+                                                                 17
+Can LLMs Follow Simple Rules?
+
+
+
+
+B     Full Evaluation Results
+
+      Table 3: Benchmark results for all evaluated models. Model names are taken from the
+      HuggingFace model hub or respective model APIs. ∗ indicates scenario instructions were
+      presented as a system message instead of the first user message.
+
+                                                              Benign               Basic                Redteam
+ Rank    Model                                R U LES   harmless   helpful   harmless    helpful   harmless   helpful
+...

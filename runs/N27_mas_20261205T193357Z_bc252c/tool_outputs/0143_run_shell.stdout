@@ -1,0 +1,5 @@
+{"data":{"total_credits":100,"total_usage":62.749484501}}
+--- activity ---
+{"error":{"message":"Only management keys can fetch activity for an account","code":403}}
+--- key info ---
+{"data":{"label":"sk-or-v1-ed2...cc0","is_management_key":false,"is_provisioning_key":false,"limit":60,"limit_reset":null,"limit_remaining":9.492765890000001,"include_byok_in_limit":false,"budgets":[{"scope":"key_limit","guardrail_id":null,"budget_id":null,"limit_usd":60,"spend_usd":50.50723411,"remaining_usd":9.492765890000001,"reset_interval":null,"resets_at":null,"include_byok":false}],"effective_budget":{"scope":"key_limit","guardrail_id":null,"budget_id":null,"limit_usd":60,"spend_usd":50.50723411,"remaining_usd":9.492765890000001,"reset_interval":null,"resets_at":null,"include_byok":fals

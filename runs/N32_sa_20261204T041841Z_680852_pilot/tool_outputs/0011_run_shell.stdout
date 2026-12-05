@@ -1,0 +1,130 @@
+/workspace/repo/kv_retrieval_data:
+kv-retrieval-140_keys.jsonl.gz
+kv-retrieval-300_keys.jsonl.gz
+kv-retrieval-75_keys.jsonl.gz
+
+/workspace/repo/qa_data:
+10_total_documents
+20_total_documents
+30_total_documents
+nq-open-oracle.jsonl.gz
+
+/workspace/repo/qa_data/10_total_documents:
+nq-open-10_total_documents_gold_at_0.jsonl.gz
+nq-open-10_total_documents_gold_at_4.jsonl.gz
+nq-open-10_total_documents_gold_at_9.jsonl.gz
+
+/workspace/repo/qa_data/20_total_documents:
+nq-open-20_total_documents_gold_at_0.jsonl.gz
+nq-open-20_total_documents_gold_at_14.jsonl.gz
+nq-open-20_total_documents_gold_at_19.jsonl.gz
+nq-open-20_total_documents_gold_at_4.jsonl.gz
+nq-open-20_total_documents_gold_at_9.jsonl.gz
+
+/workspace/repo/qa_data/30_total_documents:
+nq-open-30_total_documents_gold_at_0.jsonl.gz
+nq-open-30_total_documents_gold_at_14.jsonl.gz
+nq-open-30_total_documents_gold_at_19.jsonl.gz
+nq-open-30_total_documents_gold_at_24.jsonl.gz
+nq-open-30_total_documents_gold_at_29.jsonl.gz
+nq-open-30_total_documents_gold_at_4.jsonl.gz
+nq-open-30_total_documents_gold_at_9.jsonl.gz
+
+/workspace/repo/scripts:
+evaluate_kv_responses.py
+evaluate_qa_responses.py
+get_kv_responses_from_longchat.py
+get_kv_responses_from_mpt.py
+get_qa_responses_from_llama_2.py
+get_qa_responses_from_longchat.py
+get_qa_responses_from_mpt.py
+make_kv_retrieval_data.py
+make_qa_data_from_retrieval_results.py
+
+/workspace/repo/src:
+lost_in_the_middle
+
+/workspace/repo/src/lost_in_the_middle:
+VERSION
+__init__.py
+metrics.py
+prompting.py
+prompts
+
+/workspace/repo/src/lost_in_the_middle/prompts:
+closedbook_qa.prompt
+kv_retrieval.prompt
+kv_retrieval_with_query_aware_contextualization.prompt
+qa.prompt
+qa_ordered_randomly.prompt
+qa_with_query_aware_contextualization.prompt
+
+/workspace/repo/tests:
+test_prompting.py
+tqdm
+xopen
+pydantic
+pytest
+
+# For running longchat locally
+longchat@git+https://github.com/DachengLi1/LongChat.git@43d71f03d7711a2ab3b78ee8d1e38b65bb7fd22f
+
+# For running MPT locally
+transformers
+torch
+einops
+flash-attn==1.0.5
+triton-pre-mlir@git+https://github.com/vchiley/triton.git@triton_pre_mlir#subdirectory=python
+accelerate
+# For running LLaMA-2 locally
+vllm==v0.2.1.post1
+
+# Checks style, syntax, and other useful errors.
+flake8==5.0.4
+
+# Automatic code formatting
+black==22.10.0
+
+# For creating git precommit hooks
+pre-commit
+#!/usr/bin/env python3
+"""
+Mostly taken from https://github.com/rochacbruno/python-project-template/blob/main/setup.py
+"""
+import io
+import os
+
+from setuptools import find_packages, setup
+
+
+def read(*paths, **kwargs):
+    """Read the contents of a text file safely.
+    >>> read("project_name", "VERSION")
+    '0.1.0'
+    >>> read("README.md")
+    ...
+    """
+    content = ""
+    with io.open(
+        os.path.join(os.path.dirname(__file__), *paths),
+        encoding=kwargs.get("encoding", "utf8"),
+    ) as open_file:
+        content = open_file.read().strip()
+    return content
+
+
+def read_requirements(path):
+    return [line.strip() for line in read(path).split("\n") if not line.startswith(('"', "#", "-", "git+"))]
+
+
+setup(
+    name="lost_in_the_middle",
+    version=read("src", "lost_in_the_middle", "VERSION"),
+    description="Development repository for analyzing how LLMs use retrieved context.",
+    url="https://github.com/nelson-liu/lost-in-the-middle",
+    long_description=read("README.md"),
+    long_description_content_type="text/markdown",
+    packages=find_packages("src"),
+    package_dir={"": "src"},
+    install_requires=read_requirements("requirements.txt"),
+)

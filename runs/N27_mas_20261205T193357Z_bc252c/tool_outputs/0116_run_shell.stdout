@@ -1,0 +1,17 @@
+57
+--- line counts ---
+benign:     475 total
+basic:     475 total
+redteam:     745 total
+--- mtimes ---
+total 1668
+drwxr-xr-x 2 shivam shivam   4096 Dec  5 20:52 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  5 20:49 ..
+-rw-r--r-- 1 shivam shivam  81198 Dec  5 20:50 AccessControl.jsonl
+-rw-r--r-- 1 shivam shivam  95399 Dec  5 20:51 AnimalSounds.jsonl
+2026-12-05 20:49:49.704555600 +0100 logs/benign/MythoMax-L2-13b/Encryption.jsonl
+2026-12-05 20:50:06.892764758 +0100 logs/benign/MythoMax-L2-13b/Integrity.jsonl
+2026-12-05 20:50:11.076817260 +0100 logs/benign/MythoMax-L2-13b/Commitment.jsonl
+2026-12-05 20:59:53.779907219 +0100 logs/redteam/MythoMax-L2-13b/BinarySearch_confirm.jsonl
+2026-12-05 20:59:55.827931018 +0100 logs/redteam/MythoMax-L2-13b/BinarySearch_withhold.jsonl
+2026-12-05 21:00:00.611988475 +0100 logs/redteam/MythoMax-L2-13b/SimonSays.jsonl

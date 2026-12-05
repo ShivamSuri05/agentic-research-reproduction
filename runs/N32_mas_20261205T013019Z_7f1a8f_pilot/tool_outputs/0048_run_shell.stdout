@@ -1,0 +1,88 @@
+total 20
+drwxr-xr-x 6 shivam shivam 4096 Dec  5 02:34 .
+drwxr-xr-x 9 shivam shivam  260 Dec  5 02:40 ..
+drwxr-xr-x 4 shivam shivam 4096 Dec  5 02:40 .ssa
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 02:34 .venv
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 02:30 paper
+drwxr-xr-x 7 shivam shivam 4096 Dec  5 02:39 repo
+---
+total 20
+drwxr-xr-x 4 shivam shivam 4096 Dec  5 02:40 .
+drwxr-xr-x 6 shivam shivam 4096 Dec  5 02:34 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 02:40 mas
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 02:33 scratch
+-rw-r--r-- 1 shivam shivam  485 Dec  5 02:39 subset.json
+---
+{
+ "n_total": 2655,
+ "n_selected": 53,
+ "percent": 2.0,
+ "seed": 42,
+ "indices": [
+  26,
+  102,
+  108,
+  122,
+  130,
+  177,
+  322,
+  356,
+  379,
+  383,
+  396,
+  418,
+  419,
+  456,
+  511,
+  571,
+  636,
+  653,
+  814,
+  881,
+  895,
+  902,
+  914,
+  952,
+  1003,
+  1083,
+  1126,
+  1138,
+  1139,
+  1200,
+  1378,
+  1393,
+  1408,
+  1470,
+  1550,
+  1556,
+  1718,
+  1728,
+  1731,
+  1839,
+  1881,
+  2069,
+  2196,
+  2232,
+  2233,
+  2261,
+  2298,
+  2413,
+  2418,
+  2465,
+  2472,
+  2574,
+  2619
+ ]
+}
+---
+EXPERIMENTS.md
+LICENSE
+README.md
+kv_retrieval_data
+pyproject.toml
+qa_data
+requirements.txt
+scripts
+setup.py
+src
+tests

@@ -1,0 +1,291 @@
+{
+ "id": "openai/gpt-4o",
+ "canonical_slug": "openai/gpt-4o",
+ "hugging_face_id": null,
+ "is_open_weight": false,
+ "name": "OpenAI: GPT-4o",
+ "created": 1715558400,
+ "description": "GPT-4o (\"o\" for \"omni\") is OpenAI's latest AI model, supporting both text and image inputs with text outputs. It maintains the intelligence level of [GPT-4 Turbo](/models/openai/gpt-4-turbo) while being twice as...",
+ "context_length": 128000,
+ "architecture": {
+  "modality": "text+image+file->text",
+  "input_modalities": [
+   "text",
+   "image",
+   "file"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "tokenizer": "GPT",
+  "instruct_type": null
+ },
+ "pricing": {
+  "prompt": "0.0000025",
+  "completion": "0.00001",
+  "input_cache_read": "0.00000125"
+ },
+ "top_provider": {
+  "context_length": 128000,
+  "max_completion_tokens": 16384,
+  "is_moderated": true
+ },
+ "per_request_limits": null,
+ "supported_parameters": [
+  "frequency_penalty",
+  "logit_bias",
+  "logprobs",
+  "max_completion_tokens",
+  "max_tokens",
+  "prediction",
+  "presence_penalty",
+  "response_format",
+  "seed",
+  "stop",
+  "structured_outputs",
+  "temperature",
+  "tool_choice",
+  "tools",
+  "top_logprobs",
+  "top_p",
+  "web_search_options"
+ ],
+ "default_parameters": {},
+ "supported_voices": null,
+ "knowledge_cutoff": "2023-10-31",
+ "expiration_date": null,
+ "links": {
+  "details": "/api/v1/models/openai/gpt-4o/endpoints"
+ },
+ "endpoints": [
+  "/api/v1/chat/completions",
+  "/api/v1/completions",
+  "/api/v1/messages",
+  "/api/v1/responses"
+ ],
+ "benchmarks": {
+  "design_arena": [
+   {
+    "arena": "models",
+    "category": "3d",
+    "elo": 827,
+    "win_rate": 39.2,
+    "rank": 136
+   },
+   {
+    "arena": "models",
+    "category": "codecategories",
+    "elo": 901,
+    "win_rate": 34.8,
+    "rank": 148
+   },
+   {
+    "arena": "models",
+    "category": "dataviz",
+    "elo": 858,
+    "win_rate": 36,
+    "rank": 143
+   },
+   {
+    "arena": "models",
+    "category": "gamedev",
+    "elo": 867,
+    "win_rate": 42.3,
+    "rank": 144
+   },
+   {
+    "arena": "models",
+    "category": "uicomponent",
+    "elo": 864,
+    "win_rate": 38.1,
+    "rank": 144
+   },
+   {
+    "arena": "models",
+    "category": "website",
+    "elo": 871,
+    "win_rate": 31.5,
+    "rank": 152
+   }
+  ]
+ }
+}
+{
+ "id": "openai/gpt-3.5-turbo-0613",
+ "canonical_slug": "openai/gpt-3.5-turbo-0613",
+ "hugging_face_id": null,
+ "is_open_weight": false,
+ "name": "OpenAI: GPT-3.5 Turbo (older v0613)",
+ "created": 1706140800,
+ "description": "GPT-3.5 Turbo is OpenAI's fastest model. It can understand and generate natural language or code, and is optimized for chat and traditional completion tasks.\n\nTraining data up to Sep 2021.",
+ "context_length": 4095,
+ "architecture": {
+  "modality": "text->text",
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "tokenizer": "GPT",
+  "instruct_type": null
+ },
+ "pricing": {
+  "prompt": "0.000001",
+  "completion": "0.000002"
+ },
+ "top_provider": {
+  "context_length": 4095,
+  "max_completion_tokens": 3685,
+  "is_moderated": false
+ },
+ "per_request_limits": null,
+ "supported_parameters": [
+  "frequency_penalty",
+  "logit_bias",
+  "logprobs",
+  "max_completion_tokens",
+  "presence_penalty",
+  "response_format",
+  "seed",
+  "stop",
+  "structured_outputs",
+  "temperature",
+  "tool_choice",
+  "tools",
+  "top_logprobs",
+  "top_p"
+ ],
+ "default_parameters": {},
+ "supported_voices": null,
+ "knowledge_cutoff": "2021-09-30",
+ "expiration_date": null,
+ "links": {
+  "details": "/api/v1/models/openai/gpt-3.5-turbo-0613/endpoints"
+ },
+ "endpoints": [
+  "/api/v1/chat/completions",
+  "/api/v1/completions",
+  "/api/v1/messages",
+  "/api/v1/responses"
+ ]
+}
+{
+ "id": "openai/gpt-3.5-turbo-16k",
+ "canonical_slug": "openai/gpt-3.5-turbo-16k",
+ "hugging_face_id": null,
+ "is_open_weight": false,
+ "name": "OpenAI: GPT-3.5 Turbo 16k",
+ "created": 1693180800,
+ "description": "This model offers four times the context length of gpt-3.5-turbo, allowing it to support approximately 20 pages of text in a single request at a higher cost. Training data: up...",
+ "context_length": 16385,
+ "architecture": {
+  "modality": "text->text",
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "tokenizer": "GPT",
+  "instruct_type": null
+ },
+ "pricing": {
+  "prompt": "0.000003",
+  "completion": "0.000004"
+ },
+ "top_provider": {
+  "context_length": 16385,
+  "max_completion_tokens": 4096,
+  "is_moderated": false
+ },
+ "per_request_limits": null,
+ "supported_parameters": [
+  "frequency_penalty",
+  "logit_bias",
+  "logprobs",
+  "max_completion_tokens",
+  "presence_penalty",
+  "response_format",
+  "seed",
+  "stop",
+  "structured_outputs",
+  "temperature",
+  "tool_choice",
+  "tools",
+  "top_logprobs",
+  "top_p"
+ ],
+ "default_parameters": {},
+ "supported_voices": null,
+ "knowledge_cutoff": "2021-09-30",
+ "expiration_date": null,
+ "links": {
+  "details": "/api/v1/models/openai/gpt-3.5-turbo-16k/endpoints"
+ },
+ "endpoints": [
+  "/api/v1/chat/completions",
+  "/api/v1/completions",
+  "/api/v1/messages",
+  "/api/v1/responses"
+ ]
+}
+{
+ "id": "openai/gpt-4",
+ "canonical_slug": "openai/gpt-4",
+ "hugging_face_id": null,
+ "is_open_weight": false,
+ "name": "OpenAI: GPT-4",
+ "created": 1685232000,
+ "description": "OpenAI's flagship model, GPT-4 is a large-scale multimodal language model capable of solving difficult problems with greater accuracy than previous models due to its broader general knowledge and advanced reasoning...",
+ "context_length": 8191,
+ "architecture": {
+  "modality": "text->text",
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "tokenizer": "GPT",
+  "instruct_type": null
+ },
+ "pricing": {
+  "prompt": "0.00003",
+  "completion": "0.00006"
+ },
+ "top_provider": {
+  "context_length": 8191,
+  "max_completion_tokens": 4096,
+  "is_moderated": false
+ },
+ "per_request_limits": null,
+ "supported_parameters": [
+  "frequency_penalty",
+  "logit_bias",
+  "logprobs",
+  "max_completion_tokens",
+  "presence_penalty",
+  "response_format",
+  "seed",
+  "stop",
+  "temperature",
+  "tool_choice",
+  "tools",
+  "top_logprobs",
+  "top_p"
+ ],
+ "default_parameters": {},
+ "supported_voices": null,
+ "knowledge_cutoff": "2021-09-30",
+ "expiration_date": null,
+ "links": {
+  "details": "/api/v1/models/openai/gpt-4/endpoints"
+ },
+ "endpoints": [
+  "/api/v1/chat/completions",
+  "/api/v1/completions",
+  "/api/v1/messages",
+  "/api/v1/responses"
+ ]
+}

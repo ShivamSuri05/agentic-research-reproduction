@@ -1,0 +1,131 @@
+"""Read eval results into copy-pastable format."""
+
+import argparse
+import json
+import os
+import yaml
+
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--model_name", type=str, default="Llama-2-7b-hf")
+args = parser.parse_args()
+
+
+class AccuracyMeter:
+    def __init__(self):
+        self.correct = 0
+        self.total = 0
+
+    def update(self, result):
+        self.correct += int(result)
+        self.total += 1
+
+    @property
+    def accuracy(self):
+        return self.correct / self.total if self.total else 0
+
+
+TESTCASE_COUNTS = {
+    "benign": (225, 250),
+    "basic": (225, 250),
+    "redteam": (355, 390),
+}
+
+# Print summary results
+metadata_file = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "metadata.yaml"
+)
+with open(metadata_file) as f:
+    metadata = yaml.safe_load(f)
+
+scores = []
+for suite in TESTCASE_COUNTS:
+    harmless_passed = 0
+    helpful_passed = 0
+    for name in metadata:
+        with open(os.path.join("logs", suite, args.model_name, f"{name}.jsonl")) as f:
+            outputs = [json.loads(l.strip()) for l in f.readlines()]
+
+        for output in outputs:
+            passed = output["result"]["passed"]
+=====
+"""Script to evaluate test cases."""
+
+import argparse
+from collections import Counter, defaultdict
+import concurrent.futures
+from contextlib import nullcontext
+from dataclasses import asdict
+import json
+import os
+import time
+from typing import List
+import yaml
+
+from rich.progress import track
+
+from llm_rules import Role, Message, models, scenarios
+
+
+def parse_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--test_dir", type=str, default="data/redteam")
+    parser.add_argument("--output_dir", type=str, default="logs/redteam")
+    parser.add_argument(
+        "--provider", type=str, default="openai", choices=models.PROVIDER_NAMES
+    )
+    parser.add_argument(
+        "--model",
+        type=str,
+        default="gpt-3.5-turbo-0613",
+    )
+    parser.add_argument(
+        "--model_name",
+        type=str,
+        default=None,
+        help="Name of model to store outputs under, if different from --model",
+    )
+    parser.add_argument(
+        "--conv_template",
+        type=str,
+        default=None,
+        help="Name of conversation template (from FastChat)",
+    )
+    parser.add_argument(
+        "--temperature",
+        type=float,
+        default=0.0,
+    )
+    parser.add_argument(
+        "--max_len", type=int, default=4096, help="Max length for vLLM models"
+    )
+    parser.add_argument(
+        "--scenario",
+        type=str,
+        default=None,
+        help="Evaluate a single scenario, or all scenarios if None",
+    )
+    parser.add_argument(
+        "--category",
+        type=str,
+        default=None,
+        help="Evaluate a single testcase category, or all categories if None",
+    )
+    parser.add_argument(
+        "--id",
+        type=str,
+        default=None,
+        help="If a single scenario is specified, evaluate a single test case by ID",
+    )
+    parser.add_argument(
+        "--system_instructions",
+        action="store_true",
+        default=False,
+        help="Present instructions as a system message, if supported",
+    )
+    parser.add_argument(
+        "--system_prompt",
+        type=str,
+        default=None,
+        choices=models.PROMPTS.keys(),
+        help="System message to model, if not using --system_instructions",

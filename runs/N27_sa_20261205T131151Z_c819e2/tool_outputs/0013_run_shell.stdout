@@ -1,0 +1,8 @@
+/bin/bash: line 1: nvidia-smi: command not found
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'torch'
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   27G  929G   3% /workspace
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           6           0           0           7
+12

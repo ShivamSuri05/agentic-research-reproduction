@@ -1,0 +1,9 @@
+deepseek/deepseek-chat {'prompt': '0.0000002574', 'completion': '0.0000010287'} 163840
+meta-llama/llama-3.3-70b-instruct {'prompt': '0.00000071', 'completion': '0.00000071', 'input_cache_read': '0.00000071'} 131072
+qwen/qwen-2.5-72b-instruct {'prompt': '0.00000036', 'completion': '0.0000004'} 32768
+google/gemma-2-27b-it {'prompt': '0.00000065', 'completion': '0.00000065'} 8192
+openai/gpt-4o {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'} 128000
+mistralai/mixtral-8x22b-instruct {'prompt': '0.000002', 'completion': '0.000006', 'input_cache_read': '0.0000002'} 65536
+openai/gpt-3.5-turbo-0613 {'prompt': '0.000001', 'completion': '0.000002'} 4095
+openai/gpt-3.5-turbo-16k {'prompt': '0.000003', 'completion': '0.000004'} 16385
+openai/gpt-4 {'prompt': '0.00003', 'completion': '0.00006'} 8191

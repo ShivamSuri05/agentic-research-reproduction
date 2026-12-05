@@ -1,0 +1,60 @@
+cot_prompt_lib:
+total 16
+drwxr-xr-x 2 shivam shivam 4096 Mar 18  2026 .
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 03:06 ..
+-rw-r--r-- 1 shivam shivam  182 Mar 18  2026 initial_prompt.txt
+-rw-r--r-- 1 shivam shivam 3950 Mar 18  2026 tested_24_prompt_styles.txt
+
+eval_results:
+total 204548
+drwxr-xr-x 2 shivam shivam    4096 Mar 18  2026 .
+drwxr-xr-x 5 shivam shivam    4096 Dec  5 03:06 ..
+-rw-r--r-- 1 shivam shivam 4011875 Mar 18  2026 model_outputs_DeepSeek-Coder-V2_5shots.zip
+-rw-r--r-- 1 shivam shivam 3175051 Mar 18  2026 model_outputs_Llama-2-13b-hf_5shots.zip
+-rw-r--r-- 1 shivam shivam 3276558 Mar 18  2026 model_outputs_Llama-2-70b-hf_5shots.zip
+-rw-r--r-- 1 shivam shivam 3098504 Mar 18  2026 model_outputs_Llama-2-7b-hf_5shots.zip
+-rw-r--r-- 1 shivam shivam 4372261 Mar 18  2026 model_outputs_Meta-Llama-3-70B-Instruct_5shots.zip
+-rw-r--r-- 1 shivam shivam 4187941 Mar 18  2026 model_outputs_Meta-Llama-3-70B_5shots.zip
+-rw-r--r-- 1 shivam shivam 4422781 Mar 18  2026 model_outputs_Meta-Llama-3-8B-Instruct_5shots.zip
+-rw-r--r-- 1 shivam shivam 4136315 Mar 18  2026 model_outputs_Meta-Llama-3-8B_5shots.zip
+-rw-r--r-- 1 shivam shivam 3745363 Mar 18  2026 model_outputs_Meta-Llama-3_1-70B-Instruct_5shots.zip
+-rw-r--r-- 1 shivam shivam 3500970 Mar 18  2026 model_outputs_Meta-Llama-3_1-70B_5shots.zip
+-rw-r--r-- 1 shivam shivam 3937818 Mar 18  2026 model_outputs_Meta-Llama-3_1-8B-Instruct_5shots.zip
+-rw-r--r-- 1 shivam shivam 3481454 Mar 18  2026 model_outputs_Meta-Llama-3_1-8B_5shots.zip
+-rw-r--r-- 1 shivam shivam 3494303 Mar 18  2026 model_outputs_Mistral-7B-Instruct-v0.1_5shots.zip
+-rw-r--r-- 1 shivam shivam 3798841 Mar 18  2026 model_outputs_Mistral-7B-Instruct-v0.2_5shots.zip
+-rw-r--r-- 1 shivam shivam 3177727 Mar 18  2026 model_outputs_Mistral-7B-v0.1_5shots.zip
+-rw-r--r-- 1 shivam shivam 3176739 Mar 18  2026 model_outputs_Mistral-7B-v0.2-hf_5shots.zip
+-rw-r--r-- 1 shivam shivam 3521102 Mar 18  2026 model_outputs_Mixtral-8x7B-Instruct-v0.1_5shots.zip
+-rw-r--r-- 1 shivam shivam 3289938 Mar 18  2026 model_outputs_Mixtral-8x7B-v0.1_5shots.zip
+-rw-r--r-- 1 shivam shivam 3696740 Mar 18  2026 model_outputs_Phi-3-mini-4k-instruct_5shots.zip
+-rw-r--r-- 1 shivam shivam 3335590 Mar 18  2026 model_outputs_Qwen1.5-110B_5shots.zip
+-rw-r--r-- 1 shivam shivam 4588819 Mar 18  2026 model_outputs_Qwen1.5-14B-Chat_5shots.zip
+-rw-r--r-- 1 shivam shivam 4190708 Mar 18  2026 model_outputs_Qwen1.5-72B-Chat_5shots.zip
+-rw-r--r-- 1 shivam shivam 4054339 Mar 18  2026 model_outputs_Qwen1.5-7B-Chat_5shots.zip
+-rw-r--r-- 1 shivam shivam 3230333 Mar 18  2026 model_outputs_Yi-34B_5shots.zip
+-rw-r--r-- 1 shivam shivam 3206745 Mar 18  2026 model_outputs_Yi-6B_5shots.zip
+-rw-r--r-- 1 shivam shivam 3688068 Mar 18  2026 model_outputs_Yi-6b-Chat_5shots.zip
+-rw-r--r-- 1 shivam shivam 5713722 Mar 18  2026 model_outputs_arx_0314_5shots.json.zip
+-rw-r--r-- 1 shivam shivam 6302277 Mar 18  2026 model_outputs_arx_3_5shots.zip
+-rw-r--r-- 1 shivam shivam 3738583 Mar 18  2026 model_outputs_c4ai-command-r-v01_5shots.zip
+-rw-r--r-- 1 shivam shivam 5437605 Mar 18  2026 model_outputs_claude-3-5-haiku-20241022_5shots.json.zip
+-rw-r--r-- 1 shivam shivam 5593166 Mar 18  2026 model_outputs_claude-3-5-sonnet-20241022_5shots.json.zip
+-rw-r--r-- 1 shivam shivam 5832962 Mar 18  2026 model_outputs_claude-3.5-sonnet_5shots.zip
+-rw-r--r-- 1 shivam shivam 5371421 Mar 18  2026 model_outputs_deepseek-chat-v2_5_5shots.zip
+-rw-r--r-- 1 shivam shivam 5355806 Mar 18  2026 model_outputs_deepseek_5shots.zip
+-rw-r--r-- 1 shivam shivam 4454796 Mar 18  2026 model_outputs_flash_0shots_00_35_03.zip
+-rw-r--r-- 1 shivam shivam 3926017 Mar 18  2026 model_outputs_gemini-1.5-flash-002_5shots.zip
+-rw-r--r-- 1 shivam shivam 3554333 Mar 18  2026 model_outputs_gemini-1.5-pro-002_5shots.zip
+-rw-r--r-- 1 shivam shivam 5834484 Mar 18  2026 model_outputs_gemini-3.1-pro_5-shots.zip
+-rw-r--r-- 1 shivam shivam 3293512 Mar 18  2026 model_outputs_gemma-7b_5shots.zip
+-rw-r--r-- 1 shivam shivam 6896492 Mar 18  2026 model_outputs_gpt-4o-2024-08-06_5shots.zip
+-rw-r--r-- 1 shivam shivam 6676254 Mar 18  2026 model_outputs_gpt-4o-mini_5shots.zip
+-rw-r--r-- 1 shivam shivam 6741877 Mar 18  2026 model_outputs_gpt4o(2024-05-13)_5shots.zip
+-rw-r--r-- 1 shivam shivam 6844634 Mar 18  2026 model_outputs_iask_pro_5shots.json.zip
+-rw-r--r-- 1 shivam shivam 2920361 Mar 18  2026 model_outputs_jamba-1.5-large_5shots.zip
+-rw-r--r-- 1 shivam shivam 3596659 Mar 18  2026 model_outputs_mathstral-7B_5shots.zip
+-rw-r--r-- 1 shivam shivam 5027175 Mar 18  2026 model_outputs_opus_2shots_00_37_14.zip
+-rw-r--r-- 1 shivam shivam 5849089 Mar 18  2026 model_outputs_sonnet-3.5_0shots_09_34_29.zip
+-rw-r--r-- 1 shivam shivam 4598679 Mar 18  2026 model_outputs_sonnet_0shots_12_01_18.zip
+

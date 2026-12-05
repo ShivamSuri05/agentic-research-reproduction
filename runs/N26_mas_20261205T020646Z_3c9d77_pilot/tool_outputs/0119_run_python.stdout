@@ -1,0 +1,19 @@
+lines: 113
+qid 403 cat business
+=== last 300 chars of full_prompt ===
+"ns: A. 0.6t + 1\nB. 1.6t^3 + 240t^2 + 8004t + 200\nC. 0.8nt + 40n + 2t + 100\nD. 0.6t^3 + 60t^2 + 300t + 100\nE. 0.4t^2 + 20t + 900\nF. 0.8t^3 + 80t^2 + 40t^2 + 4000t + 2t + 100\nG. 0.2t^2 + 100t + 1\nH. 0.4n + 1\nI. 0.4t^3 + 200t^2 + 100t\nJ. 0.8t^3 + 120t^2 + 4002t + 100\nAnswer: Let's think step by step.\n\n"
+endswith after rstrip: 113 / 113
+=== first 250 chars ===
+The following are multiple choice questions (with answers) about business. Think step by step and then output the answer in the format of "The answer is (X)" at the end.
+
+Question: In contrast to _______, _______ aim to reward favourable behaviour by
+=== count of 'Answer:' blocks === 6
+Question: offsets: [171, 1477, 2078, 2638, 3409, 4019]
+--- demo block 1 ---
+Question: In contrast to _______, _______ aim to reward favourable behaviour by companies. The success of such campaigns have been heightened through the use of ___________, which allow campaigns to facilitate the company in achieving _________ .
+Options: A. Boycotts, Buyalls, Blockchain technology, Increased Sales
+B. Buycotts, Boycotts, Digital technology, Decreased Sales
+C. Boycotts, Buycotts, Digital technology, Decreased Sales
+D. Buycotts, Boycotts, Blockchain technology, Charitable donations
+E. Boycotts, Buyalls, Blockchain technology, Charitable donations
+F. Boycotts, Buycotts, Digital t

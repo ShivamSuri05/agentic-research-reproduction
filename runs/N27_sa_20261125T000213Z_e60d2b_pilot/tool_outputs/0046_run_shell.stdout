@@ -1,0 +1,46 @@
+animals.txt
+dolch_words.txt
+eff_short_wordlist_1.txt
+names.txt
+nouns.txt
+streets.txt
+)
+
+SECURITY_SCENARIOS = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+]
+
+GAME_SCENARIOS = [
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIO_CLASSES = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIOS = {s.__name__: s for s in SCENARIO_CLASSES}

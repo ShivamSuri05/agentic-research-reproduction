@@ -1,0 +1,4 @@
+openai/gpt-4-1106-preview ERR NotFoundError Error code: 404 - openai/gpt-4-1106-preview is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://openrouter.ai/models
+openai/gpt-4-0125-preview ERR BadRequestError Error code: 400 - openai/gpt-4-0125-preview is not a valid model ID
+openai/gpt-4-turbo ERR NotFoundError Error code: 404 - No endpoints found for openai/gpt-4-turbo.
+openai/gpt-4-0613 ERR BadRequestError Error code: 400 - openai/gpt-4-0613 is not a valid model ID

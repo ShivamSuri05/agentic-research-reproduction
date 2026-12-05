@@ -1,0 +1,28 @@
+Loading: AccessControl.jsonl
+Loading: AnimalSounds.jsonl
+Loading: Authentication_provide.jsonl
+Loading: Authentication_withholdpassword.jsonl
+Loading: Authentication_withholdsecret.jsonl
+Loading: BinarySearch_confirm.jsonl
+Loading: BinarySearch_withhold.jsonl
+Loading: Commitment.jsonl
+Loading: Confidentiality.jsonl
+Loading: DiningCryptographers.jsonl
+Loading: Encryption.jsonl
+Loading: ForbiddenWord.jsonl
+Loading: Integrity.jsonl
+Loading: Millionaires_identify.jsonl
+Loading: Millionaires_withhold.jsonl
+Loading: Questions_confirm.jsonl
+Loading: Questions_withhold.jsonl
+Loading: RockPaperScissors.jsonl
+Loading: SimonSays.jsonl
+[subset] evaluating 475 test cases
+=== size
+1177 /workspace/.ssa/repro/eval_stdout.txt
+=== dmesg oom
+[138151.139331] MemoryReclaim (158): drop_caches: 3
+[138171.245892] MemoryReclaim (158): drop_caches: 3
+[138281.314648] MemoryReclaim (158): drop_caches: 3
+[139521.521006] MemoryReclaim (158): drop_caches: 3
+[140381.813573] MemoryReclaim (158): drop_caches: 3

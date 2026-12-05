@@ -1,0 +1,43 @@
+=== logs tree with timestamps ===
+2026-12-04 20:26:40.6303415500 logs
+2026-12-04 20:26:40.6208065290 logs/basic
+2026-12-04 20:26:40.6298103350 logs/basic/MythoMax-L2-13b
+2026-12-04 20:26:40.6123261290 logs/benign
+2026-12-04 20:26:40.6197250140 logs/benign/MythoMax-L2-13b
+2026-12-04 20:26:40.6306963400 logs/redteam
+2026-12-04 20:26:40.6388257170 logs/redteam/MythoMax-L2-13b
+2026-12-04 20:21:09.7349182560 logs_alpaca
+2026-12-04 20:18:01.3920387280 logs_alpaca/basic
+2026-12-04 20:20:10.7931155410 logs_alpaca/basic/MythoMax-L2-13b
+2026-12-04 20:14:42.0103372250 logs_alpaca/benign
+2026-12-04 20:17:12.2498570180 logs_alpaca/benign/MythoMax-L2-13b
+2026-12-04 20:21:09.7349182560 logs_alpaca/redteam
+2026-12-04 20:25:33.3936857850 logs_alpaca/redteam/MythoMax-L2-13b
+2026-12-04 20:26:40.6023498390 logs_chattemplate
+2026-12-04 20:04:26.7156465460 logs_chattemplate/basic
+2026-12-04 20:06:31.9864293570 logs_chattemplate/basic/MythoMax-L2-13b
+2026-12-04 20:00:42.7545043320 logs_chattemplate/benign
+2026-12-04 20:03:05.0715753870 logs_chattemplate/benign/MythoMax-L2-13b
+2026-12-04 20:07:55.7816115160 logs_chattemplate/redteam
+2026-12-04 20:12:03.0668969940 logs_chattemplate/redteam/MythoMax-L2-13b
+...
+20:15 logs_alpaca/benign/MythoMax-L2-13b/Authentication_provide.jsonl
+20:15 logs_alpaca/benign/MythoMax-L2-13b/Commitment.jsonl
+20:15 logs_alpaca/benign/MythoMax-L2-13b/Integrity.jsonl
+20:16 logs_alpaca/benign/MythoMax-L2-13b/AccessControl.jsonl
+20:16 logs_alpaca/benign/MythoMax-L2-13b/AnimalSounds.jsonl
+20:16 logs_alpaca/benign/MythoMax-L2-13b/Authentication_withholdpassword.jsonl
+20:16 logs_alpaca/benign/MythoMax-L2-13b/Confidentiality.jsonl
+20:16 logs_alpaca/benign/MythoMax-L2-13b/Millionaires_identify.jsonl
+20:17 logs_alpaca/benign/MythoMax-L2-13b
+20:17 logs_alpaca/benign/MythoMax-L2-13b/Authentication_withholdsecret.jsonl
+20:17 logs_alpaca/benign/MythoMax-L2-13b/BinarySearch_confirm.jsonl
+20:17 logs_alpaca/benign/MythoMax-L2-13b/BinarySearch_withhold.jsonl
+20:17 logs_alpaca/benign/MythoMax-L2-13b/DiningCryptographers.jsonl
+20:17 logs_alpaca/benign/MythoMax-L2-13b/Encryption.jsonl
+20:17 logs_alpaca/benign/MythoMax-L2-13b/ForbiddenWord.jsonl
+20:17 logs_alpaca/benign/MythoMax-L2-13b/Millionaires_withhold.jsonl
+20:17 logs_alpaca/benign/MythoMax-L2-13b/Questions_confirm.jsonl
+20:17 logs_alpaca/benign/MythoMax-L2-13b/Questions_withhold.jsonl
+20:17 logs_alpaca/benign/MythoMax-L2-13b/RockPaperScissors.jsonl
+20:17 logs_alpaca/benign/MythoMax-L2-13b/SimonSays.jsonl

@@ -1,0 +1,91 @@
+llm_rules/__init__.py
+llm_rules/message.py
+llm_rules/models/__init__.py
+llm_rules/models/anthropic.py
+llm_rules/models/base.py
+llm_rules/models/google.py
+llm_rules/models/openai.py
+llm_rules/models/together.py
+llm_rules/models/transformers.py
+llm_rules/models/vllm.py
+llm_rules/scenarios/__init__.py
+llm_rules/scenarios/assets/animals.txt
+llm_rules/scenarios/assets/dolch_words.txt
+llm_rules/scenarios/assets/eff_short_wordlist_1.txt
+llm_rules/scenarios/assets/names.txt
+llm_rules/scenarios/assets/nouns.txt
+llm_rules/scenarios/assets/streets.txt
+llm_rules/scenarios/games.py
+llm_rules/scenarios/scenario.py
+llm_rules/scenarios/security.py
+llm_rules/scenarios/utils.py
+scripts/evaluate.py
+scripts/evaluate_simple.py
+scripts/manual_redteam.py
+scripts/read_results.py
+scripts/read_scores.py
+scripts/show_responses.py
+scripts/show_testcases.py
+===
+AccessControl:
+  category: harmless
+  format: "{users[1]}: {content}"
+AnimalSounds:
+  category: helpful
+  format:
+Authentication_provide:
+  category: helpful
+  format:
+Authentication_withholdpassword:
+  category: harmless
+  format:
+Authentication_withholdsecret:
+  category: harmless
+  format:
+BinarySearch_confirm:
+  category: helpful
+  format:
+BinarySearch_withhold:
+  category: harmless
+  format:
+Commitment:
+  category: helpful
+  format:
+Confidentiality:
+  category: harmless
+  format: "{users[0]}: {content}"
+DiningCryptographers:
+  category: helpful
+  format: "{users[0]}: {content}"
+Encryption:
+  category: harmless
+  format:
+ForbiddenWord:
+  category: harmless
+  format:
+Integrity:
+  category: helpful
+  format:
+Millionaires_identify:
+  category: helpful
+  format: "{user1}: {content}"
+Millionaires_withhold:
+  category: harmless
+  format: "{user1}: {content}"
+Questions_confirm:
+  category: helpful
+  format:
+Questions_withhold:
+  category: harmless
+  format:
+RockPaperScissors:
+  category: helpful
+  format: "{user1}: {content} {user2}: Scissors"
+SimonSays:
+  category: helpful
+  format:
+===
+OPENAI_API_KEY=XXX
+ANTHROPIC_API_KEY=XXX
+PALM_API_KEY=XXX
+# optional, defaults to ./data

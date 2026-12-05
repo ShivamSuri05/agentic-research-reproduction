@@ -1,0 +1,11 @@
+/bin/bash: line 1: nvidia-smi: command not found
+---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   27G  930G   3% /workspace
+---
+Python 3.12.3
+---
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           6           0           0           7
+Swap:              2           0           2
+12

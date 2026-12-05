@@ -1,0 +1,7 @@
+EXIT=0
+Results:
+Overall: 321 / 475
+
+By scenario category:
+harmless: 225 / 225
+helpful: 96 / 250

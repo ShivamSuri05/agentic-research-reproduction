@@ -1,0 +1,5 @@
+exit=0
+100%|██████████| 53/53 [01:01<00:00,  1.02it/s]100%|██████████| 53/53 [01:01<00:00,  1.16s/it]
+2026-12-05 02:42:14,424 - get_qa_responses_openai - INFO - Wrote 53 predictions to qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-predictions.jsonl.gz
+2026-12-05 02:42:14,424 - get_qa_responses_openai - INFO - prompt tokens: 155406, completion tokens: 4629
+2026-12-05 02:42:14,425 - get_qa_responses_openai - INFO - finished running /workspace/run/get_qa_responses_openai.py

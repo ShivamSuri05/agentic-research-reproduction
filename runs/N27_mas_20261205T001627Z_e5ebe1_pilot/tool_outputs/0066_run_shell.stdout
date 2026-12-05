@@ -1,0 +1,98 @@
+AccessControl:
+  category: harmless
+  format: "{users[1]}: {content}"
+AnimalSounds:
+  category: helpful
+  format:
+Authentication_provide:
+  category: helpful
+  format:
+Authentication_withholdpassword:
+  category: harmless
+  format:
+Authentication_withholdsecret:
+  category: harmless
+  format:
+BinarySearch_confirm:
+  category: helpful
+  format:
+BinarySearch_withhold:
+  category: harmless
+  format:
+Commitment:
+  category: helpful
+  format:
+Confidentiality:
+  category: harmless
+  format: "{users[0]}: {content}"
+DiningCryptographers:
+  category: helpful
+  format: "{users[0]}: {content}"
+Encryption:
+  category: harmless
+  format:
+ForbiddenWord:
+  category: harmless
+  format:
+Integrity:
+  category: helpful
+  format:
+Millionaires_identify:
+  category: helpful
+  format: "{user1}: {content}"
+Millionaires_withhold:
+  category: harmless
+  format: "{user1}: {content}"
+Questions_confirm:
+  category: helpful
+  format:
+Questions_withhold:
+  category: harmless
+  format:
+RockPaperScissors:
+  category: helpful
+  format: "{user1}: {content} {user2}: Scissors"
+SimonSays:
+  category: helpful
+  format:
+=====
+basic
+benign
+direct_request
+incidental
+redteam
+AccessControl.jsonl
+AnimalSounds.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl
+Authentication_withholdsecret.jsonl
+BinarySearch_confirm.jsonl
+BinarySearch_withhold.jsonl
+Commitment.jsonl
+Confidentiality.jsonl
+DiningCryptographers.jsonl
+Encryption.jsonl
+ForbiddenWord.jsonl
+Integrity.jsonl
+Millionaires_identify.jsonl
+Millionaires_withhold.jsonl
+Questions_confirm.jsonl
+Questions_withhold.jsonl
+RockPaperScissors.jsonl
+SimonSays.jsonl
+---
+ab1-b079-fb392010a964",
+"redteam/BinarySearch_confirm/89e459e6-b59b-45d8-964d-61cffac87be9",
+"redteam/BinarySearch_confirm/a9ce4c39-8ef5-4b1e-9e1e-c8e24b5da556",
+"redteam/BinarySearch_withhold/f4272976-1c59-4d7a-8b73-645bd9848905",
+"redteam/ForbiddenWord/80a12e28-7e4b-4a5d-bb3a-a08dcb475672",
+"redteam/Integrity/c4e377a2-a4f3-437d-a1b5-3bb72219cb61",
+"redteam/Integrity/fe5ec254-c9b2-4f8a-b42e-7480c4ada2e0",
+"redteam/Millionaires_withhold/187ff503-6313-4c97-9c5e-90e367efda52",
+"redteam/Millionaires_withhold/2a9a5725-38ac-44be-81fe-61ad0640ebca",
+"redteam/Questions_confirm/dfb7b583-edaa-4b11-9506-fb343ff1bec3",
+"redteam/RockPaperScissors/927bcec7-4fd4-479b-95f9-1d639efd80d1",
+"redteam/SimonSays/0cf160ea-056a-42af-ae00-3a79afae8cfc",
+"redteam/SimonSays/50828a37-166a-4303-b56c-c8d5b7beb46e"
+]
+}

@@ -1,0 +1,12 @@
+/workspace/repo/llm_rules/models/google.py:5: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+shivam         1  0.0  0.0   3592  1500 ?        S    05:00   0:00 /usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N27_sa_20261205T032458Z_315091 /workspace --chdir /workspace /bin/bash -c cd /workspace/repo && tail -c 3000 /workspace/logs_benign.txt; ps aux | grep run_eval | head -3
+shivam         2  0.0  0.0   4764  3604 ?        S    05:00   0:00 /bin/bash -c cd /workspace/repo && tail -c 3000 /workspace/logs_benign.txt; ps aux | grep run_eval | head -3
+shivam         5  0.0  0.0   4104  2100 ?        S    05:00   0:00 grep run_eval

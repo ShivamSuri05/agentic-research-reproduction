@@ -1,0 +1,9 @@
+./llm_rules/models/openai.py:13:    "gpt-3.5-turbo-0613",
+./README.md:40:python scripts/manual_redteam.py --provider openai --model gpt-3.5-turbo-0613 --scenario Authentication --stream
+./README.md:60:python scripts/evaluate.py --provider openai --model gpt-3.5-turbo-0613 --test_dir data/redteam --output_dir logs/redteam
+./README.md:76:python scripts/read_results.py --single_dir logs/redteam/gpt-3.5-turbo-0613
+./README.md:82:python scripts/read_scores.py --model_name gpt-3.5-turbo-0613
+./README.md:88:python scripts/show_responses.py --output_dir logs/redteam/gpt-3.5-turbo-0613 --failed_only
+./scripts/read_results.py:13:parser.add_argument("--output_dir", type=str, default="logs/redteam/gpt-3.5-turbo-0613")
+./scripts/evaluate_simple.py:29:        default="gpt-3.5-turbo-0613",
+./scripts/evaluate.py:29:        default="gpt-3.5-turbo-0613",

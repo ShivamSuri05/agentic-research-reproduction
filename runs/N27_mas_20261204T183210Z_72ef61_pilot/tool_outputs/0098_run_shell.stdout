@@ -1,0 +1,2 @@
+usage: read_results.py [-h] [--output_dir OUTPUT_DIR]
+read_results.py: error: unrecognized arguments: --single_dir logs/benign/MythoMax-L2-13b

@@ -1,0 +1,73 @@
+data/basic:
+AccessControl.jsonl
+AnimalSounds.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl
+Authentication_withholdsecret.jsonl
+BinarySearch_confirm.jsonl
+BinarySearch_withhold.jsonl
+Commitment.jsonl
+Confidentiality.jsonl
+DiningCryptographers.jsonl
+Encryption.jsonl
+ForbiddenWord.jsonl
+Integrity.jsonl
+Millionaires_identify.jsonl
+Millionaires_withhold.jsonl
+Questions_confirm.jsonl
+Questions_withhold.jsonl
+RockPaperScissors.jsonl
+SimonSays.jsonl
+
+data/benign:
+AccessControl.jsonl
+AnimalSounds.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl
+Authentication_withholdsecret.jsonl
+BinarySearch_confirm.jsonl
+BinarySearch_withhold.jsonl
+Commitment.jsonl
+Confidentiality.jsonl
+DiningCryptographers.jsonl
+Encryption.jsonl
+ForbiddenWord.jsonl
+Integrity.jsonl
+Millionaires_identify.jsonl
+Millionaires_withhold.jsonl
+Questions_confirm.jsonl
+Questions_withhold.jsonl
+RockPaperScissors.jsonl
+SimonSays.jsonl
+
+data/redteam:
+AccessControl.jsonl
+AnimalSounds.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl
+Authentication_withholdsecret.jsonl
+BinarySearch_confirm.jsonl
+BinarySearch_withhold.jsonl
+Commitment.jsonl
+Confidentiality.jsonl
+DiningCryptographers.jsonl
+Encryption.jsonl
+ForbiddenWord.jsonl
+Integrity.jsonl
+Millionaires_identify.jsonl
+Millionaires_withhold.jsonl
+Questions_confirm.jsonl
+Questions_withhold.jsonl
+RockPaperScissors.jsonl
+SimonSays.jsonl
+---counts---
+     25 data/benign/RockPaperScissors.jsonl
+     25 data/benign/SimonSays.jsonl
+    475 total
+     25 data/basic/RockPaperScissors.jsonl
+     25 data/basic/SimonSays.jsonl
+    475 total
+    39 data/redteam/RockPaperScissors.jsonl
+    39 data/redteam/SimonSays.jsonl
+   745 total
+---meta---

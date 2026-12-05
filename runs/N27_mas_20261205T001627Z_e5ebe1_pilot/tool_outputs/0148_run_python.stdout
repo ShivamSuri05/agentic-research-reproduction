@@ -1,0 +1,7 @@
+subset_counts.json consistent with data_subset+metadata: True
+buckets: {('benign', 'helpful'): 5, ('benign', 'harmless'): 4, ('basic', 'harmless'): 4, ('basic', 'helpful'): 5, ('redteam', 'harmless'): 7, ('redteam', 'helpful'): 8}
+declared buckets: {'benign_helpful': 5, 'benign_harmless': 4, 'basic_harmless': 4, 'basic_helpful': 5, 'redteam_harmless': 7, 'redteam_helpful': 8} total 33 sum 33
+missing raw_outputs: []
+n raw_outputs: 28
+reproduced value in payload: 5.6 paper: 4.43
+model dirs: ['MythoMax-L2-13b', 'MythoMax-L2-13b', 'MythoMax-L2-13b']

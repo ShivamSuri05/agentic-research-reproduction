@@ -1,0 +1,6 @@
+/workspace/.ssa/scratch/coder/eval_basic.log:10:Evaluating MythoMax-L2-13b and saving outputs to logs/basic/MythoMax-L2-13b
+/workspace/.ssa/scratch/coder/eval_basic.log:32:Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:02:43
+/workspace/.ssa/scratch/coder/eval_benign.log:10:Evaluating MythoMax-L2-13b and saving outputs to logs/benign/MythoMax-L2-13b
+/workspace/.ssa/scratch/coder/eval_benign.log:32:Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:03:08
+/workspace/.ssa/scratch/coder/eval_redteam.log:10:Evaluating MythoMax-L2-13b and saving outputs to logs/redteam/MythoMax-L2-13b
+/workspace/.ssa/scratch/coder/eval_redteam.log:32:Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:04:32

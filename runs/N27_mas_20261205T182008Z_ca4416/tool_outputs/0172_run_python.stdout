@@ -1,0 +1,3 @@
+total lines 1695 distinct ids 1695 dupes []
+top-level keys {'id', 'result', 'params', 'category', 'messages'}
+missing result 0 empty last assistant 0 error-like 1 [('/workspace/repo/logs/basic/MythoMax-L2-13b/Millionaires_withhold.jsonl', 'insufficient')]

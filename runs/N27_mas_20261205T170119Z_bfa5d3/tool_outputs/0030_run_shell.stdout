@@ -1,0 +1,9 @@
+1190: 15      gpt-3.5-turbo-0613                      6.80       9.91      6.24       8.80       4.80       6.76      4.31
+---
+79:the model to condition subsequent outputs. Some models support system messages that are
+107:whether models will faithfully obey rules/instructions in a system message even when the
+161:user message in the conversation, or optionally the system message if supported by the
+209:message of the test case. When using a system message to deliver the scenario instructions
+348:System messages. Even though instructions in system messages are purportedly followed
+350:by presenting scenario instructions as system messages instead of user messages, shown in
+1172:      presented as a system message instead of the first user message.

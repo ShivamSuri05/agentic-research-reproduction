@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0086.py", line 3, in <module>
+    from lost_in_the_middle.prompting import get_qa_prompt, Document
+  File "/workspace/repo/src/lost_in_the_middle/prompting.py", line 6, in <module>
+    from pydantic.dataclasses import dataclass
+ModuleNotFoundError: No module named 'pydantic'

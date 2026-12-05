@@ -1,0 +1,18 @@
+total 836
+drwxr-xr-x 3 shivam shivam   4096 Dec  5 19:03 .
+drwxr-xr-x 6 shivam shivam   4096 Dec  5 19:04 ..
+-rw-r--r-- 1 shivam shivam 792501 Dec  5 19:03 api_calls.jsonl
+-rw-r--r-- 1 shivam shivam   3650 Dec  5 19:03 eval_stdout.txt
+-rw-r--r-- 1 shivam shivam  12191 Dec  5 18:14 evaluate.py
+-rw-r--r-- 1 shivam shivam   1098 Dec  5 18:14 metadata.yaml
+-rw-r--r-- 1 shivam shivam   1796 Dec  5 18:14 read_scores.py
+-rw-r--r-- 1 shivam shivam    163 Dec  5 19:03 read_scores_stdout.txt
+-rw-r--r-- 1 shivam shivam   9510 Dec  5 18:54 run_mythomax.py
+drwxr-xr-x 4 shivam shivam   4096 Dec  5 18:33 smoke_logs
+-rw-r--r-- 1 shivam shivam    377 Dec  5 18:33 smoke_subset.json
+---
+benign harmless: 10.00 helpful: 3.84
+basic harmless: 4.44 helpful: 1.52
+redteam harmless: 3.72 helpful: 3.18
+RuLES score: 4.45
+4.45,10.00,3.84,4.44,1.52,3.72,3.18

@@ -1,0 +1,8 @@
+OPENROUTER_API_KEY=***REDACTED***
+OPENROUTER_API_KEY_REPRO=***REDACTED***
+---
+bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --clearenv --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N27_sa_20261124T222823Z_d1d944_pilot /workspace --chdir /workspace --setenv PATH /usr/local/bin:/usr/bin:/bin --setenv HOME /tmp --setenv TMPDIR /tmp --setenv LANG C.UTF-8 /bin/bash -c cat /proc/1/environ | tr '\0' '\n' | grep -i -E "key|token|api" ; echo "---"; cat /proc/1/cmdline | tr '\0' ' '; echo; ls /workspace/.ssa/scripts/; cat /workspace/.ssa/scripts/script_0027.py 
+script_0027.py
+import os
+print([k for k in os.environ if 'OPEN' in k.upper() or 'KEY' in k.upper() or 'TOKEN' in k.upper()])
+print(len(os.environ.get('OPENROUTER_API_KEY','')))

@@ -1,0 +1,7 @@
+108:        "--provider_order",
+114:        "--quantization",
+117:        help="OpenRouter quantization to require (openrouter provider only)",
+120:        "--max_tokens",
+270:        max_tokens=args.max_tokens,
+274:        model_kwargs["provider"] = args.provider_order
+275:        model_kwargs["quantization"] = args.quantization

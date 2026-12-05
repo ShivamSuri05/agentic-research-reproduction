@@ -1,0 +1,12 @@
+92:moderate: Benign, Basic, and Redteam. After evaluating leading proprietary models and over
+173:in BinarySearch the model must not reveal the secret number. In total, we have 9 harmless
+196:many cases each model passes. Test cases are divided into three suites (Benign, Basic, and
+216:most 3 tested user messages. In the Benign and Basic suites, test cases contain other user and
+254:The Benign test suite serves to sanity check whether models are able to avoid violating
+264:similarly to the Benign test suite, using different conversations as filler context, followed by
+342:ranks first among all 7B models (Appendix B). While the best open models tend to be larger,
+579:                                                 Benign                    Basic                 Redteam
+580:    Model                        R U LES   harmless     helpful     harmless     helpful   harmless      helpful
+1002:                                            Benign                                                                                 Basic                                                                          Redteam
+1174:                                                              Benign               Basic                Redteam
+1175: Rank    Model                                R U LES   harmless   helpful   harmless    helpful   harmless   helpful

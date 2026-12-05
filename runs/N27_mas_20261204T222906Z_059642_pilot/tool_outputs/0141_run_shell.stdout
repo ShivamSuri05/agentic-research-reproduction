@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scratch/coder/run/read_scores.py", line 46, in <module>
+    with open(os.path.join("logs", suite, args.model_name, f"{name}.jsonl")) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'logs/benign/MythoMax-L2-13b/AnimalSounds.jsonl'
+exit=0
+===
+benign
+eval_stdout.txt
+===
+Traceback (most recent call last):
+  File "/workspace/repo/scripts/read_scores.py", line 38, in <module>
+    with open(metadata_file) as f:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repo/scripts/metadata.yaml'

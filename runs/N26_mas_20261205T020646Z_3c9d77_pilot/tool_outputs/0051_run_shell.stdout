@@ -1,0 +1,12 @@
+PWD=/workspace
+HOME=/tmp
+LANG=C.UTF-8
+TMPDIR=/tmp
+SHLVL=1
+PATH=/usr/local/bin:/usr/bin:/bin
+_=/usr/bin/cat
+===
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 03:14 .
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 03:14 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 03:17 planner

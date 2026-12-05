@@ -1,0 +1,201 @@
+    Phi-3-mini-4k-instruct [1]         45.7      41.8     41.0         28.7      41.5     28.5      65.2
+    Mixtral-8x7B-Instruct-v0.1 [21]    43.3      36.3     39.9         29.2      44.6     32.1      63.4
+    Yi-34B [43]                        43.0      31.8     35.0         32.6      52.0     32.7      62.5
+    Mixtral-8x7B-v0.1 [21]             41.0      34.1     37.2         27.9      47.5     27.1      61.0
+    Llama-3-8B-Instruct [24]           41.0      36.1     34.4         31.3      42.3     26.5      59.4
+    Starling-7B [49]                   37.9      34.9     38.5         27.0      43.6     24.7      32.5
+    c4ai-command-r-v01 [8]             37.9      26.3     28.3         24.8      47.5     34.0      58.5
+    Llama-2-70B [35]                   37.5      26.8     28.2         23.5      45.9     28.6      59.0
+    OpenChat-3.5-8B [39]               37.2      36.2     30.5         26.9      39.9     24.6      54.5
+    InternMath-20B-Plus [42]           37.1      56.1     24.0         30.4      20.5     15.2      42.3
+    Llama3-Smaug-8B [29]               36.9      33.2     37.3         19.8      42.0     26.5      28.6
+    Llama-3-8B [24]                    35.4      30.4     31.4         25.5      36.2     19.6      53.3
+    Gemma-7B [34]                      33.7      25.1     27.6         22.7      36.8     21.7      51.8
+    InternMath-7B-Plus [42]            33.5      48.3     22.8         28.2      19.2     14.4      38.3
+    Zephyr-7B-Beta [36]                33.0      23.6     35.7         23.9      32.0     22.0      28.2
+    Mistral-7B-v0.1 [20]               30.9      23.5     24.8         22.4      32.6     20.7      48.9
+    Neo-7B-Instruct [46]               28.7      35.5     23.7         19.1      28.2     18.0      36.2
+    Llemma-7B [4]                      23.5      21.6     25.7         23.8      15.2     14.8      29.6
+    Gemma-2B [34]                      15.9      16.3     15.6         12.7      15.4     12.3      16.1
+
+
+
+5         Results and Analysis
+
+Table 2 showcases the performance of frontier models on the MMLU-Pro benchmark. Due to space
+constraints, we selected a subset of models and representative domains, including three reasoning-
+focused subjects (Mathematics, Physics, Engineering) and three knowledge-heavy subjects (History,
+Law, Psychology). Full results are available on our leaderboard 4 .
+
+5.1        Overall Performance
+
+GPT-4o [17] emerges as the strongest model with an overall accuracy of 72.6%, showing superior
+performance across all subjects. Additionally, Phi-3-medium-4k-instruct (14B parameters) and Phi-3-
+mini-4k-instruct (3.8B parameters) perform exceptionally well, possibly due to their pre-training on
+high-quality educational data and code.
+Additionally, Results from Table 2 indicate that top-tier closed-source models outperform the open-
+source ones. Among the leading open-source models, Llama-3-70B-Instruct performs the best,
+achieving an accuracy of 56.2%, close to that of Yi-Large and Claude-3-Sonnet. However, it still
+significantly lags behind GPT-4o and Claude-3-Opus in all subjects.
+
+      4
+          Please visit our leaderboard at https://huggingface.co/spaces/TIGER-Lab/MMLU-Pro.
+
+
+                                                         6
+5.2   Subject-Specific Insights
+
+Math and Physics: In computation and reasoning-intensive subjects like Math and Physics, we
+observe significant performance disparities among models. The gap stretches from over 70% accuracy
+for GPT-4o to just over 20% for Mistral-7B-v0.1, illustrating a wide range in capabilities and
+underscoring the value of our benchmark in distinguishing these differences.
+History and Psychology: In knowledge-intensive subjects such as History and Psychology, models
+generally show a higher performance floor compared to reasoning-intensive disciplines. Interestingly,
+the DeepSeek-V2-Chat model underperforms relative to its peers in these subjects, indicating its
+comparatively stronger reasoning abilities over its knowledge retrieval capabilities.
+Engineering and Law: Among the 14 subjects evaluated, Engineering and Law consistently scored
+lower. Upon reviewing model outputs, we found that the lower scores in Engineering are largely due
+to the addition of new questions sourced from the STEM Website, which require complex formula
+derivations and multi-step calculations. This aspect leaves substantial room for improvement in
+future, more advanced models. Law scores suffer as questions become more intricate and detailed
+with additional options, necessitating a deeper understanding of legal reasoning.
+
+5.3   Error Analysis
+
+In this section, we explore an error analysis of GPT-4o, currently the best-performing model on the
+MMLU-Pro benchmark, to examine its performance strengths and weaknesses. This examination not
+only highlights areas where the model falls short but also provides insights that could inform future
+improvements in both its architecture and training processes. We conducted a detailed review of 120
+randomly selected erroneous predictions made by GPT-4o. These errors were analyzed by expert
+annotators who determined the underlying causes of each misprediction using their expert judgment.
+Specific cases and further detailed discussions are provided in Appendix A.6.
+
+Reasoning Errors (39%) The model frequently encounters difficulties with logical reasoning,
+even when it recalls the correct information and knowledge. These issues often arise from logical
+inconsistencies in its responses, likely due to its dependence on recognizing patterns in training data
+rather than engaging in a true understanding of the problem.
+
+Lack of Specific Knowledge (35%) A fundamental root cause of domain-specific errors in the
+GPT-4o model is the lack of specialized knowledge. Errors such as incorrect financial calculations
+and misapplications of optical principles highlight this issue.
+
+Calculation Errors (12%) We distinguish calculation errors from reasoning errors to aid model
+developers, as many AI systems can effectively utilize calculators or Python for complex, multi-step
+calculations. In our review of error cases, it is common to find instances where the model has the
+correct formula but makes errors in computing values.
+
+Other Errors The remaining errors include No Selection Made (5%), Question Understanding
+Errors (4%), Generation Issues (2%), Annotation Errors (2%), and Answer Extraction Errors (1%).
+These errors are attributed to various factors, such as limitations in final response selection, complex
+text interpretation challenges, limitations in response generation, inaccuracies in data annotation, and
+issues in extracting precise answers from model outputs.
+
+6     Comparison with MMLU
+In this section, we will compare the MMLU and MMLU-Pro benchmarks from three perspectives:
+difficulty level, reasoning strength, and robustness degree.
+
+6.1   Difficulty Level
+
+In Figure 4, we present scores of different models on both MMLU and MMLU-Pro benchmarks. It is
+evident that as language model capabilities enhance, the scores on MMLU are not only increasing
+but also clustering closely together, making it difficult to distinguish between models. For instance,
+
+
+                                                   7
+                       88.7                                                                                                                             80
+                                 86.8      86.5                                                               MMLU                                                  MMLU
+                                                               82.0                80.2                       MMLU-Pro                                              MMLU-Pro
+               80                                    78.9                78.0                76.3                                                       70                                                                                      66.0
+                          72.5
+                                                                                                                                                                                                                                 64.8
+                                                                                                       69.7                                                             61.5                   60.3            62.2
+                                    68.5                                                                         66.0
+
+
+
+
+                                                                                                                                Performance Range (%)
+                                              63.7                                                                                                      60                                                                                      61.4
+               60                                       59.1                                                                                                                                                   58.7              59.9
+                                                                  56.2                                                                                                       57.3
+Accuracy (%)
+                                                                            53.5                                                                                                               54.5
+                                                                                      49.9                                                              50 45.2
+                                                                                                43.0
+               40                                                                                         37.5                                          40                                                                                      35.2
+                                                                                                                    33.7                                                                                                         31.5
+                                                                                                                                                                             28.7
+                                                                                                                                                        30 34.2                                25.5            27.0                             33.1
+               20                                                                                                                                                            27.5                                                28.7
+                                                                                                                                                             18.6                                              25.2
+                                                                                                                                                        20                                     22.4
+
+                0                                                                                                                                 10 14.8
+                        -4o pus rbo lash ruct -4k-                      10B Yi-34B -2-70B ma-7B                                                      b-hf                 -v0.
+                                                                                                                                                                              1              -7B-           7b                8B               8B-
+                    GPT de-3-O T-4-Tu i-1.5-F B-Inst ediumstrucetn1.5-1            a                                                             -2-7                 l-7B               tral 0.2        ma-              a-3-             a-3- ct
+                                                                                                                                                                                                                                        lam Instru
+                                                                                         m
+                              GP emin a-3-70 i-3-m in Qw                       Llam Ge                                                       a                     tra              Mistruct-v        gem             Llam
+                                                                                                                               Llam
+                        u
+                     Cla                                                                                                                                       Mis                                                 a-            a-L
+                                 G lam Ph
+                                     L                                                                                                                                              In s                       Met           Met
+
+  Figure 4: Performance Comparison: MMLU vs.                                                                                   Figure 5: Performance Variability under Differ-
+  MMLU-Pro                                                                                                                     ent Prompts on MMLU and MMLU-Pro
+
+
+                              Table 3: Accuracy Differences of Models Between CoT and Direct Answering (%)
+                              Model Name                                                                         MMLU                                                                      MMLU-Pro
+                                                                                     CoT            Direct Answer              CoT - DA                                  CoT         Direct Answer                    CoT - DA
+                              GPT-4o                                                 88.7                       87.2                    1.5                              72.6                 53.5                       19.1
+                              GPT-4-Turbo                                            86.5                       86.7                    -0.2                             63.7                 48.4                       15.3
+                              Phi3-medium-4k-instruct                                79.4                       78.0                    1.4                              55.7                 47.5                       8.2
+                              Llama-3-8B                                             62.7                       66.6                    -3.9                             35.4                 31.5                       3.9
+                              Gemma-7B                                               62.4                       66.0                    -3.6                             33.7                 27.0                       6.7
+
+
+
+  models like Gemini-1.5-Flash, Llama-3-70B-Instruct, Phi-3-medium-4k-instruct, and Qwen1.5-110B
+  all score between 78% and 82%, a narrow 4% range that encompasses four models, challenging the
+  differentiation of their performance. MMLU-Pro expands this range to approximately 10%. Similarly,
+  the score difference between models like GPT-4o, Claude-3-Opus, and GPT-4-Turbo has widened
+  from about 2% on MMLU to around 9% on MMLU-Pro. Additionally, the increased difficulty in
+  MMLU-Pro ensures ample room for future model improvement. Currently, the best-performing
+  model, GPT-4o, scores 72.6% on MMLU-Pro, leaving a substantial margin of 27.4% for potential
+  improvement, whereas MMLU offers only about 11.3% space for further enhancement.
+
+  6.2                   Reasoning Level
+
+ According to Table 3, we can observe differences in performance between the Chain of Thought
+ (CoT) method and Direct Answering (DA) across various models on MMLU and MMLU-Pro.
+ The comparison shows that the CoT method generally results in more significant performance
+ improvements on MMLU-Pro compared to MMLU.
+  Specifically, GPT-4o improves by 1.5% using the Chain of Thought (CoT) method compared to
+  direct answering on MMLU, while on MMLU-Pro, its improvement reaches 19.1%. Similarly,
+  GPT-4-Turbo shows a 15.3% increase in performance using CoT over direct answering on MMLU-
+  Pro, although its performance slightly decreases by 0.2% on MMLU. Other models such as Phi3-
+  medium-4k-instruct, Llama-3-8B, and Gemma-7B also display similar trends, exhibiting greater
+  performance improvements using CoT on MMLU-Pro compared to direct answering. These findings
+  indicate that the MMLU-Pro benchmark is specifically designed to assess deeper and more complex
+  reasoning skills, as evidenced by the enhanced performance of models using chain-of-thought (CoT),
+  highlighting its focus on professional-level problem-solving.
+
+  6.3                   Robustness Degree
+
+  It is widely recognized that even minor variations in prompts can significantly impact model outputs,
+  leading to substantial fluctuations when evaluating models. This poses challenges for accurately
+  ranking models and maintaining consistent leaderboards [3]. This sensitivity is generally attributed to
+
+
+                                                                                                                           8
+models’ lack of robustness [47], a characteristic tied to the underlying principles of language models
+that fall outside the scope of this study. However, a high-quality benchmark should aim to minimize
+the impact of prompt variability on scores, ensuring more consistent and reliable evaluations.
+To assess this, we evaluated models using 24 different but reasonable prompts. Figure 5 showcases
+the score range for different models under varying prompts. On the MMLU benchmark, the influence
+of these prompts generally ranges between 4-5%, with peaks up to 10.98%. In contrast, on the
+MMLU-Pro benchmark, the impact of prompt changes is generally around 2%, with a maximum of
+3.74%. This reduced variability highlights an improvement in consistency and reliability over the

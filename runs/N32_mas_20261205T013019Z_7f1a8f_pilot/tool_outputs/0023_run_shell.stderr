@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/workspace/repo/src/lost_in_the_middle/prompting.py", line 6, in <module>
+    from pydantic.dataclasses import dataclass
+ModuleNotFoundError: No module named 'pydantic'

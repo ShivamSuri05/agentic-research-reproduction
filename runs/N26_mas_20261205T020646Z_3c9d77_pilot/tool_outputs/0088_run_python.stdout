@@ -1,0 +1,3 @@
+<class 'list'> 12032
+['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'response']
+subset matched: 113

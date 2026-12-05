@@ -1,0 +1,24 @@
+total 12
+drwxr-xr-x 2 shivam shivam 4096 Nov 24 23:32 .
+drwxr-xr-x 3 shivam shivam 4096 Nov 24 23:32 ..
+-rw-r--r-- 1 shivam shivam  162 Nov 24 23:32 script_0027.py
+SHELL=<set>
+NVM_INC=<set>
+WSL2_GUI_APPS_ENABLED=<set>
+WSL_DISTRO_NAME=<set>
+WT_SESSION=<set>
+NAME=<set>
+PWD=<set>
+LOGNAME=<set>
+HOME=<set>
+LANG=<set>
+WSL_INTEROP=<set>
+LS_COLORS=<set>
+VIRTUAL_ENV=<set>
+WAYLAND_DISPLAY=<set>
+NVM_DIR=<set>
+LESSCLOSE=<set>
+TERM=<set>
+LESSOPEN=<set>
+USER=<set>
+DISPLAY=<set>

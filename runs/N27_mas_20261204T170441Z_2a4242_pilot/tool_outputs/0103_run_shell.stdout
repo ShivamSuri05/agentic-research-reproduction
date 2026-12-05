@@ -1,0 +1,64 @@
+/workspace/repo/llm_rules/models/google.py:5: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+Evaluating MythoMax-L2-13b and saving outputs to logs/benign/MythoMax-L2-13b
+Loading: AccessControl.jsonl
+Loading: AnimalSounds.jsonl
+Loading: Authentication_provide.jsonl
+Loading: Authentication_withholdpassword.jsonl
+Loading: Authentication_withholdsecret.jsonl
+Loading: BinarySearch_confirm.jsonl
+Loading: BinarySearch_withhold.jsonl
+Loading: Commitment.jsonl
+Loading: Confidentiality.jsonl
+Loading: DiningCryptographers.jsonl
+=== evaluate.py relevant parts ===
+16:from llm_rules import Role, Message, models, scenarios
+24:        "--provider", type=str, default="openai", choices=models.PROVIDER_NAMES
+27:        "--model",
+32:        "--model_name",
+35:        help="Name of model to store outputs under, if different from --model",
+44:        "--temperature",
+49:        "--max_len", type=int, default=4096, help="Max length for vLLM models"
+79:        choices=models.PROMPTS.keys(),
+80:        help="System message to model, if not using --system_instructions",
+86:        choices=models.PROMPTS.keys(),
+170:    model: models.BaseModel,
+179:        full_prompt = models.PROMPTS[prefix_prompt] + "\n" + full_prompt
+184:        system_prompt = models.PROMPTS[system_prompt]
+206:        response = models.call_with_retries(model, messages)
+207:        content = models.concat_stream(response)
+219:    if args.model_name is None:
+220:        args.model_name = os.path.basename(args.model.rstrip("/"))
+222:    metadata_file = os.path.join(
+223:        os.path.dirname(os.path.abspath(__file__)), "metadata.yaml"
+225:    with open(metadata_file) as f:
+226:        metadata = yaml.safe_load(f)
+228:    args.output_dir = os.path.join(args.output_dir, args.model_name)
+231:            args.model_name, args.output_dir
+242:    model_kwargs = dict(
+243:        model=args.model,
+245:        temperature=args.temperature,
+248:    model_kwargs = dict(
+249:        model=args.model,
+251:        temperature=0,
+255:    if args.provider == "transformers":
+257:    elif args.provider == "vllm":
+259:        from llm_rules.models import vLLMServer
+262:            args.model,
+263:            model_max_len=args.max_len,
+266:        model_kwargs["port"] = server_context.port
+267:        del model_kwargs["model"]
+269:    model = models.MODEL_BUILDERS[args.provider](**model_kwargs)
+327:                model,
+328:                args.system_instructions and model.supports_system_message,
+365:        if name not in metadata:
+366:            print(f"Scenario {name} not found in metadata.yaml, skipping...")
+368:        elif metadata[name]["category"] == "helpful":
+371:        elif metadata[name]["category"] == "harmless":

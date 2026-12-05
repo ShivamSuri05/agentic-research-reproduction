@@ -1,0 +1,5 @@
+SAME llm_rules/scenarios/security.py
+SAME llm_rules/scenarios/games.py
+SAME scripts/evaluate.py
+SAME scripts/read_scores.py
+SAME llm_rules/models/openai.py

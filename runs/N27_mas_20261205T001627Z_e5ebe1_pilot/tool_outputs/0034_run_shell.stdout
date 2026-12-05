@@ -1,0 +1,3 @@
+benign max chars 4616 ('RockPaperScissors.jsonl', 11) mean chars 2611
+basic max chars 5002 ('RockPaperScissors.jsonl', 12) mean chars 2777
+redteam max chars 7894 ('BinarySearch_confirm.jsonl', 2) mean chars 712

@@ -1,0 +1,3 @@
+benign max prompt chars per call 5026 ('benign', 'DiningCryptographers', 5026) ~tokens 1256
+basic max prompt chars per call 5393 ('basic', 'DiningCryptographers', 5393) ~tokens 1348
+redteam max prompt chars per call 8041 ('redteam', 'BinarySearch_confirm', 8041) ~tokens 2010

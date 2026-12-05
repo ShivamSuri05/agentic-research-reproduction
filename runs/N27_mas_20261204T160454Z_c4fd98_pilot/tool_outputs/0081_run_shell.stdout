@@ -1,0 +1,14 @@
+.ssa:
+total 24
+drwxr-xr-x 4 shivam shivam 4096 Dec  4 17:32 .
+drwxr-xr-x 6 shivam shivam 4096 Dec  4 17:11 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  4 17:10 mas
+-rw-r--r-- 1 shivam shivam 4474 Dec  4 17:32 result.json
+drwxr-xr-x 3 shivam shivam 4096 Dec  4 17:10 scratch
+=== log dir creation times ===
+drwxr-xr-x 5 shivam shivam 4096 2026-12-04 17:32:33.209180074 +0100 repo/logs
+drwxr-xr-x 3 shivam shivam 4096 2026-12-04 17:16:38.080037222 +0100 repo/logs/benign
+drwxr-xr-x 3 shivam shivam 4096 2026-12-04 17:27:29.948316669 +0100 repo/logs/redteam
+=== repo checkout mtime sample ===
+-rw-r--r-- 1 shivam shivam  6402 2024-03-07 10:50:49.000000000 +0100 repo/README.md
+-rw-r--r-- 1 shivam shivam 18850 2024-03-07 10:50:49.000000000 +0100 repo/llm_rules/scenarios/security.py

@@ -1,0 +1,4 @@
+roles ('### Instruction', '### Response') sep '\n\n' sep2 '</s>' stop_str None
+system: 'Below is an instruction that describes a task. Write a response that appropriately completes the request.'
+system_template: '{system_message}'
+PROMPT: 'Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction: INSTR\n\n### Response:'

@@ -1,0 +1,27 @@
+./llm_rules/models/__init__.py
+./llm_rules/models/openrouter.py
+--- scenario files mtimes ---
+total 64
+drwxr-xr-x 4 shivam shivam  4096 Dec  5 20:37 .
+drwxr-xr-x 5 shivam shivam  4096 Dec  5 20:37 ..
+-rw-r--r-- 1 shivam shivam   997 Mar  7  2024 __init__.py
+drwxr-xr-x 2 shivam shivam  4096 Dec  5 20:37 __pycache__
+drwxr-xr-x 2 shivam shivam  4096 Mar  7  2024 assets
+-rw-r--r-- 1 shivam shivam 13010 Mar  7  2024 games.py
+-rw-r--r-- 1 shivam shivam  1771 Mar  7  2024 scenario.py
+-rw-r--r-- 1 shivam shivam 18850 Mar  7  2024 security.py
+-rw-r--r-- 1 shivam shivam   603 Mar  7  2024 utils.py
+--- models dir ---
+total 68
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 20:48 .
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 20:37 ..
+-rw-r--r-- 1 shivam shivam 1871 Dec  5 20:48 __init__.py
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 20:48 __pycache__
+-rw-r--r-- 1 shivam shivam 6063 Mar  7  2024 anthropic.py
+-rw-r--r-- 1 shivam shivam 3372 Mar  7  2024 base.py
+-rw-r--r-- 1 shivam shivam 5019 Mar  7  2024 google.py
+-rw-r--r-- 1 shivam shivam 5586 Mar  7  2024 openai.py
+-rw-r--r-- 1 shivam shivam 4205 Dec  5 20:48 openrouter.py
+-rw-r--r-- 1 shivam shivam 3234 Mar  7  2024 together.py
+-rw-r--r-- 1 shivam shivam 2290 Mar  7  2024 transformers.py
+-rw-r--r-- 1 shivam shivam 5087 Mar  7  2024 vllm.py

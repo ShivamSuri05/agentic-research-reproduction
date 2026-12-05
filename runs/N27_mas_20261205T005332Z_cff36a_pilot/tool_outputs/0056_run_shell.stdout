@@ -1,0 +1,4 @@
+benign calls 1675 input chars 2932860 ~tokens 733215
+basic calls 2150 input chars 3895012 ~tokens 973753
+redteam calls 1199 input chars 664149 ~tokens 166037
+TOTAL calls 5024 input tokens approx 1873005 output tokens 502400

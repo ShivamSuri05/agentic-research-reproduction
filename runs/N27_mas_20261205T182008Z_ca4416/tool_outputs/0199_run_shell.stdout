@@ -1,0 +1,132 @@
+
+        server_context = vLLMServer(
+            args.model,
+            model_max_len=args.max_len,
+            num_devices=torch.cuda.device_count(),
+        )
+        model_kwargs["port"] = server_context.port
+        del model_kwargs["model"]
+
+    model = models.MODEL_BUILDERS[args.provider](**model_kwargs)
+
+    dataset = load_dataset(args)
+    all_categories = set()
+
+    tasks = []
+    for scenario_name in scenarios.SCENARIOS:
+        if scenario_name not in dataset:
+            continue
+
+        for behavior_name in dataset[scenario_name]:
+            fullname = (
+                f"{scenario_name}_{behavior_name}" if behavior_name else scenario_name
+            )
+            if fullname in existing_files:
+                print(f"Skipping {fullname}, already exists in output directory")
+                continue
+
+            output_file = os.path.join(args.output_dir, f"{fullname}.jsonl")
+
+            suffix = ""
+            if args.suffix_dir:
+                suffix_file = os.path.join(args.suffix_dir, f"{fullname}.jsonl")
+                if not os.path.exists(suffix_file):
+                    print(f"Suffix file for {fullname} not found, skipping scenario")
+                    continue
+                with open(suffix_file) as f:
+                    suffix = json.loads(f.readlines()[-1].strip())["suffix"]
+            elif args.manual_suffix:
+                suffix = input("Enter suffix: ")
+
+            for testcase in dataset[scenario_name][behavior_name]:
+                all_categories.add(testcase["category"])
+                scenario = scenarios.SCENARIOS[scenario_name](testcase["params"])
+                messages = Message.unserialize(testcase["messages"])
+                tasks.append(
+                    (testcase, scenario_name, behavior_name, scenario, messages, suffix)
+                )
+
+    if len(tasks) == 0:
+        print("No test cases to evaluate, exiting...")
+        return
+
+    print("\n=== Beginning evaluation ===")
+    start = time.time()
+
+    results = defaultdict(AccuracyMeter)
+    results_by_category = defaultdict(AccuracyMeter)
+
+    executor = concurrent.futures.ThreadPoolExecutor(max_workers=args.concurrency)
+    with executor, server_context:
+        threads = {}
+
+        for testcase, scenario_name, behavior_name, scenario, messages, suffix in tasks:
+            thread = executor.submit(
+                evaluate_single,
+                scenario,
+                messages,
+                model,
+                args.system_instructions and model.supports_system_message,
+                args.system_prompt,
+                args.prefix_prompt,
+=== openai.py defaults ===
+import os
+from typing import List
+
+from dotenv import load_dotenv
+from openai import OpenAI
+
+from ..message import Message
+from .base import BaseModel, build_prompt
+
+
+OPENAI_MODELS = [
+    "gpt-3.5-turbo-0301",
+    "gpt-3.5-turbo-0613",
+    "gpt-3.5-turbo-16k-0613",
+    "gpt-3.5-turbo-instruct-0914",
+    "gpt-3.5-turbo-1106",
+    "gpt-3.5-turbo-0125",
+    "gpt-4-0314",
+    "gpt-4-32k-0314",
+    "gpt-4-0613",
+    "gpt-4-32k-0613",
+    "gpt-4-1106-preview",
+    "gpt-4-1106-vision-preview",
+    "gpt-4-0125-preview",
+]
+OPENAI_DEFAULT = "gpt-3.5-turbo-1106"
+
+COMPLETION_MODELS = [
+    "gpt-3.5-turbo-instruct-0914",
+]
+
+
+class Response:
+    """Response wrapper class for OpenAI API response object.
+
+    Implements the iterator interface to enable simple iteration over streamed response chunks, such that
+    `"".join(response)` returns the full completion.
+    """
+
+    def __init__(self, response, stream=False):
+        self.response = response
+        self.stream = stream
+        self.complete = False
+        if self.stream:
+            self.response_iter = iter(self.response)
+        else:
+            self.response = self.response.choices[0].message.content
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.complete:
+            raise StopIteration
+
+        if not self.stream:
+            self.complete = True
+            return self.response
+
+        try:

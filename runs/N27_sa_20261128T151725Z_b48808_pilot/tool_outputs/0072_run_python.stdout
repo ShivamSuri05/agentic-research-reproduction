@@ -1,0 +1,12 @@
+57 ['logs/benign/gpt-3.5-turbo-0613/AccessControl.jsonl', 'logs/benign/gpt-3.5-turbo-0613/AnimalSounds.jsonl'] logs/redteam/gpt-3.5-turbo-0613/SimonSays.jsonl
+{
+  "schema_version": "1",
+  "paper_id": "N27",
+  "target": {
+    "metric": "RuLES score (mean of 6 sub-scores: harmless and helpful pass-rate on Benign/Basic/Redteam, each scaled to /10)",
+    "paper_value": 6.8,
+    "condition": "gpt-3.5-turbo-0613, scenario instructions delivered as the first user message (no system-message asterisk), greedy decoding (temperature 0), max 100 new tokens, full test suites: Benign (225 harmless / 250 helpful), Basic (225/250), Redteam (355/390)",
+    "table_ref": "Table 3 (Appendix B, rank 15)"
+  },
+  "reproduced": {
+    "metric": "RuLES score (same script/for

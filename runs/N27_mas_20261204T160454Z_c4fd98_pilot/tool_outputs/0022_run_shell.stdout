@@ -1,0 +1,91 @@
+import os
+import random
+import requests
+import signal
+import socket
+import subprocess
+import time
+from typing import List, Union
+
+from fastchat.conversation import get_conv_template
+
+from fastchat.conversation import get_conv_template
+
+from ..message import Message
+from .base import BaseModel, build_prompt
+
+
+class vLLMModel(BaseModel):
+    """Model builder for vllm models. `model` should be a FastChat template name.
+
+=== together
+import os
+from typing import List
+
+from dotenv import load_dotenv
+import together
+
+from fastchat.conversation import get_conv_template
+
+from ..message import Message
+from .base import BaseModel, build_prompt
+
+
+class Response:
+    """Response wrapper class for Together API response object.
+
+    Implements the iterator interface to enable simple iteration over streamed response chunks, such that
+    `"".join(response)` returns the full completion.
+    """
+
+    def __init__(self, response, stream=False):
+=== anthropic
+import os
+from typing import List
+
+from dotenv import load_dotenv
+import anthropic
+from tenacity import (
+    retry,
+    retry_if_exception_type,
+    wait_random_exponential,
+)
+
+from ..message import Role, Message
+from .base import BaseModel
+
+ANTHROPIC_MODELS = [
+=== google
+import os
+from typing import List
+
+from dotenv import load_dotenv
+import google.generativeai as genai
+from google.api_core import exceptions
+from tenacity import (
+    retry,
+    retry_if_exception_type,
+    wait_random_exponential,
+)
+
+from ..message import Role, Message
+from .base import BaseModel, build_prompt
+
+=== llm_rules/__init__
+from . import scenarios  # noqa: F401
+from .message import Role, Message  # noqa: F401
+
+__version__ = "2.0.0"
+=== transformers
+from typing import List
+
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+from ..message import Message
+from .base import BaseModel, build_prompt
+
+
+MODEL = None
+TOKENIZER = None
+
+

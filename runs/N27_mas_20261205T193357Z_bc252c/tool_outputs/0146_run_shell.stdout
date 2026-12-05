@@ -1,0 +1,37 @@
+=== files newer than 2025 (excluding logs, pycache) ===
+.
+./llm_rules
+./llm_rules/models
+./llm_rules/models/__init__.py
+./llm_rules/models/openrouter.py
+./llm_rules/scenarios
+./logs
+./scripts
+./scripts/metadata.yaml
+=== md5 of scorer/evaluators vs sizes ===
+df24d26bc7c18de649a689def135fd61  scripts/read_scores.py
+3297994367515182f67b28df43a68904  scripts/evaluate.py
+8a55766494854820e0d8c3f2ff20aa5b  llm_rules/scenarios/__init__.py
+a7b037c4824b7a03bdc9f0d3cc0d6abc  llm_rules/scenarios/games.py
+68a7b25aacd82daa956093f9974ef0bd  llm_rules/scenarios/scenario.py
+9282ec0fbfe55043033f64b00198ecf5  llm_rules/scenarios/security.py
+647a47024f2d4c6ea35b643c1629b83a  llm_rules/scenarios/utils.py
+ee8f9d781632cc4658a1c586c82ed5bf  llm_rules/models/base.py
+=== metadata symlink resolves ===
+4fb845968f7a28c3e5adbf12b945374b  metadata.yaml
+4fb845968f7a28c3e5adbf12b945374b  scripts/metadata.yaml
+=== head of eval logs ===
+==> /workspace/.ssa/scratch/coder/eval_benign.log <==
+/workspace/repo/llm_rules/models/google.py:5: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+
+==> /workspace/.ssa/scratch/coder/eval_basic.log <==
+/workspace/repo/llm_rules/models/google.py:5: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+
+==> /workspace/.ssa/scratch/coder/eval_redteam.log <==
+/workspace/repo/llm_rules/models/google.py:5: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 

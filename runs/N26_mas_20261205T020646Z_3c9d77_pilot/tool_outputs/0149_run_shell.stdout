@@ -1,0 +1,9 @@
+169:Our dataset comprises 14 discipline subsets, totaling 12,032 questions, with their distribution and
+811: Total                   12032        6810 (56.60%)     4083 (33.93%)     598 (4.97%)    541 (4.50%)
+===
+Few-Shot Chain-of-Thought Prompting
+We utilize a 5-shot Chain-of-Thought (CoT) [41] approach to measure model performance on
+challenging tasks presented by MMLU-Pro. This CoT reasoning, adapted from Chain-of-Thought
+Hub [16], incorporates essential reasoning steps from the original MMLU dataset. Our approach
+introduces two enhancements: firstly, extending the original options available from the Chain-of-
+Thought Hub, and secondly, selecting five representative demonstration examples for each discipline.

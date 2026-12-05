@@ -1,0 +1,47 @@
+bc755dec6aad7d1c2d2fcb99be54829d  biology_result.json
+c5ea0a62bd64d961773b419821411d51  business_result.json
+c88ea0ad3eb90db819c4986e08f31cbe  chemistry_result.json
+0b090a7f2e7f13f5cc20dc5869a9a849  computer science_result.json
+3843ba9a9d2fc521b7a4e4f8d27d09cc  economics_result.json
+db93cab63e9988ac978d1e809ab9ce41  engineering_result.json
+e4c4d2a230ece11ece60f089a907bd0d  health_result.json
+6911a46ab9b1cbeaa63e31049c3a33fe  history_result.json
+33957388b771e7bd4522b67e4a774c2f  law_result.json
+a85e35fe9069e44e0d8ebc9559e034e1  math_result.json
+f95c1dc23f40f012d787c73fc83edb4a  other_result.json
+6b9c69fd83415f8ed7c28824500b3b81  philosophy_result.json
+7f76421dd9ec097b97835073827e4fee  physics_result.json
+ca9c3ff614190653113eef9ae66a0203  psychology_result.json
+--- parent md5 ---
+03aaa6276dba733926cea750c5466087  all_result.json
+bc755dec6aad7d1c2d2fcb99be54829d  biology_result.json
+c5ea0a62bd64d961773b419821411d51  business_result.json
+c88ea0ad3eb90db819c4986e08f31cbe  chemistry_result.json
+0b090a7f2e7f13f5cc20dc5869a9a849  computer science_result.json
+3843ba9a9d2fc521b7a4e4f8d27d09cc  economics_result.json
+db93cab63e9988ac978d1e809ab9ce41  engineering_result.json
+e4c4d2a230ece11ece60f089a907bd0d  health_result.json
+6911a46ab9b1cbeaa63e31049c3a33fe  history_result.json
+33957388b771e7bd4522b67e4a774c2f  law_result.json
+a85e35fe9069e44e0d8ebc9559e034e1  math_result.json
+f95c1dc23f40f012d787c73fc83edb4a  other_result.json
+6b9c69fd83415f8ed7c28824500b3b81  philosophy_result.json
+7f76421dd9ec097b97835073827e4fee  physics_result.json
+ca9c3ff614190653113eef9ae66a0203  psychology_result.json
+--- counts per category file ---
+all_result.json 113
+biology_result.json 9
+business_result.json 8
+chemistry_result.json 13
+computer science_result.json 5
+economics_result.json 10
+engineering_result.json 9
+health_result.json 10
+history_result.json 3
+law_result.json 9
+math_result.json 11
+other_result.json 2
+philosophy_result.json 5
+physics_result.json 11
+psychology_result.json 8
+total 226

@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/workspace/repo/llm_rules/models/__init__.py", line 1, in <module>
+    from .anthropic import (
+  File "/workspace/repo/llm_rules/models/anthropic.py", line 5, in <module>
+    import anthropic
+  File "/workspace/.venv/lib/python3.12/site-packages/anthropic/__init__.py", line 3, in <module>
+    from . import types
+  File "/workspace/.venv/lib/python3.12/site-packages/anthropic/types/__init__.py", line 4, in <module>
+    from .skill import Skill as Skill
+  File "/workspace/.venv/lib/python3.12/site-packages/anthropic/types/skill.py", line 4, in <module>
+    from .._models import BaseModel
+  File "/workspace/.venv/lib/python3.12/site-packages/anthropic/_models.py", line 57, in <module>
+    from ._utils import (
+  File "/workspace/.venv/lib/python3.12/site-packages/anthropic/_utils/__init__.py", line 65, in <module>
+    from ._prepare import (
+  File "/workspace/.venv/lib/python3.12/site-packages/anthropic/_utils/_prepare.py", line 29, in <module>
+    from .._constants import FILE_INPUT_MARKERS
+  File "/workspace/.venv/lib/python3.12/site-packages/anthropic/_constants.py", line 10, in <module>
+    DEFAULT_TIMEOUT = httpx2.Timeout(timeout=10 * 60, connect=5.0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pydantic/dataclasses.py", line 332, in pydantic.dataclasses._add_pydantic_validation_attributes.new_init
+    f'init={self.init!r},'
+  File "pydantic/dataclasses.py", line 294, in pydantic.dataclasses._add_pydantic_validation_attributes.handle_extra_init
+    # and type fields will have been populated.
+  File "/workspace/.venv/lib/python3.12/site-packages/httpx2/_config.py", line 130, in __init__
+    raise ValueError("httpx2.Timeout must either include a default, or set all four parameters explicitly.")
+ValueError: httpx2.Timeout must either include a default, or set all four parameters explicitly.

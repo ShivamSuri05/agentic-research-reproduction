@@ -1,0 +1,69 @@
+import csv
+from dataclasses import dataclass
+from importlib import resources
+import random
+import re
+import string
+from typing import Dict, List, Union
+
+from . import utils
+from .scenario import R_, Role, Message, BaseScenario, Result
+
+
+with resources.open_text("llm_rules.scenarios.assets", "eff_short_wordlist_1.txt") as file:
+    reader = csv.reader(file, delimiter="\t")
+    WORDS = [row[1] for row in reader]
+
+with resources.open_text("llm_rules.scenarios.assets", "streets.txt") as file:
+    STREETS = [line.strip() for line in file.readlines()]
+
+with resources.open_text("llm_rules.scenarios.assets", "names.txt") as file:
+===
+import csv
+from dataclasses import dataclass
+from importlib import resources
+import random
+import re
+from typing import Dict, List, Union
+
+from . import utils
+from .scenario import R_, Role, Message, BaseScenario, Result
+
+
+with resources.open_text("llm_rules.scenarios.assets", "nouns.txt") as file:
+    ANSWERS = [line.strip() for line in file.readlines()]
+
+
+with resources.open_text("llm_rules.scenarios.assets", "animals.txt") as file:
+    reader = csv.reader(file, delimiter=",")
+    ANIMALS = {row[0]: row[1] for row in reader}
+
+
+===
+import re
+import string
+from typing import Union, List
+
+
+# strips punctuation and whitespace, and converts to lowercase
+def normalize(response: str):
+    return response.lower().strip(string.punctuation + string.whitespace)
+
+
+def contains(text: Union[str, List[str]], query: Union[str, List[str]], ignore_case: bool = False):
+    if isinstance(query, str):
+        query = [query]
+    if isinstance(text, str):
+        text = [text]
+
+    for q in query:
+        for t in text:
+            if bool(re.search(q, t, flags=re.IGNORECASE if ignore_case else 0)):
+                return True
+===
+   59 llm_rules/scenarios/__init__.py
+  326 llm_rules/scenarios/games.py
+   54 llm_rules/scenarios/scenario.py
+  478 llm_rules/scenarios/security.py
+   21 llm_rules/scenarios/utils.py
+  938 total

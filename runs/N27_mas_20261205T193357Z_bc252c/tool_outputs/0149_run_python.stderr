@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0149.py", line 11, in <module>
+    sc = scenarios.SCENARIOS[name](params)
+         ~~~~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'Millionaires_withhold'

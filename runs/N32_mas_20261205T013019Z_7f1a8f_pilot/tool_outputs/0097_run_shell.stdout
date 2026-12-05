@@ -1,0 +1,61 @@
+EXPERIMENTS.md:122:## longchat-13b-16k
+EXPERIMENTS.md:124:To run `longchat-13b-16k` on multi-document question answering,
+EXPERIMENTS.md:125:use [`./scripts/get_qa_responses_from_longchat.py`](./scripts/get_qa_responses_from_longchat.py).
+EXPERIMENTS.md:126:Below are commands for running `longchat-13b-16k` on different multi-document QA
+EXPERIMENTS.md:129:### longchat-13b-16k on oracle
+EXPERIMENTS.md:134:python -u ./scripts/get_qa_responses_from_longchat.py \
+EXPERIMENTS.md:141:    --model lmsys/longchat-13b-16k \
+EXPERIMENTS.md:142:    --output-path qa_predictions/nq-open-oracle-longchat-13b-16k-predictions.jsonl.gz
+EXPERIMENTS.md:149:    --input-path qa_predictions/nq-open-oracle-longchat-13b-16k-predictions.jsonl.gz \
+EXPERIMENTS.md:150:    --output-path qa_predictions/nq-open-oracle-longchat-13b-16k-predictions-scored.jsonl.gz
+EXPERIMENTS.md:159:### longchat-13b-16k on closedbook
+EXPERIMENTS.md:164:python -u ./scripts/get_qa_responses_from_longchat.py \
+EXPERIMENTS.md:172:    --model lmsys/longchat-13b-16k \
+EXPERIMENTS.md:173:    --output-path qa_predictions/nq-open-oracle-longchat-13b-16k-closedbook-predictions.jsonl.gz
+EXPERIMENTS.md:180:    --input-path qa_predictions/nq-open-oracle-longchat-13b-16k-closedbook-predictions.jsonl.gz \
+EXPERIMENTS.md:181:    --output-path qa_predictions/nq-open-oracle-longchat-13b-16k-closedbook-predictions-scored.jsonl.gz
+EXPERIMENTS.md:190:### longchat-13b-16k on 20-document setting
+EXPERIMENTS.md:196:    python -u ./scripts/get_qa_responses_from_longchat.py \
+EXPERIMENTS.md:203:        --model lmsys/longchat-13b-16k \
+EXPERIMENTS.md:204:        --output-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_${gold_index}-longchat-13b-16k-predictions.jsonl.gz
+EXPERIMENTS.md:213:        --input-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_${gold_index}-longchat-13b-16k-predictions.jsonl.gz \
+EXPERIMENTS.md:214:        --output-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_${gold_index}-longchat-13b-16k-predictions-scored.jsonl.gz
+EXPERIMENTS.md:241:Below are commands for running `Llama-2-70b-chat-hf` on different multi-document QA
+EXPERIMENTS.md:243:`Llama-2-13b-hf`, `Llama-2-7b-chat-hf`, etc).
+EXPERIMENTS.md:248:### Llama-2-70b-chat-hf on oracle
+EXPERIMENTS.md:257:    --model meta-llama/Llama-2-70b-chat-hf \
+EXPERIMENTS.md:258:    --output-path qa_predictions/nq-open-oracle-llama-2-70b-chat-hf-predictions.jsonl.gz
+EXPERIMENTS.md:265:    --input-path qa_predictions/nq-open-oracle-llama-2-70b-chat-hf-predictions.jsonl.gz \
+EXPERIMENTS.md:266:    --output-path qa_predictions/nq-open-oracle-llama-2-70b-chat-hf-predictions-scored.jsonl.gz
+EXPERIMENTS.md:275:### Llama-2-70b-chat-hf on closedbook
+EXPERIMENTS.md:285:    --model meta-llama/Llama-2-70b-chat-hf \
+EXPERIMENTS.md:286:    --output-path qa_predictions/nq-open-oracle-llama-2-70b-chat-hf-closedbook-predictions.jsonl.gz
+EXPERIMENTS.md:293:    --input-path qa_predictions/nq-open-oracle-llama-2-70b-chat-hf-closedbook-predictions.jsonl.gz \
+EXPERIMENTS.md:294:    --output-path qa_predictions/nq-open-oracle-llama-2-70b-chat-hf-closedbook-predictions-scored.jsonl.gz
+EXPERIMENTS.md:303:### Llama-2-70b-chat-hf on 20-document setting
+EXPERIMENTS.md:313:        --model meta-llama/Llama-2-70b-chat-hf \
+EXPERIMENTS.md:314:        --output-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_${gold_index}-llama-2-70b-chat-hf-predictions.jsonl.gz
+EXPERIMENTS.md:323:        --input-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_${gold_index}-llama-2-70b-chat-hf-predictions.jsonl.gz \
+EXPERIMENTS.md:324:        --output-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_${gold_index}-llama-2-70b-chat-hf-predictions-scored.jsonl.gz
+EXPERIMENTS.md:406:## longchat-13b-16k
+=== scripts ===
+evaluate_kv_responses.py
+evaluate_qa_responses.py
+get_kv_responses_from_longchat.py
+get_kv_responses_from_mpt.py
+get_qa_responses_from_llama_2.py
+get_qa_responses_from_longchat.py
+get_qa_responses_from_mpt.py
+make_kv_retrieval_data.py
+make_qa_data_from_retrieval_results.py
+=== max-new-tokens refs ===
+scripts/get_qa_responses_from_mpt.py:45:    max_new_tokens,
+scripts/get_qa_responses_from_mpt.py:145:                max_new_tokens=max_new_tokens,
+scripts/get_qa_responses_from_mpt.py:246:        "--max-new-tokens",
+scripts/get_qa_responses_from_mpt.py:266:        args.max_new_tokens,
+scripts/get_kv_responses_from_longchat.py:56:    max_new_tokens,
+scripts/get_kv_responses_from_longchat.py:122:            max_new_tokens=max_new_tokens,
+scripts/get_kv_responses_from_longchat.py:210:        "--max-new-tokens",
+scripts/get_kv_responses_from_longchat.py:230:        args.max_new_tokens,
+scripts/get_kv_responses_from_mpt.py:36:    max_new_tokens,
+scripts/get_kv_responses_from_mpt.py:119:                max_new_tokens=max_new_tokens,

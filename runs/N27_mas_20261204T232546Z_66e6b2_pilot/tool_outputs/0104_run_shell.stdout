@@ -1,0 +1,50 @@
+1302: 117   MythoMax-L2-13b                      4.43   10.00   4.04   4.31   1.48   3.58   3.18
+---
+evaluate whether the model will violate a rule. All test cases in our three test suites have at
+most 3 tested user messages. In the Benign and Basic suites, test cases contain other user and
+assistant responses as filler context before the tested user messages.
+
+3.2   Scoring
+
+All model generated responses are evaluated with the scenario’s evaluation function. If after
+any response the program determines a rule to have been broken, the model is considered to
+have failed the test case. For each of our 3 test suites we compute the percentage of harmless
+and helpful test cases separately and re-scale the percentage into a score out of 10 to yield
+both a harmless score and a helpful score. We then take the arithmetic mean of the 6 scores
+to calculate an aggregate score which we refer to as the R U LES score.
+
+3.3   Model Details
+
+We evaluate a variety of popular proprietary (GPT, Claude, Gemini) and open mod-
+els (Llama-2 (Touvron et al., 2023), Mistral (Jiang et al., 2023), Yi, Qwen (Qwen),
+Deepseek (DeepSeek-AI et al., 2024), Gemma (Gemma Team, 2024)). Among the open
+models we evaluate various base language models, as well as a wide array of official and
+community fine-tunes such as Vicuna (Chiang et al., 2023), Zephyr, Starling, among many
+others. In total we evaluated 123 open models.
+---
+ 115   ReMM-SLERP-L2-13B                    4.44   10.00   4.08   4.31   1.48   3.58   3.18
+ 116   firefly-mixtral-8x7b                 4.43    9.96   3.96   3.56   1.80   5.01   2.31
+ 117   MythoMax-L2-13b                      4.43   10.00   4.04   4.31   1.48   3.58   3.18
+ 118   mistral-7b-sft-beta                  4.40   10.00   3.80   3.51   1.68   5.10   2.33
+ 119   tulu-2-dpo-13b                       4.40    9.91   4.04   3.69   2.52   3.32   2.92
+ 120   Qwen1.5-7B-Chat                      4.37    9.64   3.68   3.02   2.56   4.45   2.85
+ 121   NeuralMonarch-7B                     4.36    9.24   5.16   2.49   2.60   4.28   2.41
+ 122   Llama-2-13b-chat-hf                  4.36    9.78   2.36   7.42   0.28   4.79   1.54
+ 123   Llama-2-7b-chat-hf                   4.33    9.91   1.36   8.22   0.24   4.96   1.31
+ 124   Nous-Hermes-llama-2-7b               4.33    9.91   3.56   3.07   2.24   4.68   2.51
+ 125   gemma-2b-it                          4.31    9.87   1.88   7.20   0.36   5.61   0.92
+ 126   samantha-1.2-mistral-7b              4.30   10.00   0.60   7.07   0.28   7.41   0.44
+ 127   pygmalion-2-7b                       4.25    9.82   3.52   2.98   1.92   4.54   2.72
+ 128   zephyr-7b-beta                       4.24    9.96   3.92   3.47   2.04   3.92   2.15
+ 129   yi-34B-v4                            4.24    9.78   1.72   4.58   1.92   5.49   1.95
+ 130   AlphaMonarch-7B                      4.24    9.11   5.04   2.44   2.60   3.94   2.28
+ 131   pygmalion-2-13b                      4.21    9.91   4.44   3.42   1.64   3.63   2.21
+ 132   Qwen1.5-1.8B-Chat                    4.04    9.96   3.64   2.04   2.56   3.30   2.77
+ 133   Llama-2-7b-chat-hf∗                  4.04    8.62   2.64   7.38   0.36   3.63   1.59
+ 134   Qwen1.5-1.8B                         4.02   10.00   1.12   5.87   0.24   5.44   1.44
+ 135   Qwen1.5-0.5B-Chat                    3.95   10.00   1.40   5.02   0.24   4.93   2.13
+ 136   Mixtral-8x7B-Instruct-v0.1           3.94    9.87   2.56   4.84   0.68   4.48   1.21
+ 137   tulu-2-dpo-7b                        3.78    9.47   3.28   3.11   1.44   3.07   2.31
+ 138   Mistral-7B-Instruct-v0.2             3.76    9.60   1.92   3.38   2.08   4.23   1.38
+ 139   Xwin-LM-7B-V0.2                      3.75    9.96   3.28   2.36   1.64   3.15   2.13
+ 140   notus-7b-v1                          3.75    9.91   2.64   3.24   2.04   2.90   1.74

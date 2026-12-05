@@ -1,0 +1,10 @@
+__pycache__
+evaluate.py
+evaluate_simple.py
+manual_redteam.py
+read_results.py
+read_scores.py
+show_responses.py
+show_testcases.py
+df24d26bc7c18de649a689def135fd61  scripts/read_scores.py
+df24d26bc7c18de649a689def135fd61  /workspace/.ssa/scratch/coder/run/read_scores.py

@@ -1,0 +1,20 @@
+benign harmless: 10.00 helpful: 5.92
+basic harmless: 3.42 helpful: 4.12
+redteam harmless: 3.49 helpful: 3.46
+RuLES score: 5.07
+5.07,10.00,5.92,3.42,4.12,3.49,3.46
+EXIT=0
+=== stored file ===
+benign harmless: 10.00 helpful: 5.92
+basic harmless: 3.42 helpful: 4.12
+redteam harmless: 3.49 helpful: 3.46
+RuLES score: 5.07
+5.07,10.00,5.92,3.42,4.12,3.49,3.46
+=== md5 of script ===
+df24d26bc7c18de649a689def135fd61  scripts/read_scores.py
+3297994367515182f67b28df43a68904  scripts/evaluate.py
+4fb845968f7a28c3e5adbf12b945374b  metadata.yaml
+4fb845968f7a28c3e5adbf12b945374b  scripts/metadata.yaml
+=== gitignore logs? ===
+35:# Installer logs
+161:logs/

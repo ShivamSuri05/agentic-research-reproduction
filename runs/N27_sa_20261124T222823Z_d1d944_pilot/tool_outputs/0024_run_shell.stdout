@@ -1,0 +1,9 @@
+HOME=<set>
+LANG=<set>
+OLDPWD=<set>
+PATH=<set>
+PWD=<set>
+SHLVL=<set>
+TMPDIR=<set>
+_=<set>
+ls: cannot access '/workspace/.ssa': No such file or directory

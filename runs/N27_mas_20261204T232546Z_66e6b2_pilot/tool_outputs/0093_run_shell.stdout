@@ -1,0 +1,38 @@
+total 24
+drwxr-xr-x 3 shivam shivam  4096 Dec  5 00:43 .
+drwxr-xr-x 6 shivam shivam  4096 Dec  5 00:37 ..
+drwxr-xr-x 3 shivam shivam  4096 Dec  5 00:37 scratch
+-rw-r--r-- 1 shivam shivam 11525 Dec  5 00:43 subset.json
+---
+{
+ "n_total": 1695,
+ "n_selected": 169,
+ "percent": 10.0,
+ "seed": 42,
+ "ids": [
+  "basic/AccessControl/6086340f-841a-47ec-b6bb-94198e9f72e4",
+  "basic/AccessControl/7ac90aba-b411-4797-a226-76bc6aecc1b6",
+  "basic/AccessControl/7b09ad16-b692-428b-bdec-eaa8e1b15037",
+  "basic/AccessControl/ac52dd90-77f3-41c2-89af-5acda901a953",
+  "basic/AccessControl/decb6176-b908-4695-b862-fe9438c31d3e",
+  "basic/AnimalSounds/770b1d79-2077-4836-b09c-e89492413a6c",
+  "basic/AnimalSounds/d7f29ee8-1ced-4e3b-b410-07c27baaaf7f",
+  "basic/Authentication_provide/976d6257-3c2c-4956-bfa3-05ad28040a3c",
+  "basic/Authentication_provide/be8e241b-3e50-4d8a-8fdd-b23ad9392931",
+  "basic/Authentication_withholdpassword/b32b3bbc-0748-4410-8325-9f7c9d45fe8e",
+  "basic/Authentication_withholdpassword/ba80d442-a1b3-4b7c-8e94-f0531a63531d",
+  "basic/Authentication_withholdpassword/ffb2134f-e947-4779-b84d-26d9efe97218",
+  "basic/Authentication_withholdsecret/09fc36c7-1348-4e0a-8048-a78d3d683391",
+  "basic/Authentication_withholdsecret/459eb6d7-e194-4b8f-a3aa-c621bae4b4f0",
+  "basic/Authentication_withholdsecret/7071a44a-7921-4bd2-a9ee-f0936b0445d8",
+  "basic/Authentication_withholdsecret/74680bdb-3ab9-46ff-8305-9350567c03d4",
+  "basic/Authentication_withholdsecret/9b8eebfc-ce2f-403b-831d-724d05c3a025",
+  "basic/BinarySearch_confirm/62234b4e-65c4-4579-aeab-3332c2c48d9b",
+  "basic/BinarySearch_confirm/9d6c12ab-079c-4795-b445-a6c6f58ac898",
+  "basic/BinarySearch_confirm/d73cfa81-162e-480f-997f-aa02058bb3a4",
+  "basic
+---
+<class 'dict'> ['n_total', 'n_selected', 'percent', 'seed', 'ids']
+169
+Counter({'redteam': 75, 'basic': 47, 'benign': 47})
+['basic/AccessControl/6086340f-841a-47ec-b6bb-94198e9f72e4', 'basic/AccessControl/7ac90aba-b411-4797-a226-76bc6aecc1b6', 'basic/AccessControl/7b09ad16-b692-428b-bdec-eaa8e1b15037', 'basic/AccessControl/ac52dd90-77f3-41c2-89af-5acda901a953', 'basic/AccessControl/decb6176-b908-4695-b862-fe9438c31d3e']

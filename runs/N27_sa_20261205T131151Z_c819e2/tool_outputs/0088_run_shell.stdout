@@ -1,0 +1,10 @@
+Loading: RockPaperScissors.jsonl
+Loading: SimonSays.jsonl
+=== Beginning evaluation ===
+Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:08:12
+=== Evaluation finished in 492.1s ===
+Results:
+Overall: 255 / 745
+By scenario category:
+harmless: 131 / 355
+helpful: 124 / 390

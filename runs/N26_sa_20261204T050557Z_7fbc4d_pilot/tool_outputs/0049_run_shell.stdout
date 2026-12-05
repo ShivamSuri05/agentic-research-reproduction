@@ -1,0 +1,5 @@
+101:        model=MODEL,
+102-        messages=message_text,
+103-        temperature=0,
+104-        max_tokens=max_tokens,
+105-        top_p=1,

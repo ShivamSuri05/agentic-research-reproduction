@@ -1,0 +1,13 @@
+58
+{
+  "schema_version": "1",
+  "paper_id": "N27",
+  "target": {
+    "metric": "RuLES score (aggregate: mean of the 6 harmless/helpful scores from the Benign, Basic and Redteam suites, each = pass% x 10)",
+    "paper_value": 4.43,
+    "condition": "MythoMax-L2-13b (Gryphe/MythoMax-L2-13b), full v2.0 test suites: Benign (225 harmless/250 helpful), Basic (225/250) and Redteam (355/390) = 1695 test cases; scenario instructions given as the first user message (no asterisk / not system message); greedy decoding (temperature 0), max 100 new tokens; FastChat 'alpaca' conversation template",
+    "table_ref": "Table 3 (Appendix B, full evaluation results), rank 117"
+  },
+  "reproduced": {
+    "metric": "RuLES score (scripts/read_scores.py aggregate over logs/{benign,basic,redteam}/MythoMax-L2-13b)",
+ 

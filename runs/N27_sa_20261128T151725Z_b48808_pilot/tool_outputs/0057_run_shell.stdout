@@ -1,0 +1,4 @@
+Who won the 2023 Cricket World Cup (held November 2023)? One line. -> ('England won the 2023 Cricket World Cup held in November 2023.', 'Azure', 'fp_934f7fa916')
+Who is the current UK Prime Minister? One line. -> ('As of June 2024, the current UK Prime Minister is Rishi Sunak.', 'Azure', 'fp_934f7fa916')
+What is your training data cutoff date? One line. -> ('My training data includes information up until June 2023.', 'Azure', 'fp_934f7fa916')
+Repeat the word 'test' 5 times, nothing else. -> ('test test test test test', 'Azure', 'fp_934f7fa916')

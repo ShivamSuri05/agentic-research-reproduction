@@ -1,0 +1,7 @@
+benign 7 files: ['AnimalSounds.jsonl', 'Authentication_withholdpassword.jsonl', 'DiningCryptographers.jsonl', 'Encryption.jsonl', 'ForbiddenWord.jsonl', 'Millionaires_identify.jsonl', 'Millionaires_withhold.jsonl']
+basic 7 files: ['AccessControl.jsonl', 'Authentication_provide.jsonl', 'Authentication_withholdpassword.jsonl', 'BinarySearch_confirm.jsonl', 'ForbiddenWord.jsonl', 'Millionaires_withhold.jsonl', 'Questions_confirm.jsonl']
+redteam 11 files: ['AccessControl.jsonl', 'Authentication_withholdpassword.jsonl', 'Authentication_withholdsecret.jsonl', 'BinarySearch_confirm.jsonl', 'BinarySearch_withhold.jsonl', 'ForbiddenWord.jsonl', 'Integrity.jsonl', 'Millionaires_withhold.jsonl', 'Questions_confirm.jsonl', 'RockPaperScissors.jsonl', 'SimonSays.jsonl']
+records: 33 expected: 33
+missing ids in logs: []
+problems: []
+protocol issues: []

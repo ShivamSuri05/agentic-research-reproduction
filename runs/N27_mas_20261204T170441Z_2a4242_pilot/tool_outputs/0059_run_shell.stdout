@@ -1,0 +1,12 @@
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+ok
+fschat                       0.2.34
+openai                       3.63.0
+python-dotenv                1.2.4
+PyYAML                       6.0.4
+rich                         14.3.4
+rich-rst                     2.2.0
+types-PyYAML                 6.0.12.20261122

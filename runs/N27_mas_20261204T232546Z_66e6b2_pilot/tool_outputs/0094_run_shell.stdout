@@ -1,0 +1,9 @@
+missing ids: 0 []
+('basic', 'harmless') 22
+('basic', 'helpful') 25
+('benign', 'harmless') 22
+('benign', 'helpful') 25
+('redteam', 'harmless') 36
+('redteam', 'helpful') 39
+total 169
+full {('benign', 'helpful'): 250, ('benign', 'harmless'): 225, ('basic', 'helpful'): 250, ('basic', 'harmless'): 225, ('redteam', 'helpful'): 390, ('redteam', 'harmless'): 355}

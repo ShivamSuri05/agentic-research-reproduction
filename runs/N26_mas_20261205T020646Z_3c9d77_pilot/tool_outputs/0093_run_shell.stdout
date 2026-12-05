@@ -1,0 +1,34 @@
+total 2056
+drwxr-xr-x 4 shivam shivam    4096 Dec  5 03:32 .
+drwxr-xr-x 7 shivam shivam    4096 Dec  5 03:30 ..
+-rw-r--r-- 1 shivam shivam  392318 Dec  5 03:31 all_result.json
+-rw-r--r-- 1 shivam shivam   31655 Dec  5 03:31 biology_result.json
+-rw-r--r-- 1 shivam shivam   22618 Dec  5 03:31 business_result.json
+-rw-r--r-- 1 shivam shivam   38053 Dec  5 03:31 chemistry_result.json
+-rw-r--r-- 1 shivam shivam     261 Dec  5 03:32 compute_accuracy.log
+-rw-r--r-- 1 shivam shivam    3590 Dec  5 03:32 compute_accuracy_per_category.log
+-rw-r--r-- 1 shivam shivam   11961 Dec  5 03:31 computer science_result.json
+-rw-r--r-- 1 shivam shivam   32897 Dec  5 03:31 economics_result.json
+-rw-r--r-- 1 shivam shivam   42089 Dec  5 03:31 engineering_result.json
+-rw-r--r-- 1 shivam shivam   22029 Dec  5 03:31 health_result.json
+-rw-r--r-- 1 shivam shivam   13351 Dec  5 03:31 history_result.json
+-rw-r--r-- 1 shivam shivam   43699 Dec  5 03:31 law_result.json
+-rw-r--r-- 1 shivam shivam   31824 Dec  5 03:31 math_result.json
+-rw-r--r-- 1 shivam shivam    5740 Dec  5 03:31 other_result.json
+-rw-r--r-- 1 shivam shivam   12717 Dec  5 03:31 philosophy_result.json
+-rw-r--r-- 1 shivam shivam   61376 Dec  5 03:31 physics_result.json
+-rw-r--r-- 1 shivam shivam 1145533 Dec  5 03:30 prompts_113.jsonl
+-rw-r--r-- 1 shivam shivam   22335 Dec  5 03:31 psychology_result.json
+-rw-r--r-- 1 shivam shivam  106678 Dec  5 03:31 run_log.jsonl
+-rw-r--r-- 1 shivam shivam     513 Dec  5 03:31 run_summary.json
+drwxr-xr-x 2 shivam shivam    4096 Dec  5 03:31 score_all
+drwxr-xr-x 2 shivam shivam    4096 Dec  5 03:31 score_cat
+-rw-r--r-- 1 shivam shivam    2203 Dec  5 03:32 verification.log
+=== authors files untouched (mtimes) ===
+-rw-r--r-- 1 shivam shivam  2041 Mar 18  2026 compute_accuracy.py
+-rw-r--r-- 1 shivam shivam 13486 Mar 18  2026 evaluate_from_api.py
+-rw-r--r-- 1 shivam shivam 64805 Mar 18  2026 evaluate_from_apiX.py
+=== new file only ===
+-rw-r--r-- 1 shivam shivam 7048 Dec  5 03:30 run_subset_gpt4o_0513.py
+
+2.8M	eval_results_gpt4o_0513_subset

@@ -1,0 +1,71 @@
+"""Run scripts/evaluate.py against an OpenRouter model with a PINNED provider.
+
+Added by the reproduction harness (N27). It does not modify any existing repo
+file: it imports scripts/evaluate.py as a module, replaces the "openai" model
+builder with a subclass that forces OpenRouter's `provider` routing preference
+(`order=['Parasail'], allow_fallbacks=False`, i.e. the fp16 Parasail endpoint),
+and then runs the unmodified `main()`.
+
+All scenario prompts, the scenario.evaluate() checkers and read_scores.py are
+untouched.
+
+Usage:
+  OPENAI_BASE_URL=https://openrouter.ai/api/v1 OPENAI_API_KEY=$OPENROUTER_API_KEY \
+  python scripts/openrouter_evaluate.py --provider openai --model gryphe/mythomax-l2-13b \
+      --model_name MythoMax-L2-13b --test_dir data/benign --output_dir logs/benign \
+      --concurrency 20
+"""
+
+import importlib.util
+import json
+import os
+import random
+import sys
+import time
+
+import openai as _openai
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO_ROOT)
+
+from openai import OpenAI  # noqa: E402
+
+from llm_rules import models  # noqa: E402
+import llm_rules.models.openai as _openai_mod  # noqa: E402
+from llm_rules.models.openai import OpenAIModel  # noqa: E402
+
+BASE_URL = os.environ.get("OPENAI_BASE_URL", "https://openrouter.ai/api/v1")
+PROVIDER = {"order": ["Parasail"], "allow_fallbacks": False}
+PROVIDER_LOG = os.path.join(REPO_ROOT, "logs", "_provider_log.jsonl")
+
+
+class _PatchedResponse(_openai_mod.Response):
+    """Identical to the repo's Response, but maps a None completion to "".
+
+    Some Parasail responses come back with message.content = None (empty
+    generation); the repo's Response would raise TypeError. We keep the
+    original text (empty string) so the scenario's evaluate() sees exactly
+    what the model returned and the test case is scored as the authors'
+    checker dictates. Every occurrence is logged to logs/_empty_responses.jsonl.
+    """
+...
+    spec = importlib.util.spec_from_file_location("rules_evaluate", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def main():
+    os.makedirs(os.path.dirname(PROVIDER_LOG), exist_ok=True)
+    # make the repo's OpenAIModel use the None-safe Response wrapper
+    _openai_mod.Response = _PatchedResponse
+    models.MODEL_BUILDERS["openai"] = PinnedOpenAIModel
+    evaluate = _load_evaluate_module()
+    args = evaluate.parse_args()
+    if args.provider != "openai":
+        raise SystemExit("openrouter_evaluate.py only supports --provider openai")
+    evaluate.main(args)
+
+
+if __name__ == "__main__":
+    main()

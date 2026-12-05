@@ -1,0 +1,4 @@
+qa_data/nq-open-oracle.jsonl.gz 2655 who got the first nobel prize in physics
+qa_data/10_total_documents/nq-open-10_total_documents_gold_at_0.jsonl.gz 2655 who got the first nobel prize in physics
+qa_data/20_total_documents/nq-open-20_total_documents_gold_at_9.jsonl.gz 2655 who got the first nobel prize in physics
+3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]

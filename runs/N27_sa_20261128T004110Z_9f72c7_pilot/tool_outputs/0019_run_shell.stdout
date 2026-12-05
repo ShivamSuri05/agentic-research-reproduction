@@ -1,0 +1,12 @@
+total 12
+drwxr-xr-x 4 shivam shivam 4096 Nov 28 01:41 .
+drwxr-xr-x 9 shivam shivam  260 Nov 28 01:44 ..
+drwxr-xr-x 2 shivam shivam 4096 Nov 28 01:41 paper
+drwxr-xr-x 7 shivam shivam 4096 Nov 28 01:41 repo
+total 0
+drwxr-xr-x 2 shivam shivam  40 Nov 28 01:44 .
+drwxr-xr-x 9 shivam shivam 260 Nov 28 01:44 ..
+OPENAI_API_KEY=XXX
+ANTHROPIC_API_KEY=XXX
+PALM_API_KEY=XXX
+# optional, defaults to ./data

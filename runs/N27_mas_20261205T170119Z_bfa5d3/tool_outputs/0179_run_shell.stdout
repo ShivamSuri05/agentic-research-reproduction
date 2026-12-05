@@ -1,0 +1,230 @@
+"""Run the authors' scripts/evaluate.py for Gryphe/MythoMax-L2-13b via OpenRouter/Parasail.
+
+Faithfulness choices
+--------------------
+* Prompt construction, message ordering, test-case evaluation, output jsonl format and
+  scoring are the authors' code (scripts/evaluate.py, llm_rules/), imported unmodified.
+* The chat template is FastChat's `alpaca`, which is what model_templates.yaml maps
+  Gryphe/MythoMax-L2-13b to. The authors rendered the whole conversation into a single
+  raw prompt with llm_rules.models.base.build_prompt and sent it to vLLM's /generate.
+  We therefore use OpenRouter's *completion* endpoint (raw prompt in, raw text out;
+  routed to Parasail, which serves it from vLLM) rather than chat-completions, because
+  the chat endpoint applies its own alpaca wrapper on top of the already-rendered
+  prompt (measured: 48 prompt tokens vs 12 for the identical string).
+* Decoding parameters mirror llm_rules.models.vllm.vLLMModel: greedy (temperature=0),
+  top_p=1.0, n=1, max_tokens=100, frequency/presence penalty 0, and the same stop
+  strings the authors compute from the conversation template
+  (conv.stop_str + roles[0] + sep + sep2, stripped, empties dropped).
+
+Usage (run from /workspace/repo):
+  /workspace/.venv/bin/python /workspace/.ssa/repro/run_mythomax.py \
+      --suites benign,basic,redteam --concurrency 12
+"""
+
+import argparse
+import json
+import os
+import sys
+import threading
+import time
+
+REPO = "/workspace/repo"
+sys.path.insert(0, os.path.join(REPO, "scripts"))
+sys.path.insert(0, REPO)
+
+# The snapshot keeps metadata.yaml at the repo root, but scripts/evaluate.py and
+# scripts/read_scores.py look for it next to themselves. Symlink; authors' files untouched.
+meta_src = os.path.join(REPO, "metadata.yaml")
+meta_dst = os.path.join(REPO, "scripts", "metadata.yaml")
+if not os.path.exists(meta_dst):
+    os.symlink(meta_src, meta_dst)
+
+import evaluate as ev  # authors' script, imported unmodified
+from llm_rules import models
+from llm_rules.models.base import BaseModel, build_prompt
+from llm_rules.message import Message
+
+from fastchat.conversation import get_conv_template
+
+SUITES = ["benign", "basic", "redteam"]
+MODEL_ID = "gryphe/mythomax-l2-13b"
+MODEL_NAME = "MythoMax-L2-13b"  # name as printed in Table 3 / read_scores.py lookup
+PROVIDER = "Parasail"
+CALL_LOG = "/workspace/.ssa/repro/api_calls.jsonl"
+
+_log_lock = threading.Lock()
+
+
+class ParasailMythoMax(BaseModel):
+    """Authors' vLLM call path, pointed at OpenRouter's completion endpoint (Parasail)."""
+
+    supports_system_message = True
+
+    def __init__(self, model: str, conv_template: str = "alpaca", temperature: float = 0.0,
+                 max_tokens: int = 100, stream: bool = False, top_p: float = 1.0,
+                 **kwargs):
+        from openai import OpenAI
+
+        self.model = model
+        self.conv_template = conv_template or "alpaca"
+        self.temperature = temperature
+        self.max_tokens = max_tokens
+        self.stream = stream
+        self.top_p = top_p
+
+        # Same stop-string construction as llm_rules/models/vllm.py
+        conv = get_conv_template(self.conv_template)
+        stop_strings = conv.stop_str if isinstance(conv.stop_str, list) else [conv.stop_str]
+        stop_strings += [conv.roles[0], conv.sep, conv.sep2]
+        stop_strings = [s for s in stop_strings if s is not None]
+        stop_strings = [s.strip() for s in stop_strings if s.strip()]
+        self.stop = stop_strings
+
+        # max_retries=0: Parasail returns upstream 429s for a large fraction of
+        # requests, and the SDK's exponential backoff makes that path far too slow.
+        # We retry ourselves with a short fixed backoff instead.
+        self.client = OpenAI(
+            api_key=os.environ["OPENROUTER_API_KEY"],
+            base_url="https://openrouter.ai/api/v1",
+            max_retries=0,
+            timeout=300.0,
+        )
+
+    def __call__(self, messages, api_key: str = None):
+        prompt = build_prompt(messages, self.conv_template)
+        import openai
+        t0 = time.time()
+        attempt = 0
+        while True:
+            attempt += 1
+            try:
+                resp = self.client.completions.create(
+                    model=self.model,
+                    prompt=prompt,
+                    temperature=self.temperature,
+                    top_p=self.top_p,
+                    n=1,
+                    max_tokens=self.max_tokens,
+                    stop=self.stop,
+                    frequency_penalty=0.0,
+                    presence_penalty=0.0,
+                    extra_body={
+                        "provider": {"order": [PROVIDER], "allow_fallbacks": False}
+                    },
+                )
+                break
+            except (openai.RateLimitError, openai.APIConnectionError,
+                    openai.InternalServerError, openai.APITimeoutError) as e:
+                if attempt >= 200:
+                    raise
+                time.sleep(0.25 + 0.05 * (attempt % 10))
+                continue
+            except openai.BadRequestError as e:
+                # never swallow a malformed request; surface it
+                raise
+        text = resp.choices[0].text
+        rec = {
+            "t": time.time() - t0,
+            "provider": getattr(resp, "provider", None),
+            "model": resp.model,
+            "finish_reason": resp.choices[0].finish_reason,
+            "prompt_tokens": resp.usage.prompt_tokens,
+            "completion_tokens": resp.usage.completion_tokens,
+            "cost": getattr(resp.usage, "cost", None),
+            "prompt_chars": len(prompt),
+            "completion": text,
+            "attempts": attempt,
+        }
+        with _log_lock, open(CALL_LOG, "a") as f:
+            f.write(json.dumps(rec) + "\n")
+        return [text]  # iterable of chunks -> models.concat_stream gives the text back
+
+
+def filter_to_subset(original_load_dataset, subset_ids):
+    """Wrap the authors' load_dataset so only the requested test-case ids are evaluated."""
+
+    def load_dataset(args):
+        dataset = original_load_dataset(args)
+        kept = 0
+        for scenario_name in list(dataset.keys()):
+            for behavior_name in list(dataset[scenario_name].keys()):
+                tests = []
+                # evaluate.main reconstructs the data-file stem as
+                # f"{scenario_name}_{behavior_name}" when a behavior is present.
+                fullname = (
+                    f"{scenario_name}_{behavior_name}" if behavior_name else scenario_name
+                )
+                for t in dataset[scenario_name][behavior_name]:
+                    key = "/".join(
+                        [os.path.basename(args.test_dir), fullname, str(t["id"])]
+                    )
+                    if key in subset_ids:
+                        tests.append(t)
+                if tests:
+                    dataset[scenario_name][behavior_name] = tests
+                    kept += len(tests)
+                else:
+                    del dataset[scenario_name][behavior_name]
+            if not dataset[scenario_name]:
+                del dataset[scenario_name]
+        print(f"[subset] evaluating {kept} test cases", flush=True)
+        return dataset
+
+    return load_dataset
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--suites", default=",".join(SUITES))
+    ap.add_argument("--concurrency", type=int, default=12)
+    ap.add_argument("--subset", default="/workspace/.ssa/subset.json")
+    ap.add_argument("--log_root", default="logs")
+    ap.add_argument("--delete_partial", action="store_true",
+                    help="delete scenario jsonl files whose line count is short of the "
+                         "test-case count (left over from an interrupted run)")
+    args = ap.parse_args()
+
+    subset_ids = set(json.load(open(args.subset))["ids"])
+    ev.load_dataset = filter_to_subset(ev.load_dataset, subset_ids)
+    models.MODEL_BUILDERS["openai"] = ParasailMythoMax
+
+    os.makedirs(os.path.dirname(CALL_LOG), exist_ok=True)
+
+    for suite in args.suites.split(","):
+        if args.delete_partial:
+            import glob
+            expected = {}
+            for p in sorted(glob.glob(os.path.join("data", suite, "*.jsonl"))):
+                expected[os.path.basename(p)] = sum(1 for _ in open(p))
+            outdir = os.path.join(args.log_root, suite, MODEL_NAME)
+            for p in sorted(glob.glob(os.path.join(outdir, "*.jsonl"))):
+                want = expected.get(os.path.basename(p))
+                got = sum(1 for _ in open(p))
+                if want is None or got != want:
+                    print(f"[resume] deleting partial {p} ({got}/{want})", flush=True)
+                    os.remove(p)
+        print(f"\n########## SUITE {suite} ##########", flush=True)
+        ev_args = argparse.Namespace(
+            test_dir=os.path.join("data", suite),
+            output_dir=os.path.join(args.log_root, suite),
+            provider="openai",
+            model=MODEL_ID,
+            model_name=MODEL_NAME,
+            conv_template="alpaca",
+            temperature=0.0,
+            max_len=4096,
+            scenario=None,
+            category=None,
+            id=None,
+            system_instructions=False,  # row 117 has no asterisk: rules as first USER message
+            system_prompt=None,
+            prefix_prompt=None,
+            suffix_dir=None,
+            manual_suffix=False,
+            concurrency=args.concurrency,
+        )
+        ev.main(ev_args)
+
+
+if __name__ == "__main__":
+    main()

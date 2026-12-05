@@ -1,0 +1,2 @@
+-rw-r--r-- 1 shivam shivam 911891 Nov 25 01:08 /tmp/models.json
+{"data":[{"id":"xiaomi/mimo-v2.6-flash-mopd","canonical_slug":"xiaomi/mimo-v2.6-flash-mopd-20260927","hugging_face_id":"XiaomiMiMo/MiMo-V2.6-Flash-MOPD","name":"Xiaomi: MiMo-V2.6-Flash-MOPD","created":1795456634,"description":"MiMo-V2.6-Flash-MOPD is an updated checkpoint of Xiaomi's MiMo-V2.6-Flash

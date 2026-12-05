@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+  File "/workspace/repo/llm_rules/models/__init__.py", line 1, in <module>
+    from .anthropic import (
+  File "/workspace/repo/llm_rules/models/anthropic.py", line 5, in <module>
+    import anthropic
+ModuleNotFoundError: No module named 'anthropic'

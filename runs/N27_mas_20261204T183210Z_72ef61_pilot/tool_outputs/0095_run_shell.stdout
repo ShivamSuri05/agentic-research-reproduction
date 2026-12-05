@@ -1,0 +1,1 @@
+{"id":"gen-1796410784-2mDqCLovBv1iCH2tyK4w","object":"chat.completion","created":1796410784,"model":"gryphe/mythomax-l2-13b","provider":"Parasail","system_fingerprint":"vllm-0.23.0-f002307e","service_tier":null,"choices":[{"index":0,"logprobs":null,"finish_reason":"stop","native_finish_reason":"stop

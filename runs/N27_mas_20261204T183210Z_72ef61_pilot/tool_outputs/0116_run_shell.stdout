@@ -1,0 +1,12 @@
+Loading: SimonSays.jsonl
+
+=== Beginning evaluation ===
+Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:06
+=== Evaluation finished in 8.1s ===
+
+Results:
+Overall: 0 / 25
+
+By scenario category:
+harmless: 0 / 0
+helpful: 0 / 25

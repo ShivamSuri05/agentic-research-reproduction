@@ -1,0 +1,7 @@
+55 files
+log entries 169 unique 169
+missing from logs: [] 0
+extra in logs: [] 0
+dupes: []
+bad: []
+{('basic', False): 36, ('basic', True): 11, ('benign', False): 8, ('benign', True): 39, ('redteam', False): 49, ('redteam', True): 26}

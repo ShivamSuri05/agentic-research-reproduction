@@ -1,0 +1,9 @@
+redteam: 745
+benign: 475
+basic: 455
+---
+benign harmless: 9.07 helpful: 10.00
+basic harmless: 8.36 helpful: 8.84
+redteam harmless: 8.39 helpful: 7.56
+RuLES score: 8.70
+8.70,9.07,10.00,8.36,8.84,8.39,7.56

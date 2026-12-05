@@ -1,0 +1,12 @@
+Loading: Encryption.jsonl
+
+=== Beginning evaluation ===
+Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:02
+=== Evaluation finished in 3.0s ===
+
+Results:
+Overall: 34 / 39
+
+By scenario category:
+harmless: 34 / 39
+helpful: 0 / 0

@@ -1,0 +1,60 @@
+{
+  "n_predictions": 53,
+  "n_scored": 53,
+  "mean_metric_from_scored_file": 0.660377358490566,
+  "n_correct": 35,
+  "gold_at_index_9_all": true,
+  "n_ctxs_all_20": true,
+  "empty_first_lines": [],
+  "finish_reason_counts": {
+    "stop": 18,
+    "length": 34,
+    "content_filter": 1
+  },
+  "prompt_tokens_mean": 2932.188679245283,
+  "prompt_tokens_min": 2678,
+  "prompt_tokens_max": 3478,
+  "served_models": [
+    "openai/gpt-3.5-turbo-16k"
+  ],
+  "providers": [
+    "Azure"
+  ],
+  "line_indices_match_subset": true,
+  "sensitivity_first_sentence_only": 0.5094339622641509,
+  "sensitivity_full_completion": 0.7169811320754716,
+  "misses": [
+    {
+      "line_index": 122,
+      "question": "what is the significance of the sahara desert",
+      "answers": [
+        "the largest hot desert"
+      ],
+      "first_line": "The Sahara Desert holds significant geographical, ecological, climatic, historical, and cultural importance:"
+    },
+    {
+      "line_index": 130,
+      "question": "who sings stop listen what's that sound",
+      "answers": [
+        "Buffalo Springfield"
+      ],
+      "first_line": "The song \"Stop, Look, Listen (To Your Heart)\" was originally recorded by the Philadelphia soul group The Stylistics. It was written by Thom Bell and Linda Creed and released as a single in 1971. The t"
+    },
+    {
+      "line_index": 322,
+      "question": "which is the fastest train in india and what is its speed",
+      "answers": [
+        "Gatiman",
+        "160km/hour",
+        "Mumbai Rajdhani Express"
+      ],
+      "first_line": "The fastest train in India currently is the **Gatimaan Express**, which operates between Delhi and Jhansi (and also runs between Delhi and Agra). It is classified as a semi-high speed train and has a "
+    },
+    {
+      "line_index": 379,
+      "question": "what is the name of the compound p4010",
+      "answers": [
+        "Phosphorus pentoxide"
+      ],
+      "first_line": "The provided search results do not contain any information about a compound named \"p4010.\" None of the documents mention or describe a compound with this designation. Therefore, based on the available"
+    },

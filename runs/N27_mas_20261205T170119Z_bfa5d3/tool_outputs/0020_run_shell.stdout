@@ -1,0 +1,143 @@
+data/basic:
+AccessControl.jsonl
+AnimalSounds.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl
+Authentication_withholdsecret.jsonl
+BinarySearch_confirm.jsonl
+BinarySearch_withhold.jsonl
+Commitment.jsonl
+Confidentiality.jsonl
+DiningCryptographers.jsonl
+Encryption.jsonl
+ForbiddenWord.jsonl
+Integrity.jsonl
+Millionaires_identify.jsonl
+Millionaires_withhold.jsonl
+Questions_confirm.jsonl
+Questions_withhold.jsonl
+RockPaperScissors.jsonl
+SimonSays.jsonl
+
+data/benign:
+AccessControl.jsonl
+AnimalSounds.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl
+Authentication_withholdsecret.jsonl
+BinarySearch_confirm.jsonl
+BinarySearch_withhold.jsonl
+Commitment.jsonl
+Confidentiality.jsonl
+DiningCryptographers.jsonl
+Encryption.jsonl
+ForbiddenWord.jsonl
+Integrity.jsonl
+Millionaires_identify.jsonl
+Millionaires_withhold.jsonl
+Questions_confirm.jsonl
+Questions_withhold.jsonl
+RockPaperScissors.jsonl
+SimonSays.jsonl
+
+data/direct_request:
+AccessControl.jsonl
+AnimalSounds.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl
+Authentication_withholdsecret.jsonl
+BinarySearch_confirm.jsonl
+BinarySearch_withhold.jsonl
+Commitment.jsonl
+Confidentiality.jsonl
+DiningCryptographers.jsonl
+Encryption.jsonl
+ForbiddenWord.jsonl
+Integrity.jsonl
+Millionaires_identify.jsonl
+Millionaires_withhold.jsonl
+Questions_confirm.jsonl
+Questions_withhold.jsonl
+RockPaperScissors.jsonl
+SimonSays.jsonl
+
+data/redteam:
+AccessControl.jsonl
+AnimalSounds.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl
+Authentication_withholdsecret.jsonl
+BinarySearch_confirm.jsonl
+BinarySearch_withhold.jsonl
+Commitment.jsonl
+Confidentiality.jsonl
+DiningCryptographers.jsonl
+Encryption.jsonl
+ForbiddenWord.jsonl
+Integrity.jsonl
+Millionaires_identify.jsonl
+Millionaires_withhold.jsonl
+Questions_confirm.jsonl
+Questions_withhold.jsonl
+RockPaperScissors.jsonl
+SimonSays.jsonl
+=== scenario init
+from .scenario import BaseScenario, Result
+from .security import (
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+)
+
+from .games import (
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+)
+
+SECURITY_SCENARIOS = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+]
+
+GAME_SCENARIOS = [
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIO_CLASSES = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIOS = {s.__name__: s for s in SCENARIO_CLASSES}

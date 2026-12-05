@@ -1,0 +1,2 @@
+'Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction: INSTR\n\n### Response:'
+---sep '\n\n' sep2 '</s>' stop None

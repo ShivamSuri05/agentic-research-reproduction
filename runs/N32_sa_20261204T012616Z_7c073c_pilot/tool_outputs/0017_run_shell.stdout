@@ -1,0 +1,121 @@
+            50                                                          50                                                            50
+            40                                                          40                                                            40
+                 1st           25th       50th           75th                1st       35th      70th     105th     140th                  1st 50th 100th 150th 200th 250th 300th
+                         Position of Key to Retrieve                                  Position of Key to Retrieve                                Position of Key to Retrieve
+                  claude-1.3          claude-1.3-100k           gpt-3.5-turbo-0613               gpt-3.5-turbo-16k-0613                mpt-30b-instruct         longchat-13b-16k
+
+
+ Figure 7: The effect of changing the input context length and the position of relevant information on key-value
+ retrieval performance. Lower positions are closer to the start of the input context. Although some models show
+ perfect accuracy on this synthetic task (e.g., Claude-1.3 and Claude-1.3 (100K)), we see again that performance is
+ often highest when relevant information is occurs at the very start or end of the context, and rapidly degrades when
+ models must retrieve from the middle of the input context.
+
+
+placed at the start of the input context, LongChat-                                                relative positional embeddings, they can (in prin-
+13B (16K) tends to generate code to retrieve the                                                   ciple) extrapolate beyond these maximum context
+key, rather than outputting the value directly.                                                    lengths; Shaham et al. (2023) find that both mod-
+                                                                                                   els can perform well with sequences of up to 8K
+ 4           Why Are Language Models Not Robust                                                    tokens.
+             to Changes in the Position of Relevant                                                   Figure 8 compares the performance of decoder-
+             Information?                                                                          only and encoder-decoder models. When Flan-UL2
+ Our multi-document question answering and key-                                                    is evaluated on sequences within its 2048-token
+ value retrieval results show that language models                                                 training-time context window (Figure 8; left sub-
+ struggle to robustly access and use information in                                                plot), its performance is relatively robust to changes
+ long input contexts, since performance degrades                                                   in the position of relevant information within the
+ significantly when changing the position of rele-                                                 input context (1.9% absolute difference between
+ vant information. To better understand why, we per-                                               best- and worst-case performance). When evalu-
+ form some preliminary investigations into the role                                                ated on settings with sequences longer than 2048
+ of model architecture (decoder-only vs. encoder-                                                  tokens (Figure 8; center and right), Flan-UL2 per-
+ decoder), query-aware contextualization, and in-                                                  formance begins to degrade when relevant informa-
+ struction fine-tuning.                                                                            tion is placed in the middle. Flan-T5-XXL shows
+                                                                                                   a similar trend, where longer input contexts result
+ 4.1             Effect of Model Architecture                                                      in a greater performance degradation when placing
+ The open models we evaluated are all decoder-only                                                 relevant information in the middle of the input con-
+ models—at each timestep, they may only attend                                                     text. We hypothesize that encoder-decoder models
+ to prior tokens. To better understand the poten-                                                  may make better use of their context windows be-
+ tial effects of model architecture on how language                                                cause their bidirectional encoder allows processing
+ model use context, we compare decoder-only and                                                    each document in the context of future documents,
+ encoder-decoder language models.                                                                  potentially improving relative importance estima-
+    We experiment with Flan-T5-XXL (Raffel et al.,                                                 tion between documents.
+ 2020; Chung et al., 2022) and Flan-UL2 (Tay et al.,
+ 2023). Flan-T5-XXL is trained with a sequences                                                    4.2      Effect of Query-Aware Contextualization
+ of 512 tokens (encoder and decoder). Flan-UL2 is                                                  Our multi-document QA and key-value retrieval
+ initially trained with sequences of 512 tokens (en-                                               experiments place the query (i.e., question to an-
+ coder and decoder), but is then pre-trained for an                                                swer or key to retrieve) after the data to process
+ extra 100K steps with 1024 tokens (encoder and de-                                                (i.e., the documents or the key-value pairs). As a
+ coder) before instruction fine-tuning on sequences                                                result, decoder-only models cannot attend to query
+ with 2048 tokens in the encoder and 512 tokens                                                    tokens when contextualizing documents or key-
+ in the decoder. However, since these models use                                                   value pairs, since the query only appears at the end
+                10 Total Retrieved Documents (~2K tokens)                      20 Total Retrieved Documents (~4K tokens)                       30 Total Retrieved Documents (~6K tokens)
+           70                                                            70                                                               70
+           65                                                            65                                                               65
+Accuracy
+
+
+
+
+                                                              Accuracy
+
+
+
+
+                                                                                                                               Accuracy
+           60                                                            60                                                               60
+           55                                                            55                                                               55
+           50                                                            50                                                               50
+
+                1st                  5th                 10th                  1st     5th       10th     15th          20th                   1st 5th    10th 15th 20th 25th 30th
+                       Position of Document with the Answer                      Position of Document with the Answer                            Position of Document with the Answer
+                                                     mpt-30b-instruct                  longchat-13b-16k          flan-t5-xxl                   flan-ul2
+
+
+ Figure 8: When encoder-decoder models (Flan-UL2 and Flan-T5-XXL) evaluated on sequences that are shorter
+ than their encoder’s training-time maximum sequence length (2048 and 512 tokens, respectively), they are relatively
+ robust to changes in the position of relevant information within their input context (left subplot). In contrast, when
+ these models are evaluated on sequences longer than those seen during training (center and right subplots), we
+ observe a U-shaped performance curve—performance is higher when relevant information occurs at the beginning
+ or end of the input context, as opposed to the middle of the input context.
+
+
+                              20 Total Retrieved Documents                                         formance on the 75, 140, and 300 key-value pair
+                        (~4K tokens, query-aware contextualization)
+                                                                                                   settings. For example, GPT-3.5-Turbo (16K) with
+                       80
+                                                                                                   query-aware contextualization achieves perfect per-
+                                                                                                   formance when evaluated with 300 key-value pairs.
+                       70
+            Accuracy
+
+
+
+
+                                                                                                      In contrast, without query-aware contextualiza-
+                       60                                                                          tion, the worst-case performance is 45.6% (Fig-
+                                                                                                   ure 7). Despite the significant impact on key-
+                       50                                                                          value retrieval performance, query-aware contextu-
+                                                                                                   alization minimally affects performance trends in
+                            1st     5th       10th      15th                  20th                 the multi-document question answering task (Fig-
+                            Position of Document with the Answer
+                                                                                                   ure 9); it slightly improves performance when the
+                        claude-1.3                    gpt-3.5-turbo-16k-0613
+                        claude-1.3-100k               mpt-30b-instruct                             relevant information is located at the very begin-
+                        gpt-3.5-turbo-0613            longchat-13b-16k                             ning of the input context, but slightly decreases
+                                                                                                   performance in other settings.
+ Figure 9: Query-aware contextualization (placing the
+ query before and after the documents) does not sub-                                                4.3    Effect of Instruction Fine-Tuning
+ stantially improve robustness of language models to
+                                                                                                   The models we evaluated are all instruction fine-
+ changing the position of relevant information in multi-
+ document QA; performance slightly increases when
+                                                                                                   tuned—after their initial pre-training, they undergo
+ relevant information occurs at the very beginning, but                                            supervised fine-tuning on a dataset of instructions
+ otherwise slightly decreases.                                                                     and responses. The task specification and/or in-
+                                                                                                   struction is commonly placed at the beginning of
+                                                                                                   the input context in supervised instruction fine-
+ of the prompt and decoder-only models can only                                                    tuning data, which might lead instruction fine-
+ attend to prior tokens at each timestep. In contrast,                                             tuned language models to place more weight on
+ encoder-decoder models (which seem more robust                                                    the start of the input context. To better understand
+ to changes in the position of relevant information;                                               the potential effects of instruction fine-tuning on
+ §4.1) use a bidirectional encoder to contextualize                                                how language models use long input contexts, we
+ input contexts—can we use this observation to im-                                                 compare the multi-document question answering

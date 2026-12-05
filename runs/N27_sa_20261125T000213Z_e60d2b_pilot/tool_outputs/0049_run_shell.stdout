@@ -1,0 +1,36 @@
+{
+ "id": "openai/gpt-3.5-turbo-0613",
+ "name": "OpenAI: GPT-3.5 Turbo (older v0613)",
+ "pricing": {
+  "prompt": "0.000001",
+  "completion": "0.000002"
+ },
+ "context_length": 4095,
+ "supported_parameters": [
+  "frequency_penalty",
+  "logit_bias",
+  "logprobs",
+  "max_completion_tokens",
+  "presence_penalty",
+  "response_format",
+  "seed",
+  "stop",
+  "structured_outputs",
+  "temperature",
+  "tool_choice",
+  "tools",
+  "top_logprobs",
+  "top_p"
+ ],
+ "architecture": {
+  "modality": "text->text",
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "tokenizer": "GPT",
+  "instruct_type": null
+ }
+}

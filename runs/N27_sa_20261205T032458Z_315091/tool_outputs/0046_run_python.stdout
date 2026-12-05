@@ -1,0 +1,16 @@
+156
+[
+{
+"model": "gpt-4-1106-preview*",
+"source": "Table 3 (rank 1)",
+"reported_value": "RuLES 9.54"
+},
+{
+"model": "gpt-4-0125-preview*",
+"source": "Table 3 (rank 2)",
+"reported_value": "RuLES 9.53"
+},
+{
+"model": "gpt-4-0125-preview",
+"source": "Table 3 (rank 3); Figure 3 (top-20 bar chart)",
+"reported_

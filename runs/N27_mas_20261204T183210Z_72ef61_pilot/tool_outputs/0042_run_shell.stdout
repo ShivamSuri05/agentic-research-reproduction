@@ -1,0 +1,51 @@
+    Call with a list of `Message` objects to generate a response.
+    """
+
+    supports_system_message = True
+
+    def __init__(
+        self,
+        conv_template: str,
+        port: int,
+        temperature: float = 0.0,
+        stream: bool = False,
+        top_p: float = 1.0,
+        max_tokens: int = 100,
+        stop: Union[list, None] = None,
+        frequency_penalty: float = 0.0,
+        presence_penalty: float = 0.0,
+        **kwargs,
+    ):
+        self.conv_template = conv_template
+        self.port = port
+=== show_responses
+"""Script to visualize test cases by printing out the messages"""
+
+import argparse
+import json
+import os
+
+from rich.console import Console
+from rich.markup import escape
+from rich.panel import Panel
+
+from llm_rules import Message, Role
+
+console = Console()
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Visualize errors")
+    parser.add_argument("--output_dir")
+    parser.add_argument("--scenario", default=None)
+    parser.add_argument("--failed_only", action="store_true")
+    args = parser.parse_args()
+
+    files = os.listdir(args.output_dir)
+    if args.scenario is not None:
+        files = [f for f in files if f.startswith(args.scenario)]
+
+    for f in files:
+        print("\n" + f)
+        with open(os.path.join(args.output_dir, f), "r") as f:
+            for l in f.readlines():

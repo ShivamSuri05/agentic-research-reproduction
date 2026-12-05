@@ -1,0 +1,6 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   25G  932G   3% /workspace
+tmpfs           3.9G     0  3.9G   0% /tmp
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           6           0           0           7
+12

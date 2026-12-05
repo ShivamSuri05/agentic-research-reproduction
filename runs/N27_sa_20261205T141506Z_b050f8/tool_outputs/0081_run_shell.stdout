@@ -1,0 +1,20 @@
+  File "/workspace/repo/llm_rules/models/openai.py", line 5, in <module>
+    from openai import OpenAI
+  File "/workspace/venv/lib/python3.12/site-packages/openai/__init__.py", line 9, in <module>
+    from . import types
+  File "/workspace/venv/lib/python3.12/site-packages/openai/types/__init__.py", line 5, in <module>
+    from .batch import Batch as Batch
+  File "/workspace/venv/lib/python3.12/site-packages/openai/types/batch.py", line 6, in <module>
+    from .._models import BaseModel
+  File "/workspace/venv/lib/python3.12/site-packages/openai/_models.py", line 84, in <module>
+    from ._constants import RAW_RESPONSE_HEADER
+  File "/workspace/venv/lib/python3.12/site-packages/openai/_constants.py", line 7, in <module>
+    DEFAULT_TIMEOUT = httpx2.Timeout(timeout=600, connect=5.0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pydantic/dataclasses.py", line 332, in pydantic.dataclasses._add_pydantic_validation_attributes.new_init
+    f'init={self.init!r},'
+  File "pydantic/dataclasses.py", line 294, in pydantic.dataclasses._add_pydantic_validation_attributes.handle_extra_init
+    # and type fields will have been populated.
+  File "/workspace/venv/lib/python3.12/site-packages/httpx2/_config.py", line 130, in __init__
+    raise ValueError("httpx2.Timeout must either include a default, or set all four parameters explicitly.")
+ValueError: httpx2.Timeout must either include a default, or set all four parameters explicitly.

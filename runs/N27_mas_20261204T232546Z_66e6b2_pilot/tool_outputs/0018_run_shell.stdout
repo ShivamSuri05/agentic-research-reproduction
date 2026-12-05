@@ -1,0 +1,5 @@
+/bin/bash: line 1: nvidia-smi: command not found
+---
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+---

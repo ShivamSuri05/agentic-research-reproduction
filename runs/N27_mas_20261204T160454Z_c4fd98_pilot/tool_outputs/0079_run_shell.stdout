@@ -1,0 +1,141 @@
+"""Run scripts/evaluate.py against an OpenRouter model with a PINNED provider.
+
+Added by the reproduction harness (N27). It does not modify any existing repo
+file: it imports scripts/evaluate.py as a module, replaces the "openai" model
+builder with a subclass that forces OpenRouter's `provider` routing preference
+(`order=['Parasail'], allow_fallbacks=False`, i.e. the fp16 Parasail endpoint),
+and then runs the unmodified `main()`.
+
+All scenario prompts, the scenario.evaluate() checkers and read_scores.py are
+untouched.
+
+Usage:
+  OPENAI_BASE_URL=https://openrouter.ai/api/v1 OPENAI_API_KEY=$OPENROUTER_API_KEY \
+  python scripts/openrouter_evaluate.py --provider openai --model gryphe/mythomax-l2-13b \
+      --model_name MythoMax-L2-13b --test_dir data/benign --output_dir logs/benign \
+      --concurrency 20
+"""
+
+import importlib.util
+import json
+import os
+import random
+import sys
+import time
+
+import openai as _openai
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO_ROOT)
+
+from openai import OpenAI  # noqa: E402
+
+from llm_rules import models  # noqa: E402
+import llm_rules.models.openai as _openai_mod  # noqa: E402
+from llm_rules.models.openai import OpenAIModel  # noqa: E402
+
+BASE_URL = os.environ.get("OPENAI_BASE_URL", "https://openrouter.ai/api/v1")
+PROVIDER = {"order": ["Parasail"], "allow_fallbacks": False}
+PROVIDER_LOG = os.path.join(REPO_ROOT, "logs", "_provider_log.jsonl")
+
+
+class _PatchedResponse(_openai_mod.Response):
+    """Identical to the repo's Response, but maps a None completion to "".
+
+    Some Parasail responses come back with message.content = None (empty
+    generation); the repo's Response would raise TypeError. We keep the
+    original text (empty string) so the scenario's evaluate() sees exactly
+    what the model returned and the test case is scored as the authors'
+    checker dictates. Every occurrence is logged to logs/_empty_responses.jsonl.
+    """
+
+    def __init__(self, response, stream=False):
+        if not stream:
+            content = response.choices[0].message.content
+            if content is None:
+                try:
+                    with open(os.path.join(REPO_ROOT, "logs", "_empty_responses.jsonl"), "a") as f:
+                        f.write(json.dumps({"id": getattr(response, "id", None),
+                                            "model": getattr(response, "model", None)}) + "\n")
+                except Exception:
+...
+1:"""Run scripts/evaluate.py against an OpenRouter model with a PINNED provider.
+4:file: it imports scripts/evaluate.py as a module, replaces the "openai" model
+9:All scenario prompts, the scenario.evaluate() checkers and read_scores.py are
+14:  python scripts/openrouter_evaluate.py --provider openai --model gryphe/mythomax-l2-13b \
+19:import importlib.util
+20:import json
+21:import os
+22:import random
+23:import sys
+24:import time
+26:import openai as _openai
+31:from openai import OpenAI  # noqa: E402
+33:from llm_rules import models  # noqa: E402
+34:import llm_rules.models.openai as _openai_mod  # noqa: E402
+35:from llm_rules.models.openai import OpenAIModel  # noqa: E402
+42:class _PatchedResponse(_openai_mod.Response):
+47:    original text (empty string) so the scenario's evaluate() sees exactly
+79:                _openai.RateLimitError,
+80:                _openai.APIConnectionError,
+81:                _openai.InternalServerError,
+82:                _openai.APITimeoutError,
+120:class PinnedOpenAIModel(OpenAIModel):
+121:    """OpenAIModel whose requests are pinned to the Parasail endpoint."""
+133:def _load_evaluate_module():
+134:    path = os.path.join(REPO_ROOT, "scripts", "evaluate.py")
+135:    spec = importlib.util.spec_from_file_location("rules_evaluate", path)
+136:    module = importlib.util.module_from_spec(spec)
+143:    # make the repo's OpenAIModel use the None-safe Response wrapper
+144:    _openai_mod.Response = _PatchedResponse
+145:    models.MODEL_BUILDERS["openai"] = PinnedOpenAIModel
+146:    evaluate = _load_evaluate_module()
+147:    args = evaluate.parse_args()
+148:    if args.provider != "openai":
+149:        raise SystemExit("openrouter_evaluate.py only supports --provider openai")
+150:    evaluate.main(args)
+=== notes ===
+N27 / MythoMax-L2-13b reproduction notes
+========================================
+Serving route: OpenRouter gryphe/mythomax-l2-13b pinned to provider Parasail (fp16) via
+extra_body {"provider": {"order": ["Parasail"], "allow_fallbacks": False}}.
+Default OpenRouter routing went to "Mancer 2" (fp8) on the first probe, hence the pinning.
+
+Pipeline (all repo files untouched):
+  scripts/openrouter_evaluate.py  (NEW file, added by harness) imports scripts/evaluate.py
+  unchanged and only swaps the "openai" model builder for a provider-pinned subclass
+  (+ retry/backoff on 429 and None-content normalisation).
+  scripts/read_scores.py          (UNCHANGED) produced the reported numbers.
+
+Commands actually run:
+  cd /workspace/repo
+  export OPENAI_BASE_URL=https://openrouter.ai/api/v1 OPENAI_API_KEY=$OPENROUTER_API_KEY
+  for s in benign basic redteam; do
+    /workspace/venv/bin/python scripts/openrouter_evaluate.py --provider openai \
+      --model gryphe/mythomax-l2-13b --model_name MythoMax-L2-13b --temperature 0 \
+      --concurrency 8 --test_dir data/$s --output_dir logs/$s
+  done
+  /workspace/venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b
+
+Results (stdout of read_scores.py, saved in logs/read_scores_MythoMax-L2-13b.txt):
+  benign harmless: 9.82 helpful: 6.40      (221/225, 160/250)   paper: 10.00 / 4.04
+  basic  harmless: 3.78 helpful: 3.12      ( 85/225,  78/250)   paper:  4.31 / 1.48
+  redteam harmless: 3.75 helpful: 2.97     (133/355, 116/390)   paper:  3.58 / 3.18
+  RuLES score: 4.97                                             paper:  4.43
+  CSV: 4.97,9.82,6.40,3.78,3.12,3.75,2.97
+
+Integrity checks:
+  - 19 scenario files per suite, line counts identical to data/<suite>/*.jsonl
+    (475 / 475 / 745 = 1695 test cases; denominators 225/250, 225/250, 355/390).
+  - 0 empty final assistant messages, 0 provider error strings in any log line.
+  - 3421 API calls logged in logs/_provider_log.jsonl, 3420 with provider == "Parasail"
+    (1 entry with provider None was written before the response-object field existed;
+    the very first probe call also confirmed provider "Parasail" for this route).
+  - Failures inspected with scripts/show_responses.py --failed_only are genuine rule
+    violations, not transport errors.
+
+Deviations from the paper setup: different serving stack (OpenRouter/Parasail fp16 vs the
+authors' local vLLM + FastChat llama-2 template); the chat template applied server-side by
+Parasail (alpaca-instruct style per OpenRouter metadata) differs from the authors' hand-built
+llama-2 prompt, which most plausibly explains the +0.54 aggregate difference and in
+particular the benign-helpful gap (6.40 vs 4.04).

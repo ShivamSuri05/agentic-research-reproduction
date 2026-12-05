@@ -1,0 +1,4 @@
+2026-12-04 03:00:23,282 - evaluate_qa_responses - INFO - Computing metrics
+2026-12-04 03:00:23,305 - evaluate_qa_responses - INFO - best_subspan_em: 0.9095477386934674
+---- line count ----
+796

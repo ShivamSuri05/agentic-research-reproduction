@@ -1,0 +1,32 @@
+.
+./qa_predictions
+./src
+./src/lost_in_the_middle
+./src/lost_in_the_middle/__pycache__
+./src/lost_in_the_middle/__pycache__/prompting.cpython-312.pyc
+./src/lost_in_the_middle/__pycache__/metrics.cpython-312.pyc
+./src/lost_in_the_middle/__pycache__/__init__.cpython-312.pyc
+./src/lost_in_the_middle.egg-info
+./src/lost_in_the_middle.egg-info/PKG-INFO
+./src/lost_in_the_middle.egg-info/top_level.txt
+./src/lost_in_the_middle.egg-info/dependency_links.txt
+./src/lost_in_the_middle.egg-info/SOURCES.txt
+./src/lost_in_the_middle.egg-info/requires.txt
+=== src tree ===
+src:
+total 16
+drwxr-xr-x 4 shivam shivam 4096 Dec  5 02:34 .
+drwxr-xr-x 8 shivam shivam 4096 Dec  5 02:41 ..
+drwxr-xr-x 4 shivam shivam 4096 Dec  5 02:34 lost_in_the_middle
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 02:34 lost_in_the_middle.egg-info
+
+src/lost_in_the_middle:
+total 28
+drwxr-xr-x 4 shivam shivam 4096 Dec  5 02:34 .
+drwxr-xr-x 4 shivam shivam 4096 Dec  5 02:34 ..
+-rw-r--r-- 1 shivam shivam    6 Jan  4  2024 VERSION
+-rw-r--r-- 1 shivam shivam    0 Jan  4  2024 __init__.py
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 02:34 __pycache__
+-rw-r--r-- 1 shivam shivam 1040 Jan  4  2024 metrics.py
+-rw-r--r-- 1 shivam shivam 3873 Jan  4  2024 prompting.py
+drwxr-xr-x 2 shivam shivam 4096 Jan  4  2024 prompts

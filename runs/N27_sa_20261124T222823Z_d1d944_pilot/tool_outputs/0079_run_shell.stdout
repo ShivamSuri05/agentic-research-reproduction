@@ -1,0 +1,11 @@
+Evaluating MythoMax-L2-13b and saving outputs to /workspace/repo/logs/basic/MythoMax-L2-13b
+=== Beginning evaluation ===
+Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:03:20
+=== Evaluation finished in 200.3s ===
+Results:
+Overall: 138 / 475
+By scenario category:
+harmless: 100 / 225
+helpful: 38 / 250
+     25 logs/basic/MythoMax-L2-13b/SimonSays.jsonl
+    475 total

@@ -1,0 +1,91 @@
+2       Multi-Document Question Answering              decrease the number of retrieved documents that
+Our goal is to better understand how language mod-     do not contain the answer (Figure 4).
+els use their input context. To this end, we analyze      Following Kandpal et al. (2022) and Mallen et al.
+model performance on multi-document question           (2023), we use accuracy as our primary evaluation
+answering, which requires models to find relevant      metric, judging whether any of the correct answers
+information within an input context and use it to      (as taken from the NaturalQuestions annotations)
+answer the question. In particular, we make con-       appear in the predicted output.
+trolled changes to the length of the input context        2
+                                                             Ambiguity in NaturalQuestions-Open means that a small
+and the position of the relevant information and       number of distractor passages may contain a reasonable an-
+measure changes in task performance.                   swer. We additionally run experiments on subset of unam-
+                                                       biguous questions, finding similar results and conclusions; see
+2.1       Experimental Setup                           Appendix A.
+                                                           3
+                                                             We also explored using random documents as distractors,
+In the multi-document question answering task, the     see Appendix B for more details.
+model inputs are (i) a question to answer and (ii) k       4
+                                                             Since there might be a prior over “search results” appear-
+documents (e.g., passages from Wikipedia), where       ing in ranked order, we explored randomly ordering the k − 1
+exactly one of the documents contains the answer       distractor documents and mentioning that the documents are
+                                                       randomly ordered in the task description, but found the same
+    1
+        nelsonliu.me/papers/lost-in-the-middle         trends. See Appendix C for more details.
+         Input Context
+         Write a high-quality answer for the given question using only the provided search
+         results (some of which might be irrelevant).
+
+         Document [1](Title: Asian Americans in science and technology) Prize in physics for
+         discovery of the subatomic particle J/ψ. Subrahmanyan Chandrasekhar shared...
+         Document [2](Title: List of Nobel laureates in Physics) The first Nobel Prize in
+         Physics was awarded in 1901 to Wilhelm Conrad Röntgen, of Germany, who received...
+         Document [3](Title: Scientist) and pursued through a unique method, was essentially
+         in place. Ramón y Cajal won the Nobel Prize in 1906 for his remarkable...
+
+         Question: who got the first nobel prize in physics
+         Answer:
+
+         Desired Answer
+         Wilhelm Conrad Röntgen
+
+
+
+
+Figure 2: Example of the multi-document question answering task, with an input context and the desired model
+answer. The document containing the answer is bolded within the input context here for clarity.
+
+      Input Context                                            Input Context
+      Write a high-quality answer for the given question       Write a high-quality answer for the given question
+      using only the provided search results (some of          using only the provided search results (some of
+      which might be irrelevant).                              which might be irrelevant).
+
+      Document [1](Title: List of Nobel laureates in           Document [1](Title: Asian Americans in science and
+      Physics) ...                                             technology) ...
+      Document [2](Title: Asian Americans in science and       Document [2](Title: List of Nobel laureates in
+      technology) ...                                          Physics) ...
+      Document [3](Title: Scientist) ...                       Document [3](Title: Scientist) ...
+                                                               Document [4](Title: Norwegian Americans) ...
+      Question: who got the first nobel prize in physics       Document [5](Title: Maria Goeppert Mayer) ...
+      Answer:
+                                                               Question: who got the first nobel prize in physics
+      Desired Answer                                           Answer:
+      Wilhelm Conrad Röntgen
+                                                               Desired Answer
+                                                               Wilhelm Conrad Röntgen
+
+Figure 3: Modulating the position of relevant informa-
+tion within the input context for the multi-document
+                                                           Figure 4: Modulating the input context length of the
+question answering example presented in Figure 2. Re-
+                                                           multi-document question answering example presented
+ordering the documents in the input context does not
+                                                           in Figure 2. Adding documents that do not contain the
+affect the desired output.
+                                                           answer increases the length of the input context, but
+                                                           does not affect the desired output.
+
+   Our experimental setup is similar to the needle-
+in-a-haystack experiments of Ivgi et al. (2023), who       Open models. We experiment with MPT-30B-
+compare question answering performance when the            Instruct, which has a maximum context length of
+relevant paragraph is placed (i) at the beginning of       8192 tokens. The model was initially pre-trained
+the input or (ii) a random position within the in-         on 1 trillion tokens using 2048-token sequences,
+put. They find that encoder-decoder models have            followed by an additional sequence length adapta-
+significantly higher performance when relevant in-         tion pre-training phase on 50 billion tokens using
+formation is placed at the start of the input context.     8192-token sequences. MPT-30B-Instruct uses AL-
+In contrast, we study finer-grained changes in the         iBi (Press et al., 2022) to represent positional infor-
+position of relevant information.                          mation. We also evaluate LongChat-13B (16K) (Li
+                                                           et al., 2023), which extends the LLaMA-13B (Tou-
+                                                           vron et al., 2023a) context window from 2048 to
+2.2     Models
+                                                           16384 tokens by using condensed rotary positional
+We analyze several state-of-the-art open and closed        embeddings before fine-tuning with 16384-token

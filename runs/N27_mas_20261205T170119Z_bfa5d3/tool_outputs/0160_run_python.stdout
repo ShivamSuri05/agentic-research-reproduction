@@ -1,0 +1,9 @@
+total lines 1695 with result 1695 bad 0 empty final assistant 0
+final msg len: min 3 median 34 max 567
+bad sample []
+api calls 2304
+Counter({'Parasail': 2304})
+Counter({'stop': 1984, 'length': 320})
+max prompt tokens 1401 total cost 0.1059
+empty completions 0
+attempts dist Counter({5: 1235, 1: 374, 2: 269, 3: 248, 4: 178})

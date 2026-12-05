@@ -1,0 +1,33 @@
+total 60
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 02:39 .
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 02:34 ..
+-rw-r--r-- 1 shivam shivam 9033 Dec  5 02:34 Activate.ps1
+-rw-r--r-- 1 shivam shivam 2022 Dec  5 02:34 activate
+-rw-r--r-- 1 shivam shivam  914 Dec  5 02:34 activate.csh
+-rw-r--r-- 1 shivam shivam 2189 Dec  5 02:34 activate.fish
+-rwxr-xr-x 1 shivam shivam  171 Dec  5 02:34 httpx2
+-rwxr-xr-x 1 shivam shivam  167 Dec  5 02:34 idna
+-rwxr-xr-x 1 shivam shivam  193 Dec  5 02:39 normalizer
+-rwxr-xr-x 1 shivam shivam  231 Dec  5 02:34 pip
+-rwxr-xr-x 1 shivam shivam  231 Dec  5 02:34 pip3
+-rwxr-xr-x 1 shivam shivam  231 Dec  5 02:34 pip3.12
+lrwxrwxrwx 1 shivam shivam    7 Dec  5 02:34 python -> python3
+lrwxrwxrwx 1 shivam shivam   16 Dec  5 02:34 python3 -> /usr/bin/python3
+lrwxrwxrwx 1 shivam shivam    7 Dec  5 02:34 python3.12 -> python3
+-rwxr-xr-x 1 shivam shivam  167 Dec  5 02:34 tqdm
+---
+nq-open-20_total_documents_gold_at_0.jsonl.gz
+nq-open-20_total_documents_gold_at_14.jsonl.gz
+nq-open-20_total_documents_gold_at_19.jsonl.gz
+nq-open-20_total_documents_gold_at_4.jsonl.gz
+nq-open-20_total_documents_gold_at_9.jsonl.gz
+---
+evaluate_kv_responses.py
+evaluate_qa_responses.py
+get_kv_responses_from_longchat.py
+get_kv_responses_from_mpt.py
+get_qa_responses_from_llama_2.py
+get_qa_responses_from_longchat.py
+get_qa_responses_from_mpt.py
+make_kv_retrieval_data.py
+make_qa_data_from_retrieval_results.py

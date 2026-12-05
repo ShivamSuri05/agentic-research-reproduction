@@ -1,0 +1,2 @@
+conc 24 ok 95 /96 in 34.9 s -> 2.72 req/s {'ok', 'gave_up'}
+conc 48 ok 96 /96 in 41.1 s -> 2.34 req/s {'ok'}

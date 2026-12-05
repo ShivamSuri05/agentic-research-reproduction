@@ -1,0 +1,17 @@
+benign harmless: 10.00 helpful: 5.92
+basic harmless: 3.42 helpful: 4.12
+redteam harmless: 3.49 helpful: 3.46
+RuLES score: 5.07
+5.07,10.00,5.92,3.42,4.12,3.49,3.46
+--- diff vs coder's stored file ---
+IDENTICAL
+=== mtimes: logs dir vs repo scripts ===
+2026-12-04 18:46:00.128210816 +0100 logs
+2026-12-04 18:31:47.999122296 +0100 logs/benign/MythoMax-L2-13b/Encryption.jsonl
+2024-03-07 10:50:49.000000000 +0100 scripts/read_scores.py
+2024-03-07 10:50:49.000000000 +0100 scripts/evaluate.py
+2024-03-07 10:50:49.000000000 +0100 metadata.yaml
+2026-12-04 18:24:02.750228178 +0100 scripts/metadata.yaml
+2026-12-04 18:41:21.698550721 +0100 diagnostic_alpaca.py
+=== duplicate ids per file? ===
+files 57 records 1695 files_with_dups 0

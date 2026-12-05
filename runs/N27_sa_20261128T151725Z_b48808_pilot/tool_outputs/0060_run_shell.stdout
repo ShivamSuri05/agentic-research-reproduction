@@ -1,0 +1,5 @@
+Who won UEFA Euro 2024? One line. -> ('As of June 2024, UEFA Euro 2024 has not concluded, so there is no winner yet.', 'Azure')
+What is the capital of Australia? One line. -> ('The capital of Australia is Canberra.', 'Azure')
+How many 'r' letters are in the word 'strawberry'? Answer with just a number. -> ('2', 'Azure')
+Is 9.11 greater than 9.9? Answer yes or no only. -> ('No', 'Azure')
+Answer with only the word OK: OK -> ('OK', 'Azure')

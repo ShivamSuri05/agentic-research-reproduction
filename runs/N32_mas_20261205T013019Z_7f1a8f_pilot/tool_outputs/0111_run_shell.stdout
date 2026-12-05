@@ -1,0 +1,53 @@
+=== diagnostics.py ===
+#!/usr/bin/env python3
+"""Post-hoc integrity / sensitivity diagnostics for the reproduced run.
+
+The PRIMARY number is produced by the authors' unmodified
+scripts/evaluate_qa_responses.py (first line of model_answer, stripped).
+This script only cross-checks that number and reports sensitivity variants;
+it does not change the reported metric.
+"""
+import json, re, statistics
+from xopen import xopen
+from lost_in_the_middle.metrics import best_subspan_em
+
+BASE = 'qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k'
+preds = [json.loads(l) for l in xopen(BASE + '-predictions.jsonl.gz')]
+scored = [json.loads(l) for l in xopen(BASE + '-predictions-scored.jsonl.gz')]
+vals = [s['metric_best_subspan_em'] for s in scored]
+
+def first_sent(a):
+    line = a.split('\n')[0].strip()
+    parts = re.split(r'(?<=[.!?])\s', line)
+    return parts[0] if parts else line
+
+out = {}
+out['n_predictions'] = len(preds)
+out['n_scored'] = len(scored)
+out['mean_metric_from_scored_file'] = statistics.mean(vals)
+out['n_correct'] = int(sum(vals))
+out['gold_at_index_9_all'] = all([c.get('isgold') for c in p['ctxs']].index(True) == 9 for p in preds)
+out['n_ctxs_all_20'] = all(len(p['ctxs']) == 20 for p in preds)
+out['empty_first_lines'] = [p['line_index'] for p in preds if p['model_answer'].split('\n')[0].strip() == '']
+out['finish_reason_counts'] = {}
+for p in preds:
+    fr = p['model_usage']['finish_reason']
+    out['finish_reason_counts'][fr] = out['finish_reason_counts'].get(fr, 0) + 1
+pt = [p['model_usage']['prompt_tokens'] for p in preds]
+out['prompt_tokens_mean'] = statistics.mean(pt)
+out['prompt_tokens_min'] = min(pt)
+out['prompt_tokens_max'] = max(pt)
+out['served_models'] = sorted({p['model_usage']['response_model'] for p in preds})
+out['providers'] = sorted({str(p['model_usage']['provider']) for p in preds})
+out['line_indices_match_subset'] = [p['line_index'] for p in preds] == json.load(open('/workspace/.ssa/subset.json'))['indices']
+# sensitivity variants (NOT the reported metric)
+fs = [best_subspan_em(first_sent(p['model_answer']), p['answers']) for p in preds]
+out['sensitivity_first_sentence_only'] = statistics.mean(fs)
+full = [best_subspan_em(p['model_answer'], p['answers']) for p in preds]
+out['sensitivity_full_completion'] = statistics.mean(full)
+out['misses'] = [{'line_index': s['line_index'], 'question': s['question'], 'answers': s['answers'],
+                  'first_line': s['model_answer'].split('\n')[0].strip()[:200]}
+                 for s in scored if s['metric_best_subspan_em'] == 0.0]
+print(json.dumps(out, indent=2))
+with open(BASE + '-summary.json', 'w') as f:
+    json.dump({k: v for k, v in out.items() if k != 'misses'}, f, indent=2)

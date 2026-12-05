@@ -1,0 +1,3 @@
+top-level pricing: {'prompt': '0.0000003', 'completion': '0.0000005', 'input_cache_read': '0.0000002'} ctx 8192
+=== repo py mtimes ===
+     22 2024-03-07 llm_rules/__init__.py

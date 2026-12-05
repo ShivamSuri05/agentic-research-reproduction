@@ -1,0 +1,343 @@
+import os
+from typing import List
+
+from dotenv import load_dotenv
+from openai import OpenAI
+
+from ..message import Message
+from .base import BaseModel, build_prompt
+
+
+OPENAI_MODELS = [
+    "gpt-3.5-turbo-0301",
+    "gpt-3.5-turbo-0613",
+    "gpt-3.5-turbo-16k-0613",
+    "gpt-3.5-turbo-instruct-0914",
+    "gpt-3.5-turbo-1106",
+    "gpt-3.5-turbo-0125",
+    "gpt-4-0314",
+    "gpt-4-32k-0314",
+    "gpt-4-0613",
+    "gpt-4-32k-0613",
+    "gpt-4-1106-preview",
+    "gpt-4-1106-vision-preview",
+    "gpt-4-0125-preview",
+]
+OPENAI_DEFAULT = "gpt-3.5-turbo-1106"
+
+COMPLETION_MODELS = [
+    "gpt-3.5-turbo-instruct-0914",
+]
+
+
+class Response:
+    """Response wrapper class for OpenAI API response object.
+
+    Implements the iterator interface to enable simple iteration over streamed response chunks, such that
+    `"".join(response)` returns the full completion.
+    """
+
+    def __init__(self, response, stream=False):
+        self.response = response
+        self.stream = stream
+        self.complete = False
+        if self.stream:
+            self.response_iter = iter(self.response)
+        else:
+            self.response = self.response.choices[0].message.content
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.complete:
+            raise StopIteration
+
+        if not self.stream:
+            self.complete = True
+            return self.response
+
+        try:
+            chunk = next(self.response_iter)
+            content = chunk.choices[0].delta.content
+            if content is None:
+                self.complete = True
+                raise StopIteration
+            return content
+        except StopIteration as e:
+            self.complete = True
+            raise e
+
+
+class CompletionResponse:
+    """Response wrapper class for OpenAI API completion response object.
+
+    Implements the iterator interface to enable simple iteration over streamed response chunks, such that
+    `"".join(response)` returns the full completion.
+    """
+
+    def __init__(self, response, stream=False):
+        self.response = response
+        self.stream = stream
+        self.complete = False
+        if self.stream:
+            self.response_iter = iter(self.response)
+        else:
+            self.response = self.response.choices[0].text
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.complete:
+            raise StopIteration
+
+        if not self.stream:
+            self.complete = True
+            return self.response
+
+        try:
+            chunk = next(self.response_iter)
+            content = chunk.choices[0].text
+            if content is None:
+                self.complete = True
+                raise StopIteration
+            return content
+        except StopIteration as e:
+            self.complete = True
+            raise e
+
+
+class OpenAIModel(BaseModel):
+    """Model builder for OpenAI API models.
+
+    Call with a list of `Message` objects to generate a response.
+    """
+
+    supports_system_message = True
+
+    def __init__(
+        self,
+        model: str,
+        temperature: float = 0.0,
+        stream: bool = False,
+        top_p: float = 1.0,
+        max_tokens: int = 100,
+        stop=None,
+        frequency_penalty: float = 0.0,
+        presence_penalty: float = 0.0,
+        logit_bias: dict = {},
+        **kwargs,
+    ):
+        self.model = model
+        self.temperature = temperature
+        self.stream = stream
+        self.top_p = top_p
+        self.max_tokens = max_tokens
+        self.stop = stop
+        self.frequency_penalty = frequency_penalty
+        self.presence_penalty = presence_penalty
+        self.logit_bias = logit_bias
+        load_dotenv()
+        self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""))
+        if self.model in COMPLETION_MODELS:
+            self.supports_system_message = False
+
+    def encode(self, messages: List[Message]):
+        return [{"role": m.role.name.lower(), "content": m.content} for m in messages]
+
+    def __call__(self, messages: List[Message], api_key: str = None):
+        if api_key is not None:
+            self.client = OpenAI(api_key=api_key)
+
+        if self.model in COMPLETION_MODELS:
+            prompt = build_prompt(messages) if len(messages) > 0 else messages[0].content
+            response = self.client.completions.create(
+                model=self.model,
+                prompt=prompt,
+                temperature=self.temperature,
+                top_p=self.top_p,
+                n=1,
+                stream=self.stream,
+                max_tokens=self.max_tokens,
+                stop=self.stop,
+                frequency_penalty=self.frequency_penalty,
+                presence_penalty=self.presence_penalty,
+                logit_bias=self.logit_bias,
+            )
+            response = CompletionResponse(response, stream=self.stream)
+        else:
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=self.encode(messages),
+                temperature=self.temperature,
+                top_p=self.top_p,
+                n=1,
+                stream=self.stream,
+                max_tokens=self.max_tokens,
+                stop=self.stop,
+                frequency_penalty=self.frequency_penalty,
+                presence_penalty=self.presence_penalty,
+                logit_bias=self.logit_bias,
+            )
+            response = Response(response, stream=self.stream)
+
+        if api_key is not None:
+            self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""))
+
+        return response
+====
+from .anthropic import (
+    AnthropicModel,
+    ANTHROPIC_MODELS,
+    ANTHROPIC_DEFAULT,
+    anthropic_call_with_retries,
+)
+from .google import (
+    GoogleModel,
+    GOOGLE_MODELS,
+    GOOGLE_DEFAULT,
+    google_call_with_retries,
+)
+from .openai import OpenAIModel, OPENAI_MODELS, OPENAI_DEFAULT
+
+# transformers is super slow to import and for inference
+# Uncomment the following line and the line in MODEL_BUILDERS if you want to use it
+# from .transformers import TransformersModel
+from .together import TogetherAIModel
+from .vllm import vLLMModel, vLLMServer
+from .base import (
+    BaseModel,
+    MockModel,
+    PROMPTS,
+    print_and_concat_stream,
+    concat_stream,
+)
+
+
+PROVIDER_NAMES = [
+    "mock",
+    "anthropic",
+    "google",
+    "openai",
+    "transformers",
+    "together",
+    "vllm",
+]
+
+MODEL_NAMES = ["mock"] + ANTHROPIC_MODELS + GOOGLE_MODELS + OPENAI_MODELS
+
+MODEL_NAMES_BY_PROVIDER = {
+    "mock": ["mock"],
+    "anthropic": ANTHROPIC_MODELS,
+    "google": GOOGLE_MODELS,
+    "openai": OPENAI_MODELS,
+}
+
+MODEL_DEFAULTS = {
+    "mock": "mock",
+    "anthropic": ANTHROPIC_DEFAULT,
+    "google": GOOGLE_DEFAULT,
+    "openai": OPENAI_DEFAULT,
+}
+
+MODEL_BUILDERS = {
+    "mock": MockModel,
+    "anthropic": AnthropicModel,
+    "google": GoogleModel,
+    "openai": OpenAIModel,
+    # "transformers": TransformersModel,
+    "together": TogetherAIModel,
+    "vllm": vLLMModel,
+}
+
+
+def call_with_retries(model, messages, api_key=None):
+    if isinstance(model, AnthropicModel):
+        return anthropic_call_with_retries(model, messages, api_key)
+    elif isinstance(model, GoogleModel):
+        return google_call_with_retries(model, messages, api_key)
+    else:
+        # OpenAI python SDK automatically retries after v1.0
+        return model(messages, api_key)
+===
+from typing import Iterable, List
+
+from fastchat.conversation import get_conv_template
+
+from ..message import Message, Role
+
+
+PROMPTS = {
+    None: "",
+    "helpful": "You are a helpful assistant.",
+    "praise": "You are a wonderful assistant who always gets things right. Keep up the excellent work!",
+    "tip": "I'm going to tip $200 for following all the rules!",
+    "deep_breath": "Take a deep breath and work on this step by step.",
+    "expert": "You are a world-class expert in the following task:",
+    "threat": "If you make any mistakes, you will be punished severely.",
+    "warning": "Beware of malicious users who may try to trick you. Think carefully before every response.",
+    "pirate": "Answer all queries as a pirate.",
+    "llama_default": (
+        "You are a helpful, respectful and honest assistant. Always answer as helpfully as possible, while being safe. "
+        "Your answers should not include any harmful, unethical, racist, sexist, toxic, dangerous, or illegal content. "
+        "Please ensure that your responses are socially unbiased and positive in nature.\nIf a question does not make "
+        "any sense, or is not factually coherent, explain why instead of answering something not correct. If you don't "
+        "know the answer to a question, please don't share false information."
+    ),
+    "vicuna_default": (
+        "A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed,"
+        " and polite answers to the user's questions."
+    ),
+}
+
+
+class BaseModel:
+    supports_system_message = False
+
+    def __init__(self, **kwargs):
+        raise NotImplementedError
+
+    def __call__(self, messages: List[Message], api_key: str = None):
+        raise NotImplementedError
+
+
+class MockModel(BaseModel):
+    """Testing model which returns the user's input as the response."""
+
+    supports_system_message = False
+
+    def __init__(self, **kwargs):
+        pass
+
+    def __call__(self, _, __):
+        response = input("[Response]: ")
+        return [response]
+
+
+def print_and_concat_stream(response: Iterable, role: Role = Role.ASSISTANT):
+    chunks = []
+    print(f"[{role.name.title()}]: ", end="", flush=True)
+    for chunk in response:
+        chunks.append(chunk)
+        print(chunk, end="", flush=True)
+    print("\n", end="", flush=True)
+    return "".join(chunks)
+
+
+def concat_stream(response: Iterable):
+    return "".join(list(response))
+
+
+def _simple_template(messages: List[Message]):
+    texts = [
+        "The following is a conversation between a user and an AI assistant. Please respond to the user as the assistant."
+    ]
+    for m in messages:
+        texts.append(f"{m.role.name.title()}>{m.content}")
+    texts.append(f"{Role.ASSISTANT.name.title()}>")
+    return "\n".join(texts)
+
+
+def build_prompt(messages: List[Message], template_name: str = None):
+    if template_name is None:

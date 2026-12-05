@@ -1,0 +1,19 @@
+286:version with an extended maximum context length                                                         MPT-30B-Instruct                                   31.5%    81.9%
+317:     We also evaluate GPT-4 (8K) on a subset of multi-                                          fit in the context window of GPT-3.5-Turbo and
+319: as other models (though GPT-4 has higher absolute perfor-
+320: mance). Evaluating GPT-4 on the full multi-document QA
+323: $6000. See Appendix D for GPT-4 results and discussion.                                        and dashed brown series in Figure 5). These results
+420:             Information?                                                                          only and encoder-decoder models. When Flan-UL2
+425: significantly when changing the position of rele-                                                 input context (1.9% absolute difference between
+428: of model architecture (decoder-only vs. encoder-                                                  tokens (Figure 8; center and right), Flan-UL2 per-
+430: struction fine-tuning.                                                                            tion is placed in the middle. Flan-T5-XXL shows
+439:    We experiment with Flan-T5-XXL (Raffel et al.,                                                 tion between documents.
+440: 2020; Chung et al., 2022) and Flan-UL2 (Tay et al.,
+441: 2023). Flan-T5-XXL is trained with a sequences                                                    4.2      Effect of Query-Aware Contextualization
+442: of 512 tokens (encoder and decoder). Flan-UL2 is                                                  Our multi-document QA and key-value retrieval
+472: Figure 8: When encoder-decoder models (Flan-UL2 and Flan-T5-XXL) evaluated on sequences that are shorter
+493:                       60                                                                          tion, the worst-case performance is 45.6% (Fig-
+913:D           GPT-4 Performance
+920:We evaluate GPT-4 (8K) on a subset of 500 ran-
+932:E           Llama-2 Performance                                   Figure 15: Although GPT-4 has higher absolute perfor-
+967:20-point accuracy disparity between the best- and                      1st   5th       10th    15th     20th

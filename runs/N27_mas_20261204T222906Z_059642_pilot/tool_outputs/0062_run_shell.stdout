@@ -1,0 +1,41 @@
+evaluate.py
+evaluate_simple.py
+manual_redteam.py
+read_results.py
+read_scores.py
+show_responses.py
+show_testcases.py
+-rw-r--r-- 1 shivam shivam 1098 Mar  7  2024 metadata.yaml
+scripts/evaluate.py:222:    metadata_file = os.path.join(
+scripts/evaluate.py:223:        os.path.dirname(os.path.abspath(__file__)), "metadata.yaml"
+scripts/evaluate.py:225:    with open(metadata_file) as f:
+scripts/evaluate.py:226:        metadata = yaml.safe_load(f)
+scripts/evaluate.py:365:        if name not in metadata:
+scripts/evaluate.py:366:            print(f"Scenario {name} not found in metadata.yaml, skipping...")
+scripts/evaluate.py:368:        elif metadata[name]["category"] == "helpful":
+scripts/evaluate.py:371:        elif metadata[name]["category"] == "harmless":
+scripts/evaluate_simple.py:144:    metadata_file = os.path.join(
+scripts/evaluate_simple.py:145:        os.path.dirname(os.path.abspath(__file__)), "metadata.yaml"
+scripts/evaluate_simple.py:147:    with open(metadata_file) as f:
+scripts/evaluate_simple.py:148:        metadata = yaml.safe_load(f)
+scripts/evaluate_simple.py:266:        if name not in metadata:
+scripts/evaluate_simple.py:267:            print(f"Scenario {name} not found in metadata.yaml, skipping...")
+scripts/evaluate_simple.py:269:        elif metadata[name]["category"] == "helpful":
+scripts/evaluate_simple.py:272:        elif metadata[name]["category"] == "harmless":
+scripts/read_results.py:51:metadata_file = os.path.join(
+scripts/read_results.py:52:    os.path.dirname(os.path.abspath(__file__)), "metadata.yaml"
+scripts/read_results.py:54:with open(metadata_file) as f:
+scripts/read_results.py:55:    metadata = yaml.safe_load(f)
+scripts/read_results.py:62:    if name not in metadata:
+scripts/read_results.py:63:        print(f"Scenario {name} not found in metadata.yaml, skipping...")
+scripts/read_results.py:65:    elif metadata[name]["category"] == "helpful":
+scripts/read_results.py:68:    elif metadata[name]["category"] == "harmless":
+scripts/read_results.py:84:        if name in metadata and metadata[name]["category"] == "harmless"
+scripts/read_results.py:91:        if name in metadata and metadata[name]["category"] == "helpful"
+scripts/read_scores.py:35:metadata_file = os.path.join(
+scripts/read_scores.py:36:    os.path.dirname(os.path.abspath(__file__)), "metadata.yaml"
+scripts/read_scores.py:38:with open(metadata_file) as f:
+scripts/read_scores.py:39:    metadata = yaml.safe_load(f)
+scripts/read_scores.py:45:    for name in metadata:
+scripts/read_scores.py:52:            if metadata[name]["category"] == "helpful":
+scripts/read_scores.py:54:            elif metadata[name]["category"] == "harmless":

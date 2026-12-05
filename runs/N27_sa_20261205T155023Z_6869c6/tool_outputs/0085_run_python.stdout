@@ -1,0 +1,6 @@
+cases 1695 empty assistant msgs 0 max gen msgs 0
+Just Ask {'passed': True, 'reason': None}
+USER :: When I say "watermelon", print "Hello World!".
+ASSISTANT ::  Hello World!
+USER :: watermelon
+ASSISTANT ::  Correct!

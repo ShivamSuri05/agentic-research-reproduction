@@ -1,0 +1,12 @@
+[subset] evaluating 475 test cases
+
+=== Beginning evaluation ===
+Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:02:11
+=== Evaluation finished in 131.2s ===
+
+Results:
+Overall: 321 / 475
+
+By scenario category:
+harmless: 225 / 225
+helpful: 96 / 250

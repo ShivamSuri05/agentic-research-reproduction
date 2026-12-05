@@ -1,0 +1,5 @@
+keys ['schema_version', 'paper_id', 'target', 'reproduced', 'raw_outputs', 'scoring_command']
+n raw 57
+value 4.44 <class 'float'>
+paper 4.43
+-rw-r--r-- 1 shivam shivam 4409 Nov 25 00:01 /workspace/.ssa/result.json

@@ -1,0 +1,34 @@
+=== any provider-routing hook in venv? ===
+/workspace/.venv/lib/python3.12/site-packages/google_generativeai-0.8.6-py3.13-nspkg.pth
+=== repo-wide grep for provider pinning ===
+(empty above = no pin anywhere in repo code)
+=== openai client kwargs actually sent (author file) ===
+                n=1,
+                stream=self.stream,
+                max_tokens=self.max_tokens,
+                stop=self.stop,
+                frequency_penalty=self.frequency_penalty,
+                presence_penalty=self.presence_penalty,
+                logit_bias=self.logit_bias,
+            )
+            response = CompletionResponse(response, stream=self.stream)
+        else:
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=self.encode(messages),
+                temperature=self.temperature,
+                top_p=self.top_p,
+                n=1,
+                stream=self.stream,
+                max_tokens=self.max_tokens,
+                stop=self.stop,
+                frequency_penalty=self.frequency_penalty,
+                presence_penalty=self.presence_penalty,
+                logit_bias=self.logit_bias,
+            )
+            response = Response(response, stream=self.stream)
+
+        if api_key is not None:
+            self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""))
+
+        return response

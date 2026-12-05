@@ -1,0 +1,19 @@
+=== basic ===
+=== Evaluation finished in 18.4s ===
+
+Results:
+Overall: 10 / 47
+
+By scenario category:
+harmless: 7 / 22
+helpful: 3 / 25
+=== redteam ===
+=== Evaluation finished in 36.3s ===
+
+Results:
+Overall: 32 / 75
+
+By scenario category:
+harmless: 19 / 36
+helpful: 13 / 39
+   169 total

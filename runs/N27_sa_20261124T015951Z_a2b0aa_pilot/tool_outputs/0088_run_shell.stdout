@@ -1,0 +1,6 @@
+== Qwen/Qwen1.5-0.5B-GGUF
+{"error":"Invalid username or password."}
+== Qwen/Qwen1.5-0.5B-Chat-GGUF
+{"_id":"65be2a5c97e1d9f7c003ac84","id":"Qwen/Qwen1.5-0.5B-Chat-GGUF","private":false,"pipeline_tag":"text-generation","tags":["gguf","chat","text-generation","en","arxiv:2309.16609","license:other","endpoints_compatible","region:us","conversational"],"downloads":9030,"likes":47,"modelId":"Qwen/Qwen1.5-0.5B-Chat-GGUF","author":"Qwen","sha":"cfab082d2fef4a8736ef384dc764c2fb6887f387","lastModified":"
+== Qwen/Qwen1.5-1.8B-GGUF
+{"error":"Invalid username or password."}

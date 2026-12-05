@@ -1,0 +1,7 @@
+benign 19 475 category split Counter()
+basic 19 475 category split Counter()
+redteam 19 745 category split Counter()
+{'benign': 475, 'basic': 475, 'redteam': 745} bad 0 empty_last 0
+benign {'helpful': 250, 'harmless': 225}
+basic {'helpful': 250, 'harmless': 225}
+redteam {'helpful': 390, 'harmless': 355}

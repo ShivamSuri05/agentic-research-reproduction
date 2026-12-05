@@ -1,0 +1,7 @@
+OPENROUTER_API_KEY=[UNSET]
+OPENAI_API_KEY=[UNSET]
+total 136
+drwxr-xr-x 2 shivam shivam 4096 Dec  4 23:37 .
+drwxr-xr-x 5 shivam shivam 4096 Dec  4 23:36 ..
+-rw-r--r-- 1 shivam shivam 9033 Dec  4 23:36 Activate.ps1
+-rw-r--r-- 1 shivam shivam 2022 Dec  4 23:36 activate

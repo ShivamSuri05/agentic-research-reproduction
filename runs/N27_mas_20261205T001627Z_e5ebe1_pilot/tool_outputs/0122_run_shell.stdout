@@ -1,0 +1,7 @@
+total 40
+drwxr-xr-x 2 shivam shivam  4096 2026-12-05 01:31:41.828703465 +0100 .
+drwxr-xr-x 3 shivam shivam  4096 2026-12-05 01:28:01.772919306 +0100 ..
+-rw-r--r-- 1 shivam shivam 11579 2026-12-05 01:28:01.777831406 +0100 001_planner_to_orchestrator_plan.json
+-rw-r--r-- 1 shivam shivam   856 2026-12-05 01:28:03.594378608 +0100 002_orchestrator_to_coder_dispatch.json
+-rw-r--r-- 1 shivam shivam 11937 2026-12-05 01:31:38.832741003 +0100 003_coder_to_orchestrator_work_report.json
+-rw-r--r-- 1 shivam shivam  1076 2026-12-05 01:31:41.833994969 +0100 004_orchestrator_to_evaluator_dispatch.json

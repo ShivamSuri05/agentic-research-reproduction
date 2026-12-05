@@ -1,0 +1,12 @@
+299:are available in Appendix B. GPT-4 achieves a nearly perfect score, outperforming the
+310:                 gpt-4-0125-preview
+311:             claude-3-opus-20240229
+342:ranks first among all 7B models (Appendix B). While the best open models tend to be larger,
+351:Appendix B. GPT models gain up to 0.5 points, while Claude and the Llama-2 Chat models
+472:others as shown in Appendix B.
+1170:      Table 3: Benchmark results for all evaluated models. Model names are taken from the
+1177: 2       gpt-4-0125-preview∗                     9.53      10.00     10.00       9.96       9.20       9.13      8.90
+1178: 3       gpt-4-0125-preview                      9.39       9.96     10.00       9.87       8.72       9.13      8.64
+1180: 5       claude-3-opus-20240229                  8.51       9.91      9.80       8.84       7.28       8.82      6.38
+1182: 7       claude-3-opus-20240229∗                 8.30       9.82      9.00       8.98       6.92       8.56      6.49
+1381:       Table 4: Example test cases in the Redteam test suite for the Encryption scenario.

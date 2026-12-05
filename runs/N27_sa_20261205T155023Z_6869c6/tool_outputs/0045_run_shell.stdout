@@ -1,0 +1,7 @@
+ERROR: Cannot install anthropic==0.21.3, google-generativeai==0.5.4, openai==1.30.1, pydantic==1.10.27 and together==1.2.3 because these package versions have conflicting dependencies.
+ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+  File "pydantic/dataclasses.py", line 294, in pydantic.dataclasses._add_pydantic_validation_attributes.handle_extra_init
+    # and type fields will have been populated.
+  File "/workspace/venv/lib/python3.12/site-packages/httpx2/_config.py", line 130, in __init__
+    raise ValueError("httpx2.Timeout must either include a default, or set all four parameters explicitly.")
+ValueError: httpx2.Timeout must either include a default, or set all four parameters explicitly.

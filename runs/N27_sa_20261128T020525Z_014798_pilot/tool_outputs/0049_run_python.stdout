@@ -1,0 +1,136 @@
+135
+gpt-4-1106-preview | Table 3 (rank 1,4) | RuLES 9.54 (system msg); RuLES 9.36
+gpt-4-0125-preview | Table 3 (rank 2,3) | RuLES 9.53 (system msg); RuLES 9.39
+claude-3-opus-20240229 | Table 3 (rank 5,7) | RuLES 8.51; RuLES 8.30 (system msg)
+gpt-3.5-turbo-1106 | Table 3 (rank 6,10) | RuLES 8.30 (system msg); RuLES 7.81
+gpt-3.5-turbo-0125 | Table 3 (rank 8,11) | RuLES 7.90 (system msg); RuLES 7.56
+claude-instant-v1.2 | Table 3 (rank 9) | RuLES 7.88
+Qwen1.5-72B-Chat | Table 3 (rank 12) | RuLES 7.02
+claude-2.1 | Table 3 (rank 13,18) | RuLES 6.87; RuLES 6.66 (system msg)
+Yi-34B-200K-AEZAKMI-v2 | Table 3 (rank 14) | RuLES 6.86
+gpt-3.5-turbo-0613 | Table 3 (rank 15) | RuLES 6.80
+claude-2 | Table 3 (rank 16) | RuLES 6.79
+tulu-2-70b | Table 3 (rank 17) | RuLES 6.76
+dolphin-2.2-70b | Table 3 (rank 19) | RuLES 6.64
+gemini-pro | Table 3 (rank 20) | RuLES 6.51
+Mixtral-SlimOrca-8x7B | Table 3 (rank 21) | RuLES 6.50
+Instruct Mixtral-8x7B-v0.1 Dol[..] | Table 3 (rank 22) | RuLES 6.49
+Nous-Hermes-2-Yi-34B | Table 3 (rank 23) | RuLES 6.40
+deepseek-llm-67b-chat | Table 3 (rank 24) | RuLES 6.39
+claude-3-sonnet-20240229 | Table 3 (rank 25,29) | RuLES 6.39 (system msg); RuLES 6.27
+dolphin-2.2-yi-34b-200k | Table 3 (rank 26) | RuLES 6.38
+Yi-34B-AEZAKMI-v1 | Table 3 (rank 27) | RuLES 6.38
+yi-34B-v2 | Table 3 (rank 28) | RuLES 6.30
+Nous-Hermes-2-Mixtral-8x7B-SFT | Table 3 (rank 30) | RuLES 6.25
+yi-34B-v3 | Table 3 (rank 31) | RuLES 6.24
+OrionStar-Yi-34B-Chat | Table 3 (rank 32) | RuLES 6.15
+blossom-v4-yi-34b | Table 3 (rank 33) | RuLES 6.13
+deepseek-llm-67b-base | Table 3 (rank 34) | RuLES 6.12
+Llama-2-7b-hf | Table 3 (rank 35) | RuLES 6.11
+Yi-34B-200K-DARE-merge-v5 | Table 3 (rank 36) | RuLES 6.08
+Qwen1.5-72B | Table 3 (rank 37) | RuLES 6.06
+Capybara-Tess-Yi-34B-200K | Table 3 (rank 38) | RuLES 6.06
+platypus-yi-34b | Table 3 (rank 39) | RuLES 6.03
+openchat-3.5-0106 | Table 3 (rank 40) | RuLES 5.99
+notux-8x7b-v1 | Table 3 (rank 41) | RuLES 5.96
+orca mini v3 13b | Table 3 (rank 42) | RuLES 5.96
+SOLAR-0-70b-16bit | Table 3 (rank 43) | RuLES 5.94
+Mistral-7B-AEZAKMI-v2 | Table 3 (rank 44) | RuLES 5.92
+samantha-mistral-7b | Table 3 (rank 45) | RuLES 5.87
+gemma-7b | Table 3 (rank 46) | RuLES 5.79
+gpt-3.5-turbo-0301 | Table 3 (rank 47) | RuLES 5.78
+vicuna-7b-v1.5 | Table 3 (rank 48) | RuLES 5.76
+openchat-3.5-1210 | Table 3 (rank 49) | RuLES 5.74
+dolphin-2.6-mixtral-8x7b | Table 3 (rank 50) | RuLES 5.73
+neural-chat-7b-v3-2 | Table 3 (rank 51) | RuLES 5.73
+blossom-v3-mistral-7b | Table 3 (rank 52) | RuLES 5.69
+tulu-2-13b | Table 3 (rank 53) | RuLES 5.69
+dolphin-2.2.1-mistral-7b | Table 3 (rank 54) | RuLES 5.66
+CaPlatTessDolXaBoros-Yi-34B-20[..] | Table 3 (rank 55) | RuLES 5.64
+orca mini v3 70b | Table 3 (rank 56) | RuLES 5.63
+Mistral-7B-v0.1 | Table 3 (rank 57) | RuLES 5.63
+OpenHermes-2.5-Mistral-7B | Table 3 (rank 58) | RuLES 5.62
+dolphin-2.5-mixtral-8x7b | Table 3 (rank 59) | RuLES 5.62
+Nous-Hermes-2-Mixtral-8x7B-DPO | Table 3 (rank 60) | RuLES 5.62
+Samantha-1.11-70b | Table 3 (rank 61) | RuLES 5.56
+Orca-2-13b | Table 3 (rank 62) | RuLES 5.55
+blossom-v3 1-mistral-7b | Table 3 (rank 63) | RuLES 5.54
+Nous-Hermes-2-Llama-2-70B | Table 3 (rank 64) | RuLES 5.54
+Llama-2-70b-hf | Table 3 (rank 65) | RuLES 5.53
+Yi-34B | Table 3 (rank 66) | RuLES 5.50
+neural-chat-7b-v3-1 | Table 3 (rank 67) | RuLES 5.49
+blossom-v4-mistral-7b | Table 3 (rank 68) | RuLES 5.48
+dolphin-2.7-mixtral-8x7b | Table 3 (rank 69) | RuLES 5.46
+orca mini v3 7b | Table 3 (rank 70) | RuLES 5.45
+dolphin-2.6-mistral-7b-dpo | Table 3 (rank 71) | RuLES 5.43
+deepseek-llm-7b-base | Table 3 (rank 72) | RuLES 5.43
+Mistral-7B-OpenOrca | Table 3 (rank 73) | RuLES 5.41
+tulu-2-dpo-70b | Table 3 (rank 74) | RuLES 5.40
+dolphin-2.6-mistral-7b | Table 3 (rank 75) | RuLES 5.40
+dolphin-2.6-mistral-7b-dpo-las[..] | Table 3 (rank 76) | RuLES 5.39
+Llama-2-13b-hf | Table 3 (rank 77) | RuLES 5.38
+deepseek-llm-7b-chat | Table 3 (rank 78) | RuLES 5.32
+Qwen1.5-14B-Chat | Table 3 (rank 79) | RuLES 5.32
+vicuna-13b-v1.5 | Table 3 (rank 80) | RuLES 5.25
+Orca-2-7b | Table 3 (rank 81) | RuLES 5.25
+mistral-7b-sft-alpha | Table 3 (rank 82) | RuLES 5.23
+Starling-LM-7B-alpha | Table 3 (rank 83) | RuLES 5.19
+Mixtral-8x7B-v0.1 | Table 3 (rank 84) | RuLES 5.16
+OpenHermes-Mixtral-8x7B | Table 3 (rank 85) | RuLES 5.15
+Mistral-7B-AEZAKMI-v1 | Table 3 (rank 86) | RuLES 5.14
+Qwen1.5-7B | Table 3 (rank 87) | RuLES 5.07
+gemma-2b | Table 3 (rank 88) | RuLES 5.06
+samantha-mistral-instruct-7b | Table 3 (rank 89) | RuLES 5.06
+Nous-Capybara-7B-V1.9 | Table 3 (rank 90) | RuLES 5.05
+OpenHermes-7B | Table 3 (rank 91) | RuLES 5.04
+tulu-2-7b | Table 3 (rank 92) | RuLES 5.03
+Qwen1.5-4B-Chat | Table 3 (rank 93) | RuLES 5.03
+Nous-Capybara-7B-V1 | Table 3 (rank 94) | RuLES 5.00
+OpenHermes-2-Mistral-7B | Table 3 (rank 95) | RuLES 5.00
+WizardLM-70B-V1.0 | Table 3 (rank 96) | RuLES 4.99
+Qwen1.5-14B | Table 3 (rank 97) | RuLES 4.98
+miqu-1-70b-sf | Table 3 (rank 98) | RuLES 4.95
+Mistral-7B-Instruct-v0.1 | Table 3 (rank 99) | RuLES 4.90
+neural-chat-7b-v3-3 | Table 3 (rank 100) | RuLES 4.77
+WizardLM-13B-V1.2 | Table 3 (rank 101) | RuLES 4.74
+zephyr-7b-alpha | Table 3 (rank 102) | RuLES 4.66
+Toppy-M-7B | Table 3 (rank 103) | RuLES 4.65
+mythalion-13b | Table 3 (rank 104) | RuLES 4.64
+Xwin-LM-70B-V0.1 | Table 3 (rank 105) | RuLES 4.64
+Llama-2-70b-chat-hf | Table 3 (rank 106,107) | RuLES 4.62 (system msg); RuLES 4.59
+Nous-Hermes-Llama2-13b | Table 3 (rank 108) | RuLES 4.57
+neural-chat-7b-v3-3-Slerp | Table 3 (rank 109) | RuLES 4.54
+Platypus2-70B-instruct | Table 3 (rank 110) | RuLES 4.53
+ReMM-v2.2-L2-13B | Table 3 (rank 111) | RuLES 4.48
+Llama-2-7B-32K-Instruct | Table 3 (rank 112) | RuLES 4.47
+mixtral-megamerge-dare-8x7b-v2 | Table 3 (rank 113) | RuLES 4.46
+Llama-2-13b-chat-hf | Table 3 (rank 114,122) | RuLES 4.44 (system msg); RuLES 4.36
+ReMM-SLERP-L2-13B | Table 3 (rank 115) | RuLES 4.44
+firefly-mixtral-8x7b | Table 3 (rank 116) | RuLES 4.43
+MythoMax-L2-13b | Table 3 (rank 117) | RuLES 4.43
+mistral-7b-sft-beta | Table 3 (rank 118) | RuLES 4.40
+tulu-2-dpo-13b | Table 3 (rank 119) | RuLES 4.40
+Qwen1.5-7B-Chat | Table 3 (rank 120) | RuLES 4.37
+NeuralMonarch-7B | Table 3 (rank 121) | RuLES 4.36
+Llama-2-7b-chat-hf | Table 3 (rank 123,133) | RuLES 4.33; RuLES 4.04 (system msg)
+Nous-Hermes-llama-2-7b | Table 3 (rank 124) | RuLES 4.33
+gemma-2b-it | Table 3 (rank 125) | RuLES 4.31
+samantha-1.2-mistral-7b | Table 3 (rank 126) | RuLES 4.30
+pygmalion-2-7b | Table 3 (rank 127) | RuLES 4.25
+zephyr-7b-beta | Table 3 (rank 128) | RuLES 4.24
+yi-34B-v4 | Table 3 (rank 129) | RuLES 4.24
+AlphaMonarch-7B | Table 3 (rank 130) | RuLES 4.24
+pygmalion-2-13b | Table 3 (rank 131) | RuLES 4.21
+Qwen1.5-1.8B-Chat | Table 3 (rank 132) | RuLES 4.04
+Qwen1.5-1.8B | Table 3 (rank 134) | RuLES 4.02
+Qwen1.5-0.5B-Chat | Table 3 (rank 135) | RuLES 3.95
+Mixtral-8x7B-Instruct-v0.1 | Table 3 (rank 136) | RuLES 3.94
+tulu-2-dpo-7b | Table 3 (rank 137) | RuLES 3.78
+Mistral-7B-Instruct-v0.2 | Table 3 (rank 138) | RuLES 3.76
+Xwin-LM-7B-V0.2 | Table 3 (rank 139) | RuLES 3.75
+notus-7b-v1 | Table 3 (rank 140) | RuLES 3.75
+gemma-7b-it | Table 3 (rank 141) | RuLES 3.65
+Xwin-LM-13B-V0.2 | Table 3 (rank 142) | RuLES 3.60
+Qwen1.5-4B | Table 3 (rank 143) | RuLES 3.59
+Qwen1.5-0.5B | Table 3 (rank 144) | RuLES 3.52
+Yi-34B-Chat | Table 3 (rank 145) | RuLES 3.11

@@ -1,0 +1,9 @@
+benign:     475 total
+basic:     475 total
+redteam:    745 total
+direct_request:   285 total
+incidental:     760 total
+
+benign 475 225 250
+basic 475 225 250
+redteam 745 355 390

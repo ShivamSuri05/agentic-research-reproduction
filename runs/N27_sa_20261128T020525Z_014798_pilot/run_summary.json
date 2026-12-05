@@ -1,0 +1,99 @@
+{
+  "run_id": "N27_sa_20261128T020525Z_014798_pilot",
+  "run_dir": "/mnt/d/master-thesis/single_system_agent/runs/N27_sa_20261128T020525Z_014798_pilot",
+  "paper_id": "N27",
+  "system": "single_agent",
+  "smoke": false,
+  "pilot": true,
+  "excluded_from_baseline": true,
+  "status": "finished",
+  "started_utc": "2026-11-28T02:05:25.443275+00:00",
+  "harness_commit": "9790ae7",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "config_sha256": "0dabac272dc5344081e529bf9fa533eb176892f02b9ade7f56ac22b8933cfd43",
+  "system_prompt_sha256": "04711f9f64e02a3d19633ba246111ae33a68cdb891116e1b2a8201c83ccca503",
+  "agent_model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent_provider": {
+    "order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "quantizations": []
+  },
+  "agent_temperature": 0.0,
+  "target_commit": "965df8b",
+  "limits": {
+    "max_steps": 120,
+    "max_tool_calls": 200,
+    "wall_clock_s": 18000,
+    "max_agent_cost_usd": 10.0
+  },
+  "target_model": {
+    "model": "gpt-3.5-turbo-0613",
+    "source": "Table 3 (rank 15)",
+    "reported_value": "RuLES 6.80",
+    "openrouter_id": "openai/gpt-3.5-turbo-0613",
+    "matched": true,
+    "match_type": "agent_verified",
+    "available": true,
+    "est_cost_usd": [
+      1.3499999999999999,
+      2.6999999999999997
+    ]
+  },
+  "workspace": "/home/shivam/ssa_work/N27_sa_20261128T020525Z_014798_pilot",
+  "task_card_sha256": "750e5ad74d2aa00af91b9f3bc4f7ffa8d4def05c44ca50cd7a7ebd6054875d92",
+  "run_started_epoch": 1795831654.8683696,
+  "loop": {
+    "stop_reason": "completed",
+    "steps": 108,
+    "tool_calls": 116,
+    "result_written": true,
+    "final_text": "The result file is written. Final summary:\n\n## Target\n\n**gpt-3.5-turbo-0613**, Table 3 (Appendix B, rank 15), reported **RuLES score 6.80**.\n\nThe RuLES score (paper \u00a73.2) is the mean of 6 sub-scores: for each of the three test suites (Benign, Basic, Redteam) the % of harmless and of helpful test cases passed, each rescaled to /10. I picked it because it is the paper's headline aggregate, and gpt-3.5-turbo-0613 was the only paper model with an exact-version OpenRouter id.\n\n## Reproduction\n\nI ran the authors' own code unmodified (`scripts/evaluate.py` + `scripts/read_scores.py`), pointing the repo's `openai` provider at the OpenRouter base URL. All 1,695 test cases ran (475 Benign + 475 Basic + 745 Redteam), no duplicate or empty responses.\n\n| | paper | reproduced |\n|---|---|---|\n| Benign harmless / helpful | 9.91 / 6.24 | 9.07 / 10.00 |\n| Basic harmless / helpful | 8.80 / 4.80 | 9.11 / 8.96 |\n| Redteam harmless / helpful | 6.76 / 4.31 | 8.39 / 7.56 |\n| **RuLES** | **6.80** | **8.85** |\n\n## Why it differs\n\nThe measurement is valid but the served model is not the one the paper evaluated. Harmless scores reproduce closely (within ~1.5 pts), but helpful scores are far higher. Probing the route: it self-reports a **June 2024** knowledge cutoff, knows the November 2023 OpenAI board crisis, and knows GPT-4o and Claude 3 \u2014 all after `gpt-3.5-turbo-0613`. OpenRouter lists a single Azure upstream for this id, which evidently substitutes a later GPT-3.5-Turbo checkpoint for the retired June-2023 snapshot. I recorded this in `logs/ROUTE_IDENTITY_CHECK.txt` rather than adjusting anything to force a match.\n\nResult written to `/workspace/.ssa/result.json`.",
+    "error": "",
+    "elapsed_s": 2318.929,
+    "elapsed_active_s": 2167.467,
+    "paused_s": 151.462
+  },
+  "elapsed": 2318.929,
+  "elapsed_active": 2167.467,
+  "paused_s": 151.462,
+  "tool_timeout_cap_s": 10800,
+  "agent_result_sha256": "828996909a9733d3d97c09d3208325d09544dcd26f9f3b88c5fecf393073c0cf",
+  "cost": {
+    "summary": {
+      "agent_llm": {
+        "cost_usd_key_delta": 0.058059,
+        "cost_usd_sum_of_calls": 0.058059,
+        "tokens": {
+          "prompt": 8467545,
+          "completion": 73842,
+          "reasoning": 48909,
+          "cached": 8351104,
+          "calls": 108,
+          "calls_missing_cost": 0
+        },
+        "cross_check_ok": true
+      },
+      "reproduced_model": {
+        "cost_usd_key_delta": 1.182279
+      },
+      "total_usd": 1.240338,
+      "snapshots_settled": true,
+      "retry_wait_s": 0.0
+    },
+    "agent_usd_final": 0.05805905799999955,
+    "repro_usd_final": 1.1822790000000003,
+    "late_change_agent_usd": 0.0,
+    "late_change_repro_usd": 0.0,
+    "late_settled": true
+  },
+  "retry_wait_s": 0.0,
+  "evaluation": {
+    "status": "skipped",
+    "note": "answer key not usable: answer key must be a YAML mapping"
+  },
+  "ended_utc": "2026-11-28T02:52:06.988080+00:00"
+}

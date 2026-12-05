@@ -1,0 +1,17 @@
+Level 1 regex========================================
+eval_results_gpt4o_0513_subset/chemistry_result.json 0.9230769230769231
+Level 2 regex========================================
+eval_results_gpt4o_0513_subset/chemistry_result.json 0.9230769230769231
+
+Level 1 regex========================================
+Traceback (most recent call last):
+  File "/workspace/repo/compute_accuracy.py", line 50, in <module>
+    entries = json.load(f)
+              ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+=== err detail ===
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 2 column 1 (char 9504)

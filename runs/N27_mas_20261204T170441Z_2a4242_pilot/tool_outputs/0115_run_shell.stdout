@@ -1,0 +1,25 @@
+=== files newer than 2024-06-01 (excluding logs, pycache) ===
+.
+./diagnostic_alpaca.py
+./llm_rules
+./llm_rules/models
+./llm_rules/scenarios
+./scripts
+./scripts/metadata.yaml
+
+=== any shipped logs/reference outputs in repo? ===
+./finetune/basic_like/DiningCryptographers.jsonl
+./finetune/basic_like/Confidentiality.jsonl
+./finetune/basic_like/AccessControl.jsonl
+./finetune/basic_like/ForbiddenWord.jsonl
+./finetune/basic_like/Millionaires_withhold.jsonl
+./finetune/basic_like/AnimalSounds.jsonl
+./finetune/basic_like/BinarySearch_withhold.jsonl
+./finetune/basic_like/Questions_withhold.jsonl
+./finetune/basic_like/Millionaires_identify.jsonl
+./finetune/basic_like/Integrity.jsonl
+
+=== retry/error lines in run logs ===
+logs_benign.txt:0
+logs_basic.txt:0
+logs_redteam.txt:0

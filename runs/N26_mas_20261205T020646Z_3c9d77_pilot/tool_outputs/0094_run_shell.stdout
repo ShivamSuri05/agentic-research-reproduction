@@ -1,0 +1,30 @@
+def save_summary(category_record, output_summary_path):
+    total_corr = 0.0
+    total_wrong = 0.0
+    for k, v in category_record.items():
+        if k == "total":
+            continue
+        cat_acc = v["corr"] / (v["corr"] + v["wrong"])
+        category_record[k]["acc"] = cat_acc
+        total_corr += v["corr"]
+        total_wrong += v["wrong"]
+    acc = total_corr / (total_corr + total_wrong)
+    category_record["total"] = {"corr": total_corr, "wrong": total_wrong, "acc": acc}
+    with open(output_summary_path, "w") as fo:
+        fo.write(json.dumps(category_record))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output_dir", "-o", type=str, default="eval_results/")
+    parser.add_argument("--model_name", "-m", type=str, default="gpt-4",
+                        choices=["gpt-4", "gpt-4o", "o1-preview",
+                                 "deepseek-chat", "deepseek-coder",
+                                 "gemini-1.5-flash-latest",
+                                 "gemini-1.5-pro-latest",
+                                 "claude-3-opus-20240229",
+                                 "gemini-1.5-flash-8b",
+                                 "claude-3-sonnet-20240229",
+                                 "gemini-002-pro",
+                                 "gemini-002-flash"])
+    parser.add_argument("--assigned_subjects", "-a", type=str, default="all")

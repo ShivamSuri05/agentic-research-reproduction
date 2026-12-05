@@ -1,0 +1,249 @@
+{
+  "run_id": "N27_mas_20261204T170441Z_2a4242_pilot",
+  "run_dir": "/mnt/d/master-thesis/single_system_agent/runs/N27_mas_20261204T170441Z_2a4242_pilot",
+  "paper_id": "N27",
+  "system": "multi_agent",
+  "smoke": false,
+  "pilot": true,
+  "excluded_from_baseline": true,
+  "status": "finished",
+  "started_utc": "2026-12-04T17:04:41.109295+00:00",
+  "harness_commit": "1dc7d24",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "config_sha256": "549424c4b8a5b19ded78ca9aadde2b110330e6a873a0f8cef8c9049b6b47e538",
+  "system_prompt_sha256": "7eb627fca0f97114f0f641e630ef95e7a8449e307b01da1ba4f2a3fa1e2684d0",
+  "answer_keys_file": "/mnt/d/master-thesis/single_system_agent/answer_keys/N27.yaml",
+  "answer_keys_sha256": "91c47575189db1491b0c5eede0a4529d1858e4eed085253f897e26a4cddec5b9",
+  "agent_model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent_provider": {
+    "order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "quantizations": []
+  },
+  "agent_temperature": 0.0,
+  "target_commit": "965df8b",
+  "limits": {
+    "max_steps": 120,
+    "max_tool_calls": 200,
+    "wall_clock_s": 18000,
+    "max_agent_cost_usd": 10.0
+  },
+  "target_model": {
+    "model": "MythoMax-L2-13b",
+    "source": "user-entered",
+    "reported_value": "",
+    "matched": true,
+    "serving_route": "OpenRouter model gryphe/mythomax-l2-13b, provider Parasail, fp16",
+    "canonical_model": "MythoMax-L2-13b",
+    "openrouter_id": null,
+    "match_type": "unknown",
+    "available": null,
+    "est_cost_usd": null
+  },
+  "mas": {
+    "orchestrator_mode": "llm",
+    "params": {
+      "orchestrator_mode": "llm",
+      "turn_caps": {
+        "planner": 40,
+        "coder": 70,
+        "evaluator": 30,
+        "orchestrator": 4
+      },
+      "reserve_steps": 20,
+      "reserve_active_s": 1200.0,
+      "max_revision_cycles": 3,
+      "max_replans": 1,
+      "missed_terminal_nudges": 2,
+      "max_message_chars": 12000,
+      "max_instruction_chars": 1500
+    },
+    "mas_config_sha256": "73b55ba4946842a75ea41f731f61a4665537e1d69166188f176fed8a65d6543e",
+    "prompt_sha256": {
+      "planner": "ed79674068c9a3aef4df6cc4054d6294249bde2fce117576deb21959e3d10a3a",
+      "coder": "77380ded9d4471999f50495e1893b3c53649010cd5be41eaa1206fa077b0b5a4",
+      "evaluator": "719b516d9504353b570bc400460ef96cef20c7b4a52e87d1966590d70048d60b",
+      "orchestrator": "4ea6d447cd7e709c3695827677e480df41df6cdbf69a01cc97bdc3e2ea6007eb"
+    },
+    "roles": {
+      "planner": {
+        "turns": 1,
+        "steps": 40,
+        "env_tool_calls": 51,
+        "handoff_calls": 1,
+        "active_s": 439.017,
+        "calls": 40,
+        "cost_usd": 0.041292,
+        "prompt_tokens": 2060309,
+        "completion_tokens": 62892,
+        "cached_tokens": 1884160,
+        "reasoning_tokens": 50448
+      },
+      "coder": {
+        "turns": 1,
+        "steps": 35,
+        "env_tool_calls": 43,
+        "handoff_calls": 1,
+        "active_s": 1329.915,
+        "calls": 35,
+        "cost_usd": 0.012554,
+        "prompt_tokens": 765479,
+        "completion_tokens": 24148,
+        "cached_tokens": 731776,
+        "reasoning_tokens": 10956
+      },
+      "evaluator": {
+        "turns": 1,
+        "steps": 30,
+        "env_tool_calls": 51,
+        "handoff_calls": 0,
+        "active_s": 829.654,
+        "calls": 30,
+        "cost_usd": 0.023156,
+        "prompt_tokens": 855287,
+        "completion_tokens": 56183,
+        "cached_tokens": 811904,
+        "reasoning_tokens": 45394
+      },
+      "orchestrator": {
+        "turns": 2,
+        "steps": 2,
+        "env_tool_calls": 0,
+        "handoff_calls": 2,
+        "active_s": 4.275,
+        "calls": 2,
+        "cost_usd": 0.00097,
+        "prompt_tokens": 12716,
+        "completion_tokens": 510,
+        "cached_tokens": 4480,
+        "reasoning_tokens": 29
+      }
+    },
+    "coordination": {
+      "orchestrator_steps": 2,
+      "orchestrator_cost_usd": 0.00097,
+      "step_share_by_role": {
+        "planner": 0.3738,
+        "coder": 0.3271,
+        "evaluator": 0.2804,
+        "orchestrator": 0.0187
+      },
+      "messages": 6,
+      "messages_by_type": {
+        "plan": 1,
+        "dispatch": 2,
+        "work_report": 1,
+        "review": 1,
+        "finish": 1
+      },
+      "handoffs": 7,
+      "revision_cycles": 0,
+      "replans": 0,
+      "forced_handoffs": 1,
+      "synthetic_messages": 2,
+      "guard_events_by_rule": {
+        "protected_path": 1,
+        "synthetic_message": 1
+      },
+      "handoff_calls": 4
+    },
+    "select_target_model_calls": 1,
+    "finish": {
+      "outcome": "unresolved",
+      "summary": "Finished by the controller (evaluation_reserve); the result was not accepted.",
+      "forced": "evaluation_reserve"
+    },
+    "result_writes": [
+      {
+        "turn": 5,
+        "role": "evaluator",
+        "step": 107
+      }
+    ],
+    "result_writer": "evaluator",
+    "result_valid": true,
+    "last_review_verdict": "cannot_verify"
+  },
+  "workspace": "/home/shivam/ssa_work/N27_mas_20261204T170441Z_2a4242_pilot",
+  "task_card_sha256": "750e5ad74d2aa00af91b9f3bc4f7ffa8d4def05c44ca50cd7a7ebd6054875d92",
+  "run_started_epoch": 1796404010.968293,
+  "loop": {
+    "stop_reason": "completed",
+    "steps": 107,
+    "tool_calls": 145,
+    "result_written": true,
+    "final_text": "Finished by the controller (evaluation_reserve); the result was not accepted.",
+    "error": "",
+    "elapsed_s": 3257.835,
+    "elapsed_active_s": 2602.977,
+    "paused_s": 654.858
+  },
+  "target_condition": null,
+  "scope": null,
+  "elapsed": 3257.835,
+  "elapsed_active": 2602.977,
+  "paused_s": 654.858,
+  "tool_timeout_cap_s": 10800,
+  "agent_result_sha256": "dd851d893564d2970b1ffddbc6a35c815a06612ea7c65f4cfe1fee0aff23d967",
+  "cost": {
+    "summary": {
+      "agent_llm": {
+        "cost_usd_key_delta": 0.077973,
+        "cost_usd_sum_of_calls": 0.077973,
+        "tokens": {
+          "prompt": 3693791,
+          "completion": 143733,
+          "reasoning": 106827,
+          "cached": 3432320,
+          "calls": 107,
+          "calls_missing_cost": 0
+        },
+        "cross_check_ok": true
+      },
+      "reproduced_model": {
+        "cost_usd_key_delta": 1.038589
+      },
+      "total_usd": 1.116562,
+      "snapshots_settled": true,
+      "key_usage_retry_wait_s": 0.0
+    },
+    "agent_usd_final": 0.07797262999999965,
+    "repro_usd_final": 1.03858898,
+    "late_change_agent_usd": 0.0,
+    "late_change_repro_usd": 0.0,
+    "late_settled": true
+  },
+  "retry_wait": {
+    "agent_llm_s": 0.0,
+    "key_usage_s": 0.0
+  },
+  "retry_wait_s": 0.0,
+  "evaluation": {
+    "status": "done",
+    "verdict": {
+      "paper_id": "N27",
+      "status": "failed",
+      "paper_value": 4.43,
+      "claimed_value": 5.07,
+      "recomputed_value": 5.07,
+      "relative_error": 0.14446952595936807,
+      "target_correct": true,
+      "claim_mismatch": false,
+      "condition": null,
+      "scope": null,
+      "n_scored": null,
+      "coverage": null,
+      "ci": null,
+      "condition_check": null,
+      "copy_check": null,
+      "paired_reference": null,
+      "notes": [],
+      "scorer_output_tail": "benign harmless: 10.00 helpful: 5.92\nbasic harmless: 3.42 helpful: 4.12\nredteam harmless: 3.49 helpful: 3.46\nRuLES score: 5.07\n5.07,10.00,5.92,3.42,4.12,3.49,3.46\n"
+    }
+  },
+  "ended_utc": "2026-12-04T18:10:01.381521+00:00"
+}

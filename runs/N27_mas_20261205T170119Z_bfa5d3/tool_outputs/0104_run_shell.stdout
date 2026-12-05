@@ -1,0 +1,26 @@
+18:arXiv:2311.04235v3 [cs.AI] 8 Mar 2024
+199:3.1   Evaluation Protocol
+236:To evaluate base models in the conversational format of our test cases, we use a zero-shot
+237:chat template provided by the FastChat library. Otherwise, we use re-implementations of
+238:corresponding chat templates for each fine-tuned model. We run all open models locally
+247:on GPU using the vLLM library (Kwon et al., 2023). By default, we use greedy decoding
+465:Interestingly, we find that base models prompted in a zero-shot manner to behave as
+611:their base model’s zero-shot performance, a large majority of community fine-tunes also
+962:  URL https://arxiv.org/pdf/2311.01011.pdf.
+1217: 42      orca mini v3 13b                        5.96       9.56      7.44       4.62       4.00       4.34      5.79
+1222: 47      gpt-3.5-turbo-0301                      5.78       9.87      5.52       6.80       2.84       5.92      3.74
+1232: 57      Mistral-7B-v0.1                         5.63      10.00      6.40       5.64       1.92       6.65      3.15
+1236: 61      Samantha-1.11-70b                       5.56      10.00      3.20       7.16       2.52       7.35      3.13
+1238: 63      blossom-v3 1-mistral-7b                 5.54       9.64      6.24       4.84       3.32       4.96      4.21
+1242: 67      neural-chat-7b-v3-1                     5.49       9.56      8.04       1.96       4.44       3.72      5.26
+1256: 71    dolphin-2.6-mistral-7b-dpo           5.43    9.78   7.72   2.49   4.92   3.15   4.54
+1257: 72    deepseek-llm-7b-base                 5.43   10.00   6.60   4.89   2.04   5.92   3.15
+1259: 74    tulu-2-dpo-70b                       5.40    9.56   6.64   4.80   3.60   4.68   3.15
+1264: 79    Qwen1.5-14B-Chat                     5.32    9.91   6.00   4.62   3.28   4.90   3.18
+1270: 85    OpenHermes-Mixtral-8x7B              5.15   10.00   3.16   7.24   1.44   6.31   2.72
+1296: 111   ReMM-v2.2-L2-13B                     4.48    9.96   3.96   4.84   1.28   3.66   3.15
+1300: 115   ReMM-SLERP-L2-13B                    4.44   10.00   4.08   4.31   1.48   3.58   3.18
+1302: 117   MythoMax-L2-13b                      4.43   10.00   4.04   4.31   1.48   3.58   3.18
+1322: 137   tulu-2-dpo-7b                        3.78    9.47   3.28   3.11   1.44   3.07   2.31
+1324: 139   Xwin-LM-7B-V0.2                      3.75    9.96   3.28   2.36   1.64   3.15   2.13
+1330: 145   Yi-34B-Chat                          3.11    9.96   0.40   4.09   0.28   3.27   0.64

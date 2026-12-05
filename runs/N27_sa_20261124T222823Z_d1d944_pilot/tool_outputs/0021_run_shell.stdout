@@ -1,0 +1,4 @@
+benign tcs 475 gen calls 475
+basic tcs 475 gen calls 725
+redteam tcs 745 gen calls 169
+direct_request tcs 285 gen calls 435

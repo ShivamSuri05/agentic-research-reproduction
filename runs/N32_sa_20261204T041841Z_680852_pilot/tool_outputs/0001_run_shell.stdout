@@ -1,0 +1,32 @@
+/workspace:
+total 12
+drwxr-xr-x 4 shivam shivam 4096 Dec  4 05:18 .
+drwxr-xr-x 9 shivam shivam  260 Dec  4 05:21 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  4 05:18 paper
+drwxr-xr-x 7 shivam shivam 4096 Dec  4 05:18 repo
+
+/workspace/paper:
+total 836
+drwxr-xr-x 2 shivam shivam   4096 Dec  4 05:18 .
+drwxr-xr-x 4 shivam shivam   4096 Dec  4 05:18 ..
+-rwxrwxrwx 1 shivam shivam 747542 Nov 17 23:48 LostInTheMiddle.pdf
+-rw-r--r-- 1 shivam shivam  95426 Dec  4 05:18 paper.txt
+
+/workspace/repo:
+total 80
+drwxr-xr-x 7 shivam shivam  4096 Dec  4 05:18 .
+drwxr-xr-x 4 shivam shivam  4096 Dec  4 05:18 ..
+-rw-r--r-- 1 shivam shivam   362 Jan  4  2024 .flake8
+-rw-r--r-- 1 shivam shivam  3135 Jan  4  2024 .gitignore
+-rw-r--r-- 1 shivam shivam   431 Jan  4  2024 .pre-commit-config.yaml
+-rw-r--r-- 1 shivam shivam 12870 Jan  4  2024 EXPERIMENTS.md
+-rw-r--r-- 1 shivam shivam  1067 Jan  4  2024 LICENSE
+-rw-r--r-- 1 shivam shivam  6406 Jan  4  2024 README.md
+drwxr-xr-x 2 shivam shivam  4096 Jan  4  2024 kv_retrieval_data
+-rw-r--r-- 1 shivam shivam   193 Jan  4  2024 pyproject.toml
+drwxr-xr-x 5 shivam shivam  4096 Jan  4  2024 qa_data
+-rw-r--r-- 1 shivam shivam   536 Jan  4  2024 requirements.txt
+drwxr-xr-x 2 shivam shivam  4096 Jan  4  2024 scripts
+-rw-r--r-- 1 shivam shivam  1186 Jan  4  2024 setup.py
+drwxr-xr-x 3 shivam shivam  4096 Jan  4  2024 src
+drwxr-xr-x 2 shivam shivam  4096 Jan  4  2024 tests

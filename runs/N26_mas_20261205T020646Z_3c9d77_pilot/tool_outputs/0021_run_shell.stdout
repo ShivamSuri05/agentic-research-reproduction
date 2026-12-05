@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+import json
+import os
+import glob
+import sys
+import curses
+import argparse
+from typing import List, Dict, Any
+
+class EnhancedQuestionBrowser:
+    def __init__(self, results_dir: str = "eval_results/"):
+        self.results_dir = results_dir
+        self.all_questions = {}
+        self.wrong_questions = []
+        self.current_index = 0
+        self.model_output_expanded = False
+        self.model_output_page = 0
+        self.model_output_total_pages = 0
+        self.categories = []
+        self.current_category = "all"
+        self.stdscr = None
+        self.needs_redraw = True
+
+    def load_questions(self):
+        """Load all questions from result files organized by category"""
+        result_files = glob.glob(os.path.join(self.results_dir, "*_result.json*"))
+
+        if not result_files:
+            print(f"No result files found in {self.results_dir}")
+            return False
+
+        self.all_questions = {}
+
+        for file_path in result_files:
+            try:
+                category = os.path.basename(file_path).replace("_result.json", "")
+                with open(file_path, 'r') as f:
+                    data = json.load(f)
+                    if isinstance(data, list):
+                        # Clean the data by ensuring all string fields have proper values
+                        cleaned_data = [self._clean_question(q) for q in data]
+                        self.all_questions[category] = cleaned_data
+                        print(f"Loaded {len(cleaned_data)} questions from {category}")
+                    else:
+                        print(f"Unexpected format in {file_path}")
+            except Exception as e:
+                print(f"Error loading {file_path}: {e}")
+
+        self.categories = list(self.all_questions.keys())
+        self.update_wrong_questions()
+
+        print(f"\nLoaded {len(self.wrong_questions)} wrong questions from {len(self.categories)} categories")
+        return True
+
+    def _clean_question(self, question: Dict) -> Dict:
+        """Ensure all string fields in a question have proper values"""
+        # Define default values for each field
+        defaults = {
+            'category': 'Unknown',
+            'question_id': 'Unknown',
+            'question': 'No question text',
+            'options': [],
+            'answer': 'Unknown',
+            'pred': 'Unknown',
+            'answer_index': 0,
+            'cot_content': '',
+            'model_outputs': '',
+            'src': 'Unknown'
+        }
+        
+        cleaned = question.copy()
+        for field, default in defaults.items():
+            if field in cleaned:
+                if cleaned[field] is None:
+                    cleaned[field] = default
+                elif field == 'options' and not isinstance(cleaned[field], list):
+                    cleaned[field] = []
+            else:
+                cleaned[field] = default
+                

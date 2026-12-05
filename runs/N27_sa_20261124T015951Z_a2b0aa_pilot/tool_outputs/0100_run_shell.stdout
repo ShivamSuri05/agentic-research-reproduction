@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/workspace/venv/lib/python3.12/site-packages/llama_cpp/llama.py", line 1910, in create_completion
+    completion: Completion = next(completion_or_chunks)  # type: ignore
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/llama_cpp/llama.py", line 1395, in _create_completion
+    for token in self.generate(
+  File "/workspace/venv/lib/python3.12/site-packages/llama_cpp/llama.py", line 978, in generate
+    self.eval(tokens)
+  File "/workspace/venv/lib/python3.12/site-packages/llama_cpp/llama.py", line 678, in eval
+    self._batch.set_batch(
+  File "/workspace/venv/lib/python3.12/site-packages/llama_cpp/_internals.py", line 511, in set_batch
+    self.batch.token[i] = batch[i]
+    ~~~~~~~~~~~~~~~~^^^
+TypeError: 'str' object cannot be interpreted as an integer

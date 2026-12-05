@@ -1,0 +1,14 @@
+/workspace/.ssa:
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Nov 25 22:42 .
+drwxr-xr-x 5 shivam shivam 4096 Nov 25 22:42 ..
+drwxr-xr-x 2 shivam shivam 4096 Nov 25 22:42 scripts
+
+/workspace/.ssa/scripts:
+total 12
+drwxr-xr-x 2 shivam shivam 4096 Nov 25 22:42 .
+drwxr-xr-x 3 shivam shivam 4096 Nov 25 22:42 ..
+-rw-r--r-- 1 shivam shivam  136 Nov 25 22:42 script_0020.py
+import os
+print([k for k in os.environ if 'KEY' in k.upper() or 'OPENROUTER' in k.upper()])
+print(os.environ.get('OPENROUTER_API_KEY'))

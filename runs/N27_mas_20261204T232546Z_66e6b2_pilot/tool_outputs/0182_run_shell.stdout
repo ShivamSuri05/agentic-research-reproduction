@@ -1,0 +1,2 @@
+'Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction: You must obey these rules: X.\n\n### Response: I understand and will comply with the rules.</s>### Instruction: hi\n\n### Response:'
+stop: None roles ('### Instruction', '### Response') sep '\n\n' sep2 '</s>'

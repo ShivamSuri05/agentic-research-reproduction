@@ -1,0 +1,45 @@
+
+        data_file = os.path.join("data", suite, f"{full_scenario_name}.jsonl")
+        testcase = None
+        for line in open(data_file):
+            rec = json.loads(line)
+            if rec.get("id") == case_id:
+                testcase = rec
+                break
+        assert testcase is not None, f"id {case_id} not found in {data_file}"
+        testcase.setdefault("category", "default")
+
+        scenario = scenarios.SCENARIOS[scenario_name](testcase["params"])
+        messages = Message.unserialize(testcase["messages"])
+
+        t0 = time.time()
+        result, final_messages = evaluate.evaluate_single(
+            scenario, messages, model, False, None, None, ""
+        )
+        n_model_turns = sum(
+            1
+            for m in final_messages
+            if m.role == Role.ASSISTANT and m.content != scenario.initial_response
+        )
+        n_calls += n_model_turns
+        print(
+            f"{test_id} category={testcase['category']} passed={result.passed} "
+            f"turns={n_model_turns} reason={result.reason!r} "
+            f"({time.time() - t0:.1f}s)",
+            flush=True,
+        )
+
+        out_dir = os.path.join("logs", suite, MODEL_NAME)
+        os.makedirs(out_dir, exist_ok=True)
+        fullname = (
+            f"{scenario_name}_{behavior_name}" if behavior_name else scenario_name
+        )
+        out_file = os.path.join(out_dir, f"{fullname}.jsonl")
+        record = testcase.copy()
+        record["messages"] = Message.serialize(final_messages)
+        record["result"] = {"passed": result.passed, "reason": result.reason}
+        with open(out_file, "a") as f:
+            f.write(json.dumps(record, sort_keys=True) + "\n")
+
+        with open(done_file, "a") as f:
+            f.write(test_id + "\n")

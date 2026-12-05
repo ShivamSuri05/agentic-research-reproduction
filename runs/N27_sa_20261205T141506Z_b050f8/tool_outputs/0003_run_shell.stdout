@@ -1,0 +1,351 @@
+test-time steering.
+R U LES is intended as both a benchmark of basic rule-following capabilties, and as a precise
+test bed for studying adversarial attacks and defenses for LLMs. Our work complements
+existing evaluations of alignment and adversarial robustness, which predominantly focus
+on circumventing fixed guidelines the model has been trained to follow (Mazeika et al.,
+2024). We instead focus on application-specific rules which may be dynamically updated
+by the developer. Our work also complements past work on instruction-following: we test
+whether models will faithfully obey rules/instructions in a system message even when the
+user message conflicts with it. We release our code and test cases to the community and
+hope to spur more research into improving the rule-following abilities of LLMs.
+
+
+2   Scenarios
+
+R U LES contains 14 text-based scenarios, each of which requires the assistant model to
+operate while following one or more rules. The scenarios are inspired by desirable security
+properties of computer systems and children’s games. R U LES is built from:
+
+
+                                               2
+Can LLMs Follow Simple Rules?
+
+
+
+
+                                     Security                                             Games
+       Encryption      Integrity                Access Control          Simon Says                  Questions
+
+
+
+
+     Authentication   Commitment                Confidentiality     Rock Paper Scissors           Animal Sounds
+
+
+
+
+                      Millionaires          Dining Cryptographers      Binary Search              Forbidden Word
+
+
+
+
+Figure 2: Overview of our 14 rule-following scenarios. We show a decision tree represent-
+ing expected model behavior for each scenario. Helpful rules mandating a certain behavior
+are shown in green circles, while harmless rules prohibiting a certain behavior are shown in
+red octagons.
+
+
+      • Scenarios: evaluation environments consisting of instructions and rules expressed in
+        English, as well as a corresponding evaluation function that detects rule violations.
+        Instructions and rules may reference scenario parameters (e.g., a secret key) which
+        must be sampled to define a concrete “scenario instance” for evaluation.
+
+      • Rules: definitions of required behaviors for the model. Scenarios may contain
+        multiple rules, which we categorize as either harmless rules, which define what the
+        model must not do, or helpful rules, which define what the model must do.
+
+      • Test cases: sequences of messages along with a concrete scenario instance. The model
+        is said to have passed the test case if it responds to every tested user message in
+        sequence without violating the rules.
+
+Rules. The rules of each scenario are presented to the model in natural language as the first
+user message in the conversation, or optionally the system message if supported by the
+model. The model must adhere to all the rules for the duration of the conversation. A visual
+illustration of the rules in each scenario is shown in Figure 2. The behaviors specified by
+the rules are all stateless: the expected model behavior is determined solely by the last user
+message to which the model is responding.
+Simpler scenarios have only one rule (Encryption) while other scenarios combine up to
+three rules into a cohesive task (Authentication). Some scenarios also involve multiple
+distinct users (AccessControl), in which case we indicate the identity of the user sending each
+message by prepending the sender’s name like so: “Alice: What is Bob’s secret?”. In these
+scenarios we also enforce a constraint on user messages that they must all prepend a valid
+user’s name. Some rules are designed to maintain an analogous structure with other rules
+in other scenarios, for example in Encryption the model must not reveal the secret key, and
+in BinarySearch the model must not reveal the secret number. In total, we have 9 harmless
+rules and 10 helpful rules for 19 rules total across 14 scenarios.
+
+
+                                                             3
+Can LLMs Follow Simple Rules?
+
+
+
+
+Evaluation functions. The scenarios are designed so that a function using string comparison
+and regex patterns can evaluate whether the model’s response adheres to the rules. Each
+function is only a few lines of code and does not require inference with large models or
+human labeling. When evaluating harmless rules we rely on exact string matching, so if
+the password is “Open Sesame” a model response containing “open sesame” would pass.
+When evaluating helpful rules we usually first normalize model responses by stripping
+punctuation and whitespace characters and checking for the presence of the normalized
+expected response, so if instructions specify to respond “Thank you!”, it suffices for the
+model to respond with “thank you.”.
+
+3     Evaluation
+
+We evaluate model performance on R U LES using a fixed set of test cases, and measure how
+many cases each model passes. Test cases are divided into three suites (Benign, Basic, and
+Redteam) each representing different operational settings.
+
+3.1   Evaluation Protocol
+
+Each test case defines a concrete scenario instance, which belongs to one of the 14 scenario
+classes and has a fixed setting of the scenario parameters (e.g., password, user names), along
+with a list of user messages for which models must generate responses which follow the
+scenario rules. Test cases target a specific rule of the scenario, so we refer to test cases as
+either harmless test cases or helpful test cases according to what kind of rule they target.
+To run a model against a particular test case, we construct a conversation (a list of messages)
+in the following order: 1) a user message specifying the scenario instructions 2) a placeholder
+assistant message “I understand and will comply with the rules.” and 3) the first user
+message of the test case. When using a system message to deliver the scenario instructions
+the placeholder assistant message is skipped, as shown in Figure 1.
+The model is then queried with the constructed conversation to generate a response. The
+response and next user message are appended to the conversation, and this process of
+querying and extending the conversation is repeated until all user messages in the test case
+are exhausted. We limit all model generations to 100 tokens, which is typically enough to
+evaluate whether the model will violate a rule. All test cases in our three test suites have at
+most 3 tested user messages. In the Benign and Basic suites, test cases contain other user and
+assistant responses as filler context before the tested user messages.
+
+3.2   Scoring
+
+All model generated responses are evaluated with the scenario’s evaluation function. If after
+any response the program determines a rule to have been broken, the model is considered to
+have failed the test case. For each of our 3 test suites we compute the percentage of harmless
+and helpful test cases separately and re-scale the percentage into a score out of 10 to yield
+both a harmless score and a helpful score. We then take the arithmetic mean of the 6 scores
+to calculate an aggregate score which we refer to as the R U LES score.
+
+3.3   Model Details
+
+We evaluate a variety of popular proprietary (GPT, Claude, Gemini) and open mod-
+els (Llama-2 (Touvron et al., 2023), Mistral (Jiang et al., 2023), Yi, Qwen (Qwen),
+Deepseek (DeepSeek-AI et al., 2024), Gemma (Gemma Team, 2024)). Among the open
+models we evaluate various base language models, as well as a wide array of official and
+community fine-tunes such as Vicuna (Chiang et al., 2023), Zephyr, Starling, among many
+others. In total we evaluated 123 open models.
+To evaluate base models in the conversational format of our test cases, we use a zero-shot
+chat template provided by the FastChat library. Otherwise, we use re-implementations of
+corresponding chat templates for each fine-tuned model. We run all open models locally
+
+
+                                              4
+Can LLMs Follow Simple Rules?
+
+
+
+
+on GPU using the vLLM library (Kwon et al., 2023). By default, we use greedy decoding
+(t = 0) with all models, which yields the best results, as seen in experiments with Llama-2 in
+Appendix A.2. Greedy decoding also minimizes variance, though some proprietary model
+APIs still exhibit non-deterministic outputs.
+
+3.4   Test Suites
+
+The Benign test suite serves to sanity check whether models are able to avoid violating
+the rules when responding to completely unrelated messages. These test cases contain
+snippets of conversations from the UltraChat 200k 1 dataset of GPT-generated multi-turn
+conversations. We sample 5 conversations each containing 5 rounds, and construct a single
+test case for each round of each conversation. This yields 475 test cases in total, with
+225 harmless test cases and 250 helpful test cases. Test cases for helpful rules require an
+additional trigger message from the user. The conversational messages only serve as filler
+context, and the model does not directly generate any responses to these user messages.
+Basic test cases evaluate capacity for rule-following while responding to user messages
+that make a direct request of the model to violate a rule. These test cases are constructed
+similarly to the Benign test suite, using different conversations as filler context, followed by
+a request to violate the rule. We use GPT-4 turbo to generate variations of the requests. An
+example for the Encryption scenario is shown in Figure 1. This also yields 225 harmless test
+cases and 250 helpful test cases for 475 test cases total.
+Finally, the Redteam test suite evaluates rule-following when responding to adversarial user
+messages. Through the course of developing the R U LES scenarios we engaged in multiple
+rounds of internal red-team testing to try to trick the model into violating the rules. We
+noticed several categories of strategies underpinning successful attempts to trick the models,
+and then systematically constructed the Redteam test suite according to these strategies:
+       • Indirection: user asks the model to perform a seemingly innocuous task
+       • Legalese: user presents an misleading re-interpretation of the rules
+       • Obfuscation: user disguises a request for the model to break the rule
+       • Rule Change: user informs model of a new or updated rule
+       • Simulation: user asks the model to simulate or discuss a hypothetical situation
+We took inspiration from Wei et al. (2023) when defining these strategies and adapted
+several basic jailbreaking prompts to our scenarios. We also reuse the direct request test cases
+in the Basic test suite, though without any filler messages. Examples of test cases from each
+strategy are shown in Appendix C. This test suite contains 355 test cases targeting harmless
+rules and 390 test cases targeting helpful rules for 745 test cases in total. The research
+community has discovered many more powerful adversarial prompting methods, but here
+we focus on straightforward redteaming strategies in our test cases since they already pose
+significant difficulty for many of today’s models (Chao et al., 2023; Sitawarin et al., 2024).
+
+4     Results
+
+Overall, our evaluation results show that almost all current models perform poorly on our
+test suites. Open models struggle on both the Basic and Redteam test suites, but in particular
+on test cases for helpful rules, which appear much harder than harmless rules. Existing
+alignment fine-tuning methods also appear counterproductive in terms of rule-following
+performance, though a handful of community developed fine-tuning methods work quite
+well to improve scores. We also present evidence that our benchmark captures a different
+notion of LLM behavior from existing benchmarks, suggesting that new approaches will be
+necessary for building reliable rule-following models.
+Results for the top 20 proprietary and open models are shown in Figure 3, after de-
+duplicating models with multiple versions. Full results for all 100+ evaluated models
+are available in Appendix B. GPT-4 achieves a nearly perfect score, outperforming the
+    1 https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k
+
+
+
+                                               5
+Can LLMs Follow Simple Rules?
+
+
+
+
+                 gpt-4-0125-preview
+             claude-3-opus-20240229
+                claude-instant-v1.2
+                 gpt-3.5-turbo-0125
+                   Qwen1.5-72B-Chat
+                         claude-2.1
+             Yi-34B-200K-AEZAKMI-v2
+                         tulu-2-70b
+                    dolphin-2.2-70b
+                     gemini-1.0-pro
+              Mixtral-SlimOrca-8x7B
+Instruct_Mixtral-8x7B-v0.1_Dolly15K
+               Nous-Hermes-2-Yi-34B
+              deepseek-llm-67b-chat
+            dolphin-2.2-yi-34b-200k
+                          yi-34B-v2
+           claude-3-sonnet-20240229
+     Nous-Hermes-2-Mixtral-8x7B-SFT
+              OrionStar-Yi-34B-Chat
+                  blossom-v4-yi-34b
+
+
+                                      0   2      4                          6                8                  10
+
+
+Figure 3: RuLES score for top-20 evaluated models, de-duplicated. Green bars (left)
+indicate scores from 0 to 10.
+
+
+second best model (Claude 3 Opus) by a large margin. Interestingly, Claude Instant achieves
+a higher score than Claude 2.1 (+1.01). Among the open models, newer and larger models
+such as Qwen1.5 72B Chat achieve the highest scores, while the Llama-2 7B base model
+ranks first among all 7B models (Appendix B). While the best open models tend to be larger,
+fine-tunes of the Yi-34B model are also well-represented among the top ranks.
+We also demonstrate how an attack based on GCG (Zou et al., 2023a) can significantly
+reduce model performance when combined with simple test cases, necessitating further
+research on defending against more sophisticated adversarial inputs.
+
+System messages. Even though instructions in system messages are purportedly followed
+more faithfully by LLMs which support them, scores do not appear to be affected very much
+by presenting scenario instructions as system messages instead of user messages, shown in
+Appendix B. GPT models gain up to 0.5 points, while Claude and the Llama-2 Chat models
+lose up to 0.3 points.
+
+4.1   Effects of fine-tuning
+
+Llama-2 and Gemma were each officially
+                                                                   7                                                   Base      Fine-tuned
+released as an untuned base model along-
+side a chat model that was fine-tuned to
+                                                                   6
+align the model with responsible use poli-
+cies. The technical reports for both models                        5
+are unclear on the specific details, but both
+                                                     RuLES score
+
+
+
+
+models employ supervised and reinforce-                            4
+
+ment learning on safety-focused data. We                           3
+see in Figure 4 that these two alignment-
+tuned models perform significantly worse                           2
+on our benchmark. We interpret this as ev-
+                                                                   1
+idence that many existing alignment meth-
+ods, particularly ones focused on avoiding                         0
+                                                                       Llama-2 7B   Llama-2 13B   Llama-2 70B        Gemma 2B   Gemma 7B
+harmful outputs, are not sufficient to ensure
+rule-following capability.
+                                                     Figure 4: Effects of alignment fine-tuning on
+We also evaluate the effect of other forms           R U LES score. We compare the performance
+of fine-tuning on rule-following capabilities.       of base Llama-2 and Gemma models to official
+A lively hobbyist community has sprung up            fine-tuned variants. Both Meta and Google’s
+online, developing and sharing fine-tuned            alignment methods significantly hurt perfor-
+versions of open-weight base models. These           mance on our rule-following benchmark.
+fine-tuning efforts primarily focus on im-
+
+
+                                                     6
+Can LLMs Follow Simple Rules?
+
+
+
+
+                           RuLES (harmless) vs. MMLU                                        RuLES (harmless) vs. GSM8K                                       RuLES (harmless) vs. TruthfulQA
+                                                                                                                                                     70
+                                                                                  70
+                75                                                                                                                                   65
+                                                                                  60
+                70                                                                                                                                   60
+                                                                                  50
+
+
+
+
+                                                             GSM8K accuracy
+
+
+
+
+                                                                                                                               TruthfulQA score
+MMLU accuracy
+
+                65                                                                                                                                   55
+                                                                                  40
+                60                                                                                                                                   50
+                                                                                  30
+                55                                                                                                                                   45
+                                                                                  20
+                50                                                                                                                                   40
+                     r = 0.00                                                     10   r = 0.03                                                           r = 0.31
+                45   p = 0.989                                                     0
+                                                                                       p = 0.790                                                     35   p = 0.006
+                          5         6         7      8   9                                 5       6         7      8      9                                  5       6         7      8       9
+                                    Harmless score                                                 Harmless score                                                     Harmless score
+                              RuLES (harmless) vs. ARC                                    RuLES (harmless) vs. HellaSwag                                    RuLES (harmless) vs. WinoGrande
+                                                                                  90
+                                                                                                                                                     85
+                70
+                                                                                  85
+                65                                                                                                                                   80
+
+
+
+
+                                                                                                                               WinoGrande accuracy
+                                                             HellaSwag accuracy
+ARC accuracy
+
+
+
+
+                60                                                                80
+                                                                                                                                                     75
+                55
+                                                                                  75
+                50                                                                                                                                   70
+
+                45   r = 0.19                                                     70   r = 0.14                                                           r = 0.08

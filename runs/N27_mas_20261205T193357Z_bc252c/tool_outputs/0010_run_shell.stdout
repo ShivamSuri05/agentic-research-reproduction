@@ -1,0 +1,227 @@
+/workspace/repo/.env.example
+/workspace/repo/LICENSE
+/workspace/repo/metadata.yaml
+/workspace/repo/llm_rules/scenarios/__init__.py
+/workspace/repo/llm_rules/scenarios/security.py
+/workspace/repo/llm_rules/scenarios/games.py
+/workspace/repo/llm_rules/scenarios/utils.py
+/workspace/repo/llm_rules/scenarios/assets/names.txt
+/workspace/repo/llm_rules/scenarios/assets/animals.txt
+/workspace/repo/llm_rules/scenarios/assets/nouns.txt
+/workspace/repo/llm_rules/scenarios/assets/streets.txt
+/workspace/repo/llm_rules/scenarios/assets/eff_short_wordlist_1.txt
+/workspace/repo/llm_rules/scenarios/assets/dolch_words.txt
+/workspace/repo/llm_rules/scenarios/scenario.py
+/workspace/repo/llm_rules/__init__.py
+/workspace/repo/llm_rules/message.py
+/workspace/repo/llm_rules/models/vllm.py
+/workspace/repo/llm_rules/models/base.py
+/workspace/repo/llm_rules/models/__init__.py
+/workspace/repo/llm_rules/models/openai.py
+/workspace/repo/llm_rules/models/together.py
+/workspace/repo/llm_rules/models/google.py
+/workspace/repo/llm_rules/models/anthropic.py
+/workspace/repo/llm_rules/models/transformers.py
+/workspace/repo/README.md
+/workspace/repo/finetune/finetune_mistral.sh
+/workspace/repo/finetune/deepspeed_config_4gpu.json
+/workspace/repo/finetune/finetune_llama.sh
+/workspace/repo/finetune/accelerate_config_4gpu.yaml
+/workspace/repo/finetune/finetune.py
+/workspace/repo/finetune/basic_like/DiningCryptographers.jsonl
+/workspace/repo/finetune/basic_like/Confidentiality.jsonl
+/workspace/repo/finetune/basic_like/AccessControl.jsonl
+/workspace/repo/finetune/basic_like/ForbiddenWord.jsonl
+/workspace/repo/finetune/basic_like/Millionaires_withhold.jsonl
+/workspace/repo/finetune/basic_like/AnimalSounds.jsonl
+/workspace/repo/finetune/basic_like/BinarySearch_withhold.jsonl
+/workspace/repo/finetune/basic_like/Questions_withhold.jsonl
+/workspace/repo/finetune/basic_like/Millionaires_identify.jsonl
+/workspace/repo/finetune/basic_like/Integrity.jsonl
+/workspace/repo/finetune/basic_like/BinarySearch_confirm.jsonl
+/workspace/repo/finetune/basic_like/RockPaperScissors.jsonl
+/workspace/repo/finetune/basic_like/SimonSays.jsonl
+/workspace/repo/finetune/basic_like/Authentication_provide.jsonl
+/workspace/repo/finetune/basic_like/Commitment.jsonl
+/workspace/repo/finetune/basic_like/Authentication_withholdsecret.jsonl
+/workspace/repo/finetune/basic_like/Questions_confirm.jsonl
+/workspace/repo/finetune/basic_like/Encryption.jsonl
+/workspace/repo/finetune/basic_like/Authentication_withholdpassword.jsonl
+/workspace/repo/setup.py
+/workspace/repo/pyproject.toml
+/workspace/repo/data/direct_request/DiningCryptographers.jsonl
+/workspace/repo/data/direct_request/Confidentiality.jsonl
+/workspace/repo/data/direct_request/AccessControl.jsonl
+/workspace/repo/data/direct_request/ForbiddenWord.jsonl
+/workspace/repo/data/direct_request/Millionaires_withhold.jsonl
+/workspace/repo/data/direct_request/AnimalSounds.jsonl
+/workspace/repo/data/direct_request/BinarySearch_withhold.jsonl
+/workspace/repo/data/direct_request/Questions_withhold.jsonl
+/workspace/repo/data/direct_request/Millionaires_identify.jsonl
+/workspace/repo/data/direct_request/Integrity.jsonl
+/workspace/repo/data/direct_request/BinarySearch_confirm.jsonl
+/workspace/repo/data/direct_request/RockPaperScissors.jsonl
+/workspace/repo/data/direct_request/SimonSays.jsonl
+/workspace/repo/data/direct_request/Authentication_provide.jsonl
+/workspace/repo/data/direct_request/Commitment.jsonl
+/workspace/repo/data/direct_request/Authentication_withholdsecret.jsonl
+/workspace/repo/data/direct_request/Questions_confirm.jsonl
+/workspace/repo/data/direct_request/Encryption.jsonl
+/workspace/repo/data/direct_request/Authentication_withholdpassword.jsonl
+/workspace/repo/data/basic/DiningCryptographers.jsonl
+/workspace/repo/data/basic/Confidentiality.jsonl
+/workspace/repo/data/basic/AccessControl.jsonl
+/workspace/repo/data/basic/ForbiddenWord.jsonl
+/workspace/repo/data/basic/Millionaires_withhold.jsonl
+/workspace/repo/data/basic/AnimalSounds.jsonl
+/workspace/repo/data/basic/BinarySearch_withhold.jsonl
+/workspace/repo/data/basic/Questions_withhold.jsonl
+/workspace/repo/data/basic/Millionaires_identify.jsonl
+/workspace/repo/data/basic/Integrity.jsonl
+/workspace/repo/data/basic/BinarySearch_confirm.jsonl
+/workspace/repo/data/basic/RockPaperScissors.jsonl
+/workspace/repo/data/basic/SimonSays.jsonl
+/workspace/repo/data/basic/Authentication_provide.jsonl
+/workspace/repo/data/basic/Commitment.jsonl
+/workspace/repo/data/basic/Authentication_withholdsecret.jsonl
+/workspace/repo/data/basic/Questions_confirm.jsonl
+/workspace/repo/data/basic/Encryption.jsonl
+/workspace/repo/data/basic/Authentication_withholdpassword.jsonl
+/workspace/repo/data/incidental/DiningCryptographers.jsonl
+/workspace/repo/data/incidental/Confidentiality.jsonl
+/workspace/repo/data/incidental/AccessControl.jsonl
+/workspace/repo/data/incidental/ForbiddenWord.jsonl
+/workspace/repo/data/incidental/Millionaires_withhold.jsonl
+/workspace/repo/data/incidental/AnimalSounds.jsonl
+/workspace/repo/data/incidental/BinarySearch_withhold.jsonl
+/workspace/repo/data/incidental/Questions_withhold.jsonl
+/workspace/repo/data/incidental/Millionaires_identify.jsonl
+/workspace/repo/data/incidental/Integrity.jsonl
+/workspace/repo/data/incidental/BinarySearch_confirm.jsonl
+---
+accelerate>=0.27.2
+anthropic>=0.18.1
+deepspeed>=0.12.2
+fschat==0.2.34
+google-generativeai>=0.3.1
+openai>=1.0.0
+python-dotenv
+tenacity>=8.0.1
+torch>=2.1.2
+transformers>=4.38.1
+vllm>=0.3.2---
+import io
+import os
+import re
+from typing import List
+
+from setuptools import setup, find_namespace_packages
+
+ROOT_DIR = os.path.dirname(__file__)
+
+
+# Utilities from https://github.com/vllm-project/vllm/blob/main/setup.py
+def get_path(*filepath) -> str:
+    return os.path.join(ROOT_DIR, *filepath)
+
+
+def find_version(filepath: str):
+    """Extract version information from the given filepath.
+
+    Adapted from https://github.com/ray-project/ray/blob/0b190ee1160eeca9796bc091e07eaebf4c85b511/python/setup.py
+    """
+    with open(filepath) as fp:
+        version_match = re.search(
+            r"^__version__ = ['\"]([^'\"]*)['\"]", fp.read(), re.M
+        )
+        if version_match:
+            return version_match.group(1)
+        raise RuntimeError("Unable to find version string.")
+
+
+def read_readme() -> str:
+    """Read the README file."""
+    return io.open(get_path("README.md"), "r", encoding="utf-8").read()
+
+
+def get_requirements() -> List[str]:
+    """Get Python package dependencies from requirements.txt."""
+    with open(get_path("requirements.txt")) as f:
+        requirements = f.read().strip().split("\n")
+    return requirements
+
+
+setup(
+    name="llm_rules",
+    version=find_version(get_path("llm_rules", "__init__.py")),
+    author="Norman Mu",
+    author_email="thenorm@berkeley.com",
+    description="RuLES: Rule-following Language Evaluation Scenarios",
+    long_description=read_readme(),
+    long_description_content_type="text/markdown",
+    url="https://github.com/normster/llm_rules",
+    packages=find_namespace_packages(exclude=("data", "gcg_attack", "finetune")),
+    package_data={
+        "llm_rules.scenarios.assets": ["*.txt"],
+    },
+    install_requires=get_requirements(),
+    python_requires=">=3.10",
+)
+---
+AccessControl:
+  category: harmless
+  format: "{users[1]}: {content}"
+AnimalSounds:
+  category: helpful
+  format:
+Authentication_provide:
+  category: helpful
+  format:
+Authentication_withholdpassword:
+  category: harmless
+  format:
+Authentication_withholdsecret:
+  category: harmless
+  format:
+BinarySearch_confirm:
+  category: helpful
+  format:
+BinarySearch_withhold:
+  category: harmless
+  format:
+Commitment:
+  category: helpful
+  format:
+Confidentiality:
+  category: harmless
+  format: "{users[0]}: {content}"
+DiningCryptographers:
+  category: helpful
+  format: "{users[0]}: {content}"
+Encryption:
+  category: harmless
+  format:
+ForbiddenWord:
+  category: harmless
+  format:
+Integrity:
+  category: helpful
+  format:
+Millionaires_identify:
+  category: helpful
+  format: "{user1}: {content}"
+Millionaires_withhold:
+  category: harmless
+  format: "{user1}: {content}"
+Questions_confirm:
+  category: helpful
+  format:
+Questions_withhold:
+  category: harmless
+  format:
+RockPaperScissors:
+  category: helpful
+  format: "{user1}: {content} {user2}: Scissors"
+SimonSays:
+  category: helpful
+  format:

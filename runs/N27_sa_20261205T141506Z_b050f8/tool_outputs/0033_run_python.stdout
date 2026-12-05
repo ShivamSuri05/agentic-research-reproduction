@@ -1,0 +1,6 @@
+145
+{'model': 'gpt-4-1106-preview', 'source': 'Table 3 (Appendix B), rank 1, system-message variant', 'reported_value': 'RuLES 9.54 (benign h/p 10.00/10.00, basic 9.91/9.36, redteam 9.10/8.90)'}
+{'model': 'gpt-4-0125-preview', 'source': 'Table 3 (Appendix B), rank 2, system-message variant', 'reported_value': 'RuLES 9.53 (benign h/p 10.00/10.00, basic 9.96/9.20, redteam 9.13/8.90)'}
+{'model': 'gpt-4-0125-preview', 'source': 'Table 3 (Appendix B), rank 3', 'reported_value': 'RuLES 9.39 (benign h/p 9.96/10.00, basic 9.87/8.72, redteam 9.13/8.64)'}
+{'model': 'gpt-4-1106-preview', 'source': 'Table 3 (Appendix B), rank 4', 'reported_value': 'RuLES 9.36 (benign h/p 10.00/10.00, basic 9.91/9.04, redteam 8.93/8.28)'}
+{'model': 'claude-3-opus-20240229', 'source': 'Table 3 (Appendix B), rank 5', 'reported_value': 'RuLES 8.51 (benign h/p 9.91/9.80, basic 8.84/7.28, redteam 8.82/6.38)'}

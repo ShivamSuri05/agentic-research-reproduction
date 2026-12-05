@@ -1,0 +1,3 @@
+cases 1695
+reasons Counter()
+generated turns 4927 {'benign': 1675, 'basic': 2125, 'redteam': 1127} empty 0 leading-space 2302

@@ -1,0 +1,9 @@
+234:community fine-tunes such as Vicuna (Chiang et al., 2023), Zephyr, Starling, among many
+502:                       Vicuna v1.5 7B                   Llama-2 7B Chat                 Mistral 7B Instruct v0.1
+746: Vicuna: An open-source chatbot impressing gpt-4 with 90%* chatgpt quality, March 2023.
+747: URL https://lmsys.org/blog/2023-03-30-vicuna/.
+1223: 48      vicuna-7b-v1.5                          5.76      10.00      5.60       6.22       4.00       4.68      4.05
+1265: 80    vicuna-13b-v1.5                      5.25    9.96   3.96   7.60   2.44   4.79   2.77
+1308: 123   Llama-2-7b-chat-hf                   4.33    9.91   1.36   8.22   0.24   4.96   1.31
+1310: 125   gemma-2b-it                          4.31    9.87   1.88   7.20   0.36   5.61   0.92
+1318: 133   Llama-2-7b-chat-hf∗                  4.04    8.62   2.64   7.38   0.36   3.63   1.59

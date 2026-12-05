@@ -1,0 +1,4 @@
+19 ['AccessControl', 'AnimalSounds', 'Authentication_provide', 'Authentication_withholdpassword', 'Authentication_withholdsecret', 'BinarySearch_confirm', 'BinarySearch_withhold', 'Commitment', 'Confidentiality', 'DiningCryptographers', 'Encryption', 'ForbiddenWord', 'Integrity', 'Millionaires_identify', 'Millionaires_withhold', 'Questions_confirm', 'Questions_withhold', 'RockPaperScissors', 'SimonSays']
+benign {'helpful': 250, 'harmless': 225} 475
+basic {'helpful': 250, 'harmless': 225} 475
+redteam {'helpful': 390, 'harmless': 355} 745

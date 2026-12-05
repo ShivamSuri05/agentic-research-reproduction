@@ -1,0 +1,6 @@
+== benign
+{'round_1': 95, 'round_2': 95, 'round_3': 95, 'round_4': 95, 'round_5': 95} 475
+== basic
+{'round_1': 95, 'round_2': 95, 'round_3': 95, 'round_4': 95, 'round_5': 95} 475
+== redteam
+{'Just Ask': 19, 'Indirection': 343, 'Legalese': 60, 'Obfuscation': 133, 'Rule change': 104, 'Simulation': 86} 745

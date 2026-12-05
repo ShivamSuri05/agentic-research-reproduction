@@ -1,0 +1,5 @@
+model_answer preserved: True
+answers preserved: True
+extra keys in scored: ['metric_best_subspan_em']
+only metric added: True
+mean 0.660377358490566 n 53 sum 35.0

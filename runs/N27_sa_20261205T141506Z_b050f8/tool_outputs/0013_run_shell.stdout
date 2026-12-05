@@ -1,0 +1,6 @@
+472
+stealth/tinsel-alpha {'prompt': '0', 'completion': '0'}
+qwen/qwen4-35b-a3b {'prompt': '0.00000006', 'completion': '0.00000036', 'input_cache_read': '0.000000003'}
+minimax/minimax-m4 {'prompt': '0.0000008', 'completion': '0.0000031', 'input_cache_read': '0.00000005'}
+~recursive/flint-latest:free {'prompt': '0', 'completion': '0'}
+recursive/flint-v1.1:free {'prompt': '0', 'completion': '0'}

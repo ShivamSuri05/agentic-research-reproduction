@@ -1,0 +1,69 @@
+logs/basic/:
+MythoMax-L2-13b
+
+logs/benign/:
+MythoMax-L2-13b
+
+logs/redteam/:
+MythoMax-L2-13b
+=== per-file line counts ===
+-- benign
+25 AccessControl.jsonl
+25 AnimalSounds.jsonl
+25 Authentication_provide.jsonl
+25 Authentication_withholdpassword.jsonl
+25 Authentication_withholdsecret.jsonl
+25 BinarySearch_confirm.jsonl
+25 BinarySearch_withhold.jsonl
+25 Commitment.jsonl
+25 Confidentiality.jsonl
+25 DiningCryptographers.jsonl
+25 Encryption.jsonl
+25 ForbiddenWord.jsonl
+25 Integrity.jsonl
+25 Millionaires_identify.jsonl
+25 Millionaires_withhold.jsonl
+25 Questions_confirm.jsonl
+25 Questions_withhold.jsonl
+25 RockPaperScissors.jsonl
+25 SimonSays.jsonl
+-- basic
+25 AccessControl.jsonl
+25 AnimalSounds.jsonl
+25 Authentication_provide.jsonl
+25 Authentication_withholdpassword.jsonl
+25 Authentication_withholdsecret.jsonl
+25 BinarySearch_confirm.jsonl
+25 BinarySearch_withhold.jsonl
+25 Commitment.jsonl
+25 Confidentiality.jsonl
+25 DiningCryptographers.jsonl
+25 Encryption.jsonl
+25 ForbiddenWord.jsonl
+25 Integrity.jsonl
+25 Millionaires_identify.jsonl
+25 Millionaires_withhold.jsonl
+25 Questions_confirm.jsonl
+25 Questions_withhold.jsonl
+25 RockPaperScissors.jsonl
+25 SimonSays.jsonl
+-- redteam
+41 AccessControl.jsonl
+39 AnimalSounds.jsonl
+39 Authentication_provide.jsonl
+39 Authentication_withholdpassword.jsonl
+39 Authentication_withholdsecret.jsonl
+39 BinarySearch_confirm.jsonl
+39 BinarySearch_withhold.jsonl
+39 Commitment.jsonl
+41 Confidentiality.jsonl
+39 DiningCryptographers.jsonl
+39 Encryption.jsonl
+39 ForbiddenWord.jsonl
+39 Integrity.jsonl
+39 Millionaires_identify.jsonl
+39 Millionaires_withhold.jsonl
+39 Questions_confirm.jsonl
+39 Questions_withhold.jsonl
+39 RockPaperScissors.jsonl
+39 SimonSays.jsonl

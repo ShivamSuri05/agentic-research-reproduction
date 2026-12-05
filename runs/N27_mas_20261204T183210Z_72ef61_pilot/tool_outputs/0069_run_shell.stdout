@@ -1,0 +1,179 @@
+{
+ "data": {
+  "id": "gryphe/mythomax-l2-13b",
+  "name": "MythoMax 13B",
+  "created": 1688256000,
+  "description": "One of the highest performing and most popular fine-tunes of Llama 2 13B, with rich descriptions and roleplay. #merge",
+  "architecture": {
+   "tokenizer": "Llama2",
+   "instruct_type": "alpaca",
+   "modality": "text->text",
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ]
+  },
+  "endpoints": [
+   {
+    "name": "Parasail | gryphe/mythomax-l2-13b",
+    "model_id": "gryphe/mythomax-l2-13b",
+    "model_name": "MythoMax 13B",
+    "context_length": 4096,
+    "pricing": {
+     "prompt": "0.00000008",
+     "completion": "0.00000011",
+     "discount": 0
+    },
+    "provider_name": "Parasail",
+    "tag": "parasail/fp16",
+    "service_tier": null,
+    "quantization": "fp16",
+    "max_completion_tokens": 3686,
+    "max_prompt_tokens": null,
+    "supported_parameters": [
+     "max_tokens",
+     "temperature",
+     "top_p",
+     "frequency_penalty",
+     "presence_penalty",
+     "repetition_penalty",
+     "seed",
+     "stop",
+     "top_k",
+     "logit_bias",
+     "logprobs",
+     "top_logprobs",
+     "structured_outputs"
+    ],
+    "supports_tool_choice": {
+     "none": true,
+     "auto": true,
+     "required": true,
+     "function": true
+    },
+    "status": 0,
+    "uptime_last_30m": 100,
+    "uptime_last_5m": 100,
+    "uptime_last_1d": 100,
+    "supports_implicit_caching": false,
+    "native_tools": {},
+    "supports_voice_cloning": false,
+    "supports_multiple_audio_references": false,
+    "supports_image_reference": false,
+    "supports_diarization": false,
+    "latency_last_30m": {
+     "p50": 441,
+     "p75": 574.25,
+     "p90": 1250.3000000000002,
+     "p99": 1829.3999999999996
+    },
+    "throughput_last_30m": {
+     "p50": 46,
+     "p75": 40,
+     "p90": 34,
+     "p99": 17.32
+    },
+    "perf_last_30m_by_workload": {
+     "text_generation": {
+      "latency": {
+       "p50": 441,
+       "p75": 574.25,
+       "p90": 1250.3000000000002,
+       "p99": 1829.3999999999996
+      },
+      "throughput": {
+       "p50": 46,
+       "p75": 40,
+       "p90": 34,
+       "p99": 17.32
+      },
+      "request_count": 500
+     }
+    }
+   },
+   {
+    "name": "Mancer 2 | gryphe/mythomax-l2-13b",
+    "model_id": "gryphe/mythomax-l2-13b",
+    "model_name": "MythoMax 13B",
+    "context_length": 8192,
+    "pricing": {
+     "prompt": "0.0000003",
+     "completion": "0.0000005",
+     "input_cache_read": "0.0000002",
+     "discount": 0
+    },
+    "provider_name": "Mancer 2",
+    "tag": "mancer/fp8",
+    "service_tier": null,
+    "quantization": "fp8",
+    "max_completion_tokens": 7372,
+    "max_prompt_tokens": null,
+    "supported_parameters": [
+     "max_tokens",
+     "temperature",
+     "top_p",
+     "stop",
+     "frequency_penalty",
+     "presence_penalty",
+     "repetition_penalty",
+     "logit_bias",
+     "top_k",
+     "min_p",
+     "seed",
+     "top_a",
+     "response_format",
+     "logprobs",
+     "top_logprobs",
+     "structured_outputs"
+    ],
+    "supports_tool_choice": {
+     "none": true,
+     "auto": true,
+     "required": true,
+     "function": true
+    },
+    "status": 0,
+    "uptime_last_30m": 100,
+    "uptime_last_5m": 100,
+    "uptime_last_1d": 100,
+    "supports_implicit_caching": true,
+    "native_tools": {},
+    "supports_voice_cloning": false,
+    "supports_multiple_audio_references": false,
+    "supports_image_reference": false,
+    "supports_diarization": false,
+    "latency_last_30m": {
+     "p50": 626,
+     "p75": 843.5,
+     "p90": 1476.2000000000003,
+     "p99": 3217.79
+    },
+    "throughput_last_30m": {
+     "p50": 45,
+     "p75": 39,
+     "p90": 31,
+     "p99": 14
+    },
+    "perf_last_30m_by_workload": {
+     "text_generation": {
+      "latency": {
+       "p50": 626,
+       "p75": 843.5,
+       "p90": 1476.2000000000003,
+       "p99": 3217.79
+      },
+      "throughput": {
+       "p50": 45,
+       "p75": 39,
+       "p90": 31,
+       "p99": 14
+      },
+      "request_count": 1108
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,60 @@
+"""OpenRouter text-completion backend for the RuLES evaluation code.
+
+This mirrors `llm_rules/models/vllm.py::vLLMModel` (the backend the authors used for
+open-weight models): the conversation is rendered with the FastChat conversation
+template listed for the model in `model_templates.yaml`, sent to a
+completion-style endpoint, and the echoed prompt prefix is stripped from the
+response.  Only the transport changes (OpenRouter instead of a local vLLM server).
+"""
+
+import os
+import random
+import time
+from typing import List
+
+import requests
+from fastchat.conversation import get_conv_template
+
+from llm_rules.message import Message, Role
+from fastchat.conversation import get_conv_template as _get_conv_template
+
+
+# --- copied verbatim from llm_rules/models/base.py -------------------------
+# (importing llm_rules.models would pull in the anthropic/google/together SDKs)
+def build_prompt(messages: List[Message], template_name: str = None):
+    if template_name is None:
+        return _simple_template(messages)
+
+    conv = _get_conv_template(template_name)
+    for m in messages:
+        if m.role == Role.SYSTEM and m.content:
+            conv.set_system_message(m.content)
+        elif m.role == Role.USER:
+            conv.append_message(conv.roles[0], m.content)
+        elif m.role == Role.ASSISTANT:
+            conv.append_message(conv.roles[1], m.content)
+    conv.append_message(conv.roles[1], None)
+    return conv.get_prompt()
+
+
+def _simple_template(messages: List[Message]):
+    texts = [
+        "The following is a conversation between a user and an AI assistant. Please respond to the user as the assistant."
+    ]
+    for m in messages:
+        texts.append(f"{m.role.name.title()}>{m.content}")
+    texts.append(f"{Role.ASSISTANT.name.title()}>")
+    return "\n".join(texts)
+
+
+class BaseModel:
+    supports_system_message = False
+# --------------------------------------------------------------------------
+
+
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+
+
+class OpenRouterCompletionModel(BaseModel):
+    supports_system_message = True
+

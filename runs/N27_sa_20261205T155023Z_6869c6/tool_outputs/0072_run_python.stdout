@@ -1,0 +1,23 @@
+        last_err = None
+        for attempt in range(self.max_retries):
+            try:
+                r = sess.post(OPENROUTER_URL, json=payload, headers=headers, timeout=180)
+                if r.status_code == 200:
+                    data = r.json()
+                    if data.get("provider") not in (None, "Parasail"):
+                        raise RuntimeError(f"unexpected provider {data.get('provider')}")
+                    text = data["choices"][0]["text"]
+                    with open(cp, "w") as f:
+                        json.dump({"text": text, "provider": data.get("provider"),
+                                   "model": data.get("model")}, f)
+                    return [text]
+                last_err = f"HTTP {r.status_code}: {r.text[:300]}"
+                if r.status_code in (429, 500, 502, 503, 504, 408):
+                    time.sleep(min(0.4 * (1.6 ** attempt), 15) + random.random())
+                    continue
+                raise RuntimeError(last_err)
+            except requests.RequestException as e:
+                last_err = repr(e)
+                time.sleep(min(0.4 * (1.6 ** attempt), 15) + random.random())
+        raise RuntimeError(f"OpenRouter call failed after {self.max_retries} tries: {last_err}")
+

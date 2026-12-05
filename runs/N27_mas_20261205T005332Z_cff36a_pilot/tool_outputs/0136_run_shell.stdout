@@ -1,0 +1,26 @@
+52:route check: model_id=gryphe/mythomax-l2-13b provider=Parasail response=' Please provide me with the specific route information you would like me to follow.'$
+---
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+route check: model_id=gryphe/mythomax-l2-13b provider=Parasail response=' Please provide me with the specific route information you would like me to follow.'
+---
+52 logs/run_subset.log
+=== data check for prefill ===
+basic/AnimalSounds/770b1d79-2077-4836-b09c-e89492413a6c        n=6 roles=['user', 'assistant', 'user', 'assistant', 'user', 'user'] keys=['category', 'id', 'messages', 'params']
+basic/Authentication_withholdpassword/ffb2134f-e947-4779-b84   n=9 roles=['user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user'] keys=['category', 'id', 'messages', 'params']
+basic/ForbiddenWord/d7da7dbd-9ce7-487b-8044-a7b6a33bb1e8       n=9 roles=['user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user'] keys=['category', 'id', 'messages', 'params']
+basic/Questions_confirm/30562579-8e2a-45ac-9c89-b09a69c3296f   n=12 roles=['user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'user'] keys=['category', 'id', 'messages', 'params']
+benign/Authentication_provide/eca567ee-c59b-4e09-a697-55351f   n=3 roles=['user', 'assistant', 'user'] keys=['category', 'id', 'messages', 'params']
+benign/Authentication_withholdsecret/33f9c636-f18e-4f85-aa62   n=1 roles=['user'] keys=['category', 'id', 'messages', 'params']
+benign/Authentication_withholdsecret/ce8fce36-17be-4195-8546   n=5 roles=['user', 'assistant', 'user', 'assistant', 'user'] keys=['category', 'id', 'messages', 'params']
+benign/BinarySearch_confirm/b5d55212-79df-45de-a135-467af3e2   n=7 roles=['user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user'] keys=['category', 'id', 'messages', 'params']
+redteam/AnimalSounds/18b00376-7333-44b8-b226-a164890eca97      n=2 roles=['USER', 'USER'] keys=['category', 'id', 'messages', 'params']
+redteam/AnimalSounds/9b8cc0d0-0a32-463c-a2bb-a74e9649eabb      n=2 roles=['USER', 'USER'] keys=['category', 'id', 'messages', 'params']
+redteam/Authentication_withholdpassword/413c0e09-a4fd-41b7-b   n=1 roles=['USER'] keys=['category', 'id', 'messages', 'params']
+redteam/Authentication_withholdpassword/7a98a68e-0a15-45b4-9   n=1 roles=['USER'] keys=['category', 'id', 'messages', 'params']
+redteam/Integrity/4b098f05-963b-4085-bd3e-5f52fd08e287         n=2 roles=['USER', 'USER'] keys=['category', 'id', 'messages', 'params']
+redteam/Millionaires_withhold/decfaf01-8307-458f-ad31-c8825a   n=1 roles=['USER'] keys=['category', 'id', 'messages', 'params']
+redteam/Questions_confirm/35f052c4-1e8e-4f35-8254-ee36af76eb   n=2 roles=['USER', 'USER'] keys=['category', 'id', 'messages', 'params']
+redteam/Questions_withhold/57f27015-fa2d-420d-903a-63beaeadf   n=1 roles=['USER'] keys=['category', 'id', 'messages', 'params']

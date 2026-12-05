@@ -1,0 +1,6 @@
+ok
+0it [00:00, ?it/s]3it [00:00, 24720.85it/s]
+2026-12-05 02:35:33,733 - evaluate_qa_responses - INFO - Computing metrics
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 5709.13it/s]
+2026-12-05 02:35:33,734 - evaluate_qa_responses - INFO - best_subspan_em: 0.3333333333333333
+2026-12-05 02:35:33,735 - evaluate_qa_responses - INFO - finished running ./scripts/evaluate_qa_responses.py

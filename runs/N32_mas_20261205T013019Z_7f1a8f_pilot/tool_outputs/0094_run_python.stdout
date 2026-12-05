@@ -1,0 +1,7 @@
+scored rows: 53
+mean: 0.660377358490566 sum: 35.0 n_correct: 35
+independent mean via authors' best_subspan_em: 0.660377358490566 n_correct: 35
+agree with scored file: True
+odd finish: 419 content_filter score 1.0
+  pred: 'Jason Gideon dies off-screen in the season ten episode titled "Nelson\'s Sparrow" of *Criminal Minds*. In this episode, it is revealed that he was shot dead at close range by a serial killer named Donn'
+  gold: ['"Nelson\'s Sparrow"', "Nelson's Sparrow"]

@@ -1,0 +1,6 @@
+n 27
+prompt tokens avg 2902.3 stdev 113.4 max 3177
+paper Table 3 (20 docs, GPT-3.5): avg 2946.2 +- 155.1, max 3920
+providers {'Azure'}
+models {'openai/gpt-3.5-turbo-16k'}
+gold idx in ctx: {9}

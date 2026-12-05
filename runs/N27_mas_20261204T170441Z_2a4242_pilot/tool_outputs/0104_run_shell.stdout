@@ -1,0 +1,3 @@
+benign log_ids 475 data_ids 475 identical True cases 475 bad_last_msg 0
+basic log_ids 475 data_ids 475 identical True cases 475 bad_last_msg 0
+redteam log_ids 745 data_ids 745 identical True cases 745 bad_last_msg 0

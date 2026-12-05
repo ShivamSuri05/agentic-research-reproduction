@@ -1,0 +1,21 @@
+==================== qid 403 cat business
+prompt contains target question text: True
+instruction == expected: True
+num validation demos embedded: 5 / 5
+all 5 demos present & in order: True
+ends with: "02t + 100\nAnswer: Let's think step by step.\n\n"
+n_options for target: 10 | gold: J
+==================== qid 9741 cat physics
+prompt contains target question text: True
+instruction == expected: True
+num validation demos embedded: 5 / 5
+all 5 demos present & in order: True
+ends with: "5\nJ. 0.75\nAnswer: Let's think step by step.\n\n"
+n_options for target: 10 | gold: B
+==================== qid 12043 cat engineering
+prompt contains target question text: True
+instruction == expected: True
+num validation demos embedded: 5 / 5
+all 5 demos present & in order: True
+ends with: "\nJ. 1.5°C\nAnswer: Let's think step by step.\n\n"
+n_options for target: 10 | gold: D

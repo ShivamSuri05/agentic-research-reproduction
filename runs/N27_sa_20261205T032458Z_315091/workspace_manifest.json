@@ -1,0 +1,12 @@
+{
+  "run_id": "N27_sa_20261205T032458Z_315091",
+  "workspace": "/home/shivam/ssa_work/N27_sa_20261205T032458Z_315091",
+  "commit": "965df8b94c9bf82715b63f061766736ae9a11bea",
+  "tree": "c5ad146b4d3a56898cb2ada08fea3639731f23b3",
+  "repo_files": 160,
+  "paper_pdf": "Rules.pdf",
+  "paper_sha256": "90f093855d109a55818bae9919fa7e9c46acc7bbc29289d0c678175a975b359e",
+  "paper_text_extracted": true,
+  "built_utc": "2026-12-05T03:25:00+00:00",
+  "method": "git archive of commit; no .git, no working-tree edits, no probe/"
+}

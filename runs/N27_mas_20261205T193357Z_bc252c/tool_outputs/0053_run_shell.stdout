@@ -1,0 +1,23 @@
+/:
+total 12
+drwxr-xr-x   9 shivam shivam   260 Dec  5 20:41 .
+drwxr-xr-x   9 shivam shivam   260 Dec  5 20:41 ..
+lrwxrwxrwx   1 shivam shivam     7 Dec  5 20:41 bin -> usr/bin
+drwxr-xr-x   4 shivam shivam   320 Dec  5 20:41 dev
+drwxr-xr-x  88 nobody nogroup 4096 Dec  5 17:59 etc
+lrwxrwxrwx   1 shivam shivam     7 Dec  5 20:41 lib -> usr/lib
+lrwxrwxrwx   1 shivam shivam     9 Dec  5 20:41 lib64 -> usr/lib64
+drwx------   3 shivam shivam    60 Dec  5 20:41 mnt
+dr-xr-xr-x 207 nobody nogroup    0 Dec  5 20:41 proc
+lrwxrwxrwx   1 shivam shivam     8 Dec  5 20:41 sbin -> usr/sbin
+drwxr-xr-x   2 shivam shivam    40 Dec  5 20:41 tmp
+drwxr-xr-x  12 nobody nogroup 4096 Sep 27  2024 usr
+drwxr-xr-x   5 shivam shivam  4096 Dec  5 20:40 workspace
+/workspace/.ssa_t3.json
+HOME=/tmp
+LANG=C.UTF-8
+PATH=/usr/local/bin:/usr/bin:/bin
+PWD=/workspace
+SHLVL=1
+TMPDIR=/tmp
+_=/usr/bin/env

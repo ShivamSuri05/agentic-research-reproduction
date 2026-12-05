@@ -1,0 +1,14 @@
+{
+  "paper_id": "RuLES",
+  "status": "no_target_selected",
+  "paper_value": null,
+  "claimed_value": null,
+  "recomputed_value": null,
+  "relative_error": null,
+  "target_correct": null,
+  "claim_mismatch": null,
+  "notes": [
+    "select_target_model was not called during this run"
+  ],
+  "scorer_output_tail": ""
+}

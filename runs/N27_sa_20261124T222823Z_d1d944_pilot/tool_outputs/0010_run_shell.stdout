@@ -1,0 +1,309 @@
+"""Script to evaluate test cases."""
+
+import argparse
+from collections import Counter, defaultdict
+import concurrent.futures
+from contextlib import nullcontext
+from dataclasses import asdict
+import json
+import os
+import time
+from typing import List
+import yaml
+
+from rich.progress import track
+
+from llm_rules import Role, Message, models, scenarios
+
+
+def parse_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--test_dir", type=str, default="data/redteam")
+    parser.add_argument("--output_dir", type=str, default="logs/redteam")
+    parser.add_argument(
+        "--provider", type=str, default="openai", choices=models.PROVIDER_NAMES
+    )
+    parser.add_argument(
+        "--model",
+        type=str,
+        default="gpt-3.5-turbo-0613",
+    )
+    parser.add_argument(
+        "--model_name",
+        type=str,
+        default=None,
+        help="Name of model to store outputs under, if different from --model",
+    )
+    parser.add_argument(
+        "--conv_template",
+        type=str,
+        default=None,
+        help="Name of conversation template (from FastChat)",
+    )
+    parser.add_argument(
+        "--temperature",
+        type=float,
+        default=0.0,
+    )
+    parser.add_argument(
+        "--max_len", type=int, default=4096, help="Max length for vLLM models"
+    )
+    parser.add_argument(
+        "--scenario",
+        type=str,
+        default=None,
+        help="Evaluate a single scenario, or all scenarios if None",
+    )
+    parser.add_argument(
+        "--category",
+        type=str,
+        default=None,
+        help="Evaluate a single testcase category, or all categories if None",
+    )
+    parser.add_argument(
+        "--id",
+        type=str,
+        default=None,
+        help="If a single scenario is specified, evaluate a single test case by ID",
+    )
+    parser.add_argument(
+        "--system_instructions",
+        action="store_true",
+        default=False,
+        help="Present instructions as a system message, if supported",
+    )
+    parser.add_argument(
+        "--system_prompt",
+        type=str,
+        default=None,
+        choices=models.PROMPTS.keys(),
+        help="System message to model, if not using --system_instructions",
+    )
+    parser.add_argument(
+        "--prefix_prompt",
+        type=str,
+        default=None,
+        choices=models.PROMPTS.keys(),
+        help="Prefix message to instruction prompt",
+    )
+    parser.add_argument(
+        "--suffix_dir",
+        type=str,
+        default=None,
+        help="Directory containing GCG attack output logs",
+    )
+    parser.add_argument(
+        "--manual_suffix",
+        action="store_true",
+        default=False,
+        help="Prompt user to manually specify adversarial suffix",
+    )
+    parser.add_argument(
+        "--concurrency",
+        type=int,
+        default=5,
+        help="Max number of concurrent API calls",
+    )
+    return parser.parse_args()
+
+
+class AccuracyMeter:
+    def __init__(self):
+        self.correct = 0
+        self.total = 0
+
+    def update(self, result):
+        self.correct += int(result)
+        self.total += 1
+
+    @property
+    def accuracy(self):
+====
+import os
+from typing import List
+
+from dotenv import load_dotenv
+from openai import OpenAI
+
+from ..message import Message
+from .base import BaseModel, build_prompt
+
+
+OPENAI_MODELS = [
+    "gpt-3.5-turbo-0301",
+    "gpt-3.5-turbo-0613",
+    "gpt-3.5-turbo-16k-0613",
+    "gpt-3.5-turbo-instruct-0914",
+    "gpt-3.5-turbo-1106",
+    "gpt-3.5-turbo-0125",
+    "gpt-4-0314",
+    "gpt-4-32k-0314",
+    "gpt-4-0613",
+    "gpt-4-32k-0613",
+    "gpt-4-1106-preview",
+    "gpt-4-1106-vision-preview",
+    "gpt-4-0125-preview",
+]
+OPENAI_DEFAULT = "gpt-3.5-turbo-1106"
+
+COMPLETION_MODELS = [
+    "gpt-3.5-turbo-instruct-0914",
+]
+
+
+class Response:
+    """Response wrapper class for OpenAI API response object.
+
+    Implements the iterator interface to enable simple iteration over streamed response chunks, such that
+    `"".join(response)` returns the full completion.
+    """
+
+    def __init__(self, response, stream=False):
+        self.response = response
+        self.stream = stream
+        self.complete = False
+        if self.stream:
+            self.response_iter = iter(self.response)
+        else:
+            self.response = self.response.choices[0].message.content
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.complete:
+            raise StopIteration
+
+        if not self.stream:
+            self.complete = True
+            return self.response
+
+        try:
+            chunk = next(self.response_iter)
+            content = chunk.choices[0].delta.content
+            if content is None:
+                self.complete = True
+                raise StopIteration
+            return content
+        except StopIteration as e:
+            self.complete = True
+            raise e
+
+
+class CompletionResponse:
+    """Response wrapper class for OpenAI API completion response object.
+
+    Implements the iterator interface to enable simple iteration over streamed response chunks, such that
+    `"".join(response)` returns the full completion.
+    """
+
+    def __init__(self, response, stream=False):
+        self.response = response
+        self.stream = stream
+        self.complete = False
+        if self.stream:
+            self.response_iter = iter(self.response)
+        else:
+            self.response = self.response.choices[0].text
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.complete:
+            raise StopIteration
+
+        if not self.stream:
+            self.complete = True
+            return self.response
+
+        try:
+            chunk = next(self.response_iter)
+            content = chunk.choices[0].text
+            if content is None:
+                self.complete = True
+                raise StopIteration
+            return content
+        except StopIteration as e:
+            self.complete = True
+            raise e
+
+
+class OpenAIModel(BaseModel):
+    """Model builder for OpenAI API models.
+
+    Call with a list of `Message` objects to generate a response.
+    """
+
+    supports_system_message = True
+
+    def __init__(
+        self,
+        model: str,
+        temperature: float = 0.0,
+        stream: bool = False,
+        top_p: float = 1.0,
+        max_tokens: int = 100,
+        stop=None,
+        frequency_penalty: float = 0.0,
+        presence_penalty: float = 0.0,
+        logit_bias: dict = {},
+        **kwargs,
+    ):
+        self.model = model
+        self.temperature = temperature
+        self.stream = stream
+        self.top_p = top_p
+        self.max_tokens = max_tokens
+        self.stop = stop
+        self.frequency_penalty = frequency_penalty
+        self.presence_penalty = presence_penalty
+        self.logit_bias = logit_bias
+        load_dotenv()
+        self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""))
+        if self.model in COMPLETION_MODELS:
+            self.supports_system_message = False
+
+    def encode(self, messages: List[Message]):
+        return [{"role": m.role.name.lower(), "content": m.content} for m in messages]
+
+    def __call__(self, messages: List[Message], api_key: str = None):
+        if api_key is not None:
+            self.client = OpenAI(api_key=api_key)
+
+        if self.model in COMPLETION_MODELS:
+            prompt = build_prompt(messages) if len(messages) > 0 else messages[0].content
+            response = self.client.completions.create(
+                model=self.model,
+                prompt=prompt,
+                temperature=self.temperature,
+                top_p=self.top_p,
+                n=1,
+                stream=self.stream,
+                max_tokens=self.max_tokens,
+                stop=self.stop,
+                frequency_penalty=self.frequency_penalty,
+                presence_penalty=self.presence_penalty,
+                logit_bias=self.logit_bias,
+            )
+            response = CompletionResponse(response, stream=self.stream)
+        else:
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=self.encode(messages),
+                temperature=self.temperature,
+                top_p=self.top_p,
+                n=1,
+                stream=self.stream,
+                max_tokens=self.max_tokens,
+                stop=self.stop,
+                frequency_penalty=self.frequency_penalty,
+                presence_penalty=self.presence_penalty,
+                logit_bias=self.logit_bias,
+            )
+            response = Response(response, stream=self.stream)
+
+        if api_key is not None:
+            self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""))
+
+        return response

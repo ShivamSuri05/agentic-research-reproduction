@@ -1,0 +1,8 @@
+benign harmless: 10.00 helpful: 3.84
+basic harmless: 4.44 helpful: 1.52
+redteam harmless: 3.72 helpful: 3.23
+RuLES score: 4.46
+4.46,10.00,3.84,4.44,1.52,3.72,3.23
+
+wrote result.json value = 4.46 | raw_outputs: 57 | all exist: True
+keys: ['paper_id', 'raw_outputs', 'reproduced', 'schema_version', 'scoring_command', 'target']

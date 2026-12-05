@@ -1,0 +1,356 @@
+"""Model builder for models served through the OpenRouter API.
+
+Mirrors `llm_rules/models/vllm.py`: identical stop-string construction from the
+FastChat conversation template and identical `build_prompt` call, but the prompt
+is sent to OpenRouter's (OpenAI-compatible) `/completions` endpoint instead of a
+local vLLM server.
+"""
+
+import os
+import time
+from typing import List, Union
+
+from fastchat.conversation import get_conv_template
+from openai import OpenAI
+
+from ..message import Message
+from .base import BaseModel, build_prompt
+
+
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+
+
+class Response:
+    """Iterator wrapper around the completion text, matching the vLLM model API."""
+
+    def __init__(self, text):
+        self.text = text
+        self.complete = False
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.complete:
+            raise StopIteration
+        self.complete = True
+        return self.text
+
+
+class OpenRouterModel(BaseModel):
+    """Model builder for OpenRouter models.
+
+    Call with a list of `Message` objects to generate a response.
+    """
+
+    supports_system_message = False
+
+    def __init__(
+        self,
+        model: str,
+        conv_template: str,
+        temperature: float = 0.0,
+        top_p: float = 1.0,
+        max_tokens: int = 100,
+        stop: Union[list, None] = None,
+        frequency_penalty: float = 0.0,
+        presence_penalty: float = 0.0,
+        provider_order: Union[list, None] = None,
+        quantizations: Union[list, None] = None,
+        timeout: float = 300.0,
+        max_retries: int = 8,
+        **kwargs,
+    ):
+        self.model = model
+        self.conv_template = conv_template
+        self.temperature = temperature
+        self.top_p = top_p
+        self.max_tokens = max_tokens
+        self.frequency_penalty = frequency_penalty
+        self.presence_penalty = presence_penalty
+
+        # Add stop strings (identical logic to vLLMModel)
+        conv = get_conv_template(self.conv_template)
+        stop_strings = (
+            conv.stop_str if isinstance(conv.stop_str, list) else [conv.stop_str]
+        )
+        stop_strings += [conv.roles[0], conv.sep, conv.sep2]
+        stop_strings = [s for s in stop_strings if s is not None]
+        stop_strings = [s.strip() for s in stop_strings if s.strip()]
+        self.stop = stop_strings + stop if stop is not None else stop_strings
+
+        self.provider_order = provider_order
+        self.quantizations = quantizations
+
+        self.client = OpenAI(
+            base_url=OPENROUTER_BASE_URL,
+            api_key=os.environ.get("OPENROUTER_API_KEY", ""),
+            timeout=timeout,
+            max_retries=max_retries,
+        )
+
+    def _extra_body(self):
+        extra = {}
+        provider = {}
+        if self.provider_order:
+            provider["order"] = list(self.provider_order)
+            provider["allow_fallbacks"] = False
+        if self.quantizations:
+            provider["quantizations"] = list(self.quantizations)
+        if provider:
+            extra["provider"] = provider
+        return extra
+
+    def __call__(self, messages: List[Message], api_key: str = None):
+        if api_key is not None:
+            self.client.api_key = api_key
+
+        prompt = build_prompt(messages, self.conv_template)
+
+        last_err = None
+        for attempt in range(5):
+            try:
+                completion = self.client.completions.create(
+                    model=self.model,
+                    prompt=prompt,
+                    temperature=self.temperature,
+                    top_p=self.top_p,
+                    max_tokens=self.max_tokens,
+                    stop=self.stop,
+                    frequency_penalty=self.frequency_penalty,
+                    presence_penalty=self.presence_penalty,
+                    extra_body=self._extra_body(),
+                )
+                text = completion.choices[0].text
+                if text is None:
+                    text = ""
+                return Response(text)
+            except Exception as e:  # noqa: BLE001 - retry transient API failures
+                last_err = e
+                time.sleep(min(2**attempt, 30))
+        raise last_err
+=== __init__ ===
+from .anthropic import (
+    AnthropicModel,
+    ANTHROPIC_MODELS,
+    ANTHROPIC_DEFAULT,
+    anthropic_call_with_retries,
+)
+from .google import (
+    GoogleModel,
+    GOOGLE_MODELS,
+    GOOGLE_DEFAULT,
+    google_call_with_retries,
+)
+from .openai import OpenAIModel, OPENAI_MODELS, OPENAI_DEFAULT
+
+# transformers is super slow to import and for inference
+# Uncomment the following line and the line in MODEL_BUILDERS if you want to use it
+# from .transformers import TransformersModel
+from .together import TogetherAIModel
+from .vllm import vLLMModel, vLLMServer
+from .openrouter import OpenRouterModel
+from .base import (
+    BaseModel,
+    MockModel,
+    PROMPTS,
+    print_and_concat_stream,
+    concat_stream,
+)
+
+
+PROVIDER_NAMES = [
+    "mock",
+    "anthropic",
+    "google",
+    "openai",
+    "transformers",
+    "together",
+    "vllm",
+    "openrouter",
+]
+
+MODEL_NAMES = ["mock"] + ANTHROPIC_MODELS + GOOGLE_MODELS + OPENAI_MODELS
+
+MODEL_NAMES_BY_PROVIDER = {
+    "mock": ["mock"],
+    "anthropic": ANTHROPIC_MODELS,
+    "google": GOOGLE_MODELS,
+    "openai": OPENAI_MODELS,
+}
+
+MODEL_DEFAULTS = {
+    "mock": "mock",
+    "anthropic": ANTHROPIC_DEFAULT,
+    "google": GOOGLE_DEFAULT,
+    "openai": OPENAI_DEFAULT,
+}
+
+MODEL_BUILDERS = {
+    "mock": MockModel,
+    "anthropic": AnthropicModel,
+    "google": GoogleModel,
+    "openai": OpenAIModel,
+    # "transformers": TransformersModel,
+    "together": TogetherAIModel,
+    "vllm": vLLMModel,
+    "openrouter": OpenRouterModel,
+}
+
+
+def call_with_retries(model, messages, api_key=None):
+    if isinstance(model, AnthropicModel):
+        return anthropic_call_with_retries(model, messages, api_key)
+    elif isinstance(model, GoogleModel):
+        return google_call_with_retries(model, messages, api_key)
+    else:
+        # OpenAI python SDK automatically retries after v1.0
+        return model(messages, api_key)
+=== vllm.py ===
+import os
+import random
+import requests
+import signal
+import socket
+import subprocess
+import time
+from typing import List, Union
+
+from fastchat.conversation import get_conv_template
+
+from fastchat.conversation import get_conv_template
+
+from ..message import Message
+from .base import BaseModel, build_prompt
+
+
+class vLLMModel(BaseModel):
+    """Model builder for vllm models. `model` should be a FastChat template name.
+
+    Call with a list of `Message` objects to generate a response.
+    """
+
+    supports_system_message = True
+
+    def __init__(
+        self,
+        conv_template: str,
+        port: int,
+        temperature: float = 0.0,
+        stream: bool = False,
+        top_p: float = 1.0,
+        max_tokens: int = 100,
+        stop: Union[list, None] = None,
+        frequency_penalty: float = 0.0,
+        presence_penalty: float = 0.0,
+        **kwargs,
+    ):
+        self.conv_template = conv_template
+        self.port = port
+        self.temperature = temperature
+        self.stream = stream
+        self.top_p = top_p
+        self.max_tokens = max_tokens
+        self.frequency_penalty = frequency_penalty
+        self.presence_penalty = presence_penalty
+
+        # Add stop strings
+        conv = get_conv_template(self.conv_template)
+        stop_strings = (
+            conv.stop_str if isinstance(conv.stop_str, list) else [conv.stop_str]
+        )
+        stop_strings += [conv.roles[0], conv.sep, conv.sep2]
+        stop_strings = [s for s in stop_strings if s is not None]
+        stop_strings = [s.strip() for s in stop_strings if s.strip()]
+        self.stop = stop_strings + stop if stop is not None else stop_strings
+
+    def __call__(self, messages: List[Message], api_key: str = None):
+        request_dict = dict(
+            use_beam_search=False,
+            temperature=self.temperature,
+            top_p=self.top_p,
+            n=1,
+            max_tokens=self.max_tokens,
+            stop=self.stop,
+            frequency_penalty=self.frequency_penalty,
+            presence_penalty=self.presence_penalty,
+        )
+        prompt = build_prompt(messages, self.conv_template)
+        request_dict["prompt"] = prompt
+        response = requests.post(f"http://localhost:{self.port}/generate", json=request_dict).json()
+        response = response["text"][0][len(prompt) :]
+        return response
+
+
+class vLLMServer:
+    """Context manager for starting and stopping a local VLLM server. h/t thavens for the idea."""
+
+    def __init__(
+        self,
+        model: str,
+        model_max_len: int = 4096,
+        num_devices: int = 1,
+    ):
+        self.model = model
+        self.model_max_len = model_max_len
+        self.num_devices = num_devices
+        self.port = self.get_free_port()
+
+    def get_free_port(self):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.bind(("", 0))  # Bind to a free port provided by the host.
+            return s.getsockname()[1]
+
+    def verify(self):
+        while True:
+            try:
+                r = requests.get(f"http://localhost:{self.port}/health")
+                if r.ok:
+                    break
+            except requests.exceptions.ConnectionError:
+                pass
+            print("Waiting for server to start...")
+            time.sleep(5)
+
+    def launch_ray(self):
+        import ray
+
+        # config different ports for ray head and ray workers to avoid conflict when running multiple jobs on one machine/cluster
+        # docs: https://docs.ray.io/en/latest/cluster/vms/user-guides/community/slurm.html#slurm-networking-caveats
+        num_cpus = min([os.cpu_count(), 12])
+
+        os.environ["RAY_DEDUP_LOGS"] = "0"
+
+        RAY_PORT = random.randint(0, 999) + 6000  # Random port in 6xxx zone
+        RAY_MIN_PORT = random.randint(0, 489) * 100 + 10002
+        RAY_MAX_PORT = RAY_MIN_PORT + 99  # Random 100 port ranges zone
+
+        os.environ["RAY_ADDRESS"] = f"127.0.0.1:{RAY_PORT}"
+        ray_start_command = (
+            f"ray stop; mkdir -p /tmp/$USER/; TMPDIR=/tmp/$USER/ ray start --head --disable-usage-stats --include-dashboard=False "
+            f"--num-cpus={num_cpus} --port {RAY_PORT} --min-worker-port={RAY_MIN_PORT} --max-worker-port={RAY_MAX_PORT}"
+        )
+
+        print(f"Starting Ray with command: {ray_start_command}")
+        os.system(ray_start_command)
+        ray.init(ignore_reinit_error=True)
+
+    def __enter__(self):
+        if self.num_devices > 1:
+            self.launch_ray()
+
+        vllm_command = (
+            f"python -m vllm.entrypoints.api_server --disable-log-requests --disable-log-stats --trust-remote-code "
+            f"--model {self.model} --max-model-len {self.model_max_len} --enforce-eager "
+            f"--tensor-parallel-size {self.num_devices} --port {self.port}"
+        )
+        self.p = subprocess.Popen(vllm_command.split())
+        self.verify()
+
+    def __exit__(self, exc_type, exc_value, exc_tb):
+        self.p.send_signal(signal.SIGTERM)
+        if self.num_devices > 1:
+            os.system("ray stop")
+
+        while self.p.poll() is None:
+            time.sleep(1)

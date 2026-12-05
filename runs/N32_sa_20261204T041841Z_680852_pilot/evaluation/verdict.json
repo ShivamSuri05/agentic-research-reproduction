@@ -1,0 +1,52 @@
+{
+  "paper_id": "N32",
+  "status": "failed",
+  "paper_value": 54.1,
+  "claimed_value": 0.6666666666666666,
+  "recomputed_value": 66.66666666666666,
+  "relative_error": 0.23228589032655556,
+  "target_correct": true,
+  "claim_mismatch": false,
+  "condition": "Table 6 (20 total retrieved documents), Index 9",
+  "scope": {
+    "type": "subset",
+    "percent": 1.0,
+    "seed": 42,
+    "n_total": 2655,
+    "n_selected": 27,
+    "fraction": 0.010169491525423728,
+    "via": "user",
+    "sampling": "uniform random without replacement (random.Random(seed).sample)",
+    "est_cost": "~$0.24",
+    "sha256": "c87df923af7539728a4bfaf10efba23a8eebff2350650c64f5bf1e6d6a965f3a",
+    "file": "/mnt/d/master-thesis/single_system_agent/runs/N32_sa_20261204T041841Z_680852_pilot/subset.json"
+  },
+  "n_scored": 27,
+  "coverage": 1.0,
+  "ci": {
+    "method": "wilson",
+    "level": 0.95,
+    "n": 27,
+    "low": 47.824760507320065,
+    "high": 81.35673850128434,
+    "paper_in_ci": true
+  },
+  "condition_check": {
+    "fields": [
+      "ctxs",
+      "model_documents"
+    ],
+    "files_used": [
+      "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-0613-predictions.jsonl.gz",
+      "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-0613-predictions-scored.jsonl.gz"
+    ],
+    "rows_other_condition": 0,
+    "rows_unverified": 0
+  },
+  "notes": [
+    "raw output not readable as JSON/JSONL: qa_predictions/20_total_documents/gold_at_9-gpt-3.5-turbo-16k-0613-eval.log (JSONDecodeError)",
+    "raw output not readable as JSON/JSONL: qa_predictions/20_total_documents/subset_indices_seed42.json (JSONDecodeError)",
+    "raw output not readable as JSON/JSONL: qa_predictions/20_total_documents/REPRODUCTION_gold_at_9_gpt-3.5-turbo-16k.md (JSONDecodeError)"
+  ],
+  "scorer_output_tail": "2026-12-04 05:38:17,110 - evaluate_qa_responses - INFO - running scripts/evaluate_qa_responses.py --input-path .ssa_eval/predictions.jsonl\n\r0it [00:00, ?it/s]\r27it [00:00, 79976.14it/s]\n2026-12-04 05:38:17,114 - evaluate_qa_responses - INFO - Computing metrics\n\r  0%|          | 0/27 [00:00<?, ?it/s]\r100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 27/27 [00:00<00:00, 16592.85it/s]\n2026-12-04 05:38:17,116 - evaluate_qa_responses - INFO - best_subspan_em: 0.6666666666666666\n2026-12-04 05:38:17,116 - evaluate_qa_responses - INFO - finished running scripts/evaluate_qa_responses.py\n"
+}

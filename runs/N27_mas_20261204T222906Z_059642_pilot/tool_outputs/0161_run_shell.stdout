@@ -1,0 +1,5 @@
+driver-summary-lines-exit=1
+read_scores exit=1
+    with open(os.path.join("logs", suite, args.model_name, f"{name}.jsonl")) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'logs/benign/MythoMax-L2-13b/AnimalSounds.jsonl'

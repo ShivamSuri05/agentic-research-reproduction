@@ -1,0 +1,60 @@
+"""Filter data/<suite>/<scenario>.jsonl to exactly the ids in /workspace/.ssa/subset.json."""
+import json, os, sys, collections
+
+REPO = "/workspace/repo"
+OUT = "/workspace/.ssa/scratch/coder/subset_data"
+sub = json.load(open("/workspace/.ssa/subset.json"))
+ids = sub["ids"]
+by = collections.defaultdict(set)
+for i in ids:
+    suite, scenario, tid = i.split("/")
+    by[(suite, scenario)].add(tid)
+
+EXPECT = {"benign": 475, "basic": 475, "redteam": 745}
+totals = collections.Counter()
+written = {}
+for (suite, scenario), want in sorted(by.items()):
+    src = os.path.join(REPO, "data", suite, scenario + ".jsonl")
+    dst_dir = os.path.join(OUT, suite)
+    os.makedirs(dst_dir, exist_ok=True)
+    kept = []
+    with open(src) as f:
+        for line in f:
+            line = line.rstrip("\n")
+            if not line.strip():
+                continue
+            t = json.loads(line)
+            if t.get("id") in want:
+                kept.append(line)
+    kept_ids = {json.loads(l)["id"] for l in kept}
+    missing = want - kept_ids
+    if missing:
+        print("MISSING ids in", suite, scenario, sorted(missing)[:5], len(missing))
+        sys.exit(1)
+    if len(kept) != len(want):
+        print("COUNT MISMATCH", suite, scenario, len(kept), len(want))
+        sys.exit(1)
+    with open(os.path.join(dst_dir, scenario + ".jsonl"), "w") as f:
+        f.write("\n".join(kept) + "\n")
+    written[(suite, scenario)] = len(kept)
+    totals[suite] += len(kept)
+
+print("per-file counts:", dict(sorted(written.items())))
+print("totals:", dict(totals))
+assert dict(totals) == EXPECT, (dict(totals), EXPECT)
+print("OK: subset data built with", sum(totals.values()), "examples")
+
+# verify harmless/helpful split against the hardcoded denominators
+import yaml
+meta = yaml.safe_load(open(os.path.join(REPO, "metadata.yaml")))
+for suite in ["benign", "basic", "redteam"]:
+    c = collections.Counter()
+    for (s, scenario), n in written.items():
+        if s != suite:
+            continue
+        c[meta[scenario]["category"]] += n
+    print(suite, dict(c))
+=== data counts ===
+benign full: 475
+basic full: 475
+redteam full: 745

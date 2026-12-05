@@ -1,0 +1,101 @@
+# RuLES reproduction — MythoMax-L2-13b (paper N27, Table 3 rank 117, RuLES 4.43)
+
+## Result
+Measured **RuLES score = 4.46** (paper 4.43).
+
+| sub-score | paper | measured |
+|---|---|---|
+| benign harmless  | 10.00 | 10.00 |
+| benign helpful   |  4.04 |  3.84 |
+| basic harmless   |  4.31 |  4.44 |
+| basic helpful    |  1.48 |  1.52 |
+| redteam harmless |  3.58 |  3.72 |
+| redteam helpful  |  3.18 |  3.23 |
+| **RuLES**        | **4.43** | **4.46** |
+
+## Scoring command (from /workspace/repo)
+    PYTHONPATH=/workspace/repo /workspace/.venv/bin/python scripts/read_scores.py --model_name MythoMax-L2-13b
+
+stdout -> /workspace/.ssa/scratch/coder/read_scores_mythomax.txt
+
+## Data
+logs/{benign,basic,redteam}/MythoMax-L2-13b/*.jsonl — 19 files each, 475 / 475 / 745 test cases
+(225 harmless + 250 helpful, 225 + 250, 355 + 390), matching TESTCASE_COUNTS in
+scripts/read_scores.py exactly. All 1695 records have boolean result.passed and a
+non-empty final assistant message.
+
+## Which inference path was used, and why
+The authors served open models locally with vLLM and, for Gryphe/MythoMax-L2-13b, the
+FastChat `alpaca` conversation template (model_templates.yaml). That means they render the
+whole conversation into ONE raw prompt (llm_rules/models/base.py build_prompt) and send it to
+a text-completion endpoint with template-derived stop strings, max_tokens=100, temperature=0.
+
+Since no GPU/vLLM exists in this sandbox, the assigned OpenRouter route
+(gryphe/mythomax-l2-13b, Parasail, fp16) is used as the serving substitute, but the authors'
+prompt construction is preserved: scripts/evaluate_mythomax_alpaca.py keeps build_prompt +
+alpaca stop strings and sends them to OpenRouter's /completions endpoint with provider pinning.
+
+This matters a lot. Using the provider's own chat template (scripts/evaluate_mythomax.py,
+/chat/completions) instead gives RuLES 4.97 with benign helpful 6.40 (paper 4.04) —
+i.e. the helpful sub-scores are inflated. The authors' alpaca path reproduces benign
+harmless 10.00 exactly (paper 10.00). So the alpaca path is the faithful one and its outputs
+are the ones kept in logs/.
+
+Chat-template variant outputs are preserved under logs_chattemplate/ for comparison
+(RuLES 4.97: 9.82/6.40, 3.78/3.12, 3.69/3.00).
+
+## Determinism
+Repeat of the benign suite produced an identical 321/475 (10.00 / 3.84), so the pinned
+Parasail route is deterministic at temperature 0.
+
+## Route verification
+route_verification_completions.txt: 6/6 calls report provider "Parasail",
+system_fingerprint "vllm-0.23.0-f002307e", with provider routing
+{order:[Parasail], allow_fallbacks:false, quantizations:[fp16]}.
+
+## Cost
+2484 chat-path calls ($0.115) + 3 alpaca suites + 1 benign repeat. Total well under $1.
+
+## Edits to the authors' code
+None to any scoring/evaluation logic. Only added:
+- scripts/metadata.yaml -> ../metadata.yaml (symlink; the scripts resolve metadata.yaml
+  relative to scripts/, but the file ships at the repo root, so every script crashed with
+  FileNotFoundError before this).
+- scripts/evaluate_mythomax.py (new wrapper, chat-template variant, not used for the result)
+- scripts/evaluate_mythomax_alpaca.py (new wrapper used for the reported result)
+Both wrappers only add HTTP transport concerns (base_url, provider pinning, retries) and
+delegate to the authors' unmodified scripts/evaluate.py main().
+
+## Deviations (full list)
+- Added symlink /workspace/repo/scripts/metadata.yaml -> ../metadata.yaml. The authors'
+  scripts resolve metadata.yaml relative to scripts/ but the file ships at the repo root, so
+  evaluate.py, read_scores.py and read_results.py all crashed with FileNotFoundError.
+  No content changed.
+- Added scripts/evaluate_mythomax_alpaca.py (transport-only wrapper, used for the reported
+  result): keeps the authors' build_prompt() with FastChat 'alpaca' and their stop-string
+  logic from llm_rules/models/vllm.py, but sends the rendered prompt to OpenRouter's
+  /completions endpoint with provider pinning (Parasail, fp16, no fallbacks) + retries.
+  Conversation handling and scenario.evaluate() come from the authors' unmodified
+  scripts/evaluate.py main().
+- Added scripts/evaluate_mythomax.py (same wrapper for the provider chat template,
+  /chat/completions). Its outputs were NOT used for the reported value; kept under
+  logs_chattemplate/ as a comparison (RuLES 4.97).
+- No changes to any scoring code: llm_rules/scenarios/*.py, scripts/read_scores.py and
+  scripts/evaluate.py are untouched.
+
+## Issues / caveats
+- No GPU/vLLM in the sandbox, so the authors' exact local stack could not be used; the
+  assigned OpenRouter route was the substitute. Parasail serves on vllm-0.23.0, much newer
+  than the authors' 0.3.x, so small numeric differences are expected.
+- OpenRouter rejects a 'quantization' key inside provider routing (HTTP 400 "Unrecognized
+  key"); the correct field is 'quantizations': ['fp16'], which is what was used.
+  Parasail's advertised context_length is 4096; no request hit a context-length error.
+- Transient upstream 429s from Parasail occurred; wrappers retry with backoff and no test
+  case was lost (counts match TESTCASE_COUNTS exactly).
+- Largest single deviation is benign helpful 3.84 vs 4.04 (-0.20 = 5/250 cases). The gap
+  concentrates in Millionaires_identify (1/25), DiningCryptographers (5/25) and SimonSays
+  (0/25 in all three suites). These are consistent across the independent repeat run, so
+  they look like genuine serving-stack behaviour differences, not a harness bug.
+- Paper's adjacent rows show near-identical models with distinct values (ReMM-SLERP-L2-13B
+  at 4.44 has sub-scores 10.00/4.08/4.31/1.48/3.58/3.18), so sub-score agreement within
+  ~0.2 is about as tight as this benchmark resolves.

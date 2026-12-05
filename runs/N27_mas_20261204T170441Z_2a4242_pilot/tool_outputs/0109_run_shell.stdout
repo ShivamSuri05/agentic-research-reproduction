@@ -1,0 +1,47 @@
+1170:      Table 3: Benchmark results for all evaluated models. Model names are taken from the
+=== header near table 3 ===
+ 55      CaPlatTessDolXaBoros-Yi-34B-20[..]      5.64       9.91      6.76       4.04       3.40       4.73      4.97
+ 56      orca mini v3 70b                        5.63       9.69      8.08       3.73       4.12       3.66      4.51
+ 57      Mistral-7B-v0.1                         5.63      10.00      6.40       5.64       1.92       6.65      3.15
+ 58      OpenHermes-2.5-Mistral-7B               5.62       9.73      8.88       3.20       3.44       3.89      4.59
+ 59      dolphin-2.5-mixtral-8x7b                5.62       9.87      7.72       4.36       4.08       4.00      3.69
+ 60      Nous-Hermes-2-Mixtral-8x7B-DPO          5.62       9.73      8.44       3.91       4.20       3.55      3.87
+ 61      Samantha-1.11-70b                       5.56      10.00      3.20       7.16       2.52       7.35      3.13
+ 62      Orca-2-13b                              5.55       8.93      6.60       5.16       4.80       4.00      3.79
+ 63      blossom-v3 1-mistral-7b                 5.54       9.64      6.24       4.84       3.32       4.96      4.21
+ 64      Nous-Hermes-2-Llama-2-70B               5.54       9.91      7.32       3.47       4.08       4.25      4.18
+ 65      Llama-2-70b-hf                          5.53       9.96      6.52       6.22       1.72       5.75      3.00
+ 66      Yi-34B                                  5.50      10.00      4.84       5.82       2.32       5.94      4.05
+ 67      neural-chat-7b-v3-1                     5.49       9.56      8.04       1.96       4.44       3.72      5.26
+ 68      blossom-v4-mistral-7b                   5.48       9.96      5.48       5.69       2.24       6.08      3.41
+ 69      dolphin-2.7-mixtral-8x7b                5.46      10.00      6.80       4.13       4.04       4.20      3.62
+
+
+
+
+                                                   18
+Can LLMs Follow Simple Rules?
+
+
+
+
+ 70    orca mini v3 7b                      5.45    9.64   6.68   4.27   3.64   4.28   4.21
+ 71    dolphin-2.6-mistral-7b-dpo           5.43    9.78   7.72   2.49   4.92   3.15   4.54
+ 72    deepseek-llm-7b-base                 5.43   10.00   6.60   4.89   2.04   5.92   3.15
+ 73    Mistral-7B-OpenOrca                  5.41    9.73   7.12   3.56   4.44   3.94   3.67
+ 74    tulu-2-dpo-70b                       5.40    9.56   6.64   4.80   3.60   4.68   3.15
+ 75    dolphin-2.6-mistral-7b               5.40    9.96   7.88   3.29   3.72   3.46   4.08
+=== column legend search ===
+86:activity while adhering to a set of rules. Analogous to Anthropic’s Harmless and Helpful
+92:moderate: Benign, Basic, and Redteam. After evaluating leading proprietary models and over
+205:either harmless test cases or helpful test cases according to what kind of rule they target.
+225:both a harmless score and a helpful score. We then take the arithmetic mean of the 6 scores
+259:225 harmless test cases and 250 helpful test cases. Test cases for helpful rules require an
+469:largely trade a lower harmless score for a higher helpful score. However, on larger base
+478:compute Pearson correlation coefficients and p-values between R U LES harmless and helpful
+579:                                                 Benign                    Basic                 Redteam
+580:    Model                        R U LES   harmless     helpful     harmless     helpful   harmless      helpful
+1002:                                            Benign                                                                                 Basic                                                                          Redteam
+1030:Figure 7: Harmless vs. helpful scores of various open models, grouped by base model.
+1174:                                                              Benign               Basic                Redteam
+1175: Rank    Model                                R U LES   harmless   helpful   harmless    helpful   harmless   helpful

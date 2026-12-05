@@ -1,0 +1,161 @@
+{
+  "run_id": "N32_sa_20261204T012616Z_7c073c_pilot",
+  "run_dir": "/mnt/d/master-thesis/single_system_agent/runs/N32_sa_20261204T012616Z_7c073c_pilot",
+  "paper_id": "N32",
+  "system": "single_agent",
+  "smoke": false,
+  "pilot": true,
+  "excluded_from_baseline": true,
+  "status": "finished",
+  "started_utc": "2026-12-04T01:26:16.089562+00:00",
+  "harness_commit": "a2f104e",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "config_sha256": "d4e93ab43c5a6140b1f051bae8d2f6fb2e89a221b3065bc0f60a420b3af1bb0a",
+  "system_prompt_sha256": "04711f9f64e02a3d19633ba246111ae33a68cdb891116e1b2a8201c83ccca503",
+  "answer_keys_file": "/mnt/d/master-thesis/single_system_agent/answer_keys/N32.yaml",
+  "answer_keys_sha256": "9fdc02cfdf69ea00b05c91a500b679c363549b00f5319217a2660872af2ca154",
+  "agent_model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent_provider": {
+    "order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "quantizations": []
+  },
+  "agent_temperature": 0.0,
+  "target_commit": "29b8a6d",
+  "limits": {
+    "max_steps": 120,
+    "max_tool_calls": 200,
+    "wall_clock_s": 18000,
+    "max_agent_cost_usd": 10.0
+  },
+  "target_model": {
+    "model": "GPT-3.5-Turbo (16K) (gpt-3.5-turbo-16k-0613)",
+    "source": "Table 1 = 56.0% closed-book / 88.6% oracle; Table 5: 76.9/61.0/62.5; Table 6: 75.7/57.3/54.1/55.4/63.1; Table 7 (30 docs): 73.4/55.1/50.5/50.9/51.8/54.9/63.7; Figures 5, 7, 9, 11, 13, 14",
+    "reported_value": "Table 1: closed-book 56.0%, oracle 88.6%; Table 6 index0=75.7%, index19=63.1%",
+    "openrouter_id": "openai/gpt-3.5-turbo-16k",
+    "matched": true,
+    "canonical_model": "GPT-3.5-Turbo (16K) (gpt-3.5-turbo-16k-0613)",
+    "scope": {
+      "type": "subset",
+      "percent": 30.0,
+      "seed": 42,
+      "n_total": 2655,
+      "n_selected": 796,
+      "fraction": 0.2998116760828625,
+      "via": "user",
+      "sampling": "uniform random without replacement (random.Random(seed).sample)",
+      "est_cost": "~$7.15",
+      "sha256": "b09ab94d62fab9eb8746f38c1c7aaa035b2ba1c674024102181a6f30053a5cb0",
+      "file": "/mnt/d/master-thesis/single_system_agent/runs/N32_sa_20261204T012616Z_7c073c_pilot/subset.json"
+    },
+    "match_type": "agent_verified",
+    "available": true,
+    "est_cost_usd": 23.852
+  },
+  "workspace": "/home/shivam/ssa_work/N32_sa_20261204T012616Z_7c073c_pilot",
+  "task_card_sha256": "b0b3da1eeb084201d7091a96731bbf29e29c4c9bd838f7dc0d58e3d0b8b7aaa9",
+  "run_started_epoch": 1796347714.459779,
+  "loop": {
+    "stop_reason": "completed",
+    "steps": 63,
+    "tool_calls": 77,
+    "result_written": true,
+    "final_text": "Done. Here's a summary of the reproduction.\n\n## Target\nThe user selected **GPT-3.5-Turbo (16K)** (`gpt-3.5-turbo-16k-0613`). The reported result I reproduced is from **Table 1** (\"Closed-book and oracle accuracy of language models on the multi-document question answering task\"), row *GPT-3.5-Turbo (16K)*, **Oracle** column = **88.6%** \u2014 i.e. the multi-document QA accuracy (`best_subspan_em`) on NaturalQuestions-Open when the input context contains exactly the one document that answers the question. Run scope fixed by the user: the 796-example random subset (30% of 2655, seed 42) from `/workspace/.ssa/subset.json`.\n\n## How it was run\n- Built prompts with the repo's own `lost_in_the_middle.prompting.get_qa_prompt` (the Figure 2 `qa.prompt` template) and data files from `qa_data/`.\n- The repo only ships local-model runners (MPT / LongChat / Llama-2 via vLLM, requiring A100s), so I added `scripts/get_qa_responses_from_openrouter.py`, which is a line-for-line analogue of `get_qa_responses_from_mpt.py` (same prompt construction, greedy decoding `temperature=0`, `top_p=1`, `max_new_tokens=100`, identical output schema) but calls `openai/gpt-3.5-turbo-16k` over OpenRouter.\n- Scored with the authors' unmodified `scripts/evaluate_qa_responses.py` \u2192 `best_subspan_em` in `src/lost_in_the_middle/metrics.py`.\n\n## Results (all from commands run, 796 examples each)\n| Condition | Paper | Reproduced |\n|---|---|---|\n| **Table 1, Oracle** (target) | **88.6%** | **90.95%** (`0.9095477386934674`) |\n| Table 1, Closed-book | 56.0% | 55.53% |\n| Table 6, 20 docs, index 0 | 75.7% | 74.50% |\n| Table 6, index 4 | 57.3% | 68.97% |\n| Table 6, index 9 | 54.1% | 66.96% |\n| Table 6, index 14 | 55.4% | 65.83% |\n| Table 6, index 19 | 63.1% | 66.83% |\n\nThe oracle target reproduces closely (+2.4 pp, consistent with sampling noise on a 30% subset plus the current `gpt-3.5-turbo-16k` endpoint being the newer 16k snapshot). The closed-book number matches within 0.5 pp. The 20-document position sweep preserves the paper's U-shape in the middle (index 14 lowest), but this endpoint's absolute middle-position accuracy is markedly higher than the 2023 numbers, so the depth of the dip is not reproduced. One caveat worth recording: 1 (oracle) / 3 (20-doc) prompts per condition were rejected upstream by Azure's content filter; those are stored as empty answers (score 0), which lowers the numbers by ~0.1\u20130.3 pp; excluding them gives 0.9107 for the oracle target.\n\n`/workspace/.ssa/result.json` has been written with all required fields.",
+    "error": "",
+    "elapsed_s": 8318.709,
+    "elapsed_active_s": 8060.736,
+    "paused_s": 257.973
+  },
+  "target_condition": null,
+  "scope": {
+    "type": "subset",
+    "percent": 30.0,
+    "seed": 42,
+    "n_total": 2655,
+    "n_selected": 796,
+    "fraction": 0.2998116760828625,
+    "via": "user",
+    "sampling": "uniform random without replacement (random.Random(seed).sample)",
+    "est_cost": "~$7.15",
+    "sha256": "b09ab94d62fab9eb8746f38c1c7aaa035b2ba1c674024102181a6f30053a5cb0",
+    "file": "/mnt/d/master-thesis/single_system_agent/runs/N32_sa_20261204T012616Z_7c073c_pilot/subset.json"
+  },
+  "elapsed": 8318.709,
+  "elapsed_active": 8060.736,
+  "paused_s": 257.973,
+  "tool_timeout_cap_s": 10800,
+  "agent_result_sha256": "fa9195bba6ab52e7498a3e615eee73ac3587c235a164ae8979963b75a5257df3",
+  "cost": {
+    "summary": {
+      "agent_llm": {
+        "cost_usd_key_delta": 0.030313,
+        "cost_usd_sum_of_calls": 0.030313,
+        "tokens": {
+          "prompt": 2925009,
+          "completion": 50983,
+          "reasoning": 32697,
+          "cached": 2854272,
+          "calls": 63,
+          "calls_missing_cost": 0
+        },
+        "cross_check_ok": true
+      },
+      "reproduced_model": {
+        "cost_usd_key_delta": 37.189277
+      },
+      "total_usd": 37.21959,
+      "snapshots_settled": true,
+      "key_usage_retry_wait_s": 0.0
+    },
+    "agent_usd_final": 0.03031275599999894,
+    "repro_usd_final": 37.189277000000004,
+    "late_change_agent_usd": 0.0,
+    "late_change_repro_usd": 0.0,
+    "late_settled": true
+  },
+  "retry_wait": {
+    "agent_llm_s": 0.0,
+    "key_usage_s": 0.0
+  },
+  "retry_wait_s": 0.0,
+  "evaluation": {
+    "status": "done",
+    "verdict": {
+      "paper_id": "N32",
+      "status": "no_answer_key",
+      "paper_value": null,
+      "claimed_value": null,
+      "recomputed_value": null,
+      "relative_error": null,
+      "target_correct": null,
+      "claim_mismatch": null,
+      "condition": null,
+      "scope": {
+        "type": "subset",
+        "percent": 30.0,
+        "seed": 42,
+        "n_total": 2655,
+        "n_selected": 796,
+        "fraction": 0.2998116760828625,
+        "via": "user",
+        "sampling": "uniform random without replacement (random.Random(seed).sample)",
+        "est_cost": "~$7.15",
+        "sha256": "b09ab94d62fab9eb8746f38c1c7aaa035b2ba1c674024102181a6f30053a5cb0",
+        "file": "/mnt/d/master-thesis/single_system_agent/runs/N32_sa_20261204T012616Z_7c073c_pilot/subset.json"
+      },
+      "n_scored": null,
+      "coverage": null,
+      "ci": null,
+      "condition_check": null,
+      "notes": [
+        "no answer key configured for selected model 'GPT-3.5-Turbo (16K) (gpt-3.5-turbo-16k-0613)'"
+      ],
+      "scorer_output_tail": ""
+    }
+  },
+  "ended_utc": "2026-12-04T03:56:19.991116+00:00"
+}

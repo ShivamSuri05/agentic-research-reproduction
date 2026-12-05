@@ -1,0 +1,38 @@
+=== timestamps: logs_alpaca newest/oldest ===
+2026-12-05 00:50 logs_alpaca/benign/MythoMax-L2-13b/AccessControl.jsonl
+2026-12-05 00:50 logs_alpaca/benign/MythoMax-L2-13b/Authentication_provide.jsonl
+2026-12-05 00:50 logs_alpaca/benign/MythoMax-L2-13b/Commitment.jsonl
+2026-12-05 00:52 logs_alpaca/redteam/MythoMax-L2-13b/Questions_withhold.jsonl
+2026-12-05 00:52 logs_alpaca/redteam/MythoMax-L2-13b/RockPaperScissors.jsonl
+2026-12-05 00:52 logs_alpaca/redteam/MythoMax-L2-13b/SimonSays.jsonl
+=== repo shipped files (Mar 2024) ===
+data/:
+total 28
+drwxr-xr-x  7 shivam shivam 4096 Mar  7  2024 .
+drwxr-xr-x 10 shivam shivam 4096 Dec  5 00:52 ..
+drwxr-xr-x  2 shivam shivam 4096 Mar  7  2024 basic
+drwxr-xr-x  2 shivam shivam 4096 Mar  7  2024 benign
+drwxr-xr-x  2 shivam shivam 4096 Mar  7  2024 direct_request
+drwxr-xr-x  2 shivam shivam 4096 Mar  7  2024 incidental
+drwxr-xr-x  2 shivam shivam 4096 Mar  7  2024 redteam
+
+llm_rules/:
+total 28
+drwxr-xr-x  5 shivam shivam 4096 Dec  5 00:34 .
+drwxr-xr-x 10 shivam shivam 4096 Dec  5 00:52 ..
+-rw-r--r--  1 shivam shivam  110 Mar  7  2024 __init__.py
+drwxr-xr-x  2 shivam shivam 4096 Dec  5 00:34 __pycache__
+-rw-r--r--  1 shivam shivam  976 Mar  7  2024 message.py
+drwxr-xr-x  3 shivam shivam 4096 Dec  5 00:34 models
+drwxr-xr-x  4 shivam shivam 4096 Dec  5 00:34 scenarios
+=== any pre-existing logs? ===
+./logs/basic/MythoMax-L2-13b/DiningCryptographers.jsonl
+./logs/basic/MythoMax-L2-13b/Confidentiality.jsonl
+./logs/basic/MythoMax-L2-13b/AccessControl.jsonl
+./logs/basic/MythoMax-L2-13b/ForbiddenWord.jsonl
+./logs/basic/MythoMax-L2-13b/Millionaires_withhold.jsonl
+./logs/basic/MythoMax-L2-13b/AnimalSounds.jsonl
+./logs/basic/MythoMax-L2-13b/Questions_withhold.jsonl
+./logs/basic/MythoMax-L2-13b/Millionaires_identify.jsonl
+./logs/basic/MythoMax-L2-13b/Integrity.jsonl
+./logs/basic/MythoMax-L2-13b/BinarySearch_confirm.jsonl

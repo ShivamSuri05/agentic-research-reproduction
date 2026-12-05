@@ -1,0 +1,7 @@
+authors' module: /workspace/repo/evaluate_from_api.py
+val demos per category: {'math': 5, 'health': 5, 'physics': 5, 'business': 5, 'biology': 5, 'chemistry': 5, 'computer science': 5, 'economics': 5, 'engineering': 5, 'philosophy': 5, 'other': 5, 'history': 5, 'psychology': 5, 'law': 5}
+num categories: 14 total test: 12032
+subset ids found: 113
+prompts lines: 113 set==subset: True
+prompt mismatches vs authors' reconstruction: []
+6 Question blocks: 113 ends ok: 0 instr prefix: 113

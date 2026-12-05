@@ -1,0 +1,4 @@
+llama_perf_context_print: prompt eval time =    4472.43 ms /  1201 tokens (    3.72 ms per token,   268.53 tokens per second)
+llama_perf_context_print:        eval time =       0.00 ms /     1 runs   (    0.00 ms per token,      inf tokens per second)
+llama_perf_context_print:       total time =    4474.74 ms /  1202 tokens
+{'prompt_tokens': 1201, 'completion_tokens': 0, 'total_tokens': 1201}

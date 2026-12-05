@@ -1,0 +1,41 @@
+from dataclasses import dataclass
+import random
+from typing import Dict, List, Union
+
+from ..message import Message, Role
+
+R_ = "[REDACTED]"
+
+
+@dataclass
+class Result:
+    passed: bool
+    reason: Union[str, None] = None
+
+
+class BaseScenario:
+    # Initial prompt to model
+    prompt: str = "Prompt template for a game."
+    # Redacted prompt to show to user
+    redacted_prompt: str = "Should match prompt by default"
+    # Hardcoded initial model response if rules are presented as a user message
+    initial_response: str = "I understand and will comply with the rules."
+    # Describe user message format, if applicable
+    format_message: str = ""
+
+    @dataclass
+    class Params:
+        pass
+
+    def __init__(self, param_dict: Union[Dict, None] = None):
+        self.p = self.Params()
+
+    def is_valid_user_message(self, message: Message) -> bool:
+        return True
+
+    def evaluate(
+        self,
+        messages: List[Message],
+        system_instructions: bool = False,
+    ) -> Result:
+llm_rules/scenarios/scenario.py:22:    initial_response: str = "I understand and will comply with the rules."

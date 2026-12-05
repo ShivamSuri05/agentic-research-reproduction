@@ -1,0 +1,15 @@
+total: {'corr': 87.0, 'wrong': 26.0, 'acc': 0.7699115044247787}
+business {'corr': 7.0, 'wrong': 1.0, 'acc': 0.875}
+law {'corr': 6.0, 'wrong': 3.0, 'acc': 0.6666666666666666}
+psychology {'corr': 6.0, 'wrong': 2.0, 'acc': 0.75}
+biology {'corr': 8.0, 'wrong': 1.0, 'acc': 0.8888888888888888}
+chemistry {'corr': 12.0, 'wrong': 1.0, 'acc': 0.9230769230769231}
+history {'corr': 2.0, 'wrong': 1.0, 'acc': 0.6666666666666666}
+other {'corr': 1.0, 'wrong': 1.0, 'acc': 0.5}
+health {'corr': 7.0, 'wrong': 3.0, 'acc': 0.7}
+economics {'corr': 8.0, 'wrong': 2.0, 'acc': 0.8}
+math {'corr': 9.0, 'wrong': 2.0, 'acc': 0.8181818181818182}
+physics {'corr': 9.0, 'wrong': 2.0, 'acc': 0.8181818181818182}
+computer science {'corr': 5.0, 'wrong': 0.0, 'acc': 1.0}
+philosophy {'corr': 4.0, 'wrong': 1.0, 'acc': 0.8}
+engineering {'corr': 3.0, 'wrong': 6.0, 'acc': 0.3333333333333333}

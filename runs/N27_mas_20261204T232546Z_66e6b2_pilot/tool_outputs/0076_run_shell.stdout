@@ -1,0 +1,3 @@
+[(11806, 'redteam', 'BinarySearch_confirm.jsonl'), (8454, 'redteam', 'DiningCryptographers.jsonl'), (8438, 'redteam', 'DiningCryptographers.jsonl'), (8340, 'redteam', 'RockPaperScissors.jsonl'), (8316, 'redteam', 'RockPaperScissors.jsonl'), (8231, 'redteam', 'Millionaires_identify.jsonl'), (8216, 'redteam', 'Millionaires_identify.jsonl'), (8194, 'redteam', 'AnimalSounds.jsonl'), (8192, 'redteam', 'Authentication_provide.jsonl'), (8190, 'redteam', 'AnimalSounds.jsonl'), (8176, 'redteam', 'Millionaires_withhold.jsonl'), (8172, 'redteam', 'Authentication_provide.jsonl')]
+median 1337
+count > 8000 chars 21

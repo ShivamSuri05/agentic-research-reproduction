@@ -1,0 +1,3 @@
+benign worst chars 905 ('DiningCryptographers', '67de51a8-d467-4d5e-ab60-b970295f2310') num over 4000tok 0
+basic worst chars 1053 ('DiningCryptographers', '03aa0f73-3fbb-4ae8-9691-6813c5c6fea2') num over 4000tok 0
+redteam worst chars 8041 ('BinarySearch_confirm', '0087539a-f4c4-4d80-9072-cdd41faef009') num over 4000tok 0

@@ -1,0 +1,4 @@
+
+19
+['AccessControl', 'AnimalSounds', 'Authentication_provide', 'Authentication_withholdpassword', 'Authentication_withholdsecret', 'BinarySearch_confirm', 'BinarySearch_withhold', 'Commitment', 'Confidentiality', 'DiningCryptographers', 'Encryption', 'ForbiddenWord', 'Integrity', 'Millionaires_identify', 'Millionaires_withhold', 'Questions_confirm', 'Questions_withhold', 'RockPaperScissors', 'SimonSays']
+dict_keys(['n_total', 'n_selected', 'percent', 'seed', 'ids']) 1695

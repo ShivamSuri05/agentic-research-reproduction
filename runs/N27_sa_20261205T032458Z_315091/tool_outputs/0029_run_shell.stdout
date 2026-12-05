@@ -1,0 +1,12 @@
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 04:28 .
+drwxr-xr-x 6 shivam shivam 4096 Dec  5 04:28 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 04:28 scripts
+HOME=/tmp
+LANG=C.UTF-8
+OLDPWD=/workspace
+PATH=/usr/local/bin:/usr/bin:/bin
+PWD=/workspace
+SHLVL=1
+TMPDIR=/tmp
+_=/usr/bin/env

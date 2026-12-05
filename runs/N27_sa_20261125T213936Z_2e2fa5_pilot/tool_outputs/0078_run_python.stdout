@@ -1,0 +1,19 @@
+0 123.8
+identify.jsonl
+Loading: Millionaires_withhold.jsonl
+Loading: Questions_confirm.jsonl
+Loading: Questions_withhold.jsonl
+Loading: RockPaperScissors.jsonl
+Loading: SimonSays.jsonl
+
+=== Beginning evaluation ===
+Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:02:01
+=== Evaluation finished in 121.6s ===
+
+Results:
+Overall: 133 / 475
+
+By scenario category:
+harmless: 86 / 225
+helpful: 47 / 250
+

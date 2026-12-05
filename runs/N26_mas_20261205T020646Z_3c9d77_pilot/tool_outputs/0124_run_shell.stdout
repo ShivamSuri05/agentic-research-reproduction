@@ -1,0 +1,80 @@
+Level 1 regex========================================
+eval_results_gpt4o_0513_subset/score_cat/chemistry_result.json 0.9230769230769231
+Level 2 regex========================================
+eval_results_gpt4o_0513_subset/score_cat/chemistry_result.json 0.9230769230769231
+
+Level 1 regex========================================
+eval_results_gpt4o_0513_subset/score_cat/psychology_result.json 0.75
+Level 2 regex========================================
+eval_results_gpt4o_0513_subset/score_cat/psychology_result.json 0.75
+
+Level 1 regex========================================
+eval_results_gpt4o_0513_subset/score_cat/other_result.json 0.5
+Level 2 regex========================================
+eval_results_gpt4o_0513_subset/score_cat/other_result.json 0.5
+
+Level 1 regex========================================
+eval_results_gpt4o_0513_subset/score_cat/philosophy_result.json 0.8
+Level 2 regex========================================
+eval_results_gpt4o_0513_subset/score_cat/philosophy_result.json 0.8
+
+...
+14
+--- REPORT.md ---
+# Reproduction run — N26 / GPT-4o (gpt-4o-2024-05-13), MMLU-Pro 5-shot CoT, Table 2 "Overall"
+
+Target: Table 2 (p.6), column **Overall**, row `GPT-4o [17]` = **72.6 %** (also abstract, Sec. 5.1, Table 3 CoT col., Fig. 4).
+Scope chosen by the user: the 113 test `question_id`s in `/workspace/.ssa/subset.json` (1 %, seed 42) out of 12,032.
+
+## Measured value
+- **Authors' scorer:** `compute_accuracy.py` Level-1 = `0.7699115044247787` → **76.99 %** (87/113)
+- Level-2 regex: `0.7699115044247787` (identical)
+- Independent recomputation (pred == answer over `all_result.json`): 87/113 = 0.7699115044247787
+- Authors' `save_summary()` on the same entries: `total = {corr: 87, wrong: 26, acc: 0.7699115044247787}`
+
+Log: `eval_results_gpt4o_0513_subset/compute_accuracy.log`
+```
+Level 1 regex========================================
+eval_results_gpt4o_0513_subset/score_all/all_result.json 0.7699115044247787
+Level 2 regex========================================
+eval_results_gpt4o_0513_subset/score_all/all_result.json 0.7699115044247787
+```
+(`score_all/` holds a single copy of `all_result.json` so that the authors' per-file loop prints one aggregate
+number instead of 15 separate per-category lines; `score_cat/` holds the 14 per-category files and produced
+`compute_accuracy_per_category.log`.)
+
+## Conditions
+- Route: OpenRouter `openai/gpt-4o-2024-05-13`, `provider.order = ["Azure"]`, `allow_fallbacks = false`.
+  All 113 responses report `provider = "Azure"`, `model = "openai/gpt-4o-2024-05-13"`.
+- Sampling: `temperature = 0`, `top_p = 1`, `frequency_penalty = 0`, `presence_penalty = 0`, `max_tokens = 4000`
+  (exactly `evaluate_from_api.call_api`'s GPT-4o branch, the script that produced Table 2).
+- Prompts: built by importing the authors' `evaluate_from_api.load_mmlu_pro()`, `preprocess()`,
+  `format_example()` and reproducing `single_request()`'s prompt string verbatim (instruction line +
+  5 validation demos of the question's category + target question ending in `Answer: Let's think step by step.`).
+- Answer extraction: authors' `extract_answer()` (`answer is \(?([A-J])\)?` → `.*[aA]nswer:\s*([A-J])` →
+  last standalone letter), with `response.replace('**','')` as in `single_request()`.
+- Requests: 113 requests, 0 retries, 0 errors; 188,914 tokens; $1.31434 total cost.
+- One response (`question_id` 9741, physics) hit `finish_reason = "length"` at 4000 tokens without emitting a
+  final answer → counted wrong (paper convention).
+
+## Extraction failures
+3 of 113 outputs contain no `answer is (X)` pattern (ids 7194, 7605, 9741); for 2 of them the authors'
+`extract_answer()` also returns `None` (7194, 7605). `compute_accuracy.py` substitutes a random option
+(`random.seed(12345)`); that fallback happened to score 0/3 correct, so the printed Level-1 value equals the
+pure extraction ratio 87/113 and no inflation is hidden in it.
+
+## Sanity anchor (not the reported value)
+Scoring the authors' own shipped `eval_results/model_outputs_gpt4o(2024-05-13)_5shots.zip` with the same
+Level-1 regex gives 8671/12032 = **72.07 %** on the full test split (paper: 72.6) and 84/113 = 74.34 % on our
+113 ids; per-example correctness agrees with our run on 106/113 ids. This confirms the prompt/extraction
+pipeline reproduces the paper's setting; our 76.99 % is a 113-question estimate of the 12,032-question number
+(sampling s.e. ≈ ±4.2 pts around 72.6).
+
+## Files
+- `all_result.json` — 113 entries (question_id, question, options, answer, answer_index, cot_content, category,
+  src, pred, model_outputs, model_outputs_raw)
+- `<category>_result.json` × 14 — repo schema used by `compute_accuracy.py` / `evalshowpro.py`
+- `prompts_113.jsonl` — the exact prompt sent for each id
+- `run_log.jsonl` — per-request model/provider/usage/cost/finish_reason/latency
+- `run_summary.json`, `subset_summary.json` (authors' `save_summary` output), `verification.log`
+- `compute_accuracy.log`, `compute_accuracy_per_category.log`

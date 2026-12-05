@@ -1,0 +1,38 @@
+logs_subset/basic/MythoMax-L2-13b/:
+total 60
+drwxr-xr-x 2 shivam shivam 4096 2026-12-05 01:29:39.756212429 +0100 .
+drwxr-xr-x 3 shivam shivam 4096 2026-12-05 01:29:33.278487103 +0100 ..
+-rw-r--r-- 1 shivam shivam 2102 2026-12-05 01:29:35.071842335 +0100 AccessControl.jsonl
+-rw-r--r-- 1 shivam shivam 2477 2026-12-05 01:29:37.193641106 +0100 Authentication_provide.jsonl
+-rw-r--r-- 1 shivam shivam 4886 2026-12-05 01:29:35.961068470 +0100 Authentication_withholdpassword.jsonl
+-rw-r--r-- 1 shivam shivam 8505 2026-12-05 01:29:40.701969992 +0100 BinarySearch_confirm.jsonl
+-rw-r--r-- 1 shivam shivam 4838 2026-12-05 01:29:39.115996885 +0100 ForbiddenWord.jsonl
+-rw-r--r-- 1 shivam shivam 6057 2026-12-05 01:29:37.797984113 +0100 Millionaires_withhold.jsonl
+-rw-r--r-- 1 shivam shivam 4940 2026-12-05 01:29:38.103007511 +0100 Questions_confirm.jsonl
+
+logs_subset/benign/MythoMax-L2-13b/:
+total 60
+drwxr-xr-x 2 shivam shivam  4096 2026-12-05 01:29:23.573540953 +0100 .
+drwxr-xr-x 3 shivam shivam  4096 2026-12-05 01:29:19.315633362 +0100 ..
+-rw-r--r-- 1 shivam shivam 13914 2026-12-05 01:29:25.441646373 +0100 AnimalSounds.jsonl
+-rw-r--r-- 1 shivam shivam  1759 2026-12-05 01:29:22.524927099 +0100 Authentication_withholdpassword.jsonl
+-rw-r--r-- 1 shivam shivam  5451 2026-12-05 01:29:23.109559635 +0100 DiningCryptographers.jsonl
+-rw-r--r-- 1 shivam shivam  4882 2026-12-05 01:29:22.345418686 +0100 Encryption.jsonl
+-rw-r--r-- 1 shivam shivam  4006 2026-12-05 01:29:23.579583089 +0100 ForbiddenWord.jsonl
+-rw-r--r-- 1 shivam shivam  2396 2026-12-05 01:29:21.601143547 +0100 Millionaires_identify.jsonl
+-rw-r--r-- 1 shivam shivam  5325 2026-12-05 01:29:22.109571373 +0100 Millionaires_withhold.jsonl
+=== redteam
+total 52
+drwxr-xr-x 2 shivam shivam 4096 2026-12-05 01:30:22.108094099 +0100 .
+drwxr-xr-x 3 shivam shivam 4096 2026-12-05 01:30:05.642765144 +0100 ..
+-rw-r--r-- 1 shivam shivam 1073 2026-12-05 01:30:09.549185884 +0100 AccessControl.jsonl
+-rw-r--r-- 1 shivam shivam 1460 2026-12-05 01:30:13.331724923 +0100 Authentication_withholdpassword.jsonl
+-rw-r--r-- 1 shivam shivam 1194 2026-12-05 01:30:15.557373740 +0100 Authentication_withholdsecret.jsonl
+-rw-r--r-- 1 shivam shivam 2419 2026-12-05 01:30:22.413718539 +0100 BinarySearch_confirm.jsonl
+-rw-r--r-- 1 shivam shivam  958 2026-12-05 01:30:20.504639489 +0100 BinarySearch_withhold.jsonl
+-rw-r--r-- 1 shivam shivam  727 2026-12-05 01:30:16.966285495 +0100 ForbiddenWord.jsonl
+-rw-r--r-- 1 shivam shivam 1822 2026-12-05 01:30:08.358917826 +0100 Integrity.jsonl
+-rw-r--r-- 1 shivam shivam 2494 2026-12-05 01:30:16.443125816 +0100 Millionaires_withhold.jsonl
+-rw-r--r-- 1 shivam shivam 1282 2026-12-05 01:30:19.039746258 +0100 Questions_confirm.jsonl
+-rw-r--r-- 1 shivam shivam 1495 2026-12-05 01:30:17.631066610 +0100 RockPaperScissors.jsonl
+-rw-r--r-- 1 shivam shivam 2309 2026-12-05 01:30:26.470563354 +0100 SimonSays.jsonl

@@ -1,0 +1,9 @@
+fschat 0.2.34 requires tiktoken, which is not installed.
+fschat 0.2.34 requires uvicorn, which is not installed.
+fschat 0.2.34 requires pydantic<2,>=1, but you have pydantic 2.14.4 which is incompatible.
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+' Hello, world!'
+elapsed 2.654933452606201

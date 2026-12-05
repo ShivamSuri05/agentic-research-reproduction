@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "<frozen os>", line 685, in __getitem__
+KeyError: 'OPENROUTER_API_KEY'

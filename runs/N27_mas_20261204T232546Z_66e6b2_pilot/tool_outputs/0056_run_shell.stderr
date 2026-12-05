@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/repo/llm_rules/models/__init__.py", line 7, in <module>
+    from .google import (
+  File "/workspace/repo/llm_rules/models/google.py", line 5, in <module>
+    import google.generativeai as genai
+  File "/workspace/venv/lib/python3.12/site-packages/google/generativeai/__init__.py", line 47, in <module>
+    from google.generativeai import caching
+  File "/workspace/venv/lib/python3.12/site-packages/google/generativeai/caching.py", line 21, in <module>
+    from google.generativeai import protos
+  File "/workspace/venv/lib/python3.12/site-packages/google/generativeai/protos.py", line 74, in <module>
+    from google.ai.generativelanguage_v1beta.types import *
+ModuleNotFoundError: No module named 'google.ai'

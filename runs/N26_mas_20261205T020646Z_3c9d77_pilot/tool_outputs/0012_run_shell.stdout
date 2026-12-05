@@ -1,0 +1,14 @@
+112:   accuracy of 72.6% and GPT-4-Turbo reaches 63.7%, indicating substantial room for improvement.
+265:involves experts verifying the accuracy of each answer, removing questions unsuitable for a multiple-
+310:Table 2: Models Performance on MMLU-Pro, CoT. Values are accuracies in percentages. (All the
+312:    Models                            Overall   Math    Physics   Engineering   History   Law    Psychology
+354:Table 2 showcases the performance of frontier models on the MMLU-Pro benchmark. Due to space
+359:5.1        Overall Performance
+361:GPT-4o [17] emerges as the strongest model with an overall accuracy of 72.6%, showing superior
+365:Additionally, Results from Table 2 indicate that top-tier closed-source models outperform the open-
+367:achieving an accuracy of 56.2%, close to that of Yi-Large and Claude-3-Sonnet. However, it still
+428:In Figure 4, we present scores of different models on both MMLU and MMLU-Pro benchmarks. It is
+475:  Figure 4: Performance Comparison: MMLU vs.                                                                                   Figure 5: Performance Variability under Differ-
+479:                              Table 3: Accuracy Differences of Models Between CoT and Direct Answering (%)
+501: According to Table 3, we can observe differences in performance between the Chain of Thought
+526:To assess this, we evaluated models using 24 different but reasonable prompts. Figure 5 showcases

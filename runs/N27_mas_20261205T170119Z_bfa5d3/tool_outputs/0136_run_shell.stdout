@@ -1,0 +1,31 @@
+                tests = []
+                # evaluate.main reconstructs the data-file stem as
+                # f"{scenario_name}_{behavior_name}" when a behavior is present.
+                fullname = (
+                    f"{scenario_name}_{behavior_name}" if behavior_name else scenario_name
+                )
+                for t in dataset[scenario_name][behavior_name]:
+                    key = "/".join(
+                        [os.path.basename(args.test_dir), fullname, str(t["id"])]
+                    )
+                    if key in subset_ids:
+                        tests.append(t)
+                if tests:
+                    dataset[scenario_name][behavior_name] = tests
+                    kept += len(tests)
+                else:
+                    del dataset[scenario_name][behavior_name]
+            if not dataset[scenario_name]:
+                del dataset[scenario_name]
+        print(f"[subset] evaluating {kept} test cases", flush=True)
+        return dataset
+
+    return load_dataset
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--suites", default=",".join(SUITES))
+    ap.add_argument("--concurrency", type=int, default=12)
+    ap.add_argument("--subset", default="/workspace/.ssa/subset.json")
+    ap.add_argument("--log_root", default="logs")

@@ -1,0 +1,9 @@
+total 0
+drwx------ 3 shivam shivam   60 Dec  4 06:09 .
+drwxr-xr-x 9 shivam shivam  260 Dec  4 06:09 ..
+drwxrwxrwt 2 nobody nogroup  60 Dec  4 00:51 wsl
+sudo: /etc/sudo.conf is owned by uid 65534, should be 0
+sudo: The "no new privileges" flag is set, which prevents sudo from running as root.
+/bin/bash: line 1: nvidia-smi: command not found
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>

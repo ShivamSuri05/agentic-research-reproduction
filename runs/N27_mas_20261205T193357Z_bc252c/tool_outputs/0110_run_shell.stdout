@@ -1,0 +1,12 @@
+benign harmless: 10.00 helpful: 3.84
+basic harmless: 4.44 helpful: 1.52
+redteam harmless: 3.66 helpful: 3.21
+RuLES score: 4.45
+4.45,10.00,3.84,4.44,1.52,3.66,3.21
+=== raw output counts ===
+benign files=19
+benign lines=475
+basic files=19
+basic lines=475
+redteam files=19
+redteam lines=745

@@ -1,0 +1,6 @@
+stop: ['### Instruction', '</s>']
+extra_body: {}
+provider_order: None quantizations: None
+max_tokens: 100 temp: 0 top_p: 1.0
+base_url: https://openrouter.ai/api/v1/
+supports_system_message: False

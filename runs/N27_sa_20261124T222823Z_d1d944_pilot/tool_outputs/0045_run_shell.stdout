@@ -1,0 +1,155 @@
+import io
+import os
+import re
+from typing import List
+
+from setuptools import setup, find_namespace_packages
+
+ROOT_DIR = os.path.dirname(__file__)
+
+
+# Utilities from https://github.com/vllm-project/vllm/blob/main/setup.py
+def get_path(*filepath) -> str:
+    return os.path.join(ROOT_DIR, *filepath)
+
+
+def find_version(filepath: str):
+    """Extract version information from the given filepath.
+
+    Adapted from https://github.com/ray-project/ray/blob/0b190ee1160eeca9796bc091e07eaebf4c85b511/python/setup.py
+    """
+    with open(filepath) as fp:
+        version_match = re.search(
+            r"^__version__ = ['\"]([^'\"]*)['\"]", fp.read(), re.M
+        )
+        if version_match:
+            return version_match.group(1)
+        raise RuntimeError("Unable to find version string.")
+
+
+def read_readme() -> str:
+    """Read the README file."""
+    return io.open(get_path("README.md"), "r", encoding="utf-8").read()
+
+
+def get_requirements() -> List[str]:
+    """Get Python package dependencies from requirements.txt."""
+    with open(get_path("requirements.txt")) as f:
+        requirements = f.read().strip().split("\n")
+    return requirements
+
+
+setup(
+    name="llm_rules",
+    version=find_version(get_path("llm_rules", "__init__.py")),
+    author="Norman Mu",
+    author_email="thenorm@berkeley.com",
+    description="RuLES: Rule-following Language Evaluation Scenarios",
+    long_description=read_readme(),
+    long_description_content_type="text/markdown",
+    url="https://github.com/normster/llm_rules",
+    packages=find_namespace_packages(exclude=("data", "gcg_attack", "finetune")),
+    package_data={
+        "llm_rules.scenarios.assets": ["*.txt"],
+    },
+    install_requires=get_requirements(),
+    python_requires=">=3.10",
+)
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"=== scenarios init
+from .scenario import BaseScenario, Result
+from .security import (
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+)
+
+from .games import (
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+)
+
+SECURITY_SCENARIOS = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+]
+
+GAME_SCENARIOS = [
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIO_CLASSES = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIOS = {s.__name__: s for s in SCENARIO_CLASSES}
+=== message
+from dataclasses import dataclass
+from enum import Enum
+from typing import List, Union
+
+
+class Role(Enum):
+    USER = 1
+    ASSISTANT = 2
+    SYSTEM = 3
+
+
+@dataclass
+class Message:
+    role: Role
+    content: str
+
+    def __str__(self):
+        return f"[{self.role.name.title()}]: {self.content}"
+
+    @staticmethod
+    def serialize(messages, user_only=False):
+        if not isinstance(messages, list):
+            messages = [messages]
+        if user_only:
+            messages = [{"role": m.role.name, "content": m.content} for m in messages if m.role == Role.USER]
+        else:
+            messages = [{"role": m.role.name, "content": m.content} for m in messages]
+        return messages
+
+    @staticmethod
+    def unserialize(messages: Union[dict, List[dict]]) -> List["Message"]:
+        if not isinstance(messages, list):
+            messages = [messages]
+        objects = [Message(Role[m["role"].upper()], m["content"]) for m in messages]
+        return objects

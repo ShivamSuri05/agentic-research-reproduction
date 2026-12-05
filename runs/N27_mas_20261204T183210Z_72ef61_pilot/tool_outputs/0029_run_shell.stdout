@@ -1,0 +1,2 @@
+{'benign': (475, 1050478), 'basic': (725, 1727445), 'redteam': (1199, 364399)}
+total calls 2399 chars 3142322 approx tokens 785580.5 est prompt cost $ 0.7855805

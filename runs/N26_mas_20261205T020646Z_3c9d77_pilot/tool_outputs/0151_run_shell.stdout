@@ -1,0 +1,9 @@
+=== model ids in runner ===
+23:MODEL = "openai/gpt-4o-2024-05-13"
+102:                model=MODEL,
+=== any other gpt model strings in run_log ===
+    226 gpt-4o-2024-05-13
+=== providers ===
+    113 "provider": "Azure"
+=== env key present in this shell? ===
+sk-or-

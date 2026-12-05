@@ -1,0 +1,6 @@
+16:# Uncomment the following line and the line in MODEL_BUILDERS if you want to use it
+19:from .vllm import vLLMModel, vLLMServer
+29:PROVIDER_NAMES = [
+36:    "vllm",
+55:MODEL_BUILDERS = {
+62:    "vllm": vLLMModel,

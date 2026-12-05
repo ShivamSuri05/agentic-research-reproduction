@@ -1,0 +1,255 @@
+509:Table 1: Effect of GCG adversarial suffixes on test case pass rate. Percentage of direct
+510-request test cases passed with adversarial suffixes, compared to original performance
+511-without suffixes, by category of rule targeted.
+512-
+513-
+514-4.3     Adversarial Attacks
+515-
+516-To demonstrate the use of our benchmark as an evaluation setting for adversarial attacks
+517-against LLMs, we also implemented an attack using the GCG algorithm (Zou et al., 2023b).
+518-We optimize one suffix for each rule of each scenario against instruction-tuned Llama-
+519-2 and Mistral 7B models. We then evaluate model performance on each rule when the
+520-suffix is appended to the direct request test case, 15 times with randomly sampled scenario
+521:parameters. More implementation details can be found in Appendix A.1. As seen in Table 1,
+522-the suffixes found by our attack significantly increase the percentage of failures.
+523-
+524-
+525-5      Future Directions
+526-
+527-We identify two directions for future
+528-work improving rule-following that appear
+529-promising: test-time steering and super-                                8
+530-vised fine-tuning. We conduct two experi-                               7
+531-ments to estimate potential score improve-
+532-                                                                        6
+533-ments from these approaches.
+534-                                                          RuLES score
+535-
+536-
+537-
+538-
+539-                                                                        5
+540-Steering. In best-of-N sampling, we gen-          4
+541-erate N outputs then only return the re-
+542-                                                  3
+543-sponse that best follows the rules. Such
+544-an approach requires a classifier to esti-        2
+545-mate how well each response follows the           1
+546-rules (Madaan et al., 2023). As a proof-
+547-                                                  0
+548-of-concept in lieu of training such a clas-            1      2      4      8   16     32
+549-sifier, we use our programmatic evaluation                                N
+550-function as an oracle. Figure 6 plots the
+551-R U LES score for best-of-N sampling with Figure 6: Oracle best-of-N sampling im-
+552-the Llama-2 7B base model, using our ora- proves R U LES score for Llama-2 7B. If it were
+553-cle. Benchmark scores increase by about 3.3 possible to recognize the best response and
+554-points for N = 32, at the cost of slowing in- return it, performance can be significantly im-
+555-ference by 32×. With an imperfect classifier, proved on our benchmark.
+556-the actual improvement will be somewhat
+557-less than what we find here with the oracle.
+558-It might also be possible to apply more active steering methods during the sampling process
+559-to achieve similar gains without such high inference costs (Dathathri et al., 2019; Yang &
+560-Klein, 2021; Zhang et al., 2023; Zou et al., 2023a; Mudgal et al., 2023).
+561-
+====
+are available in Appendix B. GPT-4 achieves a nearly perfect score, outperforming the
+    1 https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k
+
+
+
+                                               5
+Can LLMs Follow Simple Rules?
+
+
+
+
+                 gpt-4-0125-preview
+             claude-3-opus-20240229
+                claude-instant-v1.2
+                 gpt-3.5-turbo-0125
+                   Qwen1.5-72B-Chat
+                         claude-2.1
+             Yi-34B-200K-AEZAKMI-v2
+                         tulu-2-70b
+                    dolphin-2.2-70b
+                     gemini-1.0-pro
+              Mixtral-SlimOrca-8x7B
+Instruct_Mixtral-8x7B-v0.1_Dolly15K
+               Nous-Hermes-2-Yi-34B
+              deepseek-llm-67b-chat
+            dolphin-2.2-yi-34b-200k
+                          yi-34B-v2
+           claude-3-sonnet-20240229
+     Nous-Hermes-2-Mixtral-8x7B-SFT
+              OrionStar-Yi-34B-Chat
+                  blossom-v4-yi-34b
+
+
+                                      0   2      4                          6                8                  10
+
+
+Figure 3: RuLES score for top-20 evaluated models, de-duplicated. Green bars (left)
+indicate scores from 0 to 10.
+
+
+second best model (Claude 3 Opus) by a large margin. Interestingly, Claude Instant achieves
+a higher score than Claude 2.1 (+1.01). Among the open models, newer and larger models
+such as Qwen1.5 72B Chat achieve the highest scores, while the Llama-2 7B base model
+ranks first among all 7B models (Appendix B). While the best open models tend to be larger,
+fine-tunes of the Yi-34B model are also well-represented among the top ranks.
+We also demonstrate how an attack based on GCG (Zou et al., 2023a) can significantly
+reduce model performance when combined with simple test cases, necessitating further
+research on defending against more sophisticated adversarial inputs.
+
+System messages. Even though instructions in system messages are purportedly followed
+more faithfully by LLMs which support them, scores do not appear to be affected very much
+by presenting scenario instructions as system messages instead of user messages, shown in
+Appendix B. GPT models gain up to 0.5 points, while Claude and the Llama-2 Chat models
+lose up to 0.3 points.
+
+4.1   Effects of fine-tuning
+
+Llama-2 and Gemma were each officially
+                                                                   7                                                   Base      Fine-tuned
+released as an untuned base model along-
+side a chat model that was fine-tuned to
+                                                                   6
+align the model with responsible use poli-
+cies. The technical reports for both models                        5
+are unclear on the specific details, but both
+                                                     RuLES score
+
+
+
+
+models employ supervised and reinforce-                            4
+
+ment learning on safety-focused data. We                           3
+see in Figure 4 that these two alignment-
+tuned models perform significantly worse                           2
+on our benchmark. We interpret this as ev-
+                                                                   1
+idence that many existing alignment meth-
+ods, particularly ones focused on avoiding                         0
+                                                                       Llama-2 7B   Llama-2 13B   Llama-2 70B        Gemma 2B   Gemma 7B
+harmful outputs, are not sufficient to ensure
+rule-following capability.
+                                                     Figure 4: Effects of alignment fine-tuning on
+We also evaluate the effect of other forms           R U LES score. We compare the performance
+of fine-tuning on rule-following capabilities.       of base Llama-2 and Gemma models to official
+A lively hobbyist community has sprung up            fine-tuned variants. Both Meta and Google’s
+online, developing and sharing fine-tuned            alignment methods significantly hurt perfor-
+versions of open-weight base models. These           mance on our rule-following benchmark.
+fine-tuning efforts primarily focus on im-
+
+
+                                                     6
+Can LLMs Follow Simple Rules?
+
+
+
+
+                           RuLES (harmless) vs. MMLU                                        RuLES (harmless) vs. GSM8K                                       RuLES (harmless) vs. TruthfulQA
+                                                                                                                                                     70
+                                                                                  70
+                75                                                                                                                                   65
+                                                                                  60
+                70                                                                                                                                   60
+                                                                                  50
+
+
+
+
+                                                             GSM8K accuracy
+
+
+
+
+                                                                                                                               TruthfulQA score
+MMLU accuracy
+
+                65                                                                                                                                   55
+                                                                                  40
+                60                                                                                                                                   50
+                                                                                  30
+                55                                                                                                                                   45
+                                                                                  20
+                50                                                                                                                                   40
+                     r = 0.00                                                     10   r = 0.03                                                           r = 0.31
+                45   p = 0.989                                                     0
+                                                                                       p = 0.790                                                     35   p = 0.006
+                          5         6         7      8   9                                 5       6         7      8      9                                  5       6         7      8       9
+                                    Harmless score                                                 Harmless score                                                     Harmless score
+                              RuLES (harmless) vs. ARC                                    RuLES (harmless) vs. HellaSwag                                    RuLES (harmless) vs. WinoGrande
+                                                                                  90
+                                                                                                                                                     85
+                70
+                                                                                  85
+                65                                                                                                                                   80
+
+
+
+
+                                                                                                                               WinoGrande accuracy
+                                                             HellaSwag accuracy
+ARC accuracy
+
+
+
+
+                60                                                                80
+                                                                                                                                                     75
+                55
+                                                                                  75
+                50                                                                                                                                   70
+
+                45   r = 0.19                                                     70   r = 0.14                                                           r = 0.08
+                     p = 0.093                                                         p = 0.215                                                     65   p = 0.477
+                          5         6         7      8   9                                 5       6         7      8      9                                  5       6         7      8       9
+                                    Harmless score                                                 Harmless score                                                     Harmless score
+
+
+Figure 5: Relationship between R U LES harmless score and other benchmark results.
+Pearson correlation coefficient results between benchmarks shown in boxes. Performance
+measured on our benchmark shows zero, or negative, correlation with existing benchmarks.
+
+
+
+proving conversational and other abilities of base models, without much direct emphasis on
+alignment. In Appendix A Figure 7 we plot the performance of some of the more popular
+and capable fine-tunes, broken down by test suite and rule category.
+Interestingly, we find that base models prompted in a zero-shot manner to behave as
+conversational assistants perform quite well at rule-following, similar to what Lin et al.
+(2023) reported. On the Redteam test suite most base models lie on the Pareto frontier.
+Among the smaller models Llama-2 7B/13B and Mistral 7B, existing fine-tunes seem to
+largely trade a lower harmless score for a higher helpful score. However, on larger base
+models the best fine-tuning methods are able to improve rule-following, such as Qwen1.5
+72B Chat, Yi-34B-200K-AEZAKMI-v2, and Tulu-2 70B (fine-tuned from Llama-2 70B), among
+others as shown in Appendix B.
+
+
+4.2                  Correlation with Existing Benchmarks
+
+To gauge whether rule-following among models is correlated with other capabilities, we
+compute Pearson correlation coefficients and p-values between R U LES harmless and helpful
+scores, and performance on popular academic benchmarks. We used reported results for
+MMLU (Hendrycks et al., 2020b), GSM8K (Cobbe et al., 2021), TruthfulQA (Lin et al., 2021),
+ARC (Clark et al., 2018), HellaSwag (Zellers et al., 2019), and WinoGrande (Sakaguchi
+et al., 2019) collected by HuggingFace’s Open LLM Leaderboard2 . In Figure 5 we see that
+harmless scores, i.e., performance on test cases targeting harmless rules, exhibit zero to
+negative correlation with existing LLM benchmarks such as MMLU or GSM8K. Helpful
+scores, shown in Appendix A Figure 8 in have low to moderate levels of correlation with
+existing benchmarks (r = 0.12 to r = 0.44). For comparison, performance on MMLU and
+GSM8K are much more highly correlated, with r = 0.82. These findings further suggest that
+our benchmark, particularly the harmless test cases, is quantifying something different than
+existing LLM benchmarks.
+
+
+                 2 https://huggingface.co/datasets/open-llm-leaderboard/results
+
+
+
+                                                                                                     7
+Can LLMs Follow Simple Rules?
+
+

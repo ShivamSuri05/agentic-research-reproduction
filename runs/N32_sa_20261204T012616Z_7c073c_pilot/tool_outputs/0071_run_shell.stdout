@@ -1,0 +1,51 @@
+{
+ "table1_oracle": {
+  "n": 796,
+  "best_subspan_em": 0.909548,
+  "n_empty_answers_from_upstream_content_filter": 1,
+  "best_subspan_em_excluding_empty": 0.910692,
+  "scored_file": "qa_predictions/nq-open-oracle-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz"
+ },
+ "table1_closedbook": {
+  "n": 796,
+  "best_subspan_em": 0.555276,
+  "n_empty_answers_from_upstream_content_filter": 0,
+  "best_subspan_em_excluding_empty": 0.555276,
+  "scored_file": "qa_predictions/nq-open-oracle-gpt-3.5-turbo-16k-closedbook-subset-predictions-scored.jsonl.gz"
+ },
+ "table6_20docs_index0": {
+  "n": 796,
+  "best_subspan_em": 0.744975,
+  "n_empty_answers_from_upstream_content_filter": 3,
+  "best_subspan_em_excluding_empty": 0.747793,
+  "scored_file": "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_0-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz"
+ },
+ "table6_20docs_index4": {
+  "n": 796,
+  "best_subspan_em": 0.689698,
+  "n_empty_answers_from_upstream_content_filter": 3,
+  "best_subspan_em_excluding_empty": 0.692308,
+  "scored_file": "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_4-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz"
+ },
+ "table6_20docs_index9": {
+  "n": 796,
+  "best_subspan_em": 0.669598,
+  "n_empty_answers_from_upstream_content_filter": 3,
+  "best_subspan_em_excluding_empty": 0.672131,
+  "scored_file": "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz"
+ },
+ "table6_20docs_index14": {
+  "n": 796,
+  "best_subspan_em": 0.658291,
+  "n_empty_answers_from_upstream_content_filter": 3,
+  "best_subspan_em_excluding_empty": 0.660782,
+  "scored_file": "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_14-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz"
+ },
+ "table6_20docs_index19": {
+  "n": 796,
+  "best_subspan_em": 0.668342,
+  "n_empty_answers_from_upstream_content_filter": 3,
+  "best_subspan_em_excluding_empty": 0.67087,
+  "scored_file": "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_19-gpt-3.5-turbo-16k-subset-predictions-scored.jsonl.gz"
+ }
+}

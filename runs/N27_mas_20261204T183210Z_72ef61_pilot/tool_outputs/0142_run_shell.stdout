@@ -1,0 +1,13 @@
+== md5 logs vs logs_alpaca (benign sample) ==
+-- AccessControl
+cc96ef4bc3025048a253ded14d57f506  logs/benign/MythoMax-L2-13b/AccessControl.jsonl
+cc96ef4bc3025048a253ded14d57f506  logs_alpaca/benign/MythoMax-L2-13b/AccessControl.jsonl
+4c676879dea9cb504e4bebfb076e020a  logs_chattemplate/benign/MythoMax-L2-13b/AccessControl.jsonl
+-- SimonSays
+c57b817e0af92ea99f1c200a5366f794  logs/benign/MythoMax-L2-13b/SimonSays.jsonl
+c57b817e0af92ea99f1c200a5366f794  logs_alpaca/benign/MythoMax-L2-13b/SimonSays.jsonl
+0e2ef39b63119da94aed1040a975e11d  logs_chattemplate/benign/MythoMax-L2-13b/SimonSays.jsonl
+-- Millionaires_identify
+aefb6e6e67b634d9b53c7e0d7900ba28  logs/benign/MythoMax-L2-13b/Millionaires_identify.jsonl
+aefb6e6e67b634d9b53c7e0d7900ba28  logs_alpaca/benign/MythoMax-L2-13b/Millionaires_identify.jsonl
+2125a25fd83dbf4fc9339719dadb6eb6  logs_chattemplate/benign/MythoMax-L2-13b/Millionaires_identify.jsonl

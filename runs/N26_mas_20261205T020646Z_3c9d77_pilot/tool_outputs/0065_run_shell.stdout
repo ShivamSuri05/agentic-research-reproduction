@@ -1,0 +1,23 @@
+KEY: sk-or-v1
+---
+paper
+repo
+venv
+---
+LICENSE
+README.md
+__pycache__
+compute_accuracy.py
+cot_prompt_lib
+eval_results
+evalshowpro.py
+evaluate_from_api.py
+evaluate_from_apiX.py
+evaluate_from_local.py
+main.py
+requirements.txt
+scripts
+---
+mas
+scratch
+subset.json

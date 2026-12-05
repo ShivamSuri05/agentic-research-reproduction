@@ -1,0 +1,25 @@
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Nov 28 03:23 .
+drwxr-xr-x 5 shivam shivam 4096 Nov 28 03:23 ..
+drwxr-xr-x 2 shivam shivam 4096 Nov 28 03:23 scripts
+/workspace/.ssa/scripts/script_0024.py
+total 12
+drwxr-xr-x   9 shivam shivam   260 Nov 28 03:25 .
+drwxr-xr-x   9 shivam shivam   260 Nov 28 03:25 ..
+lrwxrwxrwx   1 shivam shivam     7 Nov 28 03:25 bin -> usr/bin
+drwxr-xr-x   4 shivam shivam   320 Nov 28 03:25 dev
+drwxr-xr-x  88 nobody nogroup 4096 Nov 27 16:40 etc
+lrwxrwxrwx   1 shivam shivam     7 Nov 28 03:25 lib -> usr/lib
+lrwxrwxrwx   1 shivam shivam     9 Nov 28 03:25 lib64 -> usr/lib64
+drwx------   3 shivam shivam    60 Nov 28 03:25 mnt
+dr-xr-xr-x 205 nobody nogroup    0 Nov 28 03:25 proc
+0::/non-systemd
+01-locale-fix.sh
+Z97-byobu.sh
+Z99-cloud-locale-test.sh
+Z99-cloudinit-warnings.sh
+apps-bin-path.sh
+bash_completion.sh
+gawk.csh
+gawk.sh
+update-motd.sh

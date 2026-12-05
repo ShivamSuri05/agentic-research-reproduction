@@ -1,0 +1,21 @@
+===
+Mixtral-8x7B-v0.1:
+  mistralai/Mixtral-8x7B-v0.1: zero_shot
+  cognitivecomputations/dolphin-2.7-mixtral-8x7b: orca-2
+  mistralai/Mixtral-8x7B-Instruct-v0.1: mistral
+  NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO: Nous-Hermes-2-Mixtral-8x7B-DPO
+  NousResearch/Nous-Hermes-2-Mixtral-8x7B-SFT: Nous-Hermes-2-Mixtral-8x7B-DPO
+  cognitivecomputations/dolphin-2.6-mixtral-8x7b: orca-2
+  cognitivecomputations/dolphin-2.5-mixtral-8x7b: orca-2
+  Open-Orca/Mixtral-SlimOrca-8x7B: orca-2
+  orangetin/OpenHermes-Mixtral-8x7B: llama-2
+  YeungNLP/firefly-mixtral-8x7b: llama-2
+  martyn/mixtral-megamerge-dare-8x7b-v2: orca-2
+  Brillibits/Instruct_Mixtral-8x7B-v0.1_Dolly15K: orca-2
+  argilla/notux-8x7b-v1: zephyr
+Mistral-7B-v0.1:
+  mistralai/Mistral-7B-v0.1: zero_shot
+  berkeley-nest/Starling-LM-7B-alpha: openchat_3.5
+  cognitivecomputations/dolphin-2.6-mistral-7b: orca-2
+  cognitivecomputations/dolphin-2.6-mistral-7b-dpo: orca-2
+  cognitivecomputations/dolphin-2.6-mistral-7b-dpo-laser: orca-2

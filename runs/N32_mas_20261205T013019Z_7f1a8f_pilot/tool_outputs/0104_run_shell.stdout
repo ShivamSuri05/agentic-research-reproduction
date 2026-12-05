@@ -1,0 +1,8 @@
+repo scored n: 53 my rescore n: 53
+metric vectors identical: True
+line_index order identical: True
+=== ls qa_predictions (was it shipped?) ===
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 02:41 .
+drwxr-xr-x 8 shivam shivam 4096 Dec  5 02:41 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 02:43 20_total_documents

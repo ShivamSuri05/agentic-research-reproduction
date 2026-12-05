@@ -1,0 +1,4 @@
+model_outputs_gpt4o(2024-05-13)_5shots.zip 12032 acc(none=wrong)=72.07 none: 571 key: response
+  stored pred acc=72.07
+model_outputs_gpt-4o-2024-08-06_5shots.zip 12032 acc(none=wrong)=74.58 none: 149 key: model_outputs
+  stored pred acc=74.68

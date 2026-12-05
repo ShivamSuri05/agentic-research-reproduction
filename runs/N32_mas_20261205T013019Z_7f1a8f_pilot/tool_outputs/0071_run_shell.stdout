@@ -1,0 +1,4 @@
+prompt tokens: mean 2932.2  min 2678  max 3478
+DIAGNOSTIC first-sentence-only best_subspan_em: 0.509434 (27/53)
+DIAGNOSTIC full-completion best_subspan_em: 0.716981 (38/53)
+multiline completions: 14 of 53

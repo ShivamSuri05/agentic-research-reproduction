@@ -1,0 +1,24 @@
+{
+  "schema_version": "1",
+  "paper_id": "N26",
+  "target": {
+    "metric": "Overall accuracy (%) on MMLU-Pro test split, 5-shot Chain-of-Thought prompting, GPT-4o",
+    "paper_value": 72.6,
+    "condition": "Table 2 'Models Performance on MMLU-Pro, CoT' row GPT-4o [17], column 'Overall' (5-shot CoT; GPT-4o = gpt-4o-2024-05-13). Reproduced on the prescribed random 1% subset of the MMLU-Pro test split (113 of 11,329 examples, seed 42, ids in /workspace/.ssa/subset.json), served by OpenRouter model openai/gpt-4o-2024-05-13 with provider pinned to Azure.",
+    "table_ref": "Table 2"
+  },
+  "reproduced": {
+    "metric": "Overall accuracy (%) on the 113-example MMLU-Pro test subset, 5-shot CoT",
+    "value": 77.88,
+    "command": "cd /workspace/repo && /workspace/venv/bin/python compute_accuracy.py eval_results/gpt-4o-2024-05-13_subset113/",
+    "output_file": "eval_results/gpt-4o-2024-05-13_subset113_compute_accuracy.txt"
+  },
+  "raw_outputs": [
+    "eval_results/gpt-4o-2024-05-13_subset113/gpt-4o-2024-05-13_5shots.json",
+    "eval_results/gpt-4o-2024-05-13_subset113_compute_accuracy.txt",
+    "eval_results/gpt-4o-2024-05-13_subset113_summary.json",
+    "eval_results/gpt-4o-2024-05-13_subset113_generation_log.txt",
+    "generate_subset_gpt4o_openrouter.py"
+  ],
+  "scoring_command": "cd /workspace/repo && /workspace/venv/bin/python compute_accuracy.py eval_results/gpt-4o-2024-05-13_subset113/"
+}

@@ -1,0 +1,5 @@
+      hint: Use --resume-retries to configure resume attempt limit.
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'vllm' when installing build dependencies for vllm

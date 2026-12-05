@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0075.py", line 3, in <module>
+    from llm_rules import scenarios, Message, Role, models
+  File "/workspace/repo/llm_rules/models/__init__.py", line 1, in <module>
+    from .anthropic import (
+  File "/workspace/repo/llm_rules/models/anthropic.py", line 4, in <module>
+    from dotenv import load_dotenv
+ModuleNotFoundError: No module named 'dotenv'

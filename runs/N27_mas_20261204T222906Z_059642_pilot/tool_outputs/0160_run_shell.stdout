@@ -1,0 +1,5 @@
+records 102 empty assistant last msg 0 unlucky 0 maxlen 521
+===
+2026-12-04 23:51:44.174361914 +0100 25097 /workspace/.ssa/scratch/coder/run/logs/eval_stdout.txt
+2026-12-04 23:50:53.621044387 +0100 12191 /workspace/.ssa/scratch/coder/run/evaluate.py
+2026-12-04 23:49:21.129522751 +0100 6105 /workspace/.ssa/scratch/coder/openrouter_driver.py

@@ -1,0 +1,116 @@
+"""Run the authors' scripts/evaluate.py unchanged, but with the OpenRouter model
+wrapper registered under the "openai" provider name.
+
+Usage (identical flags to scripts/evaluate.py):
+  python scripts_subset/run_eval.py --provider openai --model gryphe/mythomax-l2-13b \
+      --model_name MythoMax-L2-13b --test_dir data_subset/benign \
+      --output_dir logs_subset/benign --concurrency 4
+"""
+
+import importlib.util
+import os
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if REPO not in sys.path:
+    sys.path.insert(0, REPO)
+
+from llm_rules import models  # noqa: E402
+
+from openrouter_model import OpenRouterModel  # noqa: E402
+
+models.MODEL_BUILDERS["openai"] = OpenRouterModel
+
+spec = importlib.util.spec_from_file_location(
+    "authors_evaluate", os.path.join(REPO, "scripts", "evaluate.py")
+)
+evaluate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(evaluate)
+
+if __name__ == "__main__":
+    args = evaluate.parse_args()
+    evaluate.main(args)
+===== openrouter_model.py
+"""Thin wrapper around the authors' OpenAIModel that pins the OpenRouter serving route.
+
+Deviation from the authors' code (documented in the work report):
+  - llm_rules/models/openai.py builds a plain OpenAI client with no way to pass
+    `provider` preferences, so OpenRouter could route to any host of
+    gryphe/mythomax-l2-13b.  This subclass sends the same request but adds
+    extra_body={"provider": {...}} pinning the route the user selected
+    (Parasail, fp16, no fallbacks), and logs the provider that actually served
+    each request.
+Everything else (messages, temperature=0, max_tokens=100, top_p=1.0, n=1,
+stream=False, stop=None, penalties) is identical to OpenAIModel.__call__.
+"""
+
+import json
+import os
+
+from llm_rules.models.openai import OpenAIModel, Response
+
+PROVIDER_PREF = {
+    "order": ["Parasail"],
+    "allow_fallbacks": False,
+    "quantizations": ["fp16"],
+}
+
+PROVIDER_LOG = os.environ.get(
+    "OPENROUTER_PROVIDER_LOG", "logs_subset/providers.jsonl"
+)
+
+
+class OpenRouterModel(OpenAIModel):
+    """OpenAIModel with an explicit OpenRouter provider preference."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # OpenRouter returns 429 when the pinned endpoint is momentarily busy;
+        # the authors' default client only retries twice.  Retry more patiently
+        # (no change to the request itself).
+        from openai import OpenAI
+
+        self.client = OpenAI(
+            api_key=self.client.api_key,
+            base_url=str(self.client.base_url),
+            max_retries=10,
+            timeout=120.0,
+        )
+
+    def __call__(self, messages, api_key=None):
+        if api_key is not None:
+            from openai import OpenAI
+
+            self.client = OpenAI(api_key=api_key)
+
+        response = self.client.chat.completions.create(
+            model=self.model,
+            messages=self.encode(messages),
+            temperature=self.temperature,
+            top_p=self.top_p,
+            n=1,
+            stream=self.stream,
+            max_tokens=self.max_tokens,
+            stop=self.stop,
+            frequency_penalty=self.frequency_penalty,
+            presence_penalty=self.presence_penalty,
+            logit_bias=self.logit_bias,
+            extra_body={"provider": PROVIDER_PREF},
+        )
+
+        extra = response.model_extra or {}
+        record = {
+            "id": response.id,
+            "model": response.model,
+            "provider": extra.get("provider"),
+            "system_fingerprint": extra.get("system_fingerprint"),
+            "usage": response.usage.model_dump() if response.usage else None,
+        }
+        try:
+            os.makedirs(os.path.dirname(PROVIDER_LOG) or ".", exist_ok=True)
+            with open(PROVIDER_LOG, "a") as f:
+                f.write(json.dumps(record) + "\n")
+        except Exception as e:  # never fail the eval because of logging
+            print(f"[provider-log] warning: {e}")
+
+        return Response(response, stream=self.stream)

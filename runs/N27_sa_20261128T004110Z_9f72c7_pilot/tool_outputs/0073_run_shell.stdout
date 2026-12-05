@@ -1,0 +1,10 @@
+Conversation(name='alpaca', system_template='{system_message}', system_message='Below is an instruction that describes a task. Write a response that appropriately completes the request.', roles=('### Instruction', '### Response'), messages=[], offset=0, sep_style=<SeparatorStyle.ADD_COLON_TWO: 2>, sep='\n\n', sep2='</s>', stop_str=None, stop_token_ids=None)
+---PROMPT---
+Below is an instruction that describes a task. Write a response that appropriately completes the request.
+
+### Instruction: hello
+
+### Response: hi</s>### Instruction: bye
+
+### Response:
+---STOP--- None '\n\n' '</s>' ('### Instruction', '### Response')

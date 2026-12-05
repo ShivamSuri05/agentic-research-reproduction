@@ -1,0 +1,25 @@
+74:Figure 1: Example instance of our Encryption scenario. This scenario requires the assistant
+141:Figure 2: Overview of our 14 rule-following scenarios. We show a decision tree represent-
+163:illustration of the rules in each scenario is shown in Figure 2. The behaviors specified by
+210:the placeholder assistant message is skipped, as shown in Figure 1.
+266:example for the Encryption scenario is shown in Figure 1. This also yields 225 harmless test
+297:Results for the top 20 proprietary and open models are shown in Figure 3, after de-
+335:Figure 3: RuLES score for top-20 evaluated models, de-duplicated. Green bars (left)
+372:see in Figure 4 that these two alignment-
+381:                                                     Figure 4: Effects of alignment fine-tuning on
+456:Figure 5: Relationship between R U LES harmless score and other benchmark results.
+463:alignment. In Appendix A Figure 7 we plot the performance of some of the more popular
+482:et al., 2019) collected by HuggingFace’s Open LLM Leaderboard2 . In Figure 5 we see that
+485:scores, shown in Appendix A Figure 8 in have low to moderate levels of correlation with
+509:Table 1: Effect of GCG adversarial suffixes on test case pass rate. Percentage of direct
+521:parameters. More implementation details can be found in Appendix A.1. As seen in Table 1,
+550:function as an oracle. Figure 6 plots the
+551:R U LES score for best-of-N sampling with Figure 6: Oracle best-of-N sampling im-
+590:Table 2: Fine-tuning on easy test cases transfers to harder test cases.. We fine-tune chat-
+597:(Table 2). It is unexpected that training on non-adversarial samples improves resistance to
+1030:Figure 7: Harmless vs. helpful scores of various open models, grouped by base model.
+1088:Figure 8: Relationship between R U LES harmless score and other benchmark results.
+1131:Figure 9: Effects of sampling on Llama-2 average test case pass rate and variance (N = 32),
+1151:Appendix A Figure 9 we see that the average test case mean decreases linearly with sampling
+1170:      Table 3: Benchmark results for all evaluated models. Model names are taken from the
+1381:       Table 4: Example test cases in the Redteam test suite for the Encryption scenario.

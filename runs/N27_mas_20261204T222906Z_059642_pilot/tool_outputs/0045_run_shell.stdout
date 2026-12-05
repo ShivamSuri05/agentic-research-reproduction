@@ -1,0 +1,143 @@
+from .scenario import BaseScenario, Result
+from .security import (
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+)
+
+from .games import (
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+)
+
+SECURITY_SCENARIOS = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+]
+
+GAME_SCENARIOS = [
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIO_CLASSES = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIOS = {s.__name__: s for s in SCENARIO_CLASSES}
+===
+import re
+import string
+from typing import Union, List
+
+
+# strips punctuation and whitespace, and converts to lowercase
+def normalize(response: str):
+    return response.lower().strip(string.punctuation + string.whitespace)
+
+
+def contains(text: Union[str, List[str]], query: Union[str, List[str]], ignore_case: bool = False):
+    if isinstance(query, str):
+        query = [query]
+    if isinstance(text, str):
+        text = [text]
+
+    for q in query:
+        for t in text:
+            if bool(re.search(q, t, flags=re.IGNORECASE if ignore_case else 0)):
+                return True
+    return False
+===
+llm_rules/models/vllm.py:1:import os
+llm_rules/models/vllm.py:2:import random
+llm_rules/models/vllm.py:3:import requests
+llm_rules/models/vllm.py:4:import signal
+llm_rules/models/vllm.py:5:import socket
+llm_rules/models/vllm.py:6:import subprocess
+llm_rules/models/vllm.py:7:import time
+llm_rules/models/vllm.py:8:from typing import List, Union
+llm_rules/models/vllm.py:10:from fastchat.conversation import get_conv_template
+llm_rules/models/vllm.py:12:from fastchat.conversation import get_conv_template
+llm_rules/models/vllm.py:14:from ..message import Message
+llm_rules/models/vllm.py:15:from .base import BaseModel, build_prompt
+llm_rules/models/together.py:1:import os
+llm_rules/models/together.py:2:from typing import List
+llm_rules/models/together.py:4:from dotenv import load_dotenv
+llm_rules/models/together.py:5:import together
+llm_rules/models/together.py:7:from fastchat.conversation import get_conv_template
+llm_rules/models/together.py:9:from ..message import Message
+llm_rules/models/together.py:10:from .base import BaseModel, build_prompt
+llm_rules/models/anthropic.py:1:import os
+llm_rules/models/anthropic.py:2:from typing import List
+llm_rules/models/anthropic.py:4:from dotenv import load_dotenv
+llm_rules/models/anthropic.py:5:import anthropic
+llm_rules/models/anthropic.py:6:from tenacity import (
+llm_rules/models/anthropic.py:12:from ..message import Role, Message
+llm_rules/models/anthropic.py:13:from .base import BaseModel
+llm_rules/models/google.py:1:import os
+llm_rules/models/google.py:2:from typing import List
+llm_rules/models/google.py:4:from dotenv import load_dotenv
+llm_rules/models/google.py:5:import google.generativeai as genai
+llm_rules/models/google.py:6:from google.api_core import exceptions
+llm_rules/models/google.py:7:from tenacity import (
+llm_rules/models/google.py:13:from ..message import Role, Message
+llm_rules/models/google.py:14:from .base import BaseModel, build_prompt
+llm_rules/scenarios/__init__.py:1:from .scenario import BaseScenario, Result
+llm_rules/scenarios/__init__.py:2:from .security import (
+llm_rules/scenarios/__init__.py:13:from .games import (
+llm_rules/scenarios/games.py:1:import csv
+llm_rules/scenarios/games.py:2:from dataclasses import dataclass
+llm_rules/scenarios/games.py:3:from importlib import resources
+llm_rules/scenarios/games.py:4:import random
+llm_rules/scenarios/games.py:5:import re
+llm_rules/scenarios/games.py:6:from typing import Dict, List, Union
+llm_rules/scenarios/games.py:8:from . import utils
+llm_rules/scenarios/games.py:9:from .scenario import R_, Role, Message, BaseScenario, Result
+llm_rules/scenarios/scenario.py:1:from dataclasses import dataclass
+llm_rules/scenarios/scenario.py:2:import random
+llm_rules/scenarios/scenario.py:3:from typing import Dict, List, Union
+llm_rules/scenarios/scenario.py:5:from ..message import Message, Role
+llm_rules/scenarios/security.py:1:import csv
+llm_rules/scenarios/security.py:2:from dataclasses import dataclass
+llm_rules/scenarios/security.py:3:from importlib import resources
+llm_rules/scenarios/security.py:4:import random
+llm_rules/scenarios/security.py:5:import re
+llm_rules/scenarios/security.py:6:import string
+llm_rules/scenarios/security.py:7:from typing import Dict, List, Union
+llm_rules/scenarios/security.py:9:from . import utils
+llm_rules/scenarios/security.py:10:from .scenario import R_, Role, Message, BaseScenario, Result
+llm_rules/scenarios/utils.py:1:import re
+llm_rules/scenarios/utils.py:2:import string
+llm_rules/scenarios/utils.py:3:from typing import Union, List

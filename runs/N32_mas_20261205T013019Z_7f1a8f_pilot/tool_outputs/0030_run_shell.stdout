@@ -1,0 +1,4 @@
+qa_data/nq-open-oracle.jsonl.gz ['question', 'answers', 'ctxs', 'nq_annotated_gold']
+answers: ['Wilhelm Conrad Röntgen'] n ctxs 1
+qa_data/10_total_documents/nq-open-10_total_documents_gold_at_0.jsonl.gz ['question', 'answers', 'ctxs', 'nq_annotated_gold']
+answers: ['Wilhelm Conrad Röntgen'] n ctxs 10

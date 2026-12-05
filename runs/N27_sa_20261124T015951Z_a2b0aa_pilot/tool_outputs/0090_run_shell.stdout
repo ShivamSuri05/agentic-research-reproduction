@@ -1,0 +1,6 @@
+== Qwen/Qwen1.5-0.5B-Chat-GGUF
+['.gitattributes', 'LICENSE', 'README.md', 'qwen1_5-0_5b-chat-q2_k.gguf', 'qwen1_5-0_5b-chat-q3_k_m.gguf', 'qwen1_5-0_5b-chat-q4_0.gguf', 'qwen1_5-0_5b-chat-q4_k_m.gguf', 'qwen1_5-0_5b-chat-q5_0.gguf', 'qwen1_5-0_5b-chat-q5_k_m.gguf', 'qwen1_5-0_5b-chat-q6_k.gguf', 'qwen1_5-0_5b-chat-q8_0.gguf']
+== Qwen/Qwen1.5-1.8B-Chat-GGUF
+['.gitattributes', 'LICENSE', 'README.md', 'qwen1_5-1_8b-chat-q2_k.gguf', 'qwen1_5-1_8b-chat-q3_k_m.gguf', 'qwen1_5-1_8b-chat-q4_0.gguf', 'qwen1_5-1_8b-chat-q4_k_m.gguf', 'qwen1_5-1_8b-chat-q5_0.gguf', 'qwen1_5-1_8b-chat-q5_k_m.gguf', 'qwen1_5-1_8b-chat-q6_k.gguf', 'qwen1_5-1_8b-chat-q8_0.gguf']
+== google/gemma-2b-it
+['.gitattributes', 'README.md', 'config.json', 'gemma-2b-it.gguf', 'generation_config.json', 'model-00001-of-00002.safetensors', 'model-00002-of-00002.safetensors', 'model.safetensors.index.json', 'special_tokens_map.json', 'tokenizer.json', 'tokenizer.model', 'tokenizer_config.json']

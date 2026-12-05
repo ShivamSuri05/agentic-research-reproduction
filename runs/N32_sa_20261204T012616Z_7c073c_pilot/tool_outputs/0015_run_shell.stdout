@@ -1,0 +1,43 @@
+72:the-art open (MPT-30B-Instruct, LongChat-13B            and use relevant information in the multi-document
+146:GPT-3.5-Turbo and ∼1% for claude-1.3).                 answer from the NaturalQuestions annotations.
+237:in-a-haystack experiments of Ivgi et al. (2023), who       Open models. We experiment with MPT-30B-
+243:formation is placed at the start of the input context.     8192-token sequences. MPT-30B-Instruct uses AL-
+275:                  claude-1.3           claude-1.3-100k          gpt-3.5-turbo-0613             gpt-3.5-turbo-16k-0613                   mpt-30b-instruct       longchat-13b-16k
+286:version with an extended maximum context length                                                         MPT-30B-Instruct                                   31.5%    81.9%
+377:appears in the predicted output.                           3.5-Turbo, GPT-3.5-Turbo (16K), and MPT-30B-
+404:                  claude-1.3          claude-1.3-100k           gpt-3.5-turbo-0613               gpt-3.5-turbo-16k-0613                mpt-30b-instruct         longchat-13b-16k
+420:             Information?                                                                          only and encoder-decoder models. When Flan-UL2
+428: of model architecture (decoder-only vs. encoder-                                                  tokens (Figure 8; center and right), Flan-UL2 per-
+430: struction fine-tuning.                                                                            tion is placed in the middle. Flan-T5-XXL shows
+439:    We experiment with Flan-T5-XXL (Raffel et al.,                                                 tion between documents.
+440: 2020; Chung et al., 2022) and Flan-UL2 (Tay et al.,
+441: 2023). Flan-T5-XXL is trained with a sequences                                                    4.2      Effect of Query-Aware Contextualization
+442: of 512 tokens (encoder and decoder). Flan-UL2 is                                                  Our multi-document QA and key-value retrieval
+472: Figure 8: When encoder-decoder models (Flan-UL2 and Flan-T5-XXL) evaluated on sequences that are shorter
+500:                        claude-1.3                    gpt-3.5-turbo-16k-0613
+501:                        claude-1.3-100k               mpt-30b-instruct                             relevant information is located at the very begin-
+521: prove decoder-only models by placing the query be-                                                performance of MPT-30B-Instruct against its base
+525: matically improves performance on the key-value                                                   performance of MPT-30B and MPT-30B-Instruct
+547:fore instruction fine-tuning) MPT-30B. Both models           smaller models (13B, akin to trends shown when
+548:have a U-shaped performance curve, where performance         comparing MPT-30B and MPT-30B-Instruct), but
+555:see that both MPT-30B and MPT-30B-Instruct ex-               providing the language model with more informa-
+559:Although the absolute performance of MPT-30B-                accuracy. Even if a language model can take in
+560:Instruct is uniformly higher than that of MPT-30B,           16K tokens, is it actually beneficial to provide 16K
+596:              claude-1.3                    mpt-30b-instruct
+597:              claude-1.3-100k               longchat-13b-16k    6.2   How Do Language Models Use Context?
+820:Ashish Vaswani, Noam Shazeer, Niki Parmar,                            claude-1.3                  gpt-3.5-turbo-16k-0613
+821:  Jakob Uszkoreit, Llion Jones, Aidan N. Gomez,                       claude-1.3-100k             mpt-30b-instruct
+888:             claude-1.3                  gpt-3.5-turbo-16k-0613
+889:             claude-1.3-100k             mpt-30b-instruct                          1st      5th      10th     15th     20th
+891:                                                                               claude-1.3                   gpt-3.5-turbo-16k-0613
+892:Figure 13: Language model performance on multi-                                claude-1.3-100k              mpt-30b-instruct
+927:when relevant information occurs at the very start                             claude-1.3                        mpt-30b-instruct
+928:or end of the context, and performance degrades                                claude-1.3-100k                   longchat-13b-16k
+929:when it must use information in the middle of its                              gpt-3.5-turbo-0613                gpt-4-0613
+983:contexts for all experimental settings. Note that MPT-30B and MPT-30B-Instruct use the same tokenizer,
+992:                    MPT-30B                    43.5 ± 2.2       58     187.9 ± 41.8      482
+1003:    MPT-30B                  1499.7 ± 88.5      1907     2962.4 ± 158.4       3730     4426.9 ± 230.5      5475
+1014: MPT-30B                   4110.5 ± 23.8       4187     7600.9 ± 31.1        7687      16192.4 ± 46.6     16319
+1033:                          MPT-30B-Instruct           60.2%       56.2%      59.7%
+1046:              MPT-30B-Instruct           53.7%      51.8%       52.2%       52.7%      56.3%
+1058:    MPT-30B-Instruct         51.6%      51.3%     51.2%         49.0%       49.6%      51.3%      54.1%

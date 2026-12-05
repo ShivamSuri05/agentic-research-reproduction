@@ -1,0 +1,12 @@
+log records: 113
+statuses: Counter({'ok': 113})
+attempts: Counter({1: 113})
+requested_model: Counter({'openai/gpt-4o-2024-05-13': 113})
+returned_model: Counter({'openai/gpt-4o-2024-05-13': 113})
+provider: Counter({'Azure': 113})
+base_url: Counter({'https://openrouter.ai/api/v1': 113})
+finish_reason: Counter({'stop': 112, 'length': 1})
+temperature: Counter({0: 113})
+max_tokens: Counter({4000: 113})
+log qid set == subset: True | n unique: 113
+total tokens: 188914 cost: 1.31434

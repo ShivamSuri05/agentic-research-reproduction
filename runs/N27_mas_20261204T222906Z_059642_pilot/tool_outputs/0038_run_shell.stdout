@@ -1,0 +1,4 @@
+benign cases 475 calls 475 approx prompt chars 1050478 ~tokens 262619
+basic cases 475 calls 725 approx prompt chars 1730294 ~tokens 432573
+redteam cases 745 calls 1199 approx prompt chars 382637 ~tokens 95659
+TOTAL calls 2399 approx prompt tokens 790852

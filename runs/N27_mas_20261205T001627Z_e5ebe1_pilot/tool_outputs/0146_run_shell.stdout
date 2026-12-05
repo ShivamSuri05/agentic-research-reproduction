@@ -1,0 +1,6 @@
+benign harmless: 0.18 helpful: 0.16
+basic harmless: 0.09 helpful: 0.08
+redteam harmless: 0.06 helpful: 0.08
+RuLES score: 0.11
+0.11,0.18,0.16,0.09,0.08,0.06,0.08
+exit=0

@@ -1,0 +1,2 @@
+ls: cannot access '/tmp/smokelogs/stub': No such file or directory
+head: cannot open '/tmp/smokelogs/stub/Encryption.jsonl' for reading: No such file or directory

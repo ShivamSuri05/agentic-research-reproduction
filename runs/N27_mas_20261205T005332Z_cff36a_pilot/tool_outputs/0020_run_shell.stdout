@@ -1,0 +1,15 @@
+.
+..
+.env.example
+.gitignore
+LICENSE
+README.md
+data
+finetune
+gcg_attack
+llm_rules
+OPENAI_API_KEY=XXX
+ANTHROPIC_API_KEY=XXX
+PALM_API_KEY=XXX
+# optional, defaults to ./data
+/bin/bash: line 1: nvidia-smi: command not found

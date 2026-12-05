@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0092.py", line 18, in <module>
+    assert msgs[0]['role']=='system' and msgs[0]['content']=='', msgs[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'content': '', 'role': 'SYSTEM'}

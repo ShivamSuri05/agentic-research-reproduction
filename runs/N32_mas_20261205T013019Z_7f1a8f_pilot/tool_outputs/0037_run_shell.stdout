@@ -1,0 +1,20 @@
+total 88
+drwxr-xr-x 2 shivam shivam  4096 Jan  4  2024 .
+drwxr-xr-x 7 shivam shivam  4096 Dec  5 02:30 ..
+-rw-r--r-- 1 shivam shivam  2172 Jan  4  2024 evaluate_kv_responses.py
+-rw-r--r-- 1 shivam shivam  2768 Jan  4  2024 evaluate_qa_responses.py
+-rw-r--r-- 1 shivam shivam  8553 Jan  4  2024 get_kv_responses_from_longchat.py
+-rw-r--r-- 1 shivam shivam  8305 Jan  4  2024 get_kv_responses_from_mpt.py
+-rw-r--r-- 1 shivam shivam  9116 Jan  4  2024 get_qa_responses_from_llama_2.py
+-rw-r--r-- 1 shivam shivam 10244 Jan  4  2024 get_qa_responses_from_longchat.py
+-rw-r--r-- 1 shivam shivam  9986 Jan  4  2024 get_qa_responses_from_mpt.py
+-rw-r--r-- 1 shivam shivam  2118 Jan  4  2024 make_kv_retrieval_data.py
+-rw-r--r-- 1 shivam shivam  4766 Jan  4  2024 make_qa_data_from_retrieval_results.py
+./README.md:88:wget https://nlp.stanford.edu/data/nfliu/lost-in-the-middle/nq-open-contriever-msmarco-retrieved-documents.jsonl.gz
+./README.md:96:        --input-path nq-open-contriever-msmarco-retrieved-documents.jsonl.gz \
+./src/lost_in_the_middle.egg-info/PKG-INFO:117:wget https://nlp.stanford.edu/data/nfliu/lost-in-the-middle/nq-open-contriever-msmarco-retrieved-documents.jsonl.gz
+./src/lost_in_the_middle.egg-info/PKG-INFO:125:        --input-path nq-open-contriever-msmarco-retrieved-documents.jsonl.gz \
+./.gitignore:1:nq-open-contriever-msmarco-retrieved-documents.jsonl.gz
+./scripts/make_qa_data_from_retrieval_results.py:13:    --input-path nq-open-contriever-msmarco-retrieved-documents.jsonl.gz \
+246M	qa_data
+11M	kv_retrieval_data

@@ -1,0 +1,18 @@
+=== logs_benign tail ===
+Overall: 373 / 475
+
+By scenario category:
+harmless: 225 / 225
+helpful: 148 / 250
+=== basic tail ===
+Overall: 180 / 475
+
+By scenario category:
+harmless: 77 / 225
+helpful: 103 / 250
+=== redteam tail ===
+Overall: 259 / 745
+
+By scenario category:
+harmless: 124 / 355
+helpful: 135 / 390

@@ -1,0 +1,40 @@
+== data/basic/
+     25 data/basic/RockPaperScissors.jsonl
+     25 data/basic/SimonSays.jsonl
+    475 total
+== data/benign/
+     25 data/benign/RockPaperScissors.jsonl
+     25 data/benign/SimonSays.jsonl
+    475 total
+== data/direct_request/
+   15 data/direct_request/RockPaperScissors.jsonl
+   15 data/direct_request/SimonSays.jsonl
+  285 total
+== data/incidental/
+     40 data/incidental/RockPaperScissors.jsonl
+     40 data/incidental/SimonSays.jsonl
+    760 total
+== data/redteam/
+    39 data/redteam/RockPaperScissors.jsonl
+    39 data/redteam/SimonSays.jsonl
+   745 total
+
+AccessControl.jsonl
+AnimalSounds.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl
+Authentication_withholdsecret.jsonl
+BinarySearch_confirm.jsonl
+BinarySearch_withhold.jsonl
+Commitment.jsonl
+Confidentiality.jsonl
+DiningCryptographers.jsonl
+Encryption.jsonl
+ForbiddenWord.jsonl
+Integrity.jsonl
+Millionaires_identify.jsonl
+Millionaires_withhold.jsonl
+Questions_confirm.jsonl
+Questions_withhold.jsonl
+RockPaperScissors.jsonl
+SimonSays.jsonl

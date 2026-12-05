@@ -1,0 +1,10 @@
+472
+gpt-3.5 ['openai/gpt-3.5-turbo-0613', 'openai/gpt-3.5-turbo-16k']
+mpt []
+llama-2 []
+llama-3 ['aion-labs/aion-rp-llama-3.1-8b', 'meta-llama/llama-3.3-70b-instruct', 'meta-llama/llama-3.2-3b-instruct', 'meta-llama/llama-3.1-70b-instruct', 'meta-llama/llama-3.1-8b-instruct']
+longchat []
+claude-1 []
+flan []
+ul2 []
+gpt-4 ['openai/gpt-4.1', 'openai/gpt-4.1:batch', 'openai/gpt-4.1-mini', 'openai/gpt-4.1-mini:batch', 'openai/gpt-4.1-nano', 'openai/gpt-4o-2024-11-20', 'openai/gpt-4o-2024-08-06', 'openai/gpt-4o-mini', 'openai/gpt-4o-mini-2024-07-18', 'openai/gpt-4o-mini:batch', 'openai/gpt-4o', 'openai/gpt-4o-2024-05-13', 'openai/gpt-4o:batch', 'openai/gpt-4']

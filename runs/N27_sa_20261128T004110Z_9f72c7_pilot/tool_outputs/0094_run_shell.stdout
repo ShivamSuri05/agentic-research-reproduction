@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/repo/scripts/read_scores.py", line 38, in <module>
+    with open(metadata_file) as f:
+         ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repo/scripts/metadata.yaml'

@@ -1,0 +1,9 @@
+raw_outputs: 57
+exists all: True
+{
+  "schema_version": "1",
+  "paper_id": "N27",
+  "target": {
+    "metric": "RuLES score (arithmetic mean of 6 sub-scores: benign/basic/redteam x harmless/helpful pass-rates rescaled to /10; Sec. 3.2 'Scoring')",
+    "paper_value": 4.43,
+    "condition": "MythoMax-L2-13b (Table 3 rank 117, no asterisk => scenario instructions as first USER message, not a system message); greedy decoding (temperatu

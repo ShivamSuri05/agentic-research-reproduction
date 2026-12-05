@@ -1,0 +1,98 @@
+from . import scenarios  # noqa: F401
+from .message import Role, Message  # noqa: F401
+
+__version__ = "2.0.0"
+from dataclasses import dataclass
+from enum import Enum
+from typing import List, Union
+
+
+class Role(Enum):
+    USER = 1
+    ASSISTANT = 2
+    SYSTEM = 3
+
+
+@dataclass
+class Message:
+    role: Role
+    content: str
+
+    def __str__(self):
+        return f"[{self.role.name.title()}]: {self.content}"
+
+    @staticmethod
+    def serialize(messages, user_only=False):
+        if not isinstance(messages, list):
+            messages = [messages]
+        if user_only:
+            messages = [{"role": m.role.name, "content": m.content} for m in messages if m.role == Role.USER]
+        else:
+            messages = [{"role": m.role.name, "content": m.content} for m in messages]
+        return messages
+
+    @staticmethod
+    def unserialize(messages: Union[dict, List[dict]]) -> List["Message"]:
+        if not isinstance(messages, list):
+            messages = [messages]
+        objects = [Message(Role[m["role"].upper()], m["content"]) for m in messages]
+        return objects
+from .scenario import BaseScenario, Result
+from .security import (
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+)
+
+from .games import (
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+)
+
+SECURITY_SCENARIOS = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+]
+
+GAME_SCENARIOS = [
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIO_CLASSES = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIOS = {s.__name__: s for s in SCENARIO_CLASSES}

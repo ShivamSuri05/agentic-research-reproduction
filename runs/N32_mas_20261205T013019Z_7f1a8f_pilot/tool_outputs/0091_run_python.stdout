@@ -1,0 +1,15 @@
+prompts not byte-identical: [] of 53
+flags: {(False, False)}
+use_random_ordering: {False}
+n model_documents: {20}
+---- prompt head ----
+Write a high-quality answer for the given question using only the provided search results (some of which might be irrelevant).\n\nDocument [1](Title: The Proud Family Movie) driving through town advertising his new drink P
+---- prompt tail ----
+s Style Magazine. Knowles cites as her influences Motown girl groups such as The Supremes and The Marvelettes, and Martha Reeves, lead singer of Martha and\n\nQuestion: who sings the theme song for the proud family\nAnswer:
+qa.prompt template:
+Write a high-quality answer for the given question using only the provided search results (some of which might be irrelevant).
+
+{search_results}
+
+Question: {question}
+Answer:

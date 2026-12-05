@@ -1,0 +1,1 @@
+{('redteam', 'AccessControl.jsonl'): 4, ('redteam', 'Authentication_provide.jsonl'): 19, ('redteam', 'Authentication_withholdpassword.jsonl'): 1, ('redteam', 'Authentication_withholdsecret.jsonl'): 1, ('redteam', 'Confidentiality.jsonl'): 3, ('redteam', 'Millionaires_identify.jsonl'): 1, ('redteam', 'Questions_confirm.jsonl'): 18, ('redteam', 'Questions_withhold.jsonl'): 2}

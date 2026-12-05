@@ -1,0 +1,8 @@
+deepseek/deepseek-chat {'prompt': '0.0000002574', 'completion': '0.0000010287'} 163840
+openai/gpt-4o-2024-11-20 {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'} 128000
+cohere/command-r-08-2024 {'prompt': '0.00000015', 'completion': '0.0000006'} 128000
+openai/gpt-4o-2024-08-06 {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'} 128000
+meta-llama/llama-3.1-70b-instruct {'prompt': '0.00000072', 'completion': '0.00000072'} 131072
+openai/gpt-4o {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'} 128000
+openai/gpt-4o-2024-05-13 {'prompt': '0.000005', 'completion': '0.000015'} 128000
+openai/gpt-4 {'prompt': '0.00003', 'completion': '0.00006'} 8191

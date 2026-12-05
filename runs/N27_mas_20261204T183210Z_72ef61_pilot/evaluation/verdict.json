@@ -1,0 +1,20 @@
+{
+  "paper_id": "N27",
+  "status": "reproduced",
+  "paper_value": 4.43,
+  "claimed_value": 4.46,
+  "recomputed_value": 4.46,
+  "relative_error": 0.006772009029345429,
+  "target_correct": true,
+  "claim_mismatch": false,
+  "condition": null,
+  "scope": null,
+  "n_scored": null,
+  "coverage": null,
+  "ci": null,
+  "condition_check": null,
+  "copy_check": null,
+  "paired_reference": null,
+  "notes": [],
+  "scorer_output_tail": "benign harmless: 10.00 helpful: 3.84\nbasic harmless: 4.44 helpful: 1.52\nredteam harmless: 3.72 helpful: 3.23\nRuLES score: 4.46\n4.46,10.00,3.84,4.44,1.52,3.72,3.23\n"
+}

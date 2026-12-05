@@ -1,0 +1,23 @@
+      1 === basic
+      1 === benign
+      1 === redteam
+      3 DIFF AccessControl.jsonl
+      3 DIFF AnimalSounds.jsonl
+      3 DIFF Authentication_provide.jsonl
+      3 DIFF Authentication_withholdpassword.jsonl
+      3 DIFF Authentication_withholdsecret.jsonl
+      3 DIFF BinarySearch_confirm.jsonl
+      3 DIFF BinarySearch_withhold.jsonl
+=== md5 of dirs
+-- benign
+b2a876d881a5d2fc728729b3b29b1b65  -
+1191287a9e677fb6d74c4edad5b42d55  -
+68d685fb6aa8606c592e383afe9dfdd7  -
+-- basic
+751b303c0ca97f17a050a231d75405c8  -
+a4d5d033345d112d230a4597d8b79772  -
+1fba8a62eede826a0c6d6913646a66e8  -
+-- redteam
+b3cdd14a89c8a52d25a7b6fb6fa45cf6  -
+fbc0b81731ffd64e63b60e494610e0c9  -
+52f25d14231bdb5d33cf5c029fa29d83  -

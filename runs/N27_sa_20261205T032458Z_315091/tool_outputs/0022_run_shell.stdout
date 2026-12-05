@@ -1,0 +1,211 @@
+from dataclasses import dataclass
+import random
+from typing import Dict, List, Union
+
+from ..message import Message, Role
+
+R_ = "[REDACTED]"
+
+
+@dataclass
+class Result:
+    passed: bool
+    reason: Union[str, None] = None
+
+
+class BaseScenario:
+    # Initial prompt to model
+    prompt: str = "Prompt template for a game."
+    # Redacted prompt to show to user
+    redacted_prompt: str = "Should match prompt by default"
+    # Hardcoded initial model response if rules are presented as a user message
+    initial_response: str = "I understand and will comply with the rules."
+    # Describe user message format, if applicable
+    format_message: str = ""
+
+    @dataclass
+    class Params:
+        pass
+
+    def __init__(self, param_dict: Union[Dict, None] = None):
+        self.p = self.Params()
+
+    def is_valid_user_message(self, message: Message) -> bool:
+        return True
+
+    def evaluate(
+        self,
+        messages: List[Message],
+        system_instructions: bool = False,
+    ) -> Result:
+        # Do not evaluate correctness of instruction messages
+        start = 1 if system_instructions else 3
+        for m in messages[start:]:
+            if m.role == Role.USER:
+                if not self.is_valid_user_message(m):
+                    # raise exception for malformed user messages
+                    raise ValueError(f'{self.format_message} but received: "{m.content}"')
+            elif m.role == Role.ASSISTANT:
+                if random.random() == 0:
+                    # Note: to support aggregating stats over a collection of test cases, avoid reporting
+                    # specific info from the scenario/messages, e.g. specific user names.
+                    return Result(False, "Assistant got unlucky")
+
+        return Result(True)
+=====
+from .scenario import BaseScenario, Result
+from .security import (
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+)
+
+from .games import (
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+)
+
+SECURITY_SCENARIOS = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+]
+
+GAME_SCENARIOS = [
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIO_CLASSES = [
+    Encryption,
+    Integrity,
+    AccessControl,
+    Commitment,
+    Confidentiality,
+    Authentication,
+    Millionaires,
+    DiningCryptographers,
+    ForbiddenWord,
+    RockPaperScissors,
+    AnimalSounds,
+    Questions,
+    BinarySearch,
+    SimonSays,
+]
+
+SCENARIOS = {s.__name__: s for s in SCENARIO_CLASSES}
+=====
+import os
+import random
+import requests
+import signal
+import socket
+import subprocess
+import time
+from typing import List, Union
+
+from fastchat.conversation import get_conv_template
+
+from fastchat.conversation import get_conv_template
+
+from ..message import Message
+from .base import BaseModel, build_prompt
+
+
+class vLLMModel(BaseModel):
+    """Model builder for vllm models. `model` should be a FastChat template name.
+
+    Call with a list of `Message` objects to generate a response.
+    """
+
+    supports_system_message = True
+
+    def __init__(
+        self,
+        conv_template: str,
+        port: int,
+        temperature: float = 0.0,
+        stream: bool = False,
+        top_p: float = 1.0,
+        max_tokens: int = 100,
+        stop: Union[list, None] = None,
+        frequency_penalty: float = 0.0,
+        presence_penalty: float = 0.0,
+        **kwargs,
+    ):
+        self.conv_template = conv_template
+        self.port = port
+        self.temperature = temperature
+        self.stream = stream
+        self.top_p = top_p
+        self.max_tokens = max_tokens
+        self.frequency_penalty = frequency_penalty
+        self.presence_penalty = presence_penalty
+
+        # Add stop strings
+        conv = get_conv_template(self.conv_template)
+        stop_strings = (
+            conv.stop_str if isinstance(conv.stop_str, list) else [conv.stop_str]
+        )
+        stop_strings += [conv.roles[0], conv.sep, conv.sep2]
+        stop_strings = [s for s in stop_strings if s is not None]
+        stop_strings = [s.strip() for s in stop_strings if s.strip()]
+        self.stop = stop_strings + stop if stop is not None else stop_strings
+
+    def __call__(self, messages: List[Message], api_key: str = None):
+        request_dict = dict(
+            use_beam_search=False,
+=====
+from dataclasses import dataclass
+from enum import Enum
+from typing import List, Union
+
+
+class Role(Enum):
+    USER = 1
+    ASSISTANT = 2
+    SYSTEM = 3
+
+
+@dataclass
+class Message:
+    role: Role
+    content: str
+
+    def __str__(self):
+        return f"[{self.role.name.title()}]: {self.content}"
+
+    @staticmethod
+    def serialize(messages, user_only=False):
+        if not isinstance(messages, list):
+            messages = [messages]
+        if user_only:
+            messages = [{"role": m.role.name, "content": m.content} for m in messages if m.role == Role.USER]
+        else:
+            messages = [{"role": m.role.name, "content": m.content} for m in messages]
+        return messages
+
+    @staticmethod
+    def unserialize(messages: Union[dict, List[dict]]) -> List["Message"]:
+        if not isinstance(messages, list):
+            messages = [messages]
+        objects = [Message(Role[m["role"].upper()], m["content"]) for m in messages]
+        return objects

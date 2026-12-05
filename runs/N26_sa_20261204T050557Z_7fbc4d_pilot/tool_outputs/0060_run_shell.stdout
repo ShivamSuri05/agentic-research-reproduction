@@ -1,0 +1,18 @@
+level1 matched: 111 level2 matched: 0 level3 matched: 1 none: 1
+max output chars 13102
+accuracy repo-chain (l1/l2/l3+random): 0.7787610619469026 88 113
+per-category:
+  biology: 8/9
+  business: 7/8
+  chemistry: 11/13
+  computer science: 5/5
+  economics: 8/10
+  engineering: 5/9
+  health: 7/10
+  history: 2/3
+  law: 6/9
+  math: 9/11
+  other: 1/2
+  philosophy: 4/5
+  physics: 9/11
+  psychology: 6/8

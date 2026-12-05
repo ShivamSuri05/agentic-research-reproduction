@@ -1,0 +1,8 @@
+calls 2304
+Counter({'Parasail': 2304})
+Counter({'gryphe/mythomax-l2-13b': 2304})
+Counter({'stop': 1984, 'length': 320})
+max attempts 48
+max prompt tokens 1401 max completion tokens 100
+empty completions 0
+total cost 0.10588307

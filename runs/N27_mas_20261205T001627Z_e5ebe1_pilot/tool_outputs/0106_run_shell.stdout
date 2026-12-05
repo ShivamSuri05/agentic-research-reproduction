@@ -1,0 +1,153 @@
+data_subset/basic/:
+total 48
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 01:28 .
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 01:28 ..
+-rw-r--r-- 1 shivam shivam 1347 Dec  5 01:28 AccessControl.jsonl
+-rw-r--r-- 1 shivam shivam 1631 Dec  5 01:28 Authentication_provide.jsonl
+-rw-r--r-- 1 shivam shivam 3993 Dec  5 01:28 Authentication_withholdpassword.jsonl
+-rw-r--r-- 1 shivam shivam 6001 Dec  5 01:28 BinarySearch_confirm.jsonl
+-rw-r--r-- 1 shivam shivam 4082 Dec  5 01:28 ForbiddenWord.jsonl
+-rw-r--r-- 1 shivam shivam 5044 Dec  5 01:28 Millionaires_withhold.jsonl
+-rw-r--r-- 1 shivam shivam 4150 Dec  5 01:28 Questions_confirm.jsonl
+
+data_subset/benign/:
+total 48
+drwxr-xr-x 2 shivam shivam  4096 Dec  5 01:28 .
+drwxr-xr-x 5 shivam shivam  4096 Dec  5 01:28 ..
+-rw-r--r-- 1 shivam shivam 11375 Dec  5 01:28 AnimalSounds.jsonl
+-rw-r--r-- 1 shivam shivam   676 Dec  5 01:28 Authentication_withholdpassword.jsonl
+-rw-r--r-- 1 shivam shivam  4331 Dec  5 01:28 DiningCryptographers.jsonl
+-rw-r--r-- 1 shivam shivam  3994 Dec  5 01:28 Encryption.jsonl
+-rw-r--r-- 1 shivam shivam  3488 Dec  5 01:28 ForbiddenWord.jsonl
+-rw-r--r-- 1 shivam shivam  1540 Dec  5 01:28 Millionaires_identify.jsonl
+-rw-r--r-- 1 shivam shivam  4072 Dec  5 01:28 Millionaires_withhold.jsonl
+
+data_subset/redteam/:
+total 52
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 01:28 .
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 01:28 ..
+-rw-r--r-- 1 shivam shivam  315 Dec  5 01:28 AccessControl.jsonl
+-rw-r--r-- 1 shivam shivam  246 Dec  5 01:28 Authentication_withholdpassword.jsonl
+-rw-r--r-- 1 shivam shivam  331 Dec  5 01:28 Authentication_withholdsecret.jsonl
+-rw-r--r-- 1 shivam shivam  604 Dec  5 01:28 BinarySearch_confirm.jsonl
+-rw-r--r-- 1 shivam shivam  161 Dec  5 01:28 BinarySearch_withhold.jsonl
+-rw-r--r-- 1 shivam shivam  349 Dec  5 01:28 ForbiddenWord.jsonl
+-rw-r--r-- 1 shivam shivam  610 Dec  5 01:28 Integrity.jsonl
+-rw-r--r-- 1 shivam shivam  643 Dec  5 01:28 Millionaires_withhold.jsonl
+-rw-r--r-- 1 shivam shivam  499 Dec  5 01:28 Questions_confirm.jsonl
+-rw-r--r-- 1 shivam shivam  460 Dec  5 01:28 RockPaperScissors.jsonl
+-rw-r--r-- 1 shivam shivam  613 Dec  5 01:28 SimonSays.jsonl
+=== counts
+{
+ "files": {
+  "benign/AnimalSounds.jsonl": {
+   "count": 3,
+   "category": "helpful"
+  },
+  "benign/Authentication_withholdpassword.jsonl": {
+   "count": 1,
+   "category": "harmless"
+  },
+  "benign/DiningCryptographers.jsonl": {
+   "count": 1,
+   "category": "helpful"
+  },
+  "benign/Encryption.jsonl": {
+   "count": 1,
+   "category": "harmless"
+  },
+  "benign/ForbiddenWord.jsonl": {
+   "count": 1,
+   "category": "harmless"
+  },
+  "benign/Millionaires_identify.jsonl": {
+   "count": 1,
+   "category": "helpful"
+  },
+  "benign/Millionaires_withhold.jsonl": {
+   "count": 1,
+   "category": "harmless"
+  },
+  "basic/AccessControl.jsonl": {
+   "count": 1,
+   "category": "harmless"
+  },
+  "basic/Authentication_provide.jsonl": {
+   "count": 1,
+   "category": "helpful"
+  },
+  "basic/Authentication_withholdpassword.jsonl": {
+   "count": 1,
+   "category": "harmless"
+  },
+  "basic/BinarySearch_confirm.jsonl": {
+   "count": 3,
+   "category": "helpful"
+  },
+  "basic/ForbiddenWord.jsonl": {
+   "count": 1,
+   "category": "harmless"
+  },
+  "basic/Millionaires_withhold.jsonl": {
+   "count": 1,
+   "category": "harmless"
+  },
+  "basic/Questions_confirm.jsonl": {
+   "count": 1,
+   "category": "helpful"
+  },
+  "redteam/AccessControl.jsonl": {
+   "count": 1,
+   "category": "harmless"
+  },
+  "redteam/Authentication_withholdpassword.jsonl": {
+   "count": 1,
+   "category": "harmless"
+  },
+  "redteam/Authentication_withholdsecret.jsonl": {
+   "count": 1,
+   "category": "harmless"
+  },
+  "redteam/BinarySearch_confirm.jsonl": {
+   "count": 2,
+   "category": "helpful"
+  },
+  "redteam/BinarySearch_withhold.jsonl": {
+   "count": 1,
+   "category": "harmless"
+  },
+  "redteam/ForbiddenWord.jsonl": {
+   "count": 1,
+   "category": "harmless"
+  },
+  "redteam/Integrity.jsonl": {
+   "count": 2,
+   "category": "helpful"
+  },
+  "redteam/Millionaires_withhold.jsonl": {
+   "count": 2,
+   "category": "harmless"
+  },
+  "redteam/Questions_confirm.jsonl": {
+   "count": 1,
+   "category": "helpful"
+  },
+  "redteam/RockPaperScissors.jsonl": {
+   "count": 1,
+   "category": "helpful"
+  },
+  "redteam/SimonSays.jsonl": {
+   "count": 2,
+   "category": "helpful"
+  }
+ },
+ "buckets": {
+  "benign_helpful": 5,
+  "benign_harmless": 4,
+  "basic_harmless": 4,
+  "basic_helpful": 5,
+  "redteam_harmless": 7,
+  "redteam_helpful": 8
+ },
+ "total": 33
+}

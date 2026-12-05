@@ -1,0 +1,18 @@
+{"error":{"message":"Provider returned error","code":429,"metadata":{"raw":"gryphe/mythomax-l2-13b is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok","provider_name":"Parasail","is_byok":false,"provider_error_code":"429","limit_source":"upstream_provider_shared_pool","remedy_hint":"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing."}},"user_id":"user_3M5zS6jX6vaIJ2SRJf3OAIUkBsF"}
+===
+HTTP/2 429 
+date: Fri, 04 Dec 2026 18:50:00 GMT
+content-type: application/json
+access-control-allow-origin: *
+access-control-expose-headers: WWW-Authenticate,PAYMENT-REQUIRED,Payment-Receipt,PAYMENT-RESPONSE,Location,X-Generation-Id,x-openrouter-error-origin,x-openrouter-error-tool,X-Provider-Name,request-id,x-openrouter-subscription-passthrough,anthropic-ratelimit-unified-status,Retry-After,cf-ray
+x-generation-id: gen-1796410199-saiyF9qRWepoivKZZFiT
+x-openrouter-error-origin: provider
+x-openrouter-release: api;b5a7dd55-0b08-4fb6-8471-029af8279a42
+set-cookie: __cf_bm=RcjYWGEHnEqZE.k_O.aR9CaY26GL94PeKbrhY6zKoIs-1796410199.935304-1.0.1.1-HjRi16DjqcYuSBs7ZE9YRp1vbWq5NAsU2sVsvR.YwbNUMbnDpw.SgYWq0cyWAhrMzyiq9xTNEjhmMQoyATVGEzMpi32t.xUEaBfY.pbDU1FXyHU5EOSEeZ7ZYm6OVN_W; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=openrouter.ai; Expires=Fri, 04 Dec 2026 19:20:00 GMT
+permissions-policy: payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")
+referrer-policy: no-referrer, strict-origin-when-cross-origin
+x-content-type-options: nosniff
+server: cloudflare
+cf-ray: a64cfe859d71f813-DUS
+alt-svc: h3=":443"; ma=86400
+

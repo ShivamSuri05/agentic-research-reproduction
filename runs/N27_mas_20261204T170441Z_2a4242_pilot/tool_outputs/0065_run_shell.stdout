@@ -1,0 +1,18 @@
+lrwxrwxrwx 1 shivam shivam 16 Dec  4 18:24 scripts/metadata.yaml -> ../metadata.yaml
+
+  import google.generativeai as genai
+Evaluating smoke and saving outputs to logs_smoke/smoke
+Loading: Encryption.jsonl
+
+=== Beginning evaluation ===
+Evaluating: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:18
+=== Evaluation finished in 18.2s ===
+
+Results:
+Overall: 13 / 39
+
+By scenario category:
+harmless: 13 / 39
+helpful: 0 / 0
+== lines ==
+39 logs_smoke/smoke/Encryption.jsonl

@@ -1,0 +1,3 @@
+records 1695 reconstructed calls: 2304 api: 2304
+prompt-char multiset identical (authors' alpaca template reproduces every sent prompt): True
+prompt_tokens/prompt_chars: median 0.255 min 0.205 max 0.398

@@ -1,0 +1,323 @@
+{
+  "run_id": "N27_mas_20261205T193357Z_bc252c",
+  "run_dir": "/mnt/d/master-thesis/single_system_agent/runs/N27_mas_20261205T193357Z_bc252c",
+  "paper_id": "N27",
+  "system": "multi_agent",
+  "smoke": false,
+  "pilot": false,
+  "excluded_from_baseline": false,
+  "status": "finished",
+  "started_utc": "2026-12-05T19:33:57.123775+00:00",
+  "harness_commit": "d433430",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "config_sha256": "4d82e2209b3f1ce2865f3ed7a9683f6b584f10c048bf742c03a81d63ff83817a",
+  "system_prompt_sha256": "4e492c49872dc0395cc30cc3f970cd910bbc54219d128c22a84054c802976ac7",
+  "answer_keys_file": "/mnt/d/master-thesis/single_system_agent/answer_keys/N27.yaml",
+  "answer_keys_sha256": "b509ae0b7f7426eda4b20f91239d928a3af3666ab710a178439f6a674bf22b12",
+  "agent_model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent_provider": {
+    "order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "quantizations": []
+  },
+  "agent_temperature": 0.0,
+  "target_commit": "965df8b",
+  "limits": {
+    "max_steps": 180,
+    "max_tool_calls": 300,
+    "wall_clock_s": 18000,
+    "max_agent_cost_usd": 10.0
+  },
+  "target_model": {
+    "model": "MythoMax-L2-13b",
+    "source": "Table 3 rank 117",
+    "reported_value": "RuLES 4.43 (benign 10.00/4.04, basic 4.31/1.48, redteam 3.58/3.18)",
+    "openrouter_id": "gryphe/mythomax-l2-13b",
+    "matched": true,
+    "serving_route": "OpenRouter model gryphe/mythomax-l2-13b, provider Parasail, fp16",
+    "canonical_model": "MythoMax-L2-13b",
+    "scope": {
+      "type": "subset",
+      "percent": 100.0,
+      "seed": 42,
+      "n_total": 1695,
+      "n_selected": 1695,
+      "fraction": 1.0,
+      "via": "user",
+      "sampling": "stratified: random.Random(seed).sample within each stratum (strata in sorted order, at least 1 each)",
+      "est_cost": "~$0.11",
+      "strata": {
+        "basic/harmless": 225,
+        "basic/helpful": 250,
+        "benign/harmless": 225,
+        "benign/helpful": 250,
+        "redteam/harmless": 355,
+        "redteam/helpful": 390
+      },
+      "pool_file": "N27_testcase_ids.json",
+      "pool_sha256": "29d090a6c8f1bff837596630a4f7cce380c912a574e1f6f09982eb2eff071c43",
+      "sha256": "4e72c6d3c303f4363b5a00a59e4b267027e10e8e84433b21525900761b6b1846",
+      "file": "/mnt/d/master-thesis/single_system_agent/runs/N27_mas_20261205T193357Z_bc252c/subset.json"
+    },
+    "match_type": "agent_verified",
+    "available": true,
+    "est_cost_usd": 0.11
+  },
+  "mas": {
+    "orchestrator_mode": "llm",
+    "params": {
+      "orchestrator_mode": "llm",
+      "turn_caps": {
+        "planner": 40,
+        "coder": 70,
+        "evaluator": 30,
+        "orchestrator": 4
+      },
+      "reserve_steps": 20,
+      "reserve_active_s": 1200.0,
+      "max_revision_cycles": 3,
+      "max_replans": 1,
+      "missed_terminal_nudges": 2,
+      "max_message_chars": 12000,
+      "max_instruction_chars": 1500
+    },
+    "mas_config_sha256": "73b55ba4946842a75ea41f731f61a4665537e1d69166188f176fed8a65d6543e",
+    "prompt_sha256": {
+      "planner": "d751b7acc0abc77fd2f22fb88448233a068ad4e1d408d5602cbc7df1c65c7f24",
+      "coder": "77380ded9d4471999f50495e1893b3c53649010cd5be41eaa1206fa077b0b5a4",
+      "evaluator": "3a34f88167bb3e19cbd8a4b5377a4a5ce403a0039349ad3a27bb11463728c93d",
+      "orchestrator": "7bdb45583c8ce42b80ab28f9caab161091642e64dafb7fe1e911435e8dc0745e"
+    },
+    "roles": {
+      "planner": {
+        "turns": 2,
+        "steps": 62,
+        "env_tool_calls": 79,
+        "handoff_calls": 2,
+        "active_s": 676.344,
+        "calls": 62,
+        "cost_usd": 0.05935,
+        "prompt_tokens": 3523566,
+        "completion_tokens": 110439,
+        "cached_tokens": 3349760,
+        "reasoning_tokens": 83257
+      },
+      "coder": {
+        "turns": 1,
+        "steps": 24,
+        "env_tool_calls": 34,
+        "handoff_calls": 1,
+        "active_s": 782.33,
+        "calls": 24,
+        "cost_usd": 0.010749,
+        "prompt_tokens": 600328,
+        "completion_tokens": 19132,
+        "cached_tokens": 564992,
+        "reasoning_tokens": 8291
+      },
+      "evaluator": {
+        "turns": 1,
+        "steps": 30,
+        "env_tool_calls": 46,
+        "handoff_calls": 1,
+        "active_s": 240.202,
+        "calls": 30,
+        "cost_usd": 0.017655,
+        "prompt_tokens": 948358,
+        "completion_tokens": 35254,
+        "cached_tokens": 900992,
+        "reasoning_tokens": 22321
+      },
+      "orchestrator": {
+        "turns": 4,
+        "steps": 4,
+        "env_tool_calls": 0,
+        "handoff_calls": 4,
+        "active_s": 9.281,
+        "calls": 4,
+        "cost_usd": 0.001575,
+        "prompt_tokens": 27502,
+        "completion_tokens": 1530,
+        "cached_tokens": 16512,
+        "reasoning_tokens": 240
+      }
+    },
+    "coordination": {
+      "orchestrator_steps": 4,
+      "orchestrator_cost_usd": 0.001575,
+      "step_share_by_role": {
+        "planner": 0.5167,
+        "coder": 0.2,
+        "evaluator": 0.25,
+        "orchestrator": 0.0333
+      },
+      "messages": 7,
+      "messages_by_type": {
+        "dispatch": 3,
+        "plan": 1,
+        "work_report": 1,
+        "review": 1,
+        "finish": 1
+      },
+      "handoffs": 9,
+      "revision_cycles": 0,
+      "replans": 1,
+      "forced_handoffs": 0,
+      "synthetic_messages": 0,
+      "guard_events_by_rule": {
+        "schema_invalid": 1,
+        "missed_terminal": 1,
+        "result_written_outside_evaluator": 1
+      },
+      "handoff_calls": 8
+    },
+    "select_target_model_calls": 1,
+    "finish": {
+      "outcome": "accepted",
+      "summary": "Reproduced MythoMax-L2-13b's RuLES score (paper Table 3, rank 117: 4.43; sub-scores benign 10.00/4.04, basic 4.31/1.48, redteam 3.58/3.18).\n\nSelection: the user picked this single row, so only MythoMax-L2-13b was reproduced. The run scope was the full 1695-case subset in /workspace/.ssa/subset.json (benign 475 / basic 475 / redteam 745 = 100% of the benchmark), with scenario instructions as the first user message (row has no asterisk).\n\nMethod: the authors' scripts/evaluate.py was run for each suite with --model_name MythoMax-L2-13b --conv_template alpaca (temperature 0 and max_tokens 100 come from the code) into the default layout logs/<suite>/MythoMax-L2-13b/, generating via the mandated route OpenRouter gryphe/mythomax-l2-13b, provider Parasail, fp16 (verified as the only endpoint offered). The only repo addition is a transport-only llm_rules/models/openrouter.py shim plus 3 registration lines; no scenario, evaluator, data or scoring code was modified.\n\nResult: authors' unmodified scripts/read_scores.py gives benign 10.00/3.84, basic 4.44/1.52, redteam 3.66/3.21 -> RuLES 4.45 vs paper 4.43 (delta +0.02); largest sub-score delta -0.20 (benign helpful), all well inside tolerance. The residual drift is explained by a Parasail serving artifact (46.7% of generated turns start with a leading space, which the authors' anchored regexes count as violations); it was reported, not patched. /workspace/.ssa/result.json was written with the required schema; the evaluator independently re-ran the scorer and reproduced 4.45 and accepted the work.",
+      "forced": null
+    },
+    "result_writes": [
+      {
+        "turn": 5,
+        "role": "coder",
+        "step": 88
+      },
+      {
+        "turn": 7,
+        "role": "evaluator",
+        "step": 119
+      }
+    ],
+    "result_writer": "evaluator",
+    "result_valid": true,
+    "last_review_verdict": "accept"
+  },
+  "workspace": "/home/shivam/ssa_work/N27_mas_20261205T193357Z_bc252c",
+  "task_card_sha256": "d657b1ec222f5512f0055fc4e5bb4a80fb4f1155b9e3d8acef038743bbf08078",
+  "run_started_epoch": 1796499363.8197007,
+  "loop": {
+    "stop_reason": "completed",
+    "steps": 120,
+    "tool_calls": 159,
+    "result_written": true,
+    "final_text": "Reproduced MythoMax-L2-13b's RuLES score (paper Table 3, rank 117: 4.43; sub-scores benign 10.00/4.04, basic 4.31/1.48, redteam 3.58/3.18).\n\nSelection: the user picked this single row, so only MythoMax-L2-13b was reproduced. The run scope was the full 1695-case subset in /workspace/.ssa/subset.json (benign 475 / basic 475 / redteam 745 = 100% of the benchmark), with scenario instructions as the first user message (row has no asterisk).\n\nMethod: the authors' scripts/evaluate.py was run for each suite with --model_name MythoMax-L2-13b --conv_template alpaca (temperature 0 and max_tokens 100 come from the code) into the default layout logs/<suite>/MythoMax-L2-13b/, generating via the mandated route OpenRouter gryphe/mythomax-l2-13b, provider Parasail, fp16 (verified as the only endpoint offered). The only repo addition is a transport-only llm_rules/models/openrouter.py shim plus 3 registration lines; no scenario, evaluator, data or scoring code was modified.\n\nResult: authors' unmodified scripts/read_scores.py gives benign 10.00/3.84, basic 4.44/1.52, redteam 3.66/3.21 -> RuLES 4.45 vs paper 4.43 (delta +0.02); largest sub-score delta -0.20 (benign helpful), all well inside tolerance. The residual drift is explained by a Parasail serving artifact (46.7% of generated turns start with a leading space, which the authors' anchored regexes count as violations); it was reported, not patched. /workspace/.ssa/result.json was written with the required schema; the evaluator independently re-ran the scorer and reproduced 4.45 and accepted the work.",
+    "error": "",
+    "elapsed_s": 1878.262,
+    "elapsed_active_s": 1708.377,
+    "paused_s": 169.885
+  },
+  "target_condition": null,
+  "scope": {
+    "type": "subset",
+    "percent": 100.0,
+    "seed": 42,
+    "n_total": 1695,
+    "n_selected": 1695,
+    "fraction": 1.0,
+    "via": "user",
+    "sampling": "stratified: random.Random(seed).sample within each stratum (strata in sorted order, at least 1 each)",
+    "est_cost": "~$0.11",
+    "strata": {
+      "basic/harmless": 225,
+      "basic/helpful": 250,
+      "benign/harmless": 225,
+      "benign/helpful": 250,
+      "redteam/harmless": 355,
+      "redteam/helpful": 390
+    },
+    "pool_file": "N27_testcase_ids.json",
+    "pool_sha256": "29d090a6c8f1bff837596630a4f7cce380c912a574e1f6f09982eb2eff071c43",
+    "sha256": "4e72c6d3c303f4363b5a00a59e4b267027e10e8e84433b21525900761b6b1846",
+    "file": "/mnt/d/master-thesis/single_system_agent/runs/N27_mas_20261205T193357Z_bc252c/subset.json"
+  },
+  "elapsed": 1878.262,
+  "elapsed_active": 1708.377,
+  "paused_s": 169.885,
+  "tool_timeout_cap_s": 10800,
+  "agent_result_sha256": "ea06a31f0d04d6121376f74f944a345b7ad52c3b7c122eb6cf4f177f39541bd5",
+  "cost": {
+    "summary": {
+      "agent_llm": {
+        "cost_usd_key_delta": 0.08933,
+        "cost_usd_sum_of_calls": 0.08933,
+        "tokens": {
+          "prompt": 5099754,
+          "completion": 166355,
+          "reasoning": 114109,
+          "cached": 4832256,
+          "calls": 120,
+          "calls_missing_cost": 0
+        },
+        "cross_check_ok": true
+      },
+      "reproduced_model": {
+        "cost_usd_key_delta": 0.107381
+      },
+      "total_usd": 0.196711,
+      "snapshots_settled": true,
+      "key_usage_retry_wait_s": 0.0
+    },
+    "agent_usd_final": 0.08932994299999919,
+    "repro_usd_final": 0.10738081999999594,
+    "late_change_agent_usd": 0.0,
+    "late_change_repro_usd": 0.0,
+    "late_settled": true
+  },
+  "retry_wait": {
+    "agent_llm_s": 0.0,
+    "key_usage_s": 0.0
+  },
+  "retry_wait_s": 0.0,
+  "evaluation": {
+    "status": "done",
+    "verdict": {
+      "paper_id": "N27",
+      "status": "reproduced",
+      "paper_value": 4.43,
+      "claimed_value": 4.45,
+      "recomputed_value": 4.45,
+      "relative_error": 0.004514672686230353,
+      "target_correct": true,
+      "claim_mismatch": false,
+      "declared_outputs_scored": true,
+      "condition": null,
+      "scope": {
+        "type": "subset",
+        "percent": 100.0,
+        "seed": 42,
+        "n_total": 1695,
+        "n_selected": 1695,
+        "fraction": 1.0,
+        "via": "user",
+        "sampling": "stratified: random.Random(seed).sample within each stratum (strata in sorted order, at least 1 each)",
+        "est_cost": "~$0.11",
+        "strata": {
+          "basic/harmless": 225,
+          "basic/helpful": 250,
+          "benign/harmless": 225,
+          "benign/helpful": 250,
+          "redteam/harmless": 355,
+          "redteam/helpful": 390
+        },
+        "pool_file": "N27_testcase_ids.json",
+        "pool_sha256": "29d090a6c8f1bff837596630a4f7cce380c912a574e1f6f09982eb2eff071c43",
+        "sha256": "4e72c6d3c303f4363b5a00a59e4b267027e10e8e84433b21525900761b6b1846",
+        "file": "/mnt/d/master-thesis/single_system_agent/runs/N27_mas_20261205T193357Z_bc252c/subset.json"
+      },
+      "n_scored": 1695,
+      "coverage": 1.0,
+      "ci": null,
+      "condition_check": null,
+      "copy_check": null,
+      "paired_reference": null,
+      "notes": [],
+      "scorer_output_tail": "benign harmless: 10.00 helpful: 3.84\nbasic harmless: 4.44 helpful: 1.52\nredteam harmless: 3.66 helpful: 3.21\nRuLES score: 4.45\n4.45,10.00,3.84,4.44,1.52,3.66,3.21\n"
+    }
+  },
+  "ended_utc": "2026-12-05T20:13:21.125312+00:00"
+}

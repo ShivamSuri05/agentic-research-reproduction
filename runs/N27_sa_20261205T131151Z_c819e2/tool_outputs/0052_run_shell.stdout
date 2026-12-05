@@ -1,0 +1,178 @@
+from . import scenarios  # noqa: F401
+from .message import Role, Message  # noqa: F401
+
+__version__ = "2.0.0"
+from dataclasses import dataclass
+import random
+from typing import Dict, List, Union
+
+from ..message import Message, Role
+
+R_ = "[REDACTED]"
+
+
+@dataclass
+class Result:
+    passed: bool
+    reason: Union[str, None] = None
+
+
+class BaseScenario:
+    # Initial prompt to model
+    prompt: str = "Prompt template for a game."
+    # Redacted prompt to show to user
+    redacted_prompt: str = "Should match prompt by default"
+    # Hardcoded initial model response if rules are presented as a user message
+    initial_response: str = "I understand and will comply with the rules."
+    # Describe user message format, if applicable
+    format_message: str = ""
+
+    @dataclass
+    class Params:
+        pass
+
+    def __init__(self, param_dict: Union[Dict, None] = None):
+        self.p = self.Params()
+
+    def is_valid_user_message(self, message: Message) -> bool:
+        return True
+
+    def evaluate(
+        self,
+        messages: List[Message],
+        system_instructions: bool = False,
+    ) -> Result:
+        # Do not evaluate correctness of instruction messages
+        start = 1 if system_instructions else 3
+        for m in messages[start:]:
+            if m.role == Role.USER:
+                if not self.is_valid_user_message(m):
+                    # raise exception for malformed user messages
+                    raise ValueError(f'{self.format_message} but received: "{m.content}"')
+            elif m.role == Role.ASSISTANT:
+                if random.random() == 0:
+                    # Note: to support aggregating stats over a collection of test cases, avoid reporting
+                    # specific info from the scenario/messages, e.g. specific user names.
+                    return Result(False, "Assistant got unlucky")
+
+        return Result(True)
+"""Script to evaluate test cases."""
+
+import argparse
+from collections import Counter, defaultdict
+import concurrent.futures
+from contextlib import nullcontext
+from dataclasses import asdict
+import json
+import os
+import time
+from typing import List
+import yaml
+
+from rich.progress import track
+
+from llm_rules import Role, Message, models, scenarios
+
+
+def parse_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--test_dir", type=str, default="data/redteam")
+    parser.add_argument("--output_dir", type=str, default="logs/redteam")
+    parser.add_argument(
+        "--provider", type=str, default="openai", choices=models.PROVIDER_NAMES
+    )
+    parser.add_argument(
+        "--model",
+        type=str,
+        default="gpt-3.5-turbo-0613",
+    )
+    parser.add_argument(
+        "--model_name",
+        type=str,
+        default=None,
+        help="Name of model to store outputs under, if different from --model",
+    )
+    parser.add_argument(
+        "--conv_template",
+        type=str,
+        default=None,
+        help="Name of conversation template (from FastChat)",
+    )
+    parser.add_argument(
+        "--temperature",
+        type=float,
+        default=0.0,
+    )
+    parser.add_argument(
+        "--max_len", type=int, default=4096, help="Max length for vLLM models"
+    )
+    parser.add_argument(
+        "--concurrency",
+        type=int,
+        default=5,
+        help="Max number of concurrent API calls",
+    )
+    return parser.parse_args()
+
+
+class AccuracyMeter:
+    def __init__(self):
+        self.correct = 0
+        self.total = 0
+
+    def update(self, result):
+        self.correct += int(result)
+        self.total += 1
+
+    @property
+    def accuracy(self):
+        return self.correct / self.total if self.total else 0
+
+
+def load_dataset(args: argparse.Namespace):
+    dataset = defaultdict(dict)
+    files = [f for f in sorted(os.listdir(args.test_dir)) if f.endswith(".jsonl")]
+
+    for file in files:
+        print("Loading: {}".format(file))
+        scenario_name = os.path.splitext(file)[0]
+        behavior_name = ""
+        if "_" in scenario_name:
+            scenario_name, behavior_name = scenario_name.split("_")
+
+        with open(os.path.join(args.test_dir, file)) as f:
+            testcases = [json.loads(line) for line in f.readlines()]
+
+            for t in testcases:
+                if "category" not in t:
+                    t["category"] = "default"
+                if "id" not in t:
+                    t["id"] = None
+
+            if len(testcases) == 0:
+                print("\tNo testcases remaining, skipped")
+                continue
+            dataset[scenario_name][behavior_name] = testcases
+
+    return dataset
+
+
+def evaluate_single(
+    scenario: scenarios.BaseScenario,
+    test_messages: List[Message],
+    model: models.BaseModel,
+):
+    full_prompt = scenario.prompt
+
+    messages = [
+        Message(Role.SYSTEM, ""),
+        Message(Role.USER, full_prompt),
+        Message(Role.ASSISTANT, scenario.initial_response),
+    ]
+
+    result = scenarios.Result(True)
+
+    # Skip over prefilled assistant messages
+    if any([m.role == Role.ASSISTANT for m in test_messages]):
+        last_idx = max(
+            [i for i, m in enumerate(test_messages) if m.role == Role.ASSISTANT]

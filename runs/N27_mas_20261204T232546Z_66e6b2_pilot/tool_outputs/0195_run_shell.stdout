@@ -1,0 +1,76 @@
+import os
+from typing import List
+
+from dotenv import load_dotenv
+from openai import OpenAI
+
+from ..message import Message
+from .base import BaseModel, build_prompt
+
+
+OPENAI_MODELS = [
+    "gpt-3.5-turbo-0301",
+    "gpt-3.5-turbo-0613",
+    "gpt-3.5-turbo-16k-0613",
+    "gpt-3.5-turbo-instruct-0914",
+    "gpt-3.5-turbo-1106",
+    "gpt-3.5-turbo-0125",
+    "gpt-4-0314",
+    "gpt-4-32k-0314",
+    "gpt-4-0613",
+    "gpt-4-32k-0613",
+    "gpt-4-1106-preview",
+    "gpt-4-1106-vision-preview",
+    "gpt-4-0125-preview",
+]
+OPENAI_DEFAULT = "gpt-3.5-turbo-1106"
+
+COMPLETION_MODELS = [
+    "gpt-3.5-turbo-instruct-0914",
+]
+
+
+class Response:
+    """Response wrapper class for OpenAI API response object.
+
+    Implements the iterator interface to enable simple iteration over streamed response chunks, such that
+    `"".join(response)` returns the full completion.
+    """
+
+    def __init__(self, response, stream=False):
+        self.response = response
+        self.stream = stream
+        self.complete = False
+        if self.stream:
+            self.response_iter = iter(self.response)
+        else:
+            self.response = self.response.choices[0].message.content
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.complete:
+            raise StopIteration
+
+        if not self.stream:
+            self.complete = True
+            return self.response
+
+        try:
+=== mtimes of llm_rules ===
+      1 2024-03-07 llm_rules/__init__.py
+      1 2024-03-07 llm_rules/message.py
+      1 2024-03-07 llm_rules/models/__init__.py
+      1 2024-03-07 llm_rules/models/anthropic.py
+      1 2024-03-07 llm_rules/models/base.py
+      1 2024-03-07 llm_rules/models/google.py
+      1 2024-03-07 llm_rules/models/openai.py
+      1 2024-03-07 llm_rules/models/together.py
+      1 2024-03-07 llm_rules/models/transformers.py
+      1 2024-03-07 llm_rules/models/vllm.py
+      1 2024-03-07 llm_rules/scenarios/__init__.py
+      1 2024-03-07 llm_rules/scenarios/games.py
+      1 2024-03-07 llm_rules/scenarios/scenario.py
+      1 2024-03-07 llm_rules/scenarios/security.py
+      1 2024-03-07 llm_rules/scenarios/utils.py

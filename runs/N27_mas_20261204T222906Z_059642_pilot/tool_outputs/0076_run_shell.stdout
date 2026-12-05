@@ -1,0 +1,4 @@
+{'name': 'Parasail | gryphe/mythomax-l2-13b', 'provider_name': 'Parasail', 'quantization': 'fp16', 'context_length': 4096, 'max_completion_tokens': 3686, 'status': 0, 'supported_parameters': ['max_tokens', 'temperature', 'top_p', 'frequency_penalty', 'presence_penalty', 'repetition_penalty', 'seed', 'stop', 'top_k', 'logit_bias', 'logprobs', 'top_logprobs', 'structured_outputs']}
+{'name': 'Mancer 2 | gryphe/mythomax-l2-13b', 'provider_name': 'Mancer 2', 'quantization': 'fp8', 'context_length': 8192, 'max_completion_tokens': 7372, 'status': 0, 'supported_parameters': ['max_tokens', 'temperature', 'top_p', 'stop', 'frequency_penalty', 'presence_penalty', 'repetition_penalty', 'logit_bias', 'top_k', 'min_p', 'seed', 'top_a', 'response_format', 'logprobs', 'top_logprobs', 'structured_outputs']}
+=== env check
+OPENROUTER_API_KEY set? YES

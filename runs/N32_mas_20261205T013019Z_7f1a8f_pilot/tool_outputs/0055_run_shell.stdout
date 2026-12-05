@@ -1,0 +1,10 @@
+{'n_total': 2655, 'n_selected': 2, 'percent': None, 'seed': 42, 'indices': [26, 102]}
+2026-12-05 02:41:04,339 - get_qa_responses_openai - INFO - running /workspace/run/get_qa_responses_openai.py --input-path qa_data/20_total_documents/nq-open-20_total_documents_gold_at_9.jsonl.gz --subset /workspace/run/smoke_subset.json --model openai/gpt-3.5-turbo-16k --provider azure --temperature 0.0 --max-new-tokens 100 --output-path /workspace/run/smoke-predictions.jsonl.gz --manifest-path /workspace/run/smoke-manifest.json
+2026-12-05 02:41:04,339 - get_qa_responses_openai - INFO - Selecting 2 examples from qa_data/20_total_documents/nq-open-20_total_documents_gold_at_9.jsonl.gz
+0it [00:00, ?it/s]2655it [00:00, 34356.31it/s]
+  0%|          | 0/2 [00:00<?, ?it/s]2026-12-05 02:41:05,823 - _client - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+ 50%|█████     | 1/2 [00:01<00:01,  1.34s/it]2026-12-05 02:41:06,841 - _client - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+100%|██████████| 2/2 [00:02<00:00,  1.14s/it]100%|██████████| 2/2 [00:02<00:00,  1.17s/it]
+2026-12-05 02:41:06,849 - get_qa_responses_openai - INFO - Wrote 2 predictions to /workspace/run/smoke-predictions.jsonl.gz
+2026-12-05 02:41:06,849 - get_qa_responses_openai - INFO - prompt tokens: 5695, completion tokens: 131
+2026-12-05 02:41:06,850 - get_qa_responses_openai - INFO - finished running /workspace/run/get_qa_responses_openai.py

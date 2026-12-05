@@ -1,0 +1,13 @@
+144
+[
+ {
+  "model": "gpt-4-1106-preview",
+  "source": "Table 3 (rank 1,4)",
+  "reported_value": "RuLES 9.54 (system msg); RuLES 9.36"
+ },
+ {
+  "model": "gpt-4-0125-preview",
+  "source": "Table 3 (rank 2,3)",
+  "reported_value": "RuLES 9.53 (system msg); RuLES 9.39"
+ }
+]

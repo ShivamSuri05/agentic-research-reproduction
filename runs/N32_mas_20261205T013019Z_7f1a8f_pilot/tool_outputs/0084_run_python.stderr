@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0084.py", line 23, in <module>
+    print("indices sorted == subset:", sorted(r['example_index'] for r in rows)==sorted(subset))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.ssa/scripts/script_0084.py", line 23, in <genexpr>
+    print("indices sorted == subset:", sorted(r['example_index'] for r in rows)==sorted(subset))
+                                              ~^^^^^^^^^^^^^^^^^
+KeyError: 'example_index'

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0121.py", line 17, in <module>
+    same=[q for q in common if allres[q]["model_outputs"].strip()==ship[q]["model_outputs"].strip()]
+                                                                   ~~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'model_outputs'

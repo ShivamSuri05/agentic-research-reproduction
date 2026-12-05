@@ -1,0 +1,13 @@
+42
+model True
+messages True
+temperature True
+top_p True
+n True
+stream True
+max_tokens True
+max_completion_tokens True
+stop True
+frequency_penalty True
+presence_penalty True
+logit_bias True

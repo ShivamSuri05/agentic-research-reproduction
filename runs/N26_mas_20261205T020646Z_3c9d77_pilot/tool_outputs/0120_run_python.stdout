@@ -1,0 +1,3 @@
+replicated compute_accuracy Level-1: 87 / 113 = 0.7699115044247787
+fallback draws (qid, gold, random): [(7194, 'B', 'G'), (7605, 'C', 'A'), (9741, 'B', 'E')] -> correct: 0
+100x = 76.99115044247787

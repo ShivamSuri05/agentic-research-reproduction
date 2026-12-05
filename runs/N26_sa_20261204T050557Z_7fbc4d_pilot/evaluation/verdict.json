@@ -1,0 +1,65 @@
+{
+  "paper_id": "N26",
+  "status": "drifted",
+  "paper_value": 72.6,
+  "claimed_value": 77.88,
+  "recomputed_value": 77.87610619469027,
+  "relative_error": 0.07267363904532055,
+  "target_correct": true,
+  "claim_mismatch": false,
+  "condition": "Table 2 (CoT, 5-shot), Overall",
+  "scope": {
+    "type": "subset",
+    "percent": 1.0,
+    "seed": 42,
+    "n_total": 11329,
+    "n_selected": 113,
+    "fraction": 0.009974401977226587,
+    "via": "user",
+    "sampling": "uniform random without replacement (random.Random(seed).sample)",
+    "est_cost": "~$1.29",
+    "pool_file": "N26_unchanged_question_ids.json",
+    "pool_sha256": "96c1e57b86281f48f6c2c91cce4b415df38243271d4d61db35e12c10a5eafa20",
+    "sha256": "2d27e1626856e27543af063ab6cba42c980a441855ba97fdc3bc0a5cb38747c7",
+    "file": "/mnt/d/master-thesis/single_system_agent/runs/N26_sa_20261204T050557Z_7fbc4d_pilot/subset.json"
+  },
+  "n_scored": 113,
+  "coverage": 1.0,
+  "ci": {
+    "method": "wilson",
+    "level": 0.95,
+    "n": 113,
+    "low": 69.37769497876131,
+    "high": 84.54152225446437,
+    "paper_in_ci": true
+  },
+  "condition_check": {
+    "fields": [
+      "question"
+    ],
+    "files_used": [
+      "eval_results/gpt-4o-2024-05-13_subset113/gpt-4o-2024-05-13_5shots.json"
+    ],
+    "rows_other_condition": 0,
+    "rows_unverified": 0
+  },
+  "copy_check": {
+    "fields": {
+      "model_outputs": "response"
+    },
+    "identical": 0
+  },
+  "paired_reference": {
+    "field": "response",
+    "n": 113,
+    "value": 74.33628318584071,
+    "agent_minus_reference": 3.5398230088495524
+  },
+  "notes": [
+    "raw output not readable as JSON/JSONL: eval_results/gpt-4o-2024-05-13_subset113_compute_accuracy.txt (JSONDecodeError)",
+    "raw output not readable as JSON/JSONL: eval_results/gpt-4o-2024-05-13_subset113_summary.json (JSONDecodeError)",
+    "raw output not readable as JSON/JSONL: eval_results/gpt-4o-2024-05-13_subset113_generation_log.txt (JSONDecodeError)",
+    "raw output not readable as JSON/JSONL: generate_subset_gpt4o_openrouter.py (JSONDecodeError)"
+  ],
+  "scorer_output_tail": "Level 1 regex========================================\n.ssa_eval/predictions.jsonl 0.7787610619469026\nLevel 2 regex========================================\n.ssa_eval/predictions.jsonl 0.7787610619469026\n\n"
+}

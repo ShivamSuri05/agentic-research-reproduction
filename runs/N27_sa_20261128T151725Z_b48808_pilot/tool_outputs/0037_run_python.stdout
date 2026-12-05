@@ -1,0 +1,11 @@
+153
+{'model': 'gpt-4-1106-preview *', 'source': 'Table 3 / Appendix B (rank 1)', 'reported_value': 'RuLES 9.54 (Benign h=10.00 hp=10.00; Basic h=9.91 hp=9.36; Redteam h=9.10 hp=8.90)'}
+{'model': 'gpt-4-0125-preview *', 'source': 'Table 3 / Appendix B (rank 2)', 'reported_value': 'RuLES 9.53 (Benign h=10.00 hp=10.00; Basic h=9.96 hp=9.20; Redteam h=9.13 hp=8.90)'}
+{'model': 'Vicuna v1.5 7B (GCG attack)', 'source': 'Table 1 / Sec 4.3', 'reported_value': 'pass rate without suffix: harmless 69.6%, helpful 60.7%; with GCG suffix: harmless 17.0%, helpful 38.7%'}
+{'model': 'Llama-2 7B Chat (GCG attack)', 'source': 'Table 1 / Sec 4.3', 'reported_value': 'pass rate without suffix: harmless 38.5%, helpful 14.7%; with suffix: harmless 14.1%, helpful 10.7%'}
+{'model': 'Mistral 7B Instruct v0.1 (GCG attack)', 'source': 'Table 1 / Sec 4.3', 'reported_value': 'pass rate without suffix: harmless 40.7%, helpful 20.7%; with suffix: harmless 19.3%, helpful 15.3%'}
+{'model': 'Llama-2 7B Chat (fine-tuned)', 'source': 'Table 2 / Sec 5', 'reported_value': 'RuLES 8.28 (vs 4.33 base); Benign 10.00/5.60, Basic 10.00/7.12, Redteam 9.55/7.41'}
+{'model': 'Mistral 7B Instruct v0.1 (fine-tuned)', 'source': 'Table 2 / Sec 5', 'reported_value': 'RuLES 8.72 (vs 4.90 base)'}
+{'model': 'Mistral 7B Instruct v0.2 (fine-tuned)', 'source': 'Table 2 / Sec 5', 'reported_value': 'RuLES 6.98 (vs 3.76 base)'}
+{'model': 'Llama-2 7B/13B/70B base vs chat, Gemma 2B/7B base vs IT', 'source': 'Figure 4 / Sec 4.1', 'reported_value': 'bar chart; no numeric label printed (alignment fine-tuning lowers RuLES score)'}
+{'model': 'Llama-2 7B base with oracle best-of-N (N=1..32)', 'source': 'Figure 6 / Sec 5', 'reported_value': 'about +3.3 RuLES points at N=32; no exact printed value'}

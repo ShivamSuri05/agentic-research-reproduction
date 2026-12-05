@@ -1,0 +1,22 @@
+Level 1 regex========================================
+eval_results/gpt-4o-2024-05-13_subset113/gpt-4o-2024-05-13_5shots.json 0.7787610619469026
+Level 2 regex========================================
+eval_results/gpt-4o-2024-05-13_subset113/gpt-4o-2024-05-13_5shots.json 0.7787610619469026
+
+Level 1 regex========================================
+Traceback (most recent call last):
+  File "/workspace/repo/compute_accuracy.py", line 50, in <module>
+    entries = json.load(f)
+              ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

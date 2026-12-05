@@ -1,0 +1,11 @@
+Fri Dec  4 20:13:51 CET 2026
+HTTP/2 301 
+date: Fri, 04 Dec 2026 19:13:52 GMT
+content-type: text/html
+location: https://people.eecs.berkeley.edu/~normanmu/llm_rules/logs.tar
+server: cloudflare
+vary: accept-encoding
+set-cookie: __cf_bm=SlsjuZYnG5LA0n4Odu4YB4HMwCDB3QJ.D8_4vbLnlnk-1796411632.1726334-1.0.1.1-a.nKfdF4BeNO8SGNvrBAOfyE9Yt2h1mA9FlfR9f1jlkBxE66rtFTfg8oJ.6NuRWsoUO7nRbqGMP9DsafzBEjaKmRyGr2gYA1XXly9bYbg5jEqHHrsp2QXZ_7zA9.rE8z; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=eecs.berkeley.edu; Expires=Fri, 04 Dec 2026 19:43:52 GMT
+cf-cache-status: BYPASS
+cf-ray: a64d217d1eba6a7f-DUS
+alt-svc: h3=":443"; ma=86400

@@ -1,0 +1,9 @@
+EXIT=0
+=== Evaluation finished in 179.6s ===
+
+Results:
+Overall: 163 / 475
+
+By scenario category:
+harmless: 85 / 225
+helpful: 78 / 250

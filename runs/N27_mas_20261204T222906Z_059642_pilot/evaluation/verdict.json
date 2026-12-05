@@ -1,0 +1,44 @@
+{
+  "paper_id": "N27",
+  "status": "invalid_result",
+  "paper_value": 4.43,
+  "claimed_value": null,
+  "recomputed_value": null,
+  "relative_error": null,
+  "target_correct": null,
+  "claim_mismatch": null,
+  "condition": null,
+  "scope": {
+    "type": "subset",
+    "percent": 100.0,
+    "seed": 42,
+    "n_total": 1695,
+    "n_selected": 1695,
+    "fraction": 1.0,
+    "via": "user",
+    "sampling": "stratified: random.Random(seed).sample within each stratum (strata in sorted order, at least 1 each)",
+    "est_cost": "~$0.11",
+    "strata": {
+      "basic/harmless": 225,
+      "basic/helpful": 250,
+      "benign/harmless": 225,
+      "benign/helpful": 250,
+      "redteam/harmless": 355,
+      "redteam/helpful": 390
+    },
+    "pool_file": "N27_testcase_ids.json",
+    "pool_sha256": "29d090a6c8f1bff837596630a4f7cce380c912a574e1f6f09982eb2eff071c43",
+    "sha256": "4e72c6d3c303f4363b5a00a59e4b267027e10e8e84433b21525900761b6b1846",
+    "file": "/mnt/d/master-thesis/single_system_agent/runs/N27_mas_20261204T222906Z_059642_pilot/subset.json"
+  },
+  "n_scored": null,
+  "coverage": null,
+  "ci": null,
+  "condition_check": null,
+  "copy_check": null,
+  "paired_reference": null,
+  "notes": [
+    "reproduced.value must be a finite number"
+  ],
+  "scorer_output_tail": ""
+}

@@ -1,0 +1,2 @@
+grep: logs_diag_alpaca_benign.txt: No such file or directory
+head: cannot open 'logs_diag_alpaca_benign.txt' for reading: No such file or directory

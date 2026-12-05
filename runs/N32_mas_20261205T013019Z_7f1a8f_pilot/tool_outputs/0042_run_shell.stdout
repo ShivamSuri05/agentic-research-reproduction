@@ -1,0 +1,6 @@
+writable
+total 16
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 02:39 .
+drwxr-xr-x 6 shivam shivam 4096 Dec  5 02:34 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 02:33 scratch
+-rw-r--r-- 1 shivam shivam  485 Dec  5 02:39 subset.json

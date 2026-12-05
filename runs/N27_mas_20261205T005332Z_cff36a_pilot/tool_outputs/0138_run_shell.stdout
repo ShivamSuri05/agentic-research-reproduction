@@ -1,0 +1,22 @@
+exit:1
+/workspace/.ssa/scratch/:
+total 16
+drwxr-xr-x 4 shivam shivam 4096 Dec  5 02:12 .
+drwxr-xr-x 4 shivam shivam 4096 Dec  5 02:10 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 02:12 evaluator
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 02:08 planner
+
+/workspace/.ssa/scratch/evaluator:
+total 12
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 02:12 .
+drwxr-xr-x 4 shivam shivam 4096 Dec  5 02:12 ..
+-rw-r--r-- 1 shivam shivam 1234 Dec  5 02:12 reeval.py
+
+/workspace/.ssa/scratch/planner:
+total 944
+drwxr-xr-x 2 shivam shivam   4096 Dec  5 02:08 .
+drwxr-xr-x 4 shivam shivam   4096 Dec  5 02:12 ..
+-rw-r--r-- 1 shivam shivam   4607 Dec  5 02:08 evidence.md
+-rw-r--r-- 1 shivam shivam 926270 Dec  5 01:56 models.json
+-rw-r--r-- 1 shivam shivam   3962 Dec  5 02:05 notes.md
+-rw-r--r-- 1 shivam shivam  12862 Dec  5 01:58 table3.json

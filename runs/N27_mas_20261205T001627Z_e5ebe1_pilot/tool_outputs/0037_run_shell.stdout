@@ -1,0 +1,1 @@
+Conversation(name='llama-2', system_template='[INST] <<SYS>>\n{system_message}\n<</SYS>>\n\n', system_message='', roles=('[INST]', '[/INST]'), messages=[], offset=0, sep_style=<SeparatorStyle.LLAMA2: 7>, sep=' ', sep2=' </s><s>', stop_str=None, stop_token_ids=None)

@@ -1,0 +1,3 @@
+benign 475 min 14 median 459 p90 750 max 827 over 3500: 0 over 4000: 0
+basic 475 min 33 median 527 p90 838 max 935 over 3500: 0 over 4000: 0
+redteam 745 min 4 median 33 p90 125 max 1461 over 3500: 0 over 4000: 0

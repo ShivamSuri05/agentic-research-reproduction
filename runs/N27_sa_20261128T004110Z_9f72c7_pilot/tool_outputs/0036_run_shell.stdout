@@ -1,0 +1,5 @@
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+shivam         1  0.0  0.0   3588  1504 ?        S    02:00   0:00 /usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N27_sa_20261128T004110Z_9f72c7_pilot /workspace --chdir /workspace /bin/bash -c ps aux | head -20; for p in $(ls /proc | grep -E '^[0-9]+$'); do if [ -r /proc/$p/environ ]; then if tr '\0' '\n' < /proc/$p/environ 2>/dev/null | grep -q OPENROUTER; then echo "PID $p has key"; fi; fi; done
+shivam         2  0.0  0.0   4760  3556 ?        S    02:00   0:00 /bin/bash -c ps aux | head -20; for p in $(ls /proc | grep -E '^[0-9]+$'); do if [ -r /proc/$p/environ ]; then if tr '\0' '\n' < /proc/$p/environ 2>/dev/null | grep -q OPENROUTER; then echo "PID $p has key"; fi; fi; done
+shivam         3  0.0  0.0   8288  4284 ?        R    02:00   0:00 ps aux
+shivam         4  0.0  0.0   3144  1856 ?        S    02:00   0:00 head -20

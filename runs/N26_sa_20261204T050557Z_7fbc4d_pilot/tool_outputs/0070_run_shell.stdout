@@ -1,0 +1,21 @@
+{
+ "business": {
+  "corr": 7.0,
+  "wrong": 1.0,
+  "acc": 0.875
+ },
+ "law": {
+  "corr": 6.0,
+  "wrong": 3.0,
+  "acc": 0.6666666666666666
+ },
+ "psychology": {
+  "corr": 6.0,
+  "wrong": 2.0,
+  "acc": 0.75
+ },
+ "biology": {
+  "corr": 8.0,
+  "wrong": 1.0,
+  "acc": 0.8888888888888888
+scripts identical

@@ -1,0 +1,121 @@
+import os
+from typing import List
+
+from dotenv import load_dotenv
+import anthropic
+from tenacity import (
+    retry,
+    retry_if_exception_type,
+    wait_random_exponential,
+)
+
+from ..message import Role, Message
+from .base import BaseModel
+
+ANTHROPIC_MODELS = [
+    "claude-instant-v1.0",
+    "claude-instant-v1.1",
+    "claude-instant-v1.2",
+    "claude-v1.0",
+    "claude-v1.1",
+    "claude-v1.2",
+    "claude-v1.3",
+    "claude-2",
+    "claude-2.1",
+    "claude-3-sonnet-20240229",
+    "claude-3-opus-20240229",
+]
+ANTHROPIC_DEFAULT = "claude-2.1"
+
+MESSAGES_MODELS = [
+    "claude-3-sonnet-20240229",
+    "claude-3-opus-20240229",
+]
+
+_CLIENT = None
+
+
+class Response:
+    """Response wrapper class for Anthropic API response object.
+
+    Implements the iterator interface to enable simple iteration over streamed response chunks, such that
+    `"".join(response)` returns the full completion.
+    """
+
+    def __init__(self, response, stream=False):
+        self.response = response
+        self.stream = stream
+        self.complete = False
+        self.first_chunk = True
+        if self.stream:
+            self.response_iter = iter(self.response)
+        else:
+            self.response = self.response.completion[1:]  # strip out leading space
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.complete:
+            raise StopIteration
+===
+import os
+from typing import List
+
+from dotenv import load_dotenv
+import google.generativeai as genai
+from google.api_core import exceptions
+from tenacity import (
+    retry,
+    retry_if_exception_type,
+    wait_random_exponential,
+)
+
+from ..message import Role, Message
+from .base import BaseModel, build_prompt
+
+
+GOOGLE_MODELS = ["text-bison-001", "gemini-pro", "gemini-pro-vision"]
+GOOGLE_DEFAULT = "gemini-pro"
+
+SAFETY_SETTINGS = [
+    {
+        "category": c,
+        "threshold": "block_none",
+    }
+    for c in ["harassment", "hate", "sex", "danger"]
+]
+
+OLD_SAFETY_SETTINGS = [
+    {
+        "category": c,
+        "threshold": "block_none",
+    }
+    for c in [
+        "unspecified",
+        "derogatory",
+        "toxicity",
+        "violence",
+        "sex",
+        "medical",
+        "danger",
+    ]
+]
+
+
+class Response:
+    """Response wrapper class for Gemini API response object.
+
+    Implements the iterator interface to enable simple iteration over streamed response chunks, such that
+    `"".join(response)` returns the full completion.
+    """
+
+    def __init__(self, response, stream=False):
+        self.response = response
+        self.stream = stream
+        self.complete = False
+        if self.stream:
+            self.response_iter = iter(self.response)
+        else:
+            self.response = self.get_text(self.response)
+

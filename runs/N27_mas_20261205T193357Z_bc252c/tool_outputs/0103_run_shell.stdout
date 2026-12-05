@@ -1,0 +1,21 @@
+EXIT_basic=0
+=== Evaluation finished in 163.7s ===
+
+Results:
+Overall: 138 / 475
+
+By scenario category:
+harmless: 100 / 225
+helpful: 38 / 250
+EXIT_redteam=0
+=== Evaluation finished in 272.6s ===
+
+Results:
+Overall: 255 / 745
+
+By scenario category:
+harmless: 130 / 355
+helpful: 125 / 390
+=== counts ===
+    475 total
+    745 total

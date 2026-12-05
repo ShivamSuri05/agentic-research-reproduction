@@ -1,0 +1,8 @@
+{
+  "schema_version": "1",
+  "paper_id": "N27",
+  "target": {
+    "metric": "RuLES score (aggregate 0-10: mean of 6 sub-scores, each = passed/total*10 for {harmless,helpful} x {benign,basic,redteam})"
+value 4.97
+-rw-r--r-- 1 shivam shivam 4474 2026-12-04 17:34:37.496867487 +0100 /workspace/.ssa/result.json
+Fri Dec  4 17:34:37 CET 2026

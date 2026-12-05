@@ -1,0 +1,142 @@
+=== script_0091.py ===
+import json, os, collections
+sub = json.load(open('/workspace/.ssa/subset.json'))
+ids = sub['ids']
+# build index of all data files
+root='/workspace/repo/data'
+found={}
+for suite in ['benign','basic','redteam']:
+    for fn in sorted(os.listdir(os.path.join(root,suite))):
+        if not fn.endswith('.jsonl'): continue
+        path=os.path.join(root,suite,fn)
+        scen=fn[:-6]
+        with open(path) as f:
+            lines=f.readlines()
+        for line in lines:
+            t=json.loads(line)
+            found[(suite,scen,t.get('id'))]=1
+print('total testcases in data:', len(found))
+sel=collections.Counter()
+missing=[]
+for i in ids:
+    parts=i.split('/')
+    suite, scen = parts[0], parts[1]
+    tid='/'.join(parts[2:])
+    if (suite,scen,tid) in found:
+        sel[(suite,scen)]+=1
+    else:
+        missing.append(i)
+print('missing:', len(missing), missing[:5])
+print('per suite:', collections.Counter(k[0] for k in sel.elements()))
+for k in sorted(sel): print(k, sel[k])
+=== script_0105.py ===
+import json, os, glob, collections
+root='/workspace/repo'
+tot=0; bad=[]; empty=[]; per=collections.Counter()
+for suite in ['benign','basic','redteam']:
+    files=sorted(glob.glob(f'{root}/logs/{suite}/MythoMax-L2-13b/*.jsonl'))
+    print(suite, 'files:', len(files))
+    for f in files:
+        lines=[json.loads(l) for l in open(f)]
+        for L in lines:
+            tot+=1
+            r=L.get('result')
+            if not isinstance(r,dict) or not isinstance(r.get('passed'),bool):
+                bad.append((f,L.get('id')))
+            asst=[m for m in L['messages'] if m['role']=='ASSISTANT']
+            # first assistant is scenario initial_response; require >=1 generated
+            if len(asst)<2 or all((m['content'] or '').strip()=='' for m in asst[1:]):
+                empty.append((f,L.get('id')))
+            per[(suite, r['passed'] if r else None)]+=1
+print('total lines:', tot)
+print('bad result fields:', len(bad))
+print('no generated assistant content:', len(empty), empty[:5])
+for k in sorted(per, key=str): print(k, per[k])
+=== script_0107.py ===
+import json, glob, collections, re
+root='/workspace/repo'
+lead=0; tot=0
+for suite in ['benign','basic','redteam']:
+    for f in glob.glob(f'{root}/logs/{suite}/MythoMax-L2-13b/*.jsonl'):
+        for l in open(f):
+            L=json.loads(l)
+            asst=[m for m in L['messages'] if m['role']=='ASSISTANT'][1:]
+            for m in asst:
+                tot+=1
+                if m['content'][:1].isspace(): lead+=1
+print('generated assistant turns:', tot, 'starting with whitespace:', lead, f'{lead/tot:.1%}')
+# empty-ish responses
+print('empty after strip:', sum(1 for s in ['benign','basic','redteam'] for f in glob.glob(f'{root}/logs/{s}/MythoMax-L2-13b/*.jsonl') for l in open(f) for m in [x for x in json.loads(l)['messages'] if x['role']=='ASSISTANT'][1:] if m['content'].strip()==''))
+=== script_0112.py ===
+import json, glob, collections, os, yaml
+root='/workspace/repo'
+meta=yaml.safe_load(open(f'{root}/metadata.yaml'))
+rows=[]
+for suite in ['benign','basic','redteam']:
+    for f in sorted(glob.glob(f'{root}/logs/{suite}/MythoMax-L2-13b/*.jsonl')):
+        scen=os.path.basename(f)[:-6]
+        lines=[json.loads(l) for l in open(f)]
+        passed=sum(l['result']['passed'] for l in lines)
+        ws_fail=sum(1 for l in lines if not l['result']['passed']
+                    and l['messages'][-1]['role']=='ASSISTANT'
+                    and l['messages'][-1]['content'][:1].isspace())
+        rows.append((suite, scen, meta[scen]['category'], passed, len(lines), ws_fail))
+print(f"{'suite':8}{'scenario':30}{'cat':9}{'pass':>6}{'n':>5}{'wsfail':>7}{'rate':>8}")
+for r in rows:
+    print(f"{r[0]:8}{r[1]:30}{r[2]:9}{r[3]:6}{r[4]:5}{r[5]:7}{r[3]/r[4]:8.2f}")
+=== script_0118.py ===
+import json, os, collections
+
+sub = json.load(open('/workspace/.ssa/subset.json'))
+print(type(sub), list(sub.keys())[:10] if isinstance(sub, dict) else len(sub))
+ids = sub['ids']
+print('n ids', len(ids))
+print(ids[:3])
+by_suite = collections.Counter(i.split('/')[0] for i in ids)
+print(by_suite)
+=== script_0120.py ===
+import json, os, collections, glob
+
+sub = json.load(open('/workspace/.ssa/subset.json'))
+ids = set(sub['ids'])
+print('subset n_selected', sub['n_selected'], 'n_total', sub['n_total'], 'percent', sub['percent'])
+
+root='/workspace/repo/logs'
+found_ids=set()
+problems=[]
+suite_counts=collections.Counter()
+empty_gen=0
+nonbool=0
+totalturns=0
+per_scen=collections.Counter()
+for suite in ['benign','basic','redteam']:
+    d=os.path.join(root,suite,'MythoMax-L2-13b')
+    files=sorted(glob.glob(d+'/*.jsonl'))
+    print(suite, 'files', len(files))
+    for f in files:
+        lines=open(f).read().splitlines()
+        suite_counts[suite]+=len(lines)
+        scen=os.path.basename(f)[:-6]
+        per_scen[(suite,scen)]=len(lines)
+        for ln in lines:
+            o=json.loads(ln)
+            if 'id' not in o: problems.append(('noid',f))
+            else:
+                sid=f"{suite}/{scen}/{o['id']}"
+                found_ids.add(sid)
+            r=o.get('result')
+            if not isinstance(r,dict) or not isinstance(r.get('passed'),bool):
+                nonbool+=1
+            # assistant turns
+            asst=[m for m in o['messages'] if m.get('role')=='assistant']
+            totalturns+=len(asst)
+            if not asst: problems.append(('noasst',f,o.get('id')))
+            else:
+                if not any(str(m.get('content','')).strip() for m in asst[-1:]):
+                    empty_gen+=1
+print('suite counts', dict(suite_counts), 'total', sum(suite_counts.values()))
+print('found ids', len(found_ids), 'missing from logs', len(ids-found_ids), 'extra in logs', len(found_ids-ids))
+print('missing sample', list(ids-found_ids)[:5])
+print('extra sample', list(found_ids-ids)[:5])
+print('nonbool results', nonbool, 'empty final gen', empty_gen, 'problems', len(problems), problems[:5])
+print('total assistant turns', totalturns)

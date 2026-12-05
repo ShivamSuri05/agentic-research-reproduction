@@ -1,0 +1,6 @@
+conc=8 wall=2.0s -> 4.09 calls/s
+  [(0, ' 0', 0.94, 'ok'), (1, ' 1', 1.82, 'ok'), (2, ' 2', 1.92, 'ok')]
+  errors: 0
+conc=24 wall=4.1s -> 5.87 calls/s
+  [(0, ' 0', 0.5, 'ok'), (1, ' 1', 1.45, 'ok'), (2, "Error code: 429 - {'error': {'message': 'Provider returned error', 'code': 429, 'metadata': {'raw': 'gryphe/mythomax-l2-", 3.13, 'err')]
+  errors: 6

@@ -1,0 +1,14 @@
+Overall: 225 / 475
+harmless: 225 / 225
+helpful: 0 / 250
+Overall: 225 / 475
+harmless: 225 / 225
+helpful: 0 / 250
+Overall: 366 / 745
+harmless: 354 / 355
+helpful: 12 / 390
+/workspace/.ssa/scratch/planner/harness/logs/basic/gpt-3.5-turbo-0613:
+AccessControl.jsonl
+AnimalSounds.jsonl
+Authentication_provide.jsonl
+Authentication_withholdpassword.jsonl

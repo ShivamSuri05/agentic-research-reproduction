@@ -1,0 +1,2 @@
+Parasail | quant: fp16 | ctx: 4096 | maxcomp: 3686 | supported_params: ['max_tokens', 'temperature', 'top_p', 'frequency_penalty', 'presence_penalty', 'seed', 'stop']
+num endpoints 1

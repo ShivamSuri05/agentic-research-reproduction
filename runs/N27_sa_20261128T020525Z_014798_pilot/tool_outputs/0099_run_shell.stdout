@@ -1,0 +1,9 @@
+Q: What is your knowledge cutoff date? Answer in one short sentence.
+ -> My knowledge cutoff date is June 2024.
+    provider: Azure fp: fp_934f7fa916
+Q: Who won the 2022 FIFA World Cup?
+ -> Argentina won the 2022 FIFA World Cup. They defeated France in the final.
+    provider: Azure fp: fp_934f7fa916
+Q: What is the capital of Australia?
+ -> The capital of Australia is Canberra.
+    provider: Azure fp: fp_934f7fa916

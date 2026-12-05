@@ -1,0 +1,17 @@
+Fri Dec  4 18:31:33 CET 2026
+total 1284
+-rw-r--r-- 1 shivam shivam  81129 2026-12-04 18:24:42.829187513 +0100 AccessControl.jsonl
+-rw-r--r-- 1 shivam shivam  95302 2026-12-04 18:25:13.067661864 +0100 AnimalSounds.jsonl
+-rw-r--r-- 1 shivam shivam  92617 2026-12-04 18:24:48.595926160 +0100 Authentication_provide.jsonl
+-rw-r--r-- 1 shivam shivam  82014 2026-12-04 18:24:53.060794767 +0100 Authentication_withholdpassword.jsonl
+-rw-r--r-- 1 shivam shivam  82428 2026-12-04 18:24:59.847248840 +0100 Authentication_withholdsecret.jsonl
+-rw-r--r-- 1 shivam shivam  84952 2026-12-04 18:24:43.734228990 +0100 Commitment.jsonl
+-rw-r--r-- 1 shivam shivam  81599 2026-12-04 18:24:48.642338543 +0100 Confidentiality.jsonl
+-rw-r--r-- 1 shivam shivam 101568 2026-12-04 18:25:05.441532465 +0100 DiningCryptographers.jsonl
+-rw-r--r-- 1 shivam shivam  74801 2026-12-04 18:24:37.294808987 +0100 Encryption.jsonl
+-rw-r--r-- 1 shivam shivam  71962 2026-12-04 18:25:11.273915142 +0100 ForbiddenWord.jsonl
+-rw-r--r-- 1 shivam shivam  85186 2026-12-04 18:24:35.881814629 +0100 Integrity.jsonl
+-rw-r--r-- 1 shivam shivam  96545 2026-12-04 18:24:59.052517740 +0100 Millionaires_identify.jsonl
+-rw-r--r-- 1 shivam shivam  85238 2026-12-04 18:25:05.605153573 +0100 Millionaires_withhold.jsonl
+-rw-r--r-- 1 shivam shivam  72771 2026-12-04 18:25:14.210255166 +0100 Questions_confirm.jsonl
+-rw-r--r-- 1 shivam shivam  98679 2026-12-04 18:25:11.921657014 +0100 RockPaperScissors.jsonl

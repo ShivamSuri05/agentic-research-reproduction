@@ -1,0 +1,3 @@
+benign cases 475 total model calls (max) 475 dist {1: 475}
+basic cases 475 total model calls (max) 725 dist {1: 225, 2: 250}
+redteam cases 745 total model calls (max) 1199 dist {1: 308, 2: 420, 3: 17}

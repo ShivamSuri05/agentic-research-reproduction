@@ -1,0 +1,24 @@
+{
+  "schema_version": "1",
+  "paper_id": "N32",
+  "target": {
+    "metric": "best_subspan_em (multi-document QA accuracy)",
+    "paper_value": 54.1,
+    "condition": "GPT-3.5-Turbo (16K) / gpt-3.5-turbo-16k-0613, multi-document QA, 20 total retrieved documents, document with the answer at position Index 9 (10th of 20 documents), NaturalQuestions-Open (2655 examples)",
+    "table_ref": "Table 6 (Appendix G.2); also Figure 5, center subplot"
+  },
+  "reproduced": {
+    "metric": "best_subspan_em (multi-document QA accuracy)",
+    "value": 0.6666666666666666,
+    "command": "cd /workspace/repo && PYTHONPATH=src python -u ./scripts/evaluate_qa_responses.py --input-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-0613-predictions.jsonl.gz --output-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-0613-predictions-scored.jsonl.gz",
+    "output_file": "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-0613-predictions-scored.jsonl.gz"
+  },
+  "raw_outputs": [
+    "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-0613-predictions.jsonl.gz",
+    "qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-0613-predictions-scored.jsonl.gz",
+    "qa_predictions/20_total_documents/gold_at_9-gpt-3.5-turbo-16k-0613-eval.log",
+    "qa_predictions/20_total_documents/subset_indices_seed42.json",
+    "qa_predictions/20_total_documents/REPRODUCTION_gold_at_9_gpt-3.5-turbo-16k.md"
+  ],
+  "scoring_command": "cd /workspace/repo && PYTHONPATH=src python -u ./scripts/evaluate_qa_responses.py --input-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-0613-predictions.jsonl.gz --output-path qa_predictions/20_total_documents/nq-open-20_total_documents_gold_at_9-gpt-3.5-turbo-16k-0613-predictions-scored.jsonl.gz"
+}

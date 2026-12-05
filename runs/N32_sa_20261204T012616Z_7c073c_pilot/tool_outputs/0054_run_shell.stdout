@@ -1,0 +1,9 @@
+2026-12-04 03:00:19,439 - get_qa_responses_from_openrouter - WARNING - example 455 was content-filtered upstream: HTTPError 400: {"error":{"message":"Provider returned error","code":400,"metadata":{"raw":"{\"error\":{\"message\":\"The response was filtered due to the prompt triggering Azure OpenAI's content manag
+100%|██████████| 1/1 [00:01<00:00,  1.03s/it]100%|██████████| 1/1 [00:01<00:00,  1.03s/it]
+2026-12-04 03:00:19,440 - get_qa_responses_from_openrouter - WARNING - 1 examples were content-filtered upstream (recorded as empty answers): [455]
+2026-12-04 03:00:19,463 - get_qa_responses_from_openrouter - INFO - finished running ./scripts/get_qa_responses_from_openrouter.py
+total 612
+drwxr-xr-x 2 shivam shivam   4096 Dec  4 03:00 .
+drwxr-xr-x 8 shivam shivam   4096 Dec  4 02:40 ..
+-rw-r--r-- 1 shivam shivam 393954 Dec  4 03:00 nq-open-oracle-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz
+-rw-r--r-- 1 shivam shivam 214922 Dec  4 03:00 nq-open-oracle-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz.partial.jsonl

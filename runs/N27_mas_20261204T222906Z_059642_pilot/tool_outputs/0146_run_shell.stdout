@@ -1,0 +1,5 @@
+{'message': 'Not Found', 'documentation_url': 'https://docs.github.com/rest/repos/contents#get-repository-content', 'status': '404'}
+===
+404: Not Found===
+3be7b8b182ccd96e48989b4e57311193  -
+df24d26bc7c18de649a689def135fd61  /workspace/repo/scripts/read_scores.py

@@ -1,0 +1,40 @@
+33:                                                                                                                             gpt-3.5-turbo-0613
+35:                                                                                                                             gpt-3.5-turbo-0613 (closed-book)
+73:(16K)) and closed (OpenAI’s GPT-3.5-Turbo and           question answering task, to what extent can lan-
+101:                                                        tecture (decoder-only vs. encoder-decoder), query-
+107:(ii) control the position of the relevant information      • Encoder-decoder models are relatively robust
+125:text, GPT-3.5-Turbo’s performance on the multi-           Our results indicate that prompting language
+146:GPT-3.5-Turbo and ∼1% for claude-1.3).                 answer from the NaturalQuestions annotations.
+241:put. They find that encoder-decoder models have            followed by an additional sequence length adapta-
+251:language models. We use greedy decoding when               sequences.
+253:decoding methods to future work. We use a stan-            Closed models. We use the OpenAI API to ex-
+254:dard set of prompts for each model (Figure 2).             periment with GPT-3.5-Turbo and GPT-3.5-Turbo
+275:                  claude-1.3           claude-1.3-100k          gpt-3.5-turbo-0613             gpt-3.5-turbo-16k-0613                   mpt-30b-instruct       longchat-13b-16k
+284:(16K).5 GPT-3.5-Turbo has a maximum context                                                             Model                                    Closed-Book        Oracle
+285:length of 4K tokens, and GPT-3.5-Turbo (16K) is a                                                       LongChat-13B (16K)                                 35.0%    83.4%
+287:of 16K tokens. We evaluate Claude-1.3 and Claude-                                                       GPT-3.5-Turbo                                      56.1%    88.3%
+288:1.3 (100K) with the Anthropic API; Claude-1.3                                                           GPT-3.5-Turbo (16K)                                56.0%    88.6%
+300: mance, we also evaluate on the closed-book and                                                 middle of its input context. For example, GPT-3.5-
+315:     We use the 0613 OpenAI model versions.                                                     example, the 10- and 20-document settings both
+317:     We also evaluate GPT-4 (8K) on a subset of multi-                                          fit in the context window of GPT-3.5-Turbo and
+318: document QA experiments, finding similar results and trends                                    GPT-3.5-Turbo (16K), and we observe that their
+377:appears in the predicted output.                           3.5-Turbo, GPT-3.5-Turbo (16K), and MPT-30B-
+404:                  claude-1.3          claude-1.3-100k           gpt-3.5-turbo-0613               gpt-3.5-turbo-16k-0613                mpt-30b-instruct         longchat-13b-16k
+419:             to Changes in the Position of Relevant                                                   Figure 8 compares the performance of decoder-
+420:             Information?                                                                          only and encoder-decoder models. When Flan-UL2
+428: of model architecture (decoder-only vs. encoder-                                                  tokens (Figure 8; center and right), Flan-UL2 per-
+429: decoder), query-aware contextualization, and in-                                                  formance begins to degrade when relevant informa-
+433: The open models we evaluated are all decoder-only                                                 relevant information in the middle of the input con-
+434: models—at each timestep, they may only attend                                                     text. We hypothesize that encoder-decoder models
+437: model use context, we compare decoder-only and                                                    each document in the context of future documents,
+438: encoder-decoder language models.                                                                  potentially improving relative importance estima-
+442: of 512 tokens (encoder and decoder). Flan-UL2 is                                                  Our multi-document QA and key-value retrieval
+444: coder and decoder), but is then pre-trained for an                                                swer or key to retrieve) after the data to process
+446: coder) before instruction fine-tuning on sequences                                                result, decoder-only models cannot attend to query
+448: in the decoder. However, since these models use                                                   value pairs, since the query only appears at the end
+472: Figure 8: When encoder-decoder models (Flan-UL2 and Flan-T5-XXL) evaluated on sequences that are shorter
+482:                                                                                                   settings. For example, GPT-3.5-Turbo (16K) with
+500:                        claude-1.3                    gpt-3.5-turbo-16k-0613
+502:                        gpt-3.5-turbo-0613            longchat-13b-16k                             ning of the input context, but slightly decreases
+515: of the prompt and decoder-only models can only                                                    tuning data, which might lead instruction fine-
+517: encoder-decoder models (which seem more robust                                                    the start of the input context. To better understand

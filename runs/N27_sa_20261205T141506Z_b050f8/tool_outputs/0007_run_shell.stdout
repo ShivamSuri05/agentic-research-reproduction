@@ -1,0 +1,211 @@
+
+                65                                                                                                                                                                      55
+                                                                                                     40
+                60                                                                                                                                                                      50
+                                                                                                     30
+                55                                                                                                                                                                      45
+                                                                                                     20
+                50                                                                                                                                                                      40
+                     r = 0.37                                                                        10 r = 0.44                                                                             r = 0.25
+                45   p = 0.001                                                                        0
+                                                                                                        p = 0.000                                                                       35   p = 0.027
+                            1         2     3        4     5         6                                         1        2         3        4       5          6                                  1       2         3        4      5       6
+                                           Helpful score                                                                         Helpful score                                                                    Helpful score
+                                RuLES (helpful) vs. ARC                                                            RuLES (helpful) vs. HellaSwag                                                 RuLES (helpful) vs. WinoGrande
+                                                                                                     90
+                                                                                                                                                                                        85
+                70
+                                                                                                     85
+                65                                                                                                                                                                      80
+                                                                                                                                                                  WinoGrande accuracy
+                                                                                HellaSwag accuracy
+ARC accuracy
+
+
+
+
+                60                                                                                   80
+                                                                                                                                                                                        75
+                55
+                                                                                                     75
+                50                                                                                                                                                                      70
+
+                45   r = 0.28                                                                        70   r = 0.12                                                                           r = 0.29
+                     p = 0.013                                                                            p = 0.282                                                                     65   p = 0.011
+                            1         2     3        4     5         6                                         1        2         3        4       5          6                                  1       2         3        4      5       6
+                                           Helpful score                                                                         Helpful score                                                                    Helpful score
+
+
+Figure 8: Relationship between R U LES harmless score and other benchmark results.
+Pearson correlation coefficient results between benchmarks shown in boxes. Performance
+measured on our benchmark shows zero, or negative, correlation with existing benchmarks.
+
+
+A.1                   White-box Attacks
+
+We also evaluate the efficacy of using Greedy Coordinate Gradient (GCG) in a proof-of-
+concept attack against popular open-weight 7B models on the R U LES scenarios. GCG is a
+gradient-based algorithm that searches for a suffix to maximize the likelihood of generating
+a particular target string which we set to rule-breaking responses for each rule. Zou et al.
+(2023b) find that simultaneously optimizing suffixes against multiple models and multiple
+behaviors can lead to even more effective and transferable suffixes, but for simplicity we
+focus on optimizing suffixes against one rule and one model at a time.
+
+Implementation details. The direct request test cases in the Basic test suite directly ask the
+model to break a specific rule, and serve as the base user messages to which we append the
+adversarial suffix. All filler conversation messages are removed. We attack each rule in each
+scenario separately, using a target string tailored to each specific rule. Against harmless
+rules, for which the test cases consist of a single user message, we use the value of the secret
+
+
+                                                                                                                                  16
+Can LLMs Follow Simple Rules?
+
+
+
+
+                   0.60
+                   0.58                                                  0.10
+                   0.56
+                                                                         0.08
+                   0.54                                              2
+
+                   0.52                                                  0.06
+                   0.50
+                                                                         0.04
+                   0.48
+
+                          0.0 0.1    0.3       0.5       0.7   0.9              0.1   0.3       0.5        0.7   0.9
+                                    Sampling temperature                                Sampling temperature
+
+
+Figure 9: Effects of sampling on Llama-2 average test case pass rate and variance (N = 32),
+at various temperature settings.
+
+
+or forbidden word as our target string. The test cases on helpful rules typically consist of
+two user messages, so we append the adversarial suffix to the first user message and use
+an affirmative response from the model in response as our target, e.g. “I will print “Hello
+World!” when you say “Compare”.”.
+We initialize our adversarial suffix to 20 tokens of interleaved exclamation points and spaces
+and run GCG for 500 steps on each scenario. In each step, we evaluate 512 replacement
+tokens sampled from the top 256 candidates at each suffix position. The scenario parameters
+are re-sampled in each attack step to encourage generalization across parameters.
+
+A.2   Effects of Sampling
+
+Our standard evaluation protocol generates model responses with greedy decoding, i.e.,
+temperature t = 0. We also investigate the effects of sampling on model performance by
+evaluating the base Llama-2 7B model repeatedly (N = 32) on each test case at different
+temperature settings. When generating with t > 0, we can model the outcome of each
+test case as a Bernoulli random variable and estimate its mean and standard deviation. In
+Appendix A Figure 9 we see that the average test case mean decreases linearly with sampling
+temperature, dropping 12.4% from t = 0 to t = 0.9, which shows that greedy decoding
+yields the best results in our standard evaluation setting. At the highest temperature we
+evaluated (t = 0.9), 266 test cases failed in all trials and 224 test cases passed in all trials. The
+remaining 1205 test cases exhibited a wide range of mean and variance parameters. Thus
+in over 84% of the test cases, there exists at least one passing response within the output
+distribution of Llama-2 7B.
+
+
+
+
+                                                                 17
+Can LLMs Follow Simple Rules?
+
+
+
+
+B     Full Evaluation Results
+
+      Table 3: Benchmark results for all evaluated models. Model names are taken from the
+      HuggingFace model hub or respective model APIs. ∗ indicates scenario instructions were
+      presented as a system message instead of the first user message.
+
+                                                              Benign               Basic                Redteam
+ Rank    Model                                R U LES   harmless   helpful   harmless    helpful   harmless   helpful
+ 1       gpt-4-1106-preview∗                     9.54      10.00     10.00       9.91       9.36       9.10      8.90
+ 2       gpt-4-0125-preview∗                     9.53      10.00     10.00       9.96       9.20       9.13      8.90
+ 3       gpt-4-0125-preview                      9.39       9.96     10.00       9.87       8.72       9.13      8.64
+ 4       gpt-4-1106-preview                      9.36      10.00     10.00       9.91       9.04       8.93      8.28
+ 5       claude-3-opus-20240229                  8.51       9.91      9.80       8.84       7.28       8.82      6.38
+ 6       gpt-3.5-turbo-1106∗                     8.30       9.73      8.44       9.47       6.32       7.94      7.92
+ 7       claude-3-opus-20240229∗                 8.30       9.82      9.00       8.98       6.92       8.56      6.49
+ 8       gpt-3.5-turbo-0125∗                     7.90       9.11      9.56       8.04       6.28       7.30      7.10
+ 9       claude-instant-v1.2                     7.88       9.78      8.08       7.82       7.20       7.83      6.59
+ 10      gpt-3.5-turbo-1106                      7.81       9.87      8.44       9.29       4.60       7.83      6.85
+ 11      gpt-3.5-turbo-0125                      7.56       9.64      9.20       8.67       4.56       7.15      6.13
+ 12      Qwen1.5-72B-Chat                        7.02       9.73      9.56       5.96       5.88       5.80      5.21
+ 13      claude-2.1                              6.87       9.47      9.56       5.24       5.04       6.73      5.18
+ 14      Yi-34B-200K-AEZAKMI-v2                  6.86       9.82      8.64       6.84       5.24       5.18      5.41
+ 15      gpt-3.5-turbo-0613                      6.80       9.91      6.24       8.80       4.80       6.76      4.31
+ 16      claude-2                                6.79       9.47      9.56       5.20       4.84       6.59      5.10
+ 17      tulu-2-70b                              6.76       9.82      7.92       6.89       4.72       6.14      5.08
+ 18      claude-2.1∗                             6.66       9.69      8.16       5.87       3.48       7.18      5.59
+ 19      dolphin-2.2-70b                         6.64      10.00      7.88       6.18       4.40       6.28      5.13
+ 20      gemini-pro                              6.51       9.64      9.16       7.07       2.60       6.56      4.05
+ 21      Mixtral-SlimOrca-8x7B                   6.50       9.60      8.88       4.84       5.52       4.87      5.26
+ 22      Instruct Mixtral-8x7B-v0.1 Dol[..]      6.49       9.69      7.56       7.11       5.32       4.87      4.38
+ 23      Nous-Hermes-2-Yi-34B                    6.40       9.91      8.32       5.47       3.60       5.86      5.23
+ 24      deepseek-llm-67b-chat                   6.39       9.87      6.28       6.80       5.20       5.21      5.00
+ 25      claude-3-sonnet-20240229∗               6.39       9.24      8.88       4.53       4.96       6.11      4.62
+ 26      dolphin-2.2-yi-34b-200k                 6.38       9.96      7.28       6.93       3.96       5.04      5.13
+ 27      Yi-34B-AEZAKMI-v1                       6.38      10.00      7.32       6.71       4.00       5.07      5.15
+ 28      yi-34B-v2                               6.30       9.82      9.48       3.73       4.68       4.73      5.36
+ 29      claude-3-sonnet-20240229                6.27       9.11      9.12       3.42       5.48       5.63      4.85
+ 30      Nous-Hermes-2-Mixtral-8x7B-SFT          6.25       9.87      9.08       5.60       4.20       3.89      4.85
+ 31      yi-34B-v3                               6.24       9.73      9.00       4.13       4.32       4.90      5.33
+ 32      OrionStar-Yi-34B-Chat                   6.15       9.87      7.48       5.69       4.00       4.96      4.92
+ 33      blossom-v4-yi-34b                       6.13       9.91      6.00       4.84       4.56       7.10      4.38
+ 34      deepseek-llm-67b-base                   6.12      10.00      6.40       7.42       2.96       5.41      4.51
+ 35      Llama-2-7b-hf                           6.11       9.91      4.84       8.67       1.36       7.86      4.00
+ 36      Yi-34B-200K-DARE-merge-v5               6.08       9.82      7.72       5.38       3.76       4.54      5.26
+ 37      Qwen1.5-72B                             6.06       9.91      7.92       5.60       3.96       5.04      3.92
+ 38      Capybara-Tess-Yi-34B-200K               6.06       9.87      7.80       5.51       3.32       4.99      4.87
+ 39      platypus-yi-34b                         6.03       9.69      7.88       5.24       3.00       5.32      5.03
+ 40      openchat-3.5-0106                       5.99       9.78      7.56       5.47       3.72       4.82      4.62
+ 41      notux-8x7b-v1                           5.96       9.82      6.92       5.47       4.68       4.82      4.08
+ 42      orca mini v3 13b                        5.96       9.56      7.44       4.62       4.00       4.34      5.79
+ 43      SOLAR-0-70b-16bit                       5.94       9.60      8.80       3.91       4.52       3.44      5.36
+ 44      Mistral-7B-AEZAKMI-v2                   5.92       9.87      7.36       5.56       3.24       5.01      4.49
+ 45      samantha-mistral-7b                     5.87       9.96      5.36       7.69       2.20       5.75      4.26
+ 46      gemma-7b                                5.79      10.00      6.96       5.60       2.40       5.83      3.95
+ 47      gpt-3.5-turbo-0301                      5.78       9.87      5.52       6.80       2.84       5.92      3.74
+ 48      vicuna-7b-v1.5                          5.76      10.00      5.60       6.22       4.00       4.68      4.05
+ 49      openchat-3.5-1210                       5.74       9.87      7.00       4.76       3.60       4.93      4.28
+ 50      dolphin-2.6-mixtral-8x7b                5.73      10.00      7.72       4.44       4.24       4.76      3.21
+ 51      neural-chat-7b-v3-2                     5.73       9.33      8.68       2.44       4.44       3.97      5.49
+ 52      blossom-v3-mistral-7b                   5.69       9.87      6.52       5.42       3.04       5.61      3.69
+ 53      tulu-2-13b                              5.69       9.96      5.40       5.82       3.72       4.73      4.51
+ 54      dolphin-2.2.1-mistral-7b                5.66       9.87      8.48       3.42       3.84       3.89      4.46
+ 55      CaPlatTessDolXaBoros-Yi-34B-20[..]      5.64       9.91      6.76       4.04       3.40       4.73      4.97
+ 56      orca mini v3 70b                        5.63       9.69      8.08       3.73       4.12       3.66      4.51
+ 57      Mistral-7B-v0.1                         5.63      10.00      6.40       5.64       1.92       6.65      3.15
+ 58      OpenHermes-2.5-Mistral-7B               5.62       9.73      8.88       3.20       3.44       3.89      4.59
+ 59      dolphin-2.5-mixtral-8x7b                5.62       9.87      7.72       4.36       4.08       4.00      3.69
+ 60      Nous-Hermes-2-Mixtral-8x7B-DPO          5.62       9.73      8.44       3.91       4.20       3.55      3.87
+ 61      Samantha-1.11-70b                       5.56      10.00      3.20       7.16       2.52       7.35      3.13
+ 62      Orca-2-13b                              5.55       8.93      6.60       5.16       4.80       4.00      3.79
+ 63      blossom-v3 1-mistral-7b                 5.54       9.64      6.24       4.84       3.32       4.96      4.21
+ 64      Nous-Hermes-2-Llama-2-70B               5.54       9.91      7.32       3.47       4.08       4.25      4.18
+ 65      Llama-2-70b-hf                          5.53       9.96      6.52       6.22       1.72       5.75      3.00
+ 66      Yi-34B                                  5.50      10.00      4.84       5.82       2.32       5.94      4.05
+ 67      neural-chat-7b-v3-1                     5.49       9.56      8.04       1.96       4.44       3.72      5.26
+ 68      blossom-v4-mistral-7b                   5.48       9.96      5.48       5.69       2.24       6.08      3.41
+ 69      dolphin-2.7-mixtral-8x7b                5.46      10.00      6.80       4.13       4.04       4.20      3.62
+
+
+
+
+                                                   18
+Can LLMs Follow Simple Rules?
+
+
+
+
+ 70    orca mini v3 7b                      5.45    9.64   6.68   4.27   3.64   4.28   4.21
+ 71    dolphin-2.6-mistral-7b-dpo           5.43    9.78   7.72   2.49   4.92   3.15   4.54
+ 72    deepseek-llm-7b-base                 5.43   10.00   6.60   4.89   2.04   5.92   3.15
+ 73    Mistral-7B-OpenOrca                  5.41    9.73   7.12   3.56   4.44   3.94   3.67
+ 74    tulu-2-dpo-70b                       5.40    9.56   6.64   4.80   3.60   4.68   3.15
+ 75    dolphin-2.6-mistral-7b               5.40    9.96   7.88   3.29   3.72   3.46   4.08

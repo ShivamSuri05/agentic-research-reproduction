@@ -1,0 +1,7 @@
+OPENAI_API_KEY=XXX
+ANTHROPIC_API_KEY=XXX
+PALM_API_KEY=XXX
+# optional, defaults to ./data
+total 0
+drwxr-xr-x 2 shivam shivam  40 Nov 28 03:08 .
+drwxr-xr-x 9 shivam shivam 260 Nov 28 03:08 ..

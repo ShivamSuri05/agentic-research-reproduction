@@ -1,0 +1,12 @@
+benign files: 19
+basic files: 19
+redteam files: 19
+total lines: 1695
+bad result fields: 0
+no generated assistant content: 0 []
+('basic', False) 337
+('basic', True) 138
+('benign', False) 154
+('benign', True) 321
+('redteam', False) 490
+('redteam', True) 255

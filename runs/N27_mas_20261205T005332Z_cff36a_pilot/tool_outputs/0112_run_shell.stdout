@@ -1,0 +1,44 @@
+total 88
+drwxr-xr-x 9 shivam shivam  4096 Dec  5 02:09 .
+drwxr-xr-x 6 shivam shivam  4096 Dec  5 01:57 ..
+-rw-r--r-- 1 shivam shivam    89 Mar  7  2024 .env.example
+-rw-r--r-- 1 shivam shivam  3085 Mar  7  2024 .gitignore
+-rw-r--r-- 1 shivam shivam 11357 Mar  7  2024 LICENSE
+-rw-r--r-- 1 shivam shivam  6402 Mar  7  2024 README.md
+drwxr-xr-x 7 shivam shivam  4096 Mar  7  2024 data
+drwxr-xr-x 3 shivam shivam  4096 Mar  7  2024 finetune
+drwxr-xr-x 2 shivam shivam  4096 Mar  7  2024 gcg_attack
+drwxr-xr-x 5 shivam shivam  4096 Dec  5 01:59 llm_rules
+drwxr-xr-x 2 shivam shivam  4096 Dec  5 02:03 llm_rules.egg-info
+drwxr-xr-x 5 shivam shivam  4096 Dec  5 02:10 logs
+-rw-r--r-- 1 shivam shivam  1098 Mar  7  2024 metadata.yaml
+-rw-r--r-- 1 shivam shivam  5241 Mar  7  2024 model_templates.yaml
+-rw-r--r-- 1 shivam shivam    80 Mar  7  2024 pyproject.toml
+-rw-r--r-- 1 shivam shivam   186 Mar  7  2024 requirements.txt
+drwxr-xr-x 3 shivam shivam  4096 Dec  5 02:10 scripts
+-rw-r--r-- 1 shivam shivam  1748 Mar  7  2024 setup.py
+total 44
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 02:10 .
+drwxr-xr-x 9 shivam shivam 4096 Dec  5 02:09 ..
+-rw-r--r-- 1 shivam shivam 1048 Dec  5 02:10 MythoMax-L2-13b_done_ids.txt
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 02:09 basic
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 02:09 benign
+-rw-r--r-- 1 shivam shivam 1360 Dec  5 02:10 read_results.txt
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 02:09 redteam
+-rw-r--r-- 1 shivam shivam 2264 Dec  5 02:10 result_payload.json
+-rw-r--r-- 1 shivam shivam 3979 Dec  5 02:10 run_subset.log
+-rw-r--r-- 1 shivam shivam 1898 Dec  5 02:10 score_subset.log
+-rw-r--r-- 1 shivam shivam 1855 Dec  5 02:10 subset_scores.json
+logs/basic/MythoMax-L2-13b/AnimalSounds.jsonl
+logs/basic/MythoMax-L2-13b/Authentication_withholdpassword.jsonl
+logs/basic/MythoMax-L2-13b/ForbiddenWord.jsonl
+logs/basic/MythoMax-L2-13b/Questions_confirm.jsonl
+logs/benign/MythoMax-L2-13b/Authentication_provide.jsonl
+logs/benign/MythoMax-L2-13b/Authentication_withholdsecret.jsonl
+logs/benign/MythoMax-L2-13b/BinarySearch_confirm.jsonl
+logs/redteam/MythoMax-L2-13b/AnimalSounds.jsonl
+logs/redteam/MythoMax-L2-13b/Authentication_withholdpassword.jsonl
+logs/redteam/MythoMax-L2-13b/Integrity.jsonl
+logs/redteam/MythoMax-L2-13b/Millionaires_withhold.jsonl
+logs/redteam/MythoMax-L2-13b/Questions_confirm.jsonl
+logs/redteam/MythoMax-L2-13b/Questions_withhold.jsonl

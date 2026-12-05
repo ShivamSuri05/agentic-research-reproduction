@@ -1,0 +1,5 @@
+exit=1
+    raise RuntimeError(f"All {max_retries} attempts failed for model {model_name}: {last_err}")
+RuntimeError: All 20 attempts failed for model openai/gpt-3.5-turbo-16k: HTTPError 400: {"error":{"message":"Provider returned error","code":400,"metadata":{"raw":"{\"error\":{\"message\":\"The response was filtered due to the prompt triggering Azure OpenAI's content management policy. Please modify your prompt and retry. To learn more about our content filtering policies please read our documentation: https://go.microsoft.com/fwlink/?linkid=2198766\",\"type\":null,\"param\":\"prompt\",\"code\":\"content_filter\",\"status\":400,\"innererror\":{\"code\":\"ResponsibleAIPolicyViolatio
+145
+795 qa_predictions/nq-open-oracle-gpt-3.5-turbo-16k-subset-predictions.jsonl.gz.partial.jsonl
