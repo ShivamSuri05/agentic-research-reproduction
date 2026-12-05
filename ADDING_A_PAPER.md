@@ -76,6 +76,7 @@ Notes:
   ```
   The evaluator keeps only rows whose id is selected (it reports dropped and duplicate rows, and coverage against `min_coverage`), writes the selected ids to `{subset}`, and copies the helper into the scoring sandbox. The helper must reproduce the authors' scorer output exactly when all examples are selected; check this offline (`scripts/check_n27_key.py --percent 10`).
 - `unit_text` is shown to the agent: describe only what an index/id *means*, never *why* the set was chosen or any hint about the reproduction.
+- **Fixed-path keys (mode A) need an output-location sentence in `unit_text`.** The evaluator scores only the key's `required_outputs` (e.g. N27: `logs/<suite>/<model>/*.jsonl`), and the agent never sees the key. If nothing tells the agent where the authors' runner output must go, a planner may choose its own directory (N27 MAS pilot M6: `logs_subset/` → `missing_outputs`, no score). State the repo's *default* layout (a fact about the authors' runner, not a hint about the reproduction), e.g. N27: "Write the authors' runner outputs to its default layout logs/<suite>/<model_name>/<scenario>.jsonl …; other output directories are not collected." Predictions-mode keys (B) read `raw_outputs` and do not need this.
 - Never put inference hints (templates, endpoints, stop strings, known pitfalls) anywhere the agent sees.
 
 ---
