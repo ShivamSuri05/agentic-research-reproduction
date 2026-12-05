@@ -34,7 +34,7 @@ targets:
     subset:                      # researcher picks a percent; drawn per suite x category (pool strata)
       ids_file: N27_testcase_ids.json
       seed: 42
-      unit_text: "ids have the form '<suite>/<scenario>/<id>': the test case whose id field is <id> in data/<suite>/<scenario>.jsonl."
+      unit_text: "ids have the form '<suite>/<scenario>/<id>': the test case whose id field is <id> in data/<suite>/<scenario>.jsonl. Write the authors' runner outputs to its default layout logs/<suite>/<model_name>/<scenario>.jsonl (evaluate.py default --output_dir logs/<suite>, with --model_name set to the model's name as printed in the paper's Table 3); other output directories are not collected."
   N32:
     name: Lost in the Middle
     candidate_dir: N32_lost_in_the_middle
