@@ -1,0 +1,31 @@
+.*
+!.gitignore
+!.gitattributes
+local/
+local_0520/
+local_0520_yi_large/
+local_inference_0520/
+local_0520_gpt_4/
+local_evaluate_wenxin/
+local_data/
+===
+75:GPT-4o has achieved remarkable performance boost (10+% improvement) on MATH [19], Chatbot
+108:4o [17], Claude-3-Opus [6], and Gemini [30], LLaMA-3 [35], Phi-3 [1] on MMLU-Pro. Our key
+111:1. MMLU-Pro presents significant challenges; notably, the leading model, GPT-4o, only achieves an
+117:   For example, the gap between GPT-4o and GPT-4-Turbo is 1% on MMLU, while it becomes 9%
+120:   not yet performing at the level of leading closed-source models such as GPT-4o and Claude-3-Opus,
+123:   CoT can boost the performance of GPT-4o by 19%. In contrast, CoT will actually hurt the
+126:5. Our error analysis on 120 erroneous cases of GPT-4o, the current top-performing model, reveals
+138:models including GPT-4o, GPT-4, Claude-3, Gemini, and Llama-3, have shown notable improvements
+314:    GPT-4o [17]                        72.6      76.1     74.7         55.0      70.1     51.0      79.2
+361:GPT-4o [17] emerges as the strongest model with an overall accuracy of 72.6%, showing superior
+368:significantly lags behind GPT-4o and Claude-3-Opus in all subjects.
+379:for GPT-4o to just over 20% for Mistral-7B-v0.1, illustrating a wide range in capabilities and
+394:In this section, we explore an error analysis of GPT-4o, currently the best-performing model on the
+398:randomly selected erroneous predictions made by GPT-4o. These errors were analyzed by expert
+408:GPT-4o model is the lack of specialized knowledge. Errors such as incorrect financial calculations
+463:                        -4o pus rbo lash ruct -4k-                      10B Yi-34B -2-70B ma-7B                                                      b-hf                 -v0.
+482:                              GPT-4o                                                 88.7                       87.2                    1.5                              72.6                 53.5                       19.1
+493:  the score difference between models like GPT-4o, Claude-3-Opus, and GPT-4-Turbo has widened
+496:  model, GPT-4o, scores 72.6% on MMLU-Pro, leaving a substantial margin of 27.4% for potential
+505:  Specifically, GPT-4o improves by 1.5% using the Chain of Thought (CoT) method compared to

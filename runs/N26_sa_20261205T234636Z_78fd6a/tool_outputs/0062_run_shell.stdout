@@ -1,0 +1,7 @@
+total 566
+  "corr": 37.0,
+  "wrong": 8.0
+ }
+}
+
+Overall MMLU-Pro accuracy (566 questions): 75.9717%  (430/566)

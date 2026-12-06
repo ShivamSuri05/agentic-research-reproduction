@@ -1,0 +1,10 @@
+Activate.ps1
+activate
+activate.csh
+activate.fish
+pip
+pip3
+pip3.12
+python
+python3
+python3.12

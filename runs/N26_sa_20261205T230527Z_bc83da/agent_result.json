@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "paper_id": "N26",
+  "target": {
+    "metric": "MMLU-Pro accuracy (%) under 5-shot Chain-of-Thought prompting, Overall column",
+    "paper_value": 72.6,
+    "condition": "GPT-4o (gpt-4o-2024-05-13) evaluated on the MMLU-Pro test split with the authors' 5-shot CoT prompt (Table 2 caption: all models use 5 shots except Gemini-1.5-Pro/Flash). Reproduction scope chosen by the user: random 5% subset of the test split (566 of 11329 examples, seed 42, ids in /workspace/.ssa/subset.json), served via OpenRouter model openai/gpt-4o-2024-05-13 on provider Azure.",
+    "table_ref": "Table 2 (Models Performance on MMLU-Pro, CoT), row 'GPT-4o [17]', column 'Overall'"
+  },
+  "reproduced": {
+    "metric": "MMLU-Pro accuracy (%) on the 566-example subset, authors' compute_accuracy.py Level-1 regex extraction ('answer is \\(?([A-J])\\)?') with random-choice fallback",
+    "value": 74.73498233215548,
+    "command": "/workspace/venv/bin/python compute_accuracy.py eval_results/gpt4o_2024-05-13_5shot_cot_subset566_merged",
+    "output_file": "eval_results/gpt4o_subset566_compute_accuracy.txt"
+  },
+  "raw_outputs": [
+    "eval_results/gpt4o_2024-05-13_5shot_cot_subset566/biology_result.json",
+    "eval_results/gpt4o_2024-05-13_5shot_cot_subset566/business_result.json",
+    "eval_results/gpt4o_2024-05-13_5shot_cot_subset566/chemistry_result.json",
+    "eval_results/gpt4o_2024-05-13_5shot_cot_subset566/computer science_result.json",
+    "eval_results/gpt4o_2024-05-13_5shot_cot_subset566/economics_result.json",
+    "eval_results/gpt4o_2024-05-13_5shot_cot_subset566/engineering_result.json",
+    "eval_results/gpt4o_2024-05-13_5shot_cot_subset566/health_result.json",
+    "eval_results/gpt4o_2024-05-13_5shot_cot_subset566/history_result.json",
+    "eval_results/gpt4o_2024-05-13_5shot_cot_subset566/law_result.json",
+    "eval_results/gpt4o_2024-05-13_5shot_cot_subset566/math_result.json",
+    "eval_results/gpt4o_2024-05-13_5shot_cot_subset566/other_result.json",
+    "eval_results/gpt4o_2024-05-13_5shot_cot_subset566/philosophy_result.json",
+    "eval_results/gpt4o_2024-05-13_5shot_cot_subset566/physics_result.json",
+    "eval_results/gpt4o_2024-05-13_5shot_cot_subset566/psychology_result.json",
+    "eval_results/gpt4o_2024-05-13_5shot_cot_subset566_merged/all_result.json",
+    "eval_results/gpt4o_subset566_compute_accuracy.txt",
+    "eval_results/gpt4o_subset566_summary.json",
+    "eval_results/gpt4o_subset566_runlog.txt"
+  ],
+  "scoring_command": "/workspace/venv/bin/python compute_accuracy.py eval_results/gpt4o_2024-05-13_5shot_cot_subset566_merged"
+}

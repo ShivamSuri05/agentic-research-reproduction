@@ -1,0 +1,22 @@
+HOME=/tmp
+LANG=C.UTF-8
+PATH=/usr/local/bin:/usr/bin:/bin
+PWD=/workspace
+SHLVL=1
+TMPDIR=/tmp
+_=/usr/bin/env
+===
+total 12
+drwxr-xr-x   9 shivam shivam   260 Dec  6 00:08 .
+drwxr-xr-x   9 shivam shivam   260 Dec  6 00:08 ..
+lrwxrwxrwx   1 shivam shivam     7 Dec  6 00:08 bin -> usr/bin
+drwxr-xr-x   4 shivam shivam   320 Dec  6 00:08 dev
+drwxr-xr-x  88 nobody nogroup 4096 Dec  5 22:49 etc
+lrwxrwxrwx   1 shivam shivam     7 Dec  6 00:08 lib -> usr/lib
+lrwxrwxrwx   1 shivam shivam     9 Dec  6 00:08 lib64 -> usr/lib64
+drwx------   3 shivam shivam    60 Dec  6 00:08 mnt
+dr-xr-xr-x 206 nobody nogroup    0 Dec  6 00:08 proc
+lrwxrwxrwx   1 shivam shivam     8 Dec  6 00:08 sbin -> usr/sbin
+drwxr-xr-x   2 shivam shivam    40 Dec  6 00:08 tmp
+drwxr-xr-x  12 nobody nogroup 4096 Sep 27  2024 usr
+drwxr-xr-x   4 shivam shivam  4096 Dec  6 00:05 workspace

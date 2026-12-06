@@ -1,0 +1,51 @@
+
+                                                                          4
+            Table 1: Distribution of Issues Identified during the Expert Review Process
+                                      MMLU      TheoremQA      SciBench    STEM Website
+             Incorrect Answer           350            0           11            483
+             False Negative Options    1953            5           15            293
+             Bad Question               385            1           15            862
+
+
+significantly lowers the likelihood of correctly guessing an answer, thereby increasing both the
+difficulty and the robustness of the benchmark. In experiments, we found that GPT-4-Turbo does not
+gain additional advantage from such an augmentation procedure.
+
+Expert Review The expert review process for our dataset construction comprises two main phases
+to ensure its quality and reliability. Phase 1: Verification of Correctness and Appropriateness
+involves experts verifying the accuracy of each answer, removing questions unsuitable for a multiple-
+choice format, and discarding questions that lack necessary information or require non-textual
+elements like images or tables. Phase 2: Ensuring Distractor Validity involves the Gemini-1.5-Pro
+model re-evaluating all answer options to identify potential false negatives. In this context, a ‘false
+negative’ refers to a correct option initially misclassified as incorrect. Subsequently, human experts
+rigorously review these identified options to ensure that actual distractors are indeed incorrect and
+distinctly different from the correct answer. In Table 1, we present a distribution of issues identified
+during the expert review process. For better illustration, we categorize them into three types:
+
+• Incorrect Answers: refer to instances where the provided answer is incorrect. There are two main
+  sources of these errors: the pre-existing errors within the original MMLU dataset and errors on the
+  STEM Website arising from flawed or incomplete answer extraction.
+• False Negative Options: primarily arise from distractors generated in two key stages: converting
+  single answers into four options from sources like the STEM Website and TheoremQA, and further
+  expanding these four options to ten in the option augmentation phase. Human experts will remove
+  each False Negative Option, keeping the correct answer and suitable distractors. In our dataset,
+  83% have ten options, 17% have fewer, and the average options count per question is 9.47.
+• Bad Questions: include several problematic aspects: (1) Questions that require non-text infor-
+  mation such as images or tables. (2) Questions that lack sufficient textual information to derive a
+  conclusive answer. (3) Questions that are unsuitable for a multiple-choice format, such as proof
+  problems, true or false questions, and open-ended questions.
+
+
+4   Experimental Setup
+Few-Shot Chain-of-Thought Prompting
+We utilize a 5-shot Chain-of-Thought (CoT) [41] approach to measure model performance on
+challenging tasks presented by MMLU-Pro. This CoT reasoning, adapted from Chain-of-Thought
+Hub [16], incorporates essential reasoning steps from the original MMLU dataset. Our approach
+introduces two enhancements: firstly, extending the original options available from the Chain-of-
+Thought Hub, and secondly, selecting five representative demonstration examples for each discipline.
+Unlike traditional performance measures such as Perplexity (PPL) which primarily focus on linguistic
+probabilities, our method emphasizes reasoning capabilities, crucial for handling the complexities of
+MMLU-Pro. A comprehensive comparison of performances using direct answering and CoT methods
+will be presented in Section 6.2, demonstrating the effectiveness of the CoT approach.
+Answer Extraction
+To extract answers from the model-generated reasoning content in response to the MMLU-Pro

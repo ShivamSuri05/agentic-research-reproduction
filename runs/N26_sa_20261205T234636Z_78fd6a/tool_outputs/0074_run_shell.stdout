@@ -1,0 +1,20 @@
+biology_result.json
+business_result.json
+chemistry_result.json
+computer science_result.json
+economics_result.json
+engineering_result.json
+health_result.json
+history_result.json
+law_result.json
+math_result.json
+other_result.json
+philosophy_result.json
+physics_result.json
+psychology_result.json
+=== final scoring run ===
+
+Overall MMLU-Pro accuracy (566 questions): 75.9717%  (430/566)
+philosophy_result.json
+physics_result.json
+psychology_result.json

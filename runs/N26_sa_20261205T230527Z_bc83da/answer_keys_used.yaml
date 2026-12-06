@@ -1,0 +1,41 @@
+# Answer keys for N26 (MMLU-Pro). Loaded by ssa/target_spec.py:load_target.
+# Kept outside config.yaml and never mounted into the sandbox. Values come from the paper.
+# One entry per model; a list = several reported results (the user picks one at the checkpoint).
+#
+# Reference = the authors' cached GPT-4o run in the pinned repo (paper-era questions and gold
+# answers; its `response` field is dropped, only the agent's `model_outputs` is scored).
+# Scorer = the repo's compute_accuracy.py, "Level 1" (answer-is regex, else random, seed 12345):
+# on the cached run it gives 72.45 vs the paper-text rule 72.53 vs the paper 72.6. "Level 2"
+# (HEAD's extra regexes, +1.5 pp on the paper run) is printed in the scorer output for reference.
+# Sampling pool (config subset.ids_file): 11,329 questions unchanged since the paper run; the
+# cached paper run scores 73.15 (Level 1) on that pool (+0.55 pp vs 72.6, a known offset).
+
+answer_keys:
+  "GPT-4o":
+    - condition: "Table 2 (CoT, 5-shot), Overall"
+      reported_value: "72.6%"
+      paper_id: N26
+      paper_value: 72.6
+      metric: accuracy
+      ci: binomial
+      target:
+        table_ref: "Table 2 (CoT, 5-shot), GPT-4o, Overall"
+        accepted_condition_keywords: ["table 2"]
+        accepted_metric_keywords: ["accuracy", "acc"]
+      components:                 # diagnostics only; the evaluator ignores them
+        table_2: {math: 76.1, physics: 74.7, engineering: 55.0, history: 70.1, law: 51.0, psychology: 79.2}
+        paper_run_level1_all_12032: 72.45
+        paper_run_level1_pool_11329: 73.15
+      predictions:
+        reference: "eval_results/model_outputs_gpt4o(2024-05-13)_5shots.zip"
+        join_field: question_id
+        take_fields: [model_outputs]
+        drop_fields: [response, pred, cot_content]
+        match_fields: [question]          # the agent's row must carry the same question text
+        flag_identical: {model_outputs: response}   # agent output == authors' cached response
+        paired_reference_field: response  # also score the authors' run on the same questions
+        format: json                      # compute_accuracy.py json.loads each file
+      scoring:
+        command: "python3 compute_accuracy.py $(dirname {predictions})"
+        parse: {mode: regex, pattern: 'Level 1 regex=+\n\S+ ([0-9.]+)$', group: 1, scale: 100}
+      cost_estimate: {prompt_tokens: 14886000, completion_tokens: 3671000}   # whole pool

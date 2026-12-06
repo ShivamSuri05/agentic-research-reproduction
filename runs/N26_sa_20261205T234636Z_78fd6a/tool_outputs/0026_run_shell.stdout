@@ -1,0 +1,9 @@
+total 12
+drwxr-xr-x 2 shivam shivam 4096 Dec  6 00:50 .
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 00:50 ..
+-rw-r--r-- 1 shivam shivam  125 Dec  6 00:50 script_0023.py
+/workspace/repo/.gitignore
+PATH=/usr/local/bin:/usr/bin:/bin
+HOME=/tmp
+TMPDIR=/tmp
+LANG=C.UTF-8

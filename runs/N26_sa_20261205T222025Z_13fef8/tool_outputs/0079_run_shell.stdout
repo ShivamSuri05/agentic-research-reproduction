@@ -1,0 +1,15 @@
+n 566 unique 566 corr 416 acc 0.734982332155477 none 6
+biology 42 45 93.3
+business 32 40 80.0
+chemistry 38 54 70.4
+computer science 12 17 70.6
+economics 30 36 83.3
+engineering 20 47 42.6
+health 29 42 69.0
+history 18 20 90.0
+law 26 50 52.0
+math 49 59 83.1
+other 24 32 75.0
+philosophy 14 20 70.0
+physics 45 59 76.3
+psychology 37 45 82.2

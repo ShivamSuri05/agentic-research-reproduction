@@ -1,0 +1,14 @@
+PATH=/usr/local/bin:/usr/bin:/bin
+HOME=/tmp
+TMPDIR=/tmp
+LANG=C.UTF-8
+---
+/etc/console-setup/cached_setup_keyboard.sh
+/etc/apt/keyrings
+/etc/apt/trusted.gpg.d/ubuntu-keyring-2018-archive.gpg
+/etc/apt/trusted.gpg.d/ubuntu-keyring-2012-cdimage.gpg
+/etc/init.d/keyboard-setup.sh
+/etc/apparmor.d/abstractions/ssl_keys
+/etc/apparmor.d/keybase
+/etc/rcS.d/S01keyboard-setup.sh
+/etc/default/keyboard

@@ -1,0 +1,281 @@
+    return GLOBAL_TOKENIZER
+
+
+# -------------------------------------------------------------------------
+# File Lock & Shared State
+# -------------------------------------------------------------------------
+file_lock = threading.Lock()
+GLOBAL_QUIT_REQUESTED = False
+SCROLL_OFFSET = 0
+INPUT_PROMPT_ACTIVE = False
+AUTO_SCROLL = True  # auto-follow active questions; disabled on manual scroll
+
+
+# -------------------------------------------------------------------------
+# API Client
+# -------------------------------------------------------------------------
+def get_async_client():
+    return AsyncOpenAI(api_key=API_KEY, base_url=args.url, timeout=3600.0)
+
+
+# -------------------------------------------------------------------------
+# Data Loading & Preprocessing
+# -------------------------------------------------------------------------
+def load_mmlu_pro():
+    dataset = load_dataset("TIGER-Lab/MMLU-Pro")
+    test_df, val_df = dataset["test"], dataset["validation"]
+    return preprocess(test_df), preprocess(val_df)
+
+
+def preprocess(raw):
+    cleaned = []
+    for each in raw:
+        opts = [opt for opt in each["options"] if opt != "N/A"]
+        each["options"] = opts
+        cleaned.append(each)
+    grouped = {}
+    for each in cleaned:
+        grouped.setdefault(each["category"], []).append(each)
+    return grouped
+
+
+def format_example(question, options, cot_content=""):
+    if not cot_content:
+        cot_content = "Let's think step by step."
+    if cot_content.startswith("A: "):
+        cot_content = cot_content[3:]
+    example = f"Question: {question}\nOptions: "
+    choice_map = "ABCDEFGHIJ"
+    for i, opt in enumerate(options):
+        example += f"{choice_map[i]}. {opt}\n"
+    if cot_content:
+        example += f"Answer: {cot_content}\n\n"
+    else:
+        example += "Answer: "
+    return example
+
+
+def extract_answer(text):
+    for pattern in _PATTERNS:
+        if matches := re.findall(pattern, text):
+            return matches[-1]
+    return None
+
+
+# -------------------------------------------------------------------------
+# Exceptions
+# -------------------------------------------------------------------------
+class MaxTokensExceeded(Exception):
+    pass
+
+
+class MissingUsageError(Exception):
+    pass
+
+
+# -------------------------------------------------------------------------
+# Active Question Tracker (Display & State)
+# -------------------------------------------------------------------------
+class ActiveQuestionTracker:
+    def __init__(self, subject, total_questions, max_concurrent=4, loop=None):
+        self.subject = subject
+        self.total_questions = total_questions
+        self.max_concurrent = max_concurrent
+        self.completed = 0
+        self.start_time = time.time()
+        self.loop = loop
+        self.active_questions = {}  # q_num -> (task, start_time, stop_event, restart, kill, retry_count)
+        self.token_counts = {}
+        # FIX 2: Replace single last_token_time + EMA rate with a rolling-window deque per question.
+        # Each deque holds (timestamp, cumulative_token_count) samples.
+        self.token_history = {}  # q_num -> deque of (ts, cum_tokens)
+        self.token_rates = {}  # q_num -> computed tok/s (float)
+        self.stalled = {}
+        self.lock = threading.Lock()
+        self.keyboard_listener_active = True
+
+        # Wall State
+        self.question_results = {}
+        self.log_messages = []
+        self.last_render_time = 0
+        self.render_interval = (
+            1.0  # Reduced to 1 second to avoid interfering with input
+        )
+
+        # Cache terminal size
+        self.last_cols = 0
+        self.last_rows = 0
+
+        # Rich Live reference (set externally before first render)
+        self.live = None
+
+        # Animation state (features 9, 10)
+        self._spinner_idx = 0
+        self._stall_pulse = False  # flips each render tick
+
+        self.log(f"Starting {subject} ({total_questions} questions)")
+        self.log(
+            f"Controls: [Up/Down] Scroll (disables auto-scroll) | [r] restart | [k] kill | [q] quit"
+        )
+        if args.retry > 0:
+            self.log(f"Max token retries: {args.retry}")
+
+    # -----------------------------------------------------------------------
+    # State Mutators
+    # -----------------------------------------------------------------------
+    def log(self, message):
+        timestamp = time.strftime("%H:%M:%S")
+        self.log_messages.append(f"[{timestamp}] {message}")
+        if len(self.log_messages) > 50:
+            self.log_messages.pop(0)
+        buffer_log(message)
+
+    def start_question(self, question_num, task, stop_event):
+        with self.lock:
+            self.active_questions[question_num] = (
+                task,
+                time.time(),
+                stop_event,
+                False,
+                False,
+                0,
+            )
+            self.token_counts[question_num] = 0
+            self.token_history[question_num] = deque()
+            self.token_rates[question_num] = 0.0
+            self.stalled[question_num] = False
+            self.question_results[question_num] = "active"
+
+        buffer_update_question(
+            question_num,
+            status="active",
+            tokens=0,
+            rate=0.0,
+            stalled=False,
+            start_time=time.time(),
+        )
+
+    # FIX 2 & 3: `count_only` parameter prevents rate recalculation on the final
+    # usage_data flush (which would cause a spike: large token jump, near-zero dt).
+    # FIX 5: Resetting to 0 now also clears the history deque and rate.
+    def update_token(self, question_num, token_count, count_only=False):
+        rate = 0.0
+        with self.lock:
+            if question_num not in self.token_counts:
+                return
+            now = time.time()
+
+            if count_only or token_count == 0:
+                self.token_counts[question_num] = token_count
+                if token_count == 0:
+                    self.token_history[question_num] = deque()
+                    self.token_rates[question_num] = 0.0
+                self.stalled[question_num] = False
+                rate = self.token_rates.get(question_num, 0.0)
+                buffer_update_question(
+                    question_num, tokens=token_count, rate=rate, stalled=False
+                )
+                return
+
+            self.token_counts[question_num] = token_count
+
+            hist = self.token_history[question_num]
+            hist.append((now, token_count))
+            cutoff = now - _RATE_WINDOW_SECS
+            while hist and hist[0][0] < cutoff:
+                hist.popleft()
+
+            if len(hist) >= 2:
+                dt = hist[-1][0] - hist[0][0]
+                delta = hist[-1][1] - hist[0][1]
+                if dt > 0.05 and delta > 0:
+                    self.token_rates[question_num] = delta / dt
+            rate = self.token_rates.get(question_num, 0.0)
+
+            self.stalled[question_num] = False
+
+        buffer_update_question(
+            question_num, tokens=token_count, rate=rate, stalled=False
+        )
+
+    def set_stalled(self, question_num, stalled):
+        with self.lock:
+            if question_num in self.stalled:
+                self.stalled[question_num] = stalled
+        buffer_update_question(question_num, stalled=stalled)
+
+    def complete_question(self, question_num, token_count=None, success=True):
+        with self.lock:
+            if question_num in self.active_questions:
+                del self.active_questions[question_num]
+                self.token_counts.pop(question_num, None)
+                self.token_history.pop(question_num, None)
+                self.token_rates.pop(question_num, None)
+                self.stalled.pop(question_num, None)
+
+            status = "success" if success else "wrong"
+            self.question_results[question_num] = status
+            if success:
+                self.completed += 1
+
+        buffer_set_question_status(question_num, status)
+
+        if success:
+            self.log(f"Q{question_num} completed ({token_count} tokens)")
+        else:
+            self.log(f"Q{question_num} failed/wrong answer")
+
+    def kill_question(self, question_num):
+        with self.lock:
+            if question_num in self.active_questions:
+                task, start_time, stop_event, _, _, retry_count = self.active_questions[
+                    question_num
+                ]
+                self.active_questions[question_num] = (
+                    task,
+                    start_time,
+                    stop_event,
+                    False,
+                    True,
+                    retry_count,
+                )
+                if stop_event:
+                    stop_event.set()
+                self.log(f"Q{question_num} marked for kill")
+                return True
+            else:
+                self.log(f"Q{question_num} is not active")
+                return False
+
+    def restart_question(self, question_num):
+        with self.lock:
+            if question_num in self.active_questions:
+                task, start_time, stop_event, _, _, retry_count = self.active_questions[
+                    question_num
+                ]
+                self.active_questions[question_num] = (
+                    task,
+                    start_time,
+                    stop_event,
+                    True,
+                    False,
+                    retry_count,
+                )
+                if stop_event:
+                    stop_event.set()
+                self.log(f"Q{question_num} marked for restart")
+                return True
+            else:
+                self.log(f"Q{question_num} is not active")
+                return False
+
+    def increment_retry_count(self, question_num):
+        with self.lock:
+            if question_num in self.active_questions:
+                task, start_time, stop_event, restart_flag, kill_flag, retry_count = (
+                    self.active_questions[question_num]
+                )
+                retry_count += 1
+                self.active_questions[question_num] = (
+                    task,
+                    start_time,

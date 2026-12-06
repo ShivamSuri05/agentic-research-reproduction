@@ -1,0 +1,361 @@
+                    start_time,
+                    stop_event,
+                    restart_flag,
+                    kill_flag,
+                    retry_count,
+                )
+                return retry_count
+        return 0
+
+    def get_retry_count(self, question_num):
+        with self.lock:
+            if question_num in self.active_questions:
+                _, _, _, _, _, retry_count = self.active_questions[question_num]
+                return retry_count
+        return 0
+
+    def get_flags(self, question_num):
+        with self.lock:
+            if question_num in self.active_questions:
+                _, _, _, restart_flag, kill_flag, _ = self.active_questions[
+                    question_num
+                ]
+                return restart_flag, kill_flag
+            return False, False
+
+    def clear_flags(self, question_num):
+        with self.lock:
+            if question_num in self.active_questions:
+                task, start_time, stop_event, _, _, retry_count = self.active_questions[
+                    question_num
+                ]
+                self.active_questions[question_num] = (
+                    task,
+                    start_time,
+                    stop_event,
+                    False,
+                    False,
+                    retry_count,
+                )
+
+    def stop_all_questions(self):
+        with self.lock:
+            for question_num, (task, start_time, stop_event, _, _, _) in list(
+                self.active_questions.items()
+            ):
+                if stop_event:
+                    stop_event.set()
+                if task and not task.done() and self.loop:
+                    self.loop.call_soon_threadsafe(task.cancel)
+                self.token_counts.pop(question_num, None)
+                self.token_history.pop(question_num, None)
+                self.token_rates.pop(question_num, None)
+                self.stalled.pop(question_num, None)
+            self.active_questions.clear()
+            self.keyboard_listener_active = False
+        buffer_clear()
+
+    def any_stalled(self):
+        with self.lock:
+            return any(self.stalled.values())
+
+    def calculate_accuracy(self):
+        finished = [
+            v for v in self.question_results.values() if v in ("success", "wrong")
+        ]
+        total = len(finished)
+        if total == 0:
+            return 0.0
+        return sum(1 for v in finished if v == "success") / total * 100
+
+    # -----------------------------------------------------------------------
+    # Feature 8: age-based colour for active question cells
+    # -----------------------------------------------------------------------
+    def _age_style(self, elapsed_secs: float) -> str:
+        if elapsed_secs < 30:
+            return "white"
+        elif elapsed_secs < 90:
+            return "yellow"
+        elif elapsed_secs < 180:
+            return "color(208)"  # orange
+        else:
+            return "red"
+
+    # -----------------------------------------------------------------------
+    # FIX 4: Stall detection — called once per render tick so no extra thread needed.
+    # -----------------------------------------------------------------------
+    def _check_stalls(self, now: float):
+        """Mark questions stalled if their token history hasn't advanced recently."""
+        with self.lock:
+            for q_num, hist in self.token_history.items():
+                if not hist:
+                    # No samples yet (just started) — not stalled
+                    continue
+                last_ts = hist[-1][0]
+                if now - last_ts > _STALL_THRESHOLD_SECS:
+                    self.stalled[q_num] = True
+
+    # -----------------------------------------------------------------------
+    # Rich Rendering
+    # Feature 1 : two-column Layout (grid left, detail+log right)
+    # Feature 2 : active-questions detail Table  (right-top panel)
+    # Feature 3 : subject header wrapped in a Panel with border title
+    # Features 8,9,10 applied inside the grid and the detail table
+    # -----------------------------------------------------------------------
+    def get_renderable(self):
+        now = time.time()
+
+        # FIX 4: Detect stalls on every render tick (cheap, lock-free from caller's pov)
+        self._check_stalls(now)
+
+        try:
+            term_size = os.get_terminal_size()
+            cols = term_size.columns
+            rows = term_size.lines
+            self.last_cols, self.last_rows = cols, rows
+        except OSError:
+            cols = self.last_cols or 80
+            rows = self.last_rows or 24
+
+        # Advance animation state once per render tick
+        self._spinner_idx += 1
+        self._stall_pulse = not self._stall_pulse
+        spinner_char = SPINNER_FRAMES[self._spinner_idx % len(SPINNER_FRAMES)]
+
+        # Thread-safe snapshot - read from global buffer
+        q_results = dict(self.question_results)
+        active_qs = dict(self.active_questions)
+
+        # Read active question state from global buffer
+        buffer_state = buffer_get_state_snapshot()
+        tok_counts = {q: s.get("tokens", 0) for q, s in buffer_state.items()}
+        tok_rates = {q: s.get("rate", 0.0) for q, s in buffer_state.items()}
+        stalled = {q: s.get("stalled", False) for q, s in buffer_state.items()}
+
+        log_msgs = buffer_get_log_snapshot()
+
+        correct = sum(1 for v in q_results.values() if v == "success")
+        wrong_count = sum(1 for v in q_results.values() if v == "wrong")
+        acc = self.calculate_accuracy()
+        elapsed = int(now - self.start_time)
+        total_rate = sum(tok_rates.values())
+        total_toks = sum(tok_counts.values())
+
+        # ----------------------------------------------------------------
+        # Feature 3: Header Panel
+        # ----------------------------------------------------------------
+        hdr = Text(justify="left")
+        hdr.append("Progress ", style="dim")
+        hdr.append(f"{correct}", style="bold green")
+        hdr.append(f"/{self.total_questions}   ", style="dim")
+        hdr.append("Acc ", style="dim")
+        hdr.append(f"{acc:.1f}%   ", style="bold yellow")
+        hdr.append("Wrong ", style="dim")
+        hdr.append(f"{wrong_count}   ", style="bold color(208)")
+        hdr.append("Elapsed ", style="dim")
+        hdr.append(f"{elapsed}s   ", style="dim")
+        hdr.append("Tokens ", style="dim")
+        hdr.append(f"{total_toks:,}   ", style="bold magenta")
+        hdr.append("∑tok/s ", style="dim")
+        hdr.append(f"{total_rate:.0f}", style="bold cyan")
+
+        header_panel = Panel(
+            hdr,
+            title=f"[bold white]MMLU-Pro[/bold white]  [bold cyan]{self.subject}[/bold cyan]",
+            border_style="cyan",
+            padding=(0, 1),
+        )
+
+        # ----------------------------------------------------------------
+        # Feature 2: Active Questions Detail Table (right-top)
+        # ----------------------------------------------------------------
+        active_table = Table(
+            show_header=True,
+            header_style="bold dim",
+            box=box.SIMPLE,
+            expand=True,
+            show_edge=False,
+            padding=(0, 1),
+        )
+        active_table.add_column("Q#", width=6, no_wrap=True)
+        active_table.add_column("Time", width=6, no_wrap=True)
+        active_table.add_column("Tokens", width=7, no_wrap=True)
+        active_table.add_column("Tok/s", width=6, no_wrap=True)
+        active_table.add_column("Retry", width=5, no_wrap=True)
+        active_table.add_column("", width=2, no_wrap=True)  # spinner / stall indicator
+
+        for q_num in sorted(active_qs.keys()):
+            _, q_start, _, _, _, retry_cnt = active_qs[q_num]
+            q_elapsed = now - q_start
+            tokens = tok_counts.get(q_num, 0)
+            rate = tok_rates.get(q_num, 0.0)
+            is_stalled = stalled.get(q_num, False)
+            age_sty = self._age_style(q_elapsed)
+
+            if is_stalled:
+                # Feature 10: pulse row style between bold-red and dim-red
+                row_style = (
+                    Style(bold=True, color="red")
+                    if self._stall_pulse
+                    else Style(color="dark_red")
+                )
+                indicator = Text("!", style="bold red")
+            else:
+                row_style = Style(color=age_sty)
+                indicator = Text(spinner_char, style="green")  # Feature 9
+
+            active_table.add_row(
+                f"Q{q_num}",
+                f"{int(q_elapsed)}s",
+                str(tokens),
+                f"{rate:.0f}" if rate > 0 else "—",
+                str(retry_cnt) if retry_cnt > 0 else "—",
+                indicator,
+                style=row_style,
+            )
+
+        active_panel = Panel(
+            active_table,
+            title="[bold white]Active Questions[/bold white]",
+            border_style="blue",
+            padding=(0, 0),
+        )
+
+        # ----------------------------------------------------------------
+        # Log panel (right-bottom)
+        # ----------------------------------------------------------------
+        log_text = Text()
+        log_height = 10
+        for msg in log_msgs[max(0, len(log_msgs) - log_height) :]:
+            clean = "".join(c for c in msg if c.isprintable())
+            log_text.append(clean + "\n", style="dim")
+
+        log_panel = Panel(
+            log_text,
+            title="[bold white]Messages[/bold white]",
+            border_style="blue",
+            padding=(0, 1),
+        )
+
+        # ----------------------------------------------------------------
+        # Question Grid (left panel)
+        # Features 8 (age color), 9 (spinner), 10 (stall pulse) on cells
+        # ----------------------------------------------------------------
+        # Estimate inner width of the left (~3/4) panel
+        left_inner_w = max(10, (cols * 3 // 4) - 4)
+        block_w = 7  # chars per grid cell: [###]xx (no symbols, tight)
+        grid_cols = max(1, left_inner_w // block_w)
+
+        # rows used: header(3) + footer(1) + grid-panel borders(2) = 6
+        content_height = max(1, rows - 6)
+        total_rows = (self.total_questions + grid_cols - 1) // grid_cols
+
+        global SCROLL_OFFSET, AUTO_SCROLL
+        max_scroll = max(0, total_rows - content_height)
+        SCROLL_OFFSET = max(0, min(SCROLL_OFFSET, max_scroll))
+
+        # Auto-scroll: keep lowest active question row in view
+        if AUTO_SCROLL and active_qs:
+            lowest_active_row = max((q_num - 1) // grid_cols for q_num in active_qs)
+            visible_end = SCROLL_OFFSET + content_height - 1
+            if lowest_active_row > visible_end:
+                SCROLL_OFFSET = min(max_scroll, lowest_active_row - content_height + 1)
+            elif lowest_active_row < SCROLL_OFFSET:
+                SCROLL_OFFSET = lowest_active_row
+
+        start_idx = SCROLL_OFFSET * grid_cols
+        end_idx = min(self.total_questions, start_idx + content_height * grid_cols)
+
+        grid_text = Text()
+        current_row_items = []
+
+        for q_idx in range(start_idx, end_idx):
+            q_num = q_idx + 1
+            status = q_results.get(q_num, "pending")
+            is_active = q_num in active_qs
+
+            item = Text(no_wrap=True)
+
+            if is_active:
+                _, q_start, _, _, _, retry_cnt = active_qs[q_num]
+                q_elapsed = now - q_start
+                tokens = tok_counts.get(q_num, 0)
+                is_stalled = stalled.get(q_num, False)
+                age_sty = self._age_style(q_elapsed)  # Feature 8
+
+                if is_stalled:
+                    # Feature 10: alternate between bg highlight and plain red
+                    if self._stall_pulse:
+                        item.append(
+                            f"{q_num:03d}",
+                            style=Style(bold=True, color="white", bgcolor="red"),
+                        )
+                        item.append(
+                            "!", style=Style(bold=True, color="white", bgcolor="red")
+                        )
+                    else:
+                        item.append(f"{q_num:03d}", style=Style(bold=True, color="red"))
+                        item.append("!", style=Style(bold=True, color="red"))
+                else:
+                    # q_num fixed white, spinner right of it, then token count age-colored
+                    if tokens >= 10000:
+                        tok_str = f"{tokens // 1000}"
+                    elif tokens >= 1000:
+                        tok_str = f"{tokens // 1000} "
+                    else:
+                        tok_str = f"{tokens:<3}"
+                    item.append(f"{q_num:03d}", style="white")
+                    item.append(spinner_char, style="green")
+                    item.append(tok_str[:3], style=age_sty)
+
+            elif status == "success":
+                item.append(f"{q_num:03d}", style="green")
+            elif status == "wrong":
+                item.append(f"{q_num:03d}", style="bold color(208)")
+            else:
+                item.append(f"{q_num:03d}", style="bright_black")
+
+            # Pad to fixed cell width
+            pad = block_w - len(item.plain)
+            if pad > 0:
+                item.append(" " * pad)
+
+            current_row_items.append(item)
+            if len(current_row_items) == grid_cols:
+                for it in current_row_items:
+                    grid_text.append_text(it)
+                grid_text.append("\n")
+                current_row_items = []
+
+        if current_row_items:
+            for it in current_row_items:
+                grid_text.append_text(it)
+            grid_text.append("\n")
+
+        if total_rows > content_height:
+            auto_tag = "[auto]" if AUTO_SCROLL else "[manual - ↑↓ or 'a' to re-enable]"
+            grid_text.append(
+                f"── Scroll {SCROLL_OFFSET}/{max_scroll} (↑/↓) {auto_tag} ──",
+                style="bright_black",
+            )
+
+        grid_panel = Panel(
+            grid_text,
+            title="[bold white]Question Wall[/bold white]",
+            border_style="bright_black",
+            padding=(0, 1),
+        )
+
+        # ----------------------------------------------------------------
+        # Footer controls bar (one line, no panel)
+        # ----------------------------------------------------------------
+        controls = Text(justify="center")
+        controls.append(" [r] ", style="bold yellow")
+        controls.append("restart  ", style="dim")
+        controls.append("[k] ", style="bold red")
+        controls.append("kill  ", style="dim")
+        controls.append("[↑↓] ", style="bold white")
+        controls.append("scroll  ", style="dim")
+        controls.append("[a] ", style="bold cyan")
+        auto_lbl = "auto-scroll ON " if AUTO_SCROLL else "auto-scroll OFF"
+        controls.append(auto_lbl + "  ", style="bold cyan" if AUTO_SCROLL else "dim")

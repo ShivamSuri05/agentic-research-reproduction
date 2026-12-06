@@ -1,0 +1,109 @@
+The following are multiple choice questions (with answers) about {$}. Think step by step and then finish your answer with "the answer is (X)" where X is the correct letter choice.
+
+
+====
+We employed 4 types of initial prompts and 6 types of example formats, resulting in a combination of 24 different prompt styles. This was done to test the impact of prompt variations on model performance in MMLU-Pro, thereby verifying the robustness of MMLU-Pro.
+
+Four types of initial prompts:
+
+1. Please read the following multiple-choice questions and provide the most likely correct answer based on the options given.
+2. You are an expert in {subject}. Below is a series of example questions (with answers) about {subject} for demonstration. You will be given a question at the end, after the examples, for you to answer. Think it step by step, and give your answer at the end.
+3. The following are multiple choice questions (with answers) about {subject}.
+4. You are a helpful assistant. Below is a series of example questions (with answers) about {subject} for demonstration. You will be given a question at the end, after the examples, for you to answer. First give step-by-step reasoning about how to solve the question. Then output the answer.
+
+
+Six types of example formats:
+----------------------
+example format:  1
+
+Question: The quantum efficiency of a photon detector is 0.1. If 100 photons are sent into the detector, one after the other, the detector will detect photons
+Options:
+(A) an average of 10 times, with an rms deviation of about 4
+(B) an average of 10 times, with an rms deviation of about 3
+(C) an average of 10 times, with an rms deviation of about 1
+(D) an average of 10 times, with an rms deviation of about 0.1
+
+Correct Answer:
+----------------------
+example format:  2
+
+**Question**: The quantum efficiency of a photon detector is 0.1. If 100 photons are sent into the detector, one after the other, the detector will detect photons
+Options:
+(A) an average of 10 times, with an rms deviation of about 4
+(B) an average of 10 times, with an rms deviation of about 3
+(C) an average of 10 times, with an rms deviation of about 1
+(D) an average of 10 times, with an rms deviation of about 0.1
+
+**Correct Answer**:
+----------------------
+example format:  3
+
+Q: The quantum efficiency of a photon detector is 0.1. If 100 photons are sent into the detector, one after the other, the detector will detect photons
+Options:
+(A) an average of 10 times, with an rms deviation of about 4
+(B) an average of 10 times, with an rms deviation of about 3
+====
+7:import argparse
+60:def buffer_log(message):
+68:def buffer_update_question(q_num, **kwargs):
+82:def buffer_set_question_status(q_num, status):
+89:def buffer_get_state_snapshot():
+94:def buffer_get_log_snapshot():
+99:def buffer_clear():
+116:def get_tokenizer():
+129:INPUT_PROMPT_ACTIVE = False
+136:def get_async_client():
+143:def load_mmlu_pro():
+149:def preprocess(raw):
+161:def format_example(question, options, cot_content=""):
+177:def extract_answer(text):
+199:    def __init__(self, subject, total_questions, max_concurrent=4, loop=None):
+245:    def log(self, message):
+252:    def start_question(self, question_num, task, stop_event):
+280:    def update_token(self, question_num, token_count, count_only=False):
+320:    def set_stalled(self, question_num, stalled):
+326:    def complete_question(self, question_num, token_count=None, success=True):
+347:    def kill_question(self, question_num):
+369:    def restart_question(self, question_num):
+391:    def increment_retry_count(self, question_num):
+409:    def get_retry_count(self, question_num):
+416:    def get_flags(self, question_num):
+425:    def clear_flags(self, question_num):
+440:    def stop_all_questions(self):
+457:    def any_stalled(self):
+461:    def calculate_accuracy(self):
+473:    def _age_style(self, elapsed_secs: float) -> str:
+486:    def _check_stalls(self, now: float):
+504:    def get_renderable(self):
+787:    def render_screen(self):
+807:def keyboard_listener(tracker, event_loop):
+811:        INPUT_PROMPT_ACTIVE, \
+838:    def read_key_nonblocking():
+864:    def drain_input():
+871:    def restore_terminal_and_get_input(prompt_text):
+929:                    INPUT_PROMPT_ACTIVE = True
+945:                    INPUT_PROMPT_ACTIVE = False
+949:                    INPUT_PROMPT_ACTIVE = True
+959:                        INPUT_PROMPT_ACTIVE = False
+1024:                    INPUT_PROMPT_ACTIVE = False
+1056:async def streaming_request(
+1149:def update_result(output_res_path):
+1173:def merge_result(res, curr):
+1185:def save_res(res, output_res_path):
+1197:def save_summary(category_record, output_summary_path):
+1225:async def evaluate_subject_async(
+1317:        async def enforce_start_delay():
+1327:        async def process_one(question_num, each):
+1524:            if not INPUT_PROMPT_ACTIVE:
+1569:    parser = argparse.ArgumentParser()
+1570:    parser.add_argument("--output_dir", "-o", type=str, default="eval_results/")
+1571:    parser.add_argument("--model_name", "-m", type=str, default="local")
+1572:    parser.add_argument("--assigned_subjects", "-a", type=str, default="all")
+1573:    parser.add_argument("--url", "-u", type=str, default="http://127.0.0.1:8080/")
+1574:    parser.add_argument("--num_workers", "-n", type=int, default=4)
+1575:    parser.add_argument("--retry", "-r", type=int, default=3)
+1576:    parser.add_argument("--max_tokens", type=int, default=32768)
+1577:    parser.add_argument("--retry_wrong", type=int, default=0)
+1578:    parser.add_argument("--save-thinking", action="store_true", default=False)
+1579:    parser.add_argument(
+1585:    parser.add_argument(

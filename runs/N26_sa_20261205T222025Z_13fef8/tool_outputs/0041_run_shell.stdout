@@ -1,0 +1,6 @@
+/bin/bash: line 1: nvidia-smi: command not found
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           5           0           1           7
+Swap:              2           0           2
+12
+/dev/sdd       1007G   30G  926G   4% /workspace

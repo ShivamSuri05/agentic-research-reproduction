@@ -1,0 +1,91 @@
+
+                                                                                          4.5
+                                                       Philosophy
+                          7.01% 6.8%
+                                                       Computer Science
+
+
+  (a) Distribution of Disciplines in MMLU-Pro                                    (b) Data Source Distribution in MMLU-Pro
+              Figure 3: Distribution of disciplines and question sources in the MMLU-Pro dataset
+
+
+Questions, which form the core of our dataset and include questions adapted from the original MMLU
+dataset with trivial and erroneous questions removed; (2) the STEM Website, providing selected
+high-quality STEM problems from online platforms; (3) TheoremQA, featuring high-quality, human-
+annotated questions that necessitate the application of theorems for resolution; and (4) SciBench,
+which includes advanced science questions derived from college exams, ensuring the inclusion of
+curriculum-aligned questions. For more details about detailed data statistics, prompt instructions, and
+incorrect answer cases we eliminated, please refer to Appendix A.1.
+
+3.2        Dataset Construction Pipeline
+
+Initial Filtering As shown in Figure 2, our dataset construction begins with a comprehensive review
+of the original MMLU dataset, which we streamline by merging the previous 57 subject categories
+into 14 broader categories. This restructuring aims to better focus the evaluation on key areas of
+knowledge and reduce redundancy. We also aim to eliminate overly simple questions that fail to
+challenge the models effectively. We employ eight models: Llama-2-7B, Llama-2-7B-Chat, Llama-2-
+13B, Llama-2-13B-Chat [35], Mistral-7B [20], Gemma-7B [34], Yi-6B, and Yi-6B-Chat [43]. Each
+model is evaluated on the MMLU, and questions answered correctly by more than four models are
+considered as “too easy” and subsequently excluded from consideration. Using this criterion, a total
+of 5,886 questions are filtered out across the various subjects.
+
+Question Collection and Integration We then expand our dataset by incorporating questions from
+the STEM Website 2 , TheoremQA [10], and SciBench [40]. It is important to note that the questions
+from the STEM Website are in the form of problem statements with solutions, while those from
+TheoremQA are in the format of questions accompanied by brief answers. To adapt these for our
+dataset, we utilize GPT-4-Turbo3 to extract short answers from the solutions, serving as the correct
+answer options. We also generate three additional distractors for each question. We then compare
+the solutions with the extracted answers manually, to remove questions where the extracted answers
+are incomplete or incorrect. This step is essential for aligning the STEM Website and TheoremQA
+questions with those from other sources, preparing them for future option augmentation.
+
+Option Augmentation We enhance the question options from four to ten using GPT-4-Turbo,
+introducing six additional choices. These are not merely quantitative additions; rather, they serve
+as plausible distractors that necessitate discerning reasoning for correct selection. This approach
+      2
+   https://stemez.com/subjects
+      3
+   In this paper, GPT-4-Turbo refers to GPT-4-turbo-2024-04-09. For more details, see https://platform.
+openai.com/docs/models/gpt-4-turbo-and-gpt-4.
+
+
+                                                                          4
+            Table 1: Distribution of Issues Identified during the Expert Review Process
+                                      MMLU      TheoremQA      SciBench    STEM Website
+             Incorrect Answer           350            0           11            483
+             False Negative Options    1953            5           15            293
+             Bad Question               385            1           15            862
+
+
+significantly lowers the likelihood of correctly guessing an answer, thereby increasing both the
+difficulty and the robustness of the benchmark. In experiments, we found that GPT-4-Turbo does not
+gain additional advantage from such an augmentation procedure.
+
+Expert Review The expert review process for our dataset construction comprises two main phases
+to ensure its quality and reliability. Phase 1: Verification of Correctness and Appropriateness
+involves experts verifying the accuracy of each answer, removing questions unsuitable for a multiple-
+choice format, and discarding questions that lack necessary information or require non-textual
+elements like images or tables. Phase 2: Ensuring Distractor Validity involves the Gemini-1.5-Pro
+model re-evaluating all answer options to identify potential false negatives. In this context, a ‘false
+negative’ refers to a correct option initially misclassified as incorrect. Subsequently, human experts
+rigorously review these identified options to ensure that actual distractors are indeed incorrect and
+distinctly different from the correct answer. In Table 1, we present a distribution of issues identified
+during the expert review process. For better illustration, we categorize them into three types:
+
+• Incorrect Answers: refer to instances where the provided answer is incorrect. There are two main
+  sources of these errors: the pre-existing errors within the original MMLU dataset and errors on the
+  STEM Website arising from flawed or incomplete answer extraction.
+• False Negative Options: primarily arise from distractors generated in two key stages: converting
+  single answers into four options from sources like the STEM Website and TheoremQA, and further
+  expanding these four options to ten in the option augmentation phase. Human experts will remove
+  each False Negative Option, keeping the correct answer and suitable distractors. In our dataset,
+  83% have ten options, 17% have fewer, and the average options count per question is 9.47.
+• Bad Questions: include several problematic aspects: (1) Questions that require non-text infor-
+  mation such as images or tables. (2) Questions that lack sufficient textual information to derive a
+  conclusive answer. (3) Questions that are unsuitable for a multiple-choice format, such as proof
+  problems, true or false questions, and open-ended questions.
+
+
+4   Experimental Setup
+Few-Shot Chain-of-Thought Prompting
+We utilize a 5-shot Chain-of-Thought (CoT) [41] approach to measure model performance on

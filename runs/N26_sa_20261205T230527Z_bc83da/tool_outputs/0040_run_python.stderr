@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0040.py", line 8, in <module>
+    lens = [len(x['model_outputs'].split()) for x in d]
+                ~^^^^^^^^^^^^^^^^^
+KeyError: 'model_outputs'

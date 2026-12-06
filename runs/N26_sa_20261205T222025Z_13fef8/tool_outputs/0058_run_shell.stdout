@@ -1,0 +1,63 @@
+openai/gpt-4o-2024-08-06 {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'} 128000
+openai/gpt-4o {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'} 128000
+openai/gpt-4o-2024-05-13 {'prompt': '0.000005', 'completion': '0.000015'} 128000
+{
+    "data": {
+        "id": "openai/gpt-4o-2024-05-13",
+        "name": "OpenAI: GPT-4o (2024-05-13)",
+        "created": 1715558400,
+        "description": "GPT-4o (\"o\" for \"omni\") is OpenAI's latest AI model, supporting both text and image inputs with text outputs. It maintains the intelligence level of [GPT-4 Turbo](/models/openai/gpt-4-turbo) while being twice as...",
+        "architecture": {
+            "tokenizer": "GPT",
+            "instruct_type": null,
+            "modality": "text+image+file->text",
+            "input_modalities": [
+                "text",
+                "image",
+                "file"
+            ],
+            "output_modalities": [
+                "text"
+            ]
+        },
+        "endpoints": [
+            {
+                "name": "Azure | openai/gpt-4o-2024-05-13",
+                "model_id": "openai/gpt-4o-2024-05-13",
+                "model_name": "OpenAI: GPT-4o (2024-05-13)",
+                "context_length": 128000,
+                "pricing": {
+                    "prompt": "0.000005",
+                    "completion": "0.000015",
+                    "discount": 0
+                },
+                "provider_name": "Azure",
+                "tag": "azure",
+                "service_tier": null,
+                "quantization": "unknown",
+                "max_completion_tokens": 4096,
+                "max_prompt_tokens": null,
+                "supported_parameters": [
+                    "temperature",
+                    "top_p",
+                    "max_completion_tokens",
+                    "tools",
+                    "tool_choice",
+                    "stop",
+                    "frequency_penalty",
+                    "presence_penalty",
+                    "web_search_options",
+                    "seed",
+                    "logit_bias",
+                    "logprobs",
+                    "top_logprobs",
+                    "response_format",
+                    "structured_outputs"
+                ],
+                "supports_tool_choice": {
+                    "none": true,
+                    "auto": true,
+                    "required": true,
+                    "function": true
+                },
+                "status": 0,

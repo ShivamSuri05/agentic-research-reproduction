@@ -1,0 +1,35 @@
+46:                                        Figure 1: Comparing between MMLU and MMLU-Pro: (Left) Performance gap; (Center) Accuracy
+170:origins detailed in Figure 3. It integrates questions from several sources: (1) Original MMLU
+174:                                         Figure 2: MMLU-Pro Dataset Construction Pipeline
+208:              Figure 3: Distribution of disciplines and question sources in the MMLU-Pro dataset
+221:Initial Filtering As shown in Figure 2, our dataset construction begins with a comprehensive review
+252:            Table 1: Distribution of Issues Identified during the Expert Review Process
+271:distinctly different from the correct answer. In Table 1, we present a distribution of issues identified
+310:Table 2: Models Performance on MMLU-Pro, CoT. Values are accuracies in percentages. (All the
+354:Table 2 showcases the performance of frontier models on the MMLU-Pro benchmark. Due to space
+365:Additionally, Results from Table 2 indicate that top-tier closed-source models outperform the open-
+428:In Figure 4, we present scores of different models on both MMLU and MMLU-Pro benchmarks. It is
+475:  Figure 4: Performance Comparison: MMLU vs.                                                                                   Figure 5: Performance Variability under Differ-
+479:                              Table 3: Accuracy Differences of Models Between CoT and Direct Answering (%)
+501: According to Table 3, we can observe differences in performance between the Chain of Thought
+526:To assess this, we evaluated models using 24 different but reasonable prompts. Figure 5 showcases
+748:Initial Filtering Details Table 4 provides a comprehensive overview of the initial data filtering
+757:            Table 4: Summary of Initial Filtering on MMLU Across Various Disciplines
+776:Distribution of MMLU-Pro Question Origin Details Table 5 illustrates the varied sources of
+784:Details of LLMs Utilization in Dataset Construction In Table 6, we showcase the prompts
+794:Table 5: Distribution of Question Origin Across Different Disciplines. (The percentages in parentheses
+816:As shown as Table 7, when evaluating models on MMLU-Pro, the prompt consists of an initial
+824:                  Table 6: Prompt Instructions for Dataset Construction Pipeline
+884:                             Table 7: 5-shot CoT Prompt Example in Physics
+1029:understanding. For instance, as shown in Table 10, when calculating the pressure difference inside
+1033:GPT-4o model is the lack of specialized knowledge. For example, as shown in Table 8, the model
+1036:principal, the result was erroneous. Similarly, as in Table 9, the model did not correctly understand
+1043:For example, as in Table 11, the model had the correct formula for calculating the molecular weight
+1050:incorrectly interprets the question or options, such as in Table 13 in the appendix, where the model
+1054:generation process, such as in Table 12 in the appendix, where the model repeatedly generated one
+1063:                     Table 8: Error Analysis Case 1: Lack of Specific Knowledge
+1147:                     Table 9: Error Analysis Case 2: Lack of Specific Knowledge
+1259:                              Table 10: Error Analysis Case 3: Reasoning Errors
+1329:                                   Table 11: Error Analysis Case 4: Calculation Errors
+1430:                             Table 12: Error Analysis Case 5: Generation Issue
+1524:                  Table 13: Error Analysis Case 6: Question Understanding Errors

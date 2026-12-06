@@ -1,0 +1,12 @@
+7:import argparse
+67:            'model_outputs': '',
+117:                'accuracy': ((total_count - wrong_count) / total_count * 100) if total_count > 0 else 0
+317:            model_outputs = q.get('model_outputs', '')
+318:            if model_outputs:
+325:                        formatted_lines = self.format_model_output(model_outputs, curses.COLS)
+364:                    row = self.safe_addstr(row, 0, f"  {self.truncate_text(model_outputs, curses.COLS-20)}")
+436:                    self.stdscr.addstr(2 + i, 30, f"{stat['wrong']}/{stat['total']} wrong ({stat['accuracy']:.1f}% accuracy)")
+440:                    total_accuracy = ((total_questions - total_wrong) / total_questions * 100) if total_questions > 0 else 0
+441:                    self.stdscr.addstr(2 + i, 30, f"{total_wrong}/{total_questions} wrong ({total_accuracy:.1f}% accuracy)")
+694:def main():
+695:    parser = argparse.ArgumentParser()

@@ -1,0 +1,5 @@
+business_result.json
+business_result.json 97 F F 't, we subtract the discount amount from the list price to find the net cost.\n\nNet cost = List price - Discount amount\n= $32 - $9.60\n= $22.40\n\nThe answer is (F).'
+business_result.json 149 I I '{20} \\]\n\nNow, we calculate \\( (1.02)^{20} \\):\n\n\\[ (1.02)^{20} \\approx 1.485947 \\]\n\nSo,\n\n\\[ A = 500 \\times 1.485947 \\]\n\\[ A \\approx 742.97 \\]\n\nThe answer is (I).'
+business_result.json 174 F F '14 + 12 + 8 = 44 \\) gallons\n\n4. Calculate the average cost per gallon:\n- Average cost per gallon: \\( \\frac{1421.6}{44} \\approx 32.3 \\) cents\n\nThe answer is (F).'
+business_result.json 176 B B ':\n   - One month from March 15 is April 15.\n   - Another month from April 15 is May 15.\n\nTherefore, the maturity date of the note is May 15.\n\nThe answer is (B).'

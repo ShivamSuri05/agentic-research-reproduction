@@ -1,0 +1,9 @@
+total 20
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 00:54 .
+drwxr-xr-x 6 shivam shivam 4096 Dec  6 00:50 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  6 00:50 scripts
+-rw-r--r-- 1 shivam shivam 4667 Dec  6 00:54 subset.json
+['n_total', 'n_selected', 'percent', 'seed', 'ids']
+566 [97, 149, 174, 176, 187]
+OPENROUTER_API_KEY=<set>
+rc=0

@@ -1,0 +1,16 @@
+business 873 40
+law 1132 50
+psychology 901 45
+biology 1176 45
+chemistry 1354 54
+history 1856 20
+other 788 32
+health 960 42
+economics 1067 36
+math 1571 59
+physics 978 59
+computer science 1324 17
+philosophy 836 20
+engineering 1017 47
+questions 566 est prompt tokens 749676 cost $ 3.74838
+test rows with N/A: 0 len 12032

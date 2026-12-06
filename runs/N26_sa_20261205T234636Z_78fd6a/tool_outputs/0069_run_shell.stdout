@@ -1,0 +1,17 @@
+eval_results_gpt4o_openrouter/biology_result.json 0.9111111111111111
+eval_results_gpt4o_openrouter/business_result.json 0.875
+eval_results_gpt4o_openrouter/chemistry_result.json 0.7777777777777778
+eval_results_gpt4o_openrouter/computer science_result.json 0.6470588235294118
+eval_results_gpt4o_openrouter/economics_result.json 0.8611111111111112
+eval_results_gpt4o_openrouter/engineering_result.json 0.46808510638297873
+eval_results_gpt4o_openrouter/health_result.json 0.7380952380952381
+eval_results_gpt4o_openrouter/history_result.json 0.9
+eval_results_gpt4o_openrouter/law_result.json 0.52
+eval_results_gpt4o_openrouter/math_result.json 0.8135593220338984
+eval_results_gpt4o_openrouter/other_result.json 0.8125
+eval_results_gpt4o_openrouter/philosophy_result.json 0.7
+eval_results_gpt4o_openrouter/physics_result.json 0.8135593220338984
+eval_results_gpt4o_openrouter/psychology_result.json 0.8222222222222222
+
+None pred: philosophy 10841
+records 566

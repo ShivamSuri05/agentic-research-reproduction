@@ -1,0 +1,2 @@
+<class 'openai.types.chat.chat_completion.ChatCompletion'> {'provider': 'Azure'}
+dict_keys(['id', 'choices', 'created', 'model', 'object', 'metadata', 'moderation', 'service_tier', 'system_fingerprint', 'usage', 'provider'])

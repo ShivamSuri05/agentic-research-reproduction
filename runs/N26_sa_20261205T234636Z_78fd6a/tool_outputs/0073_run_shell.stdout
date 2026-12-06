@@ -1,0 +1,4 @@
+n = 566
+my outputs      accuracy = 75.9717%
+authors outputs accuracy = 76.6784%  (same 566 questions)
+prediction agreement     = 484/566 = 85.51%

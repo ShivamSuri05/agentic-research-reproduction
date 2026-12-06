@@ -1,0 +1,15 @@
+eval_results_gpt4o_openrouter/biology_result.json 45
+eval_results_gpt4o_openrouter/business_result.json 40
+eval_results_gpt4o_openrouter/chemistry_result.json 54
+eval_results_gpt4o_openrouter/computer science_result.json 17
+eval_results_gpt4o_openrouter/economics_result.json 36
+eval_results_gpt4o_openrouter/engineering_result.json 47
+eval_results_gpt4o_openrouter/health_result.json 42
+eval_results_gpt4o_openrouter/history_result.json 20
+eval_results_gpt4o_openrouter/law_result.json 50
+eval_results_gpt4o_openrouter/math_result.json 59
+eval_results_gpt4o_openrouter/other_result.json 32
+eval_results_gpt4o_openrouter/philosophy_result.json 20
+eval_results_gpt4o_openrouter/physics_result.json 59
+eval_results_gpt4o_openrouter/psychology_result.json 45
+total 566

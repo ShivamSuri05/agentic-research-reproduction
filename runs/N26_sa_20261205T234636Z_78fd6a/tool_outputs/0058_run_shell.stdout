@@ -1,0 +1,30 @@
+  "wrong": 24.0
+ },
+ "math": {
+  "acc": 0.8135593220338984,
+  "corr": 48.0,
+  "wrong": 11.0
+ },
+ "other": {
+  "acc": 0.8125,
+  "corr": 26.0,
+  "wrong": 6.0
+ },
+ "philosophy": {
+  "acc": 0.7,
+  "corr": 14.0,
+  "wrong": 6.0
+ },
+ "physics": {
+  "acc": 0.8135593220338984,
+  "corr": 48.0,
+  "wrong": 11.0
+ },
+ "psychology": {
+  "acc": 0.8222222222222222,
+  "corr": 37.0,
+  "wrong": 8.0
+ }
+}
+
+Overall MMLU-Pro accuracy (566 questions): 75.6184%  (428/566)

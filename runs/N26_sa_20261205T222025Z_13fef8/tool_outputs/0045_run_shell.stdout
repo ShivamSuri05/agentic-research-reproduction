@@ -1,0 +1,5 @@
+---
+import os
+print({k:v for k,v in os.environ.items() if 'KEY' in k.upper() or 'OR' in k.upper()})
+print(len(os.environ))
+print(sorted(os.environ.keys()))

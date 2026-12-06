@@ -1,0 +1,6 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating test split:   0%|          | 0/12032 [00:00<?, ? examples/s]Generating test split:  42%|████▏     | 5000/12032 [00:00<00:00, 40960.56 examples/s]Generating test split: 100%|██████████| 12032/12032 [00:00<00:00, 78266.89 examples/s]
+Generating validation split:   0%|          | 0/70 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 70/70 [00:00<00:00, 8022.55 examples/s]
+subset size 566 in test: 566
+n with N/A 0 total 12032 filtered 12032
+Counter({'math': 59, 'physics': 59, 'chemistry': 54, 'law': 50, 'engineering': 47, 'psychology': 45, 'biology': 45, 'health': 42, 'business': 40, 'economics': 36, 'other': 32, 'history': 20, 'philosophy': 20, 'computer science': 17})

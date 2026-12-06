@@ -1,0 +1,158 @@
+
+
+
+
+                                                12
+A     Appendix
+A.1    Dataset Construction Details
+
+Initial Filtering Details Table 4 provides a comprehensive overview of the initial data filtering
+performed on the Massive Multitask Language Understanding (MMLU) dataset across various
+academic disciplines. It details the original number of items in each discipline, the number filtered
+out due to specific criteria, the percentage of items filtered, and the remaining number of items
+after filtering. Among the disciplines, Business, History, Other, and Psychology exhibit the highest
+filtering percentages, with more than 50% of the original questions being filtered out. This indicates
+that the questions in these disciplines are relatively simple and that many current language models
+have already mastered the relevant knowledge.
+
+            Table 4: Summary of Initial Filtering on MMLU Across Various Disciplines
+      Discipline         Original Number Filtered Out Percentage Filtered Remaining
+      Biology                           454            225                49.56%             229
+      Business                          437            263                60.18%             174
+      Chemistry                         303             81                26.73%             222
+      Computer Science                  412            127                30.83%             285
+      Economics                         742            275                37.06%             467
+      Engineering                       145             55                37.93%              90
+      Health                           1562            681                43.60%             881
+      History                           930            526                56.56%             404
+      Law                              1763            623                35.34%            1140
+      Math                             1063            172                16.18%             891
+      Other                            2340           1301                55.60%            1039
+      Philosophy                       2012            764                37.97%            1248
+      Physics                           629            169                26.87%             460
+      Psychology                       1145            624                54.50%             521
+      Total                           13937           5886                42.23%            8051
+
+
+Distribution of MMLU-Pro Question Origin Details Table 5 illustrates the varied sources of
+questions across different disciplines, highlighting the dependency on specific databases. Disciplines
+like Law, Other, Health, Philosophy, and History rely exclusively on questions from MMLU. En-
+gineering, on the other hand, predominantly uses questions from STEM websites, accounting for
+93.08% of its total. Similarly, Business, Chemistry, and Biology show a significant reliance on
+STEM website sources. Additionally, Math and Physics display a more diversified sourcing pattern,
+relatively evenly drawing questions from three or four sources.
+
+Details of LLMs Utilization in Dataset Construction In Table 6, we showcase the prompts
+used with Large Language Models (LLMs) in the dataset construction process. These prompts
+include using GPT-4-Turbo to convert problems from STEM Website and TheoremQA into multiple-
+choice questions (MCQs), expanding four-option MCQs to ten-option MCQs with GPT-4-Turbo, and
+employing Gemini-1.5-Pro to recall False Negative Options.
+
+
+
+
+                                                 13
+Table 5: Distribution of Question Origin Across Different Disciplines. (The percentages in parentheses
+represent the proportion of each source relative to the total number of questions in that discipline.)
+ Disciplines         Total Number        MMLU          STEM Website      TheoremQA         Scibench
+ Math                     1351         846 (62.66%)           0          344 (25.46%)    161 (11.92%)
+ Physics                  1299         411 (31.64%)     617 (47.50%)      104 (8.01%)    167 (12.86%)
+ Chemistry                1132         178 (15.72%)     741 (65.46%)            0        213 (18.82%)
+ Law                      1101         1101 (100%)            0                 0              0
+===
+ Psychology                798         493 (61.78%)     305 (38.22%)            0              0
+ Business                  789         155 (19.65%)     560 (70.99%)       74 (9.38%)          0
+ Biology                   717         219 (30.54%)     498 (69.46%)            0              0
+ Philosophy                499          499 (100%)            0                 0              0
+ Computer Science          410         274 (66.83%)      60 (14.63%)      76 (18.54%)          0
+ History                   381          381 (100%)            0                 0              0
+ Total                   12032        6810 (56.60%)     4083 (33.93%)     598 (4.97%)    541 (4.50%)
+
+
+A.2      5-shot CoT Prompt example
+
+As shown as Table 7, when evaluating models on MMLU-Pro, the prompt consists of an initial
+prompt, 5 demonstration examples and a question to be answered. These demonstration examples are
+defined in the validation subset of the MMLU-Pro dataset.
+
+
+
+
+                                                 14
+                  Table 6: Prompt Instructions for Dataset Construction Pipeline
+STEM Website Prompt Instruction
+You are a helpful assistant to analyze a given exam question and solution. There are four things you need
+to do:
+- image_question: decide whether the question requires reading a figure to answer.
+- image_answer: decide whether the answer to the question should be a figure instead of text.
+- short_answer: decide the question can be answered with a short phrase instead of a long sentence.
+- answer: extract a short phrase from the solution as the answer.
+- incorrect answers: generate three additional plausible but incorrect options as the answers, which I will
+use to compose a multiple-choice question.
+
+Return your answer in JSON format like:
+{ "image_question": True/False,
+"image_answer": True/False,
+"short_answer": True/False,
+"answer": ’a short phrase as the answer’,
+"plausible answers": [’plausible answer 1’, ’plausible answer 2’, ’plausible answer 3’] }
+TheoremQA Prompt Instruction (One-shot)
+Given the following question (Q) and answer (A), please transform it into a multiple-choice question with
+one correct option (as provided in the answer) and three plausible distractors.
+Input:
+Question: What is the capital city of France?
+Answer: Paris
+
+Output:
+Question: What is the capital city of France?
+Options:
+A) Paris
+B) Madrid
+C) Rome
+D) Berlin
+Option Augmentation Prompt Instruction (One-shot)
+I have a multiple-choice question with four options, one of which is correct, and I need to expand it to a
+ten-option multiple-choice question. The original options are A, B, C, and D, with one of them being the
+correct answer. Please generate six additional plausible but incorrect options (E, F, G, H, I, J) to accompany
+the original four.
+Input:
+Question: What is the structure of the United Nations Security Council?
+Existing 4 Options: A: 5 permanent members with veto power, 10 rotating members with no veto power
+B: 5 permanent members and 10 rotating members, all with veto power
+C: 10 permanent members with veto power, and 5 rotating members without veto power
+D: 15 permanent members with veto power
+Answer: A: 5 permanent members with veto power, 10 rotating members with no veto power
+
+Output:
+Generated 6 Options:
+E: 20 members, half of whom have veto power
+F: 7 permanent members with veto power, 8 rotating members with no veto power
+G: 5 permanent members with no veto power, 10 rotating members with veto power
+H: 15 rotating members with no veto power
+I: 10 permanent members and 5 rotating members, all with veto power
+J: 10 permanent members with no veto power, and 5 rotating members with veto power
+False Negative Options Recall Prompt Instruction
+You are a knowledge expert, you are supposed to answer the multi-choice question to derive your final
+answer as "The answer is (A)/(B)/(C)/..."
+
+
+
+
+                                                     15
+                             Table 7: 5-shot CoT Prompt Example in Physics
+The following are multiple-choice questions (with answers) about physics. Think step by step and then finish your
+answer with "The answer is (X)" where X is the correct letter choice.
+
+Question: A refracting telescope consists of two converging lenses separated by 100 cm. The eye-piece lens has a focal
+length of 20 cm. The angular magnification of the telescope is
+Options: A. 10, B. 40, C. 6, D. 25, E. 15, F. 50, G. 30, H. 4, I. 5, J. 20
+Answer: Let’s think step by step. In a refracting telescope, if both lenses are converging, the focus of both lenses must
+be between the two lenses, and thus the focal lengths of the two lenses must add up to their separation. Since the focal
+length of one lens is 20 cm, the focal length of the other must be 80 cm. The magnification is the ratio of these two focal
+lengths, or 4. The answer is (H).
+
+Question: Say the pupil of your eye has a diameter of 5 mm and you have a telescope with an aperture of 50 cm. How
+much more light can the telescope gather than your eye?
+Options: A. 1000 times more B. 50 times more C. 5000 times more D. 500 times more E. 10000 times more F. 20000
+times more G. 2000 times more H. 100 times more I. 10 times more J. N/A Answer: Let’s think step by step. The
+amount of light a telescope can gather compared to the human eye is proportional to the area of its apertures. The area of

@@ -1,0 +1,11 @@
+3
+shivam         1  0.0  0.0   3592  1492 ?        S    01:01   0:00 /usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N26_sa_20261205T234636Z_78fd6a /workspace --chdir /workspace /bin/bash -c ps aux | grep -c "eval_gpt4o_openrouter"; ps aux | grep eval_gpt4o | head -3; date; ls -la /workspace/repo/eval_results_gpt4o_openrouter/
+shivam         2  0.0  0.0   4764  3596 ?        S    01:01   0:00 /bin/bash -c ps aux | grep -c "eval_gpt4o_openrouter"; ps aux | grep eval_gpt4o | head -3; date; ls -la /workspace/repo/eval_results_gpt4o_openrouter/
+shivam         6  0.0  0.0   4104  2088 ?        S    01:01   0:00 grep eval_gpt4o
+Sun Dec  6 01:01:04 CET 2026
+total 292
+drwxr-xr-x 2 shivam shivam   4096 Dec  6 00:57 .
+drwxr-xr-x 7 shivam shivam   4096 Dec  6 00:56 ..
+-rw-r--r-- 1 shivam shivam  86178 Dec  6 00:57 business_result.json
+-rw-r--r-- 1 shivam shivam 131169 Dec  6 00:57 law_result.json
+-rw-r--r-- 1 shivam shivam  62144 Dec  6 00:57 psychology_result.json

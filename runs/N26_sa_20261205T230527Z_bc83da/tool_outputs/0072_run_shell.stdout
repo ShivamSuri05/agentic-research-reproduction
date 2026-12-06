@@ -1,0 +1,58 @@
+{
+  "model": "GPT-4o (gpt-4o-2024-05-13, 5-shot CoT)",
+  "openrouter_route": "openai/gpt-4o-2024-05-13 (provider Azure)",
+  "condition": "MMLU-Pro test split, 5-shot CoT prompt (authors' evaluate_from_api prompt), temperature 0",
+  "subset": {
+    "n_total": 11329,
+    "n_selected": 566,
+    "percent": 5.0,
+    "seed": 42,
+    "subset_file": "/workspace/.ssa/subset.json"
+  },
+  "extraction": "compute_accuracy.py Level-1 regex 'answer is \\(?([A-J])\\)?' with random-choice fallback (seed 12345)",
+  "overall_accuracy_percent": 74.73498233215548,
+  "overall_correct": 423,
+  "overall_n": 566,
+  "n_l1_extraction_failures": 6,
+  "per_category_accuracy_percent": {
+    "biology": 88.88888888888889,
+    "business": 80.0,
+    "chemistry": 72.22222222222221,
+    "computer science": 64.70588235294117,
+    "economics": 83.33333333333334,
+    "engineering": 48.93617021276596,
+    "health": 71.42857142857143,
+    "history": 90.0,
+    "law": 50.0,
+    "math": 84.7457627118644,
+    "other": 78.125,
+    "philosophy": 70.0,
+    "physics": 83.05084745762711,
+    "psychology": 82.22222222222221
+  },
+  "per_category_counts": {
+    "biology": {
+      "correct": 40,
+      "n": 45
+    },
+    "business": {
+      "correct": 32,
+      "n": 40
+    },
+    "chemistry": {
+      "correct": 39,
+      "n": 54
+    },
+    "computer science": {
+      "correct": 11,
+      "n": 17
+    },
+    "economics": {
+      "correct": 30,
+      "n": 36
+    },
+    "engineering": {
+      "correct": 23,
+      "n": 47
+    },
+    "

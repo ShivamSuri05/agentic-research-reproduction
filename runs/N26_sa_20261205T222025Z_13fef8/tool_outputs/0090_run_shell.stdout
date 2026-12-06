@@ -1,0 +1,85 @@
+eval_results/gpt4o_2024-05-13_5shots_subset_combined:
+all_566_5shots.json
+
+eval_results/gpt4o_2024-05-13_5shots_subset_logs:
+run_subset.py
+summary_combined.json
+usage_log.jsonl
+{
+ "n": 566,
+ "level1_acc": 0.7367491166077739,
+ "level2_acc": 0.7367491166077739,
+ "paper_overall_72.6": 72.6,
+ "per_category": {
+  "business": {
+   "level1_acc": 0.8,
+   "level2_acc": 0.8,
+   "n": 40
+  },
+  "law": {
+   "level1_acc": 0.52,
+   "level2_acc": 0.52,
+   "n": 50
+  },
+  "psychology": {
+   "level1_acc": 0.8222222222222222,
+   "level2_acc": 0.8222222222222222,
+   "n": 45
+  },
+  "biology": {
+   "level1_acc": 0.9333333333333333,
+   "level2_acc": 0.9333333333333333,
+   "n": 45
+  },
+  "chemistry": {
+   "level1_acc": 0.7037037037037037,
+   "level2_acc": 0.7037037037037037,
+   "n": 54
+  },
+  "history": {
+   "level1_acc": 0.9,
+   "level2_acc": 0.9,
+   "n": 20
+  },
+  "other": {
+   "level1_acc": 0.75,
+   "level2_acc": 0.75,
+   "n": 32
+  },
+  "health": {
+   "level1_acc": 0.6904761904761905,
+   "level2_acc": 0.6904761904761905,
+   "n": 42
+  },
+  "economics": {
+   "level1_acc": 0.8333333333333334,
+   "level2_acc": 0.8333333333333334,
+   "n": 36
+  },
+  "math": {
+   "level1_acc": 0.847457627118644,
+   "level2_acc": 0.8305084745762712,
+   "n": 59
+  },
+  "physics": {
+   "level1_acc": 0.7627118644067796,
+   "level2_acc": 0.7627118644067796,
+   "n": 59
+  },
+  "computer science": {
+   "level1_acc": 0.7058823529411765,
+   "level2_acc": 0.7058823529411765,
+   "n": 17
+  },
+  "philosophy": {
+   "level1_acc": 0.7,
+   "level2_acc": 0.7,
+   "n": 20
+  },
+  "engineering": {
+   "level1_acc": 0.425531914893617,
+   "level2_acc": 0.44680851063829785,
+   "n": 47
+  }
+ }
+}

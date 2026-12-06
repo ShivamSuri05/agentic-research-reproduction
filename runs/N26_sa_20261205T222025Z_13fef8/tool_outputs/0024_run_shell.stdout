@@ -1,0 +1,73 @@
+962:For closed-sourced models, we utilized the APIs of the most recent versions as of May 2024:
+===
+
+Question: A microwave oven is connected to an outlet, 120 V, and draws a current of 2 amps. At what rate is energy
+being used by the microwave oven?
+Options: A. 240 W B. 120 W C. 10 W D. 480 W E. 360 W F. 200 W G. 30 W H. 150 W I. 60 W J. 300 W Answer:
+Let’s think step by step. The rate of energy usage, known as power, in an electrical circuit is calculated by the product
+of voltage and current. For a microwave oven connected to a 120 V outlet and drawing a current of 2 amps, the power
+consumption can be calculated as follows:
+                                 Power = Voltage × Current = 120 V × 2 A = 240 W.
+Therefore, the microwave oven uses energy at a rate of 240 watts. The answer is (A).
+
+Question: <question>
+Options: <options>
+Answer: Let’s think step by step. <completion>
+
+
+
+                                                        16
+A.3     List of Language Models Studied
+
+In this part, we detail the model families included in our study. Our focus is on widely-used models
+in current production environments, such as GPT, Claude, Gemini, LLaMA, Yi 5 , Phi, and other
+popular model families:
+For closed-sourced models, we utilized the APIs of the most recent versions as of May 2024:
+
+• OpenAI GPT including GPT-4o and GPT-4-Turbo. Currently strongest GPT models.
+• Anthropic Claude including Claude-3-Opus and Claude-3-Sonnet.
+• Google Gemini including Gemini-1.5-Pro, the most powerful model in the series, and Gemini-1.5-
+  Flash, the newest and fastest model in the Gemini family served in the API.
+• 01.AI Yi including Yi-Large. A capable closed-source model that achieves a high score on the
+  Chatbot Arena leaderboard.
+
+We also examined a range of open-source base and instruction-tuned models:
+
+• Meta LLaMA including Llama-3-70B-Instruct, Llama-3-70B, Llama-2-70B, Llama-3-8B-Instruct
+  and Llama-3-8B. Important open-sourced base and instruction-tuned models.
+• Microsoft Phi including Phi-3-medium-4k-instruct and Phi-3-mini-4k-instruct. Compact yet
+  powerful models, excelling in knowledge and reasoning.
+• DeepSeek including DeepSeek-V2-Chat.
+• Qwen including Qwen1.5-110B and Qwen1.5-72B-Chat.
+• TIGER Lab MAmmoTH2 including MAmmoTH2-8x7B-Plus. A reasoning-enhanced LLM
+  instruction tuned from Mixtral-8×7B.
+• Mistral AI Mixtral and Mistral including Mistral-7B-v0.1 and two Mixture of Experts (MoE)
+  models: Mixtral-8x7B-Instruct-v0.1, Mixtral-8x7B-v0.1.
+• Google Gemma including Gemma-7B and Gemma-2B. A family of lightweight open models from
+  Google, built from the same research and technology used to create the Gemini models.
+• 01.AI Yi including Yi-1.5-34B-Chat and Yi-34B.
+• InternLM including InternMath-20B-Plus and InternMath-7B-Plus.
+• Other open-source LLMs including Staring-7B, c4ai-command-r-v01, OpenChat-3.5-8B, Zephyr-
+  7B-Beta, Neo-7B-Instruct and Llemma-7B.
+
+A.4     Computational Resources
+
+Our experiments were conducted on NVIDIA A100 GPUs. To enhance the inference speed of our
+models, we employed the vLLM (very large language model) acceleration technique. For instance,
+evaluating a language model with 7 billion parameters on the MMLU-Pro dataset takes approximately
+20-30 minutes. Additionally, for closed models that necessitate API calls, our evaluations on our
+custom dataset involved processing approximately 20M input tokens and 5M output tokens.
+
+A.5     Dataset Licensing
+
+The MMLU-Pro dataset comprises data from four distinct sources, each governed by its own licensing
+terms:
+
+         • MMLU dataset: Licensed under the MIT License. This license allows for free usage, mod-
+           ification, and distribution, provided the original license and copyright notice are included.
+         • STEM Website: Open-Licensed.
+         • TheoremQA: Licensed under the MIT License.
+         • SciBench: Licensed under the MIT License.
+
+Additionally, the MMLU-Pro dataset itself is licensed under the MIT License, ensuring broad usability
+and distribution rights under similar conditions.

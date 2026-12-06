@@ -1,0 +1,91 @@
+60:like GPT-4, Gemini, and Claude [2, 30, 6], are pushing the envelope both in general applicability
+73:Most recent frontier models like GPT-4-Turbo, Gemini-1.5-Pro, Claude, and LLaMA-3-400B (all
+75:GPT-4o has achieved remarkable performance boost (10+% improvement) on MATH [19], Chatbot
+108:4o [17], Claude-3-Opus [6], and Gemini [30], LLaMA-3 [35], Phi-3 [1] on MMLU-Pro. Our key
+111:1. MMLU-Pro presents significant challenges; notably, the leading model, GPT-4o, only achieves an
+117:   For example, the gap between GPT-4o and GPT-4-Turbo is 1% on MMLU, while it becomes 9%
+119:3. Advanced open-source models like Llama-3-70B-Instruct [24] and DeepSeek-V2-Chat [15], while
+120:   not yet performing at the level of leading closed-source models such as GPT-4o and Claude-3-Opus,
+121:   have shown performance that is close to Claude-3-Sonnet.
+123:   CoT can boost the performance of GPT-4o by 19%. In contrast, CoT will actually hurt the
+126:5. Our error analysis on 120 erroneous cases of GPT-4o, the current top-performing model, reveals
+138:models including GPT-4o, GPT-4, Claude-3, Gemini, and Llama-3, have shown notable improvements
+225:challenge the models effectively. We employ eight models: Llama-2-7B, Llama-2-7B-Chat, Llama-2-
+226:13B, Llama-2-13B-Chat [35], Mistral-7B [20], Gemma-7B [34], Yi-6B, and Yi-6B-Chat [43]. Each
+267:elements like images or tables. Phase 2: Ensuring Distractor Validity involves the Gemini-1.5-Pro
+311:models use 5 shots except Gemini-1.5-pro and Gemini-1.5-Flash, which use 0 shots.)
+314:    GPT-4o [17]                        72.6      76.1     74.7         55.0      70.1     51.0      79.2
+315:    Gemini-1.5-Pro [30]                69.0      72.8     70.4         48.7      65.6     50.8      77.2
+316:    Claude-3-Opus [13]                 68.5      69.6     69.7         48.4      61.4     53.5      76.3
+318:    Gemini-1.5-Flash [30]              59.1      59.6     61.2         44.2      53.8     37.3      70.1
+320:    Claude-3-Sonnet [13]               56.8      49.0     53.1         40.5      57.2     42.7      72.2
+322:    Llama-3-70B-Instruct [24]          56.2      54.0     49.6         43.6      56.9     39.9      70.2
+323:    Phi-3-medium-4k-instruct [1]       55.7      52.2     49.4         37.9      57.2     38.3      73.4
+325:    Llama-3-70B [24]                   52.8      49.7     49.8         35.0      57.7     35.0      71.4
+326:    Qwen1.5-72B-Chat [5]               52.6      52.3     44.2         36.6      55.9     38.5      67.7
+329:    Qwen1.5-110B [5]                   49.9      50.4     41.4         35.3      54.1     35.1      66.3
+330:    Phi-3-mini-4k-instruct [1]         45.7      41.8     41.0         28.7      41.5     28.5      65.2
+334:    Llama-3-8B-Instruct [24]           41.0      36.1     34.4         31.3      42.3     26.5      59.4
+337:    Llama-2-70B [35]                   37.5      26.8     28.2         23.5      45.9     28.6      59.0
+340:    Llama3-Smaug-8B [29]               36.9      33.2     37.3         19.8      42.0     26.5      28.6
+341:    Llama-3-8B [24]                    35.4      30.4     31.4         25.5      36.2     19.6      53.3
+342:    Gemma-7B [34]                      33.7      25.1     27.6         22.7      36.8     21.7      51.8
+345:    Mistral-7B-v0.1 [20]               30.9      23.5     24.8         22.4      32.6     20.7      48.9
+348:    Gemma-2B [34]                      15.9      16.3     15.6         12.7      15.4     12.3      16.1
+361:GPT-4o [17] emerges as the strongest model with an overall accuracy of 72.6%, showing superior
+362:performance across all subjects. Additionally, Phi-3-medium-4k-instruct (14B parameters) and Phi-3-
+366:source ones. Among the leading open-source models, Llama-3-70B-Instruct performs the best,
+367:achieving an accuracy of 56.2%, close to that of Yi-Large and Claude-3-Sonnet. However, it still
+368:significantly lags behind GPT-4o and Claude-3-Opus in all subjects.
+379:for GPT-4o to just over 20% for Mistral-7B-v0.1, illustrating a wide range in capabilities and
+394:In this section, we explore an error analysis of GPT-4o, currently the best-performing model on the
+398:randomly selected erroneous predictions made by GPT-4o. These errors were analyzed by expert
+408:GPT-4o model is the lack of specialized knowledge. Errors such as incorrect financial calculations
+482:                              GPT-4o                                                 88.7                       87.2                    1.5                              72.6                 53.5                       19.1
+485:                              Llama-3-8B                                             62.7                       66.6                    -3.9                             35.4                 31.5                       3.9
+486:                              Gemma-7B                                               62.4                       66.0                    -3.6                             33.7                 27.0                       6.7
+490:  models like Gemini-1.5-Flash, Llama-3-70B-Instruct, Phi-3-medium-4k-instruct, and Qwen1.5-110B
+493:  the score difference between models like GPT-4o, Claude-3-Opus, and GPT-4-Turbo has widened
+496:  model, GPT-4o, scores 72.6% on MMLU-Pro, leaving a substantial margin of 27.4% for potential
+505:  Specifically, GPT-4o improves by 1.5% using the Chain of Thought (CoT) method compared to
+509:  medium-4k-instruct, Llama-3-8B, and Gemma-7B also display similar trends, exhibiting greater
+546:even leading models like GPT-4o encounter significant challenges, indicating a successful increase in
+561:     Awadalla, Nguyen Bach, Amit Bahree, Arash Bakhtiari, Harkirat Behl, et al. Phi-3 technical re-
+583:     Chang Zhou, Jingren Zhou, Xiaohuan Zhou, and Tianhang Zhu. Qwen technical report. arXiv
+606:[13] claude. Introducing the next generation of Claude https://www.anthropic.com/news/claude-3-
+607:     family. URL https://www.anthropic.com/news/claude-3-family.
+615:[17] gpt-4o. Hello gpt4-o. https://openai.com/index/hello-gpt-4o/. URL https://openai.com/
+616:     index/hello-gpt-4o/.
+625:     Saulnier, et al. Mistral 7b. arXiv preprint arXiv:2310.06825, 2023.
+640:[24] Meta Llama 3. Build the future of ai with meta llama 3 - https://llama.meta.com/llama3/. URL
+641:     https://llama.meta.com/llama3/.
+666:     Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context. arXiv
+683:[34] Gemma Team, Thomas Mesnard, Cassidy Hardin, Robert Dadashi, Surya Bhupatiraju, Shreya
+684:     Pathak, Laurent Sifre, Morgane Rivière, Mihir Sanjay Kale, Juliette Love, et al. Gemma: Open
+685:     models based on gemini research and technology. arXiv preprint arXiv:2403.08295, 2024.
+688:     Nikolay Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti Bhosale, et al. Llama 2: Open
+788:employing Gemini-1.5-Pro to recall False Negative Options.
+960:in current production environments, such as GPT, Claude, Gemini, LLaMA, Yi 5 , Phi, and other
+964:• OpenAI GPT including GPT-4o and GPT-4-Turbo. Currently strongest GPT models.
+965:• Anthropic Claude including Claude-3-Opus and Claude-3-Sonnet.
+966:• Google Gemini including Gemini-1.5-Pro, the most powerful model in the series, and Gemini-1.5-
+967:  Flash, the newest and fastest model in the Gemini family served in the API.
+973:• Meta LLaMA including Llama-3-70B-Instruct, Llama-3-70B, Llama-2-70B, Llama-3-8B-Instruct
+974:  and Llama-3-8B. Important open-sourced base and instruction-tuned models.
+975:• Microsoft Phi including Phi-3-medium-4k-instruct and Phi-3-mini-4k-instruct. Compact yet
+978:• Qwen including Qwen1.5-110B and Qwen1.5-72B-Chat.
+981:• Mistral AI Mixtral and Mistral including Mistral-7B-v0.1 and two Mixture of Experts (MoE)
+983:• Google Gemma including Gemma-7B and Gemma-2B. A family of lightweight open models from
+984:  Google, built from the same research and technology used to create the Gemini models.
+1018:In this section, we explore an error analysis of GPT-4o, currently the best-performing model on the
+1022:randomly selected erroneous predictions made by GPT-4o. These errors were analyzed by expert
+1033:GPT-4o model is the lack of specialized knowledge. For example, as shown in Table 8, the model
+1076:GPT-4o’s output:
+1159:GPT-4o’s output:
+1250:The error made by GPT-4o in calculating the focal length of a lens in water was due to a lack of specific subject knowledge. It did not
+1272:GPT-4o’s output:
+1344:GPT-4o’s output:
+1426:The molecular weight calculation error in GPT-4o’s output is incorrect. The correct molecular weights should be calculated as 12 * 18 + 1 * 34 + 16 * 3 =
+1427:298 g/mol instead of 218 g/mol in the GPT-4o’s output.
+1456: GPT-4o’s Output:
+1545:GPT-4o’s output:

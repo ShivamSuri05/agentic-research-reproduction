@@ -1,0 +1,15 @@
+[110/566] pt=141815 ct=37026
+[120/566] pt=157060 ct=41868
+[130/566] pt=172969 ct=46131
+[140/566] pt=188510 ct=52810
+[150/566] pt=203223 ct=55099
+[160/566] pt=217890 ct=62910
+shivam         1  0.0  0.0   3592  1500 ?        S    00:16   0:00 /usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N26_sa_20261205T230527Z_bc83da /workspace --chdir /workspace /bin/bash -c sleep 60; tail -6 /workspace/repo/eval_results/gpt4o_subset_run.log; ps aux | grep run_subset | head -3; /workspace/venv/bin/python -c " import json,glob n=0 for f in glob.glob('/workspace/repo/eval_results/gpt4o_2024-05-13_5shot_cot_subset566/*.json'):     d=json.load(open(f)); n+=len(d); print(f.split('/')[-1], len(d)) print('total', n) "
+shivam         2  0.0  0.0   4764  3652 ?        S    00:16   0:00 /bin/bash -c sleep 60; tail -6 /workspace/repo/eval_results/gpt4o_subset_run.log; ps aux | grep run_subset | head -3; /workspace/venv/bin/python -c " import json,glob n=0 for f in glob.glob('/workspace/repo/eval_results/gpt4o_2024-05-13_5shot_cot_subset566/*.json'):     d=json.load(open(f)); n+=len(d); print(f.split('/')[-1], len(d)) print('total', n) "
+shivam         6  0.0  0.0   4104  2096 ?        S    00:17   0:00 grep run_subset
+chemistry_result.json 54
+economics_result.json 4
+business_result.json 40
+biology_result.json 45
+computer science_result.json 17
+total 160

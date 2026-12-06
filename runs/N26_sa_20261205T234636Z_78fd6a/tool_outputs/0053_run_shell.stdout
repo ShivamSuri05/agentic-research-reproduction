@@ -1,0 +1,4 @@
+eval_results_gpt4o_openrouter/business_result.json 40 null preds 2 mean sec 3.1 mean out chars 1409
+eval_results_gpt4o_openrouter/law_result.json 50 null preds 0 mean sec 2.0 mean out chars 794
+eval_results_gpt4o_openrouter/psychology_result.json 28 null preds 0 mean sec 2.8 mean out chars 1296
+acc so far 82 118 69.49152542372882

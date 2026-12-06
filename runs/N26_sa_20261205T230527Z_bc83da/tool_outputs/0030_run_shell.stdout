@@ -1,0 +1,5 @@
+PATH=/usr/local/bin:/usr/bin:/bin
+HOME=/tmp
+TMPDIR=/tmp
+LANG=C.UTF-8
+===

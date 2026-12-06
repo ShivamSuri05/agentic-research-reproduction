@@ -1,0 +1,7 @@
+total 20
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 00:09 .
+drwxr-xr-x 5 shivam shivam 4096 Dec  6 00:08 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  6 00:08 scripts
+-rw-r--r-- 1 shivam shivam 4667 Dec  6 00:09 subset.json
+<class 'dict'> ['n_total', 'n_selected', 'percent', 'seed', 'ids']
+{'n_total': 11329, 'n_selected': 566, 'percent': 5.0, 'seed': 42, 'ids': (566, [97, 149, 174, 176, 187])}

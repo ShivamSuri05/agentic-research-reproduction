@@ -1,0 +1,9 @@
+{
+ "model": "GPT-4o (GPT-4o-2024-05-13, 5-shot CoT)",
+ "n": 566,
+ "level1_acc": 0.7367491166077739,
+ "level2_acc": 0.7367491166077739
+}
+run_subset.py
+summary_combined.json
+usage_log.jsonl

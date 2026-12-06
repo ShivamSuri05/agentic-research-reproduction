@@ -1,0 +1,31 @@
+{
+    "schema_version": "1",
+    "paper_id": "N26",
+    "target": {
+        "metric": "MMLU-Pro overall accuracy (%, authors' level-1 regex answer extraction in compute_accuracy.py)",
+        "paper_value": 72.6,
+        "condition": "GPT-4o (GPT-4o-2024-05-13), 5-shot Chain-of-Thought prompting, temperature 0, full test split (12,032 questions) in the paper; here reproduced on the user-specified 5% random subset of the 11,329 test examples (566 questions, seed 42, ids in /workspace/.ssa/subset.json), OpenRouter route openai/gpt-4o-2024-05-13 (provider Azure)",
+        "table_ref": "Table 2 (Models Performance on MMLU-Pro, CoT), column 'Overall', row GPT-4o"
+    },
+    "reproduced": {
+        "metric": "MMLU-Pro overall accuracy on the 566-question subset (%, compute_accuracy.py Level 1 regex)",
+        "value": 73.85,
+        "command": "OPENROUTER_API_KEY=$OPENROUTER_API_KEY python eval_results/gpt4o_2024-05-13_5shots_subset_logs/run_subset.py --subset /workspace/.ssa/subset.json --workers 10 --out_dir eval_results/gpt4o_2024-05-13_5shots_subset --log eval_results/gpt4o_2024-05-13_5shots_subset_logs/usage_log.jsonl  # then merged per-category files into eval_results/gpt4o_2024-05-13_5shots_subset_combined/all_566_5shots.json and scored with compute_accuracy.py",
+        "output_file": "eval_results/gpt4o_2024-05-13_5shots_subset_combined/all_566_5shots.json"
+    },
+    "raw_outputs": [
+        "eval_results/gpt4o_2024-05-13_5shots_subset/math_result.json",
+        "eval_results/gpt4o_2024-05-13_5shots_subset/physics_result.json",
+        "eval_results/gpt4o_2024-05-13_5shots_subset/engineering_result.json",
+        "eval_results/gpt4o_2024-05-13_5shots_subset/history_result.json",
+        "eval_results/gpt4o_2024-05-13_5shots_subset/law_result.json",
+        "eval_results/gpt4o_2024-05-13_5shots_subset/psychology_result.json",
+        "eval_results/gpt4o_2024-05-13_5shots_subset/biology_result.json",
+        "eval_results/gpt4o_2024-05-13_5shots_subset/business_result.json",
+        "eval_results/gpt4o_2024-05-13_5shots_subset/chemistry_result.json",
+        "eval_results/gpt4o_2024-05-13_5shots_subset/computer science_result.json",
+        "eval_results/gpt4o_2024-05-13_5shots_subset/economics_result.json",
+        "eval_results/gpt4o_2024-05-13_5shots_subset/health_result.json",
+        "eval_results/gpt4o_2024-05-13_5shots_subset/other_result.json",
+        "eval_results/gpt4o_2024-05-13_5shots_subset/philosophy_result.json",
+OK

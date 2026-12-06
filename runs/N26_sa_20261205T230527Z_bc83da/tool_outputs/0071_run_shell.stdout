@@ -1,0 +1,16 @@
+biology               88.89 (40/45)
+business              80.00 (32/40)
+chemistry             72.22 (39/54)
+computer science      64.71 (11/17)
+economics             83.33 (30/36)
+engineering           48.94 (23/47)
+health                71.43 (30/42)
+history               90.00 (18/20)
+law                   50.00 (25/50)
+math                  84.75 (50/59)
+other                 78.12 (25/32)
+philosophy            70.00 (14/20)
+physics               83.05 (49/59)
+psychology            82.22 (37/45)
+overall 74.73498233215548 423 566 n_l1_fail 6
+authors-file on subset: acc 74.38162544169612 566

@@ -1,0 +1,15 @@
+39:_PATTERNS = (r"answer is \(?([A-J])\)?", r"[aA]nswer:\s*([A-J])", r"\b[A-J]\b")
+129:INPUT_PROMPT_ACTIVE = False
+178:    for pattern in _PATTERNS:
+811:        INPUT_PROMPT_ACTIVE, \
+929:                    INPUT_PROMPT_ACTIVE = True
+945:                    INPUT_PROMPT_ACTIVE = False
+949:                    INPUT_PROMPT_ACTIVE = True
+959:                        INPUT_PROMPT_ACTIVE = False
+1024:                    INPUT_PROMPT_ACTIVE = False
+1405:                    prompt = (
+1524:            if not INPUT_PROMPT_ACTIVE:
+===
+The following are multiple choice questions (with answers) about {$}. Think step by step and then finish your answer with "the answer is (X)" where X is the correct letter choice.
+
+

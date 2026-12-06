@@ -1,0 +1,221 @@
+
+8   Conclusion
+In this paper, we introduce MMLU-Pro, a more challenging benchmark designed to elevate the
+assessment of multi-task language understanding capabilities in language models. By incorporating
+more complex, reasoning-intensive tasks, MMLU-Pro addresses the performance saturation observed
+in previous benchmarks, effectively differentiating models’ capabilities. Our evaluations show that
+even leading models like GPT-4o encounter significant challenges, indicating a successful increase in
+difficulty and an improvement in the benchmark’s ability to test deeper cognitive processes. MMLU-
+Pro also enhances its robustness by reducing dependency on prompt styles, making it a valuable tool
+for advancing our understanding of AI language capabilities. As AI technology evolves, we hope
+MMLU-Pro plays a crucial role in pushing the boundaries of what language models can achieve.
+
+Acknowledgments and Disclosure of Funding
+We would like to thank Reddit user Dorrin Verrakai, who provided invaluable feedback for this
+work. We also express our gratitude to Ankesh Anand from Google DeepMind and Ning Shang
+from Microsoft for their insightful comments and suggestions. Additionally, we appreciate the
+contributions of all open-source language model providers, whose efforts have significantly propelled
+the advancement of research in this field.
+
+References
+ [1] Marah Abdin, Sam Ade Jacobs, Ammar Ahmad Awan, Jyoti Aneja, Ahmed Awadallah, Hany
+     Awadalla, Nguyen Bach, Amit Bahree, Arash Bakhtiari, Harkirat Behl, et al. Phi-3 technical re-
+     port: A highly capable language model locally on your phone. arXiv preprint arXiv:2404.14219,
+     2024.
+ [2] Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni
+     Aleman, Diogo Almeida, Janko Altenschmidt, Sam Altman, Shyamal Anadkat, et al. Gpt-4
+     technical report. arXiv preprint arXiv:2303.08774, 2023.
+ [3] Norah Alzahrani, Hisham Abdullah Alyahya, Yazeed Alnumay, Sultan Alrashed, Shaykhah
+     Alsubaie, Yusef Almushaykeh, Faisal Mirza, Nouf Alotaibi, Nora Altwairesh, Areeb Alow-
+     isheq, et al. When benchmarks are targets: Revealing the sensitivity of large language model
+     leaderboards. arXiv preprint arXiv:2402.01781, 2024.
+ [4] Zhangir Azerbayev, Hailey Schoelkopf, Keiran Paster, Marco Dos Santos, Stephen McAleer,
+     Albert Q Jiang, Jia Deng, Stella Biderman, and Sean Welleck. Llemma: An open language
+     model for mathematics. arXiv preprint arXiv:2310.10631, 2023.
+
+
+                                                    9
+ [5] Jinze Bai, Shuai Bai, Yunfei Chu, Zeyu Cui, Kai Dang, Xiaodong Deng, Yang Fan, Wenbin
+     Ge, Yu Han, Fei Huang, Binyuan Hui, Luo Ji, Mei Li, Junyang Lin, Runji Lin, Dayiheng Liu,
+     Gao Liu, Chengqiang Lu, Keming Lu, Jianxin Ma, Rui Men, Xingzhang Ren, Xuancheng Ren,
+     Chuanqi Tan, Sinan Tan, Jianhong Tu, Peng Wang, Shijie Wang, Wei Wang, Shengguang Wu,
+     Benfeng Xu, Jin Xu, An Yang, Hao Yang, Jian Yang, Shusheng Yang, Yang Yao, Bowen Yu,
+     Hongyi Yuan, Zheng Yuan, Jianwei Zhang, Xingxuan Zhang, Yichang Zhang, Zhenru Zhang,
+     Chang Zhou, Jingren Zhou, Xiaohuan Zhou, and Tianhang Zhu. Qwen technical report. arXiv
+     preprint arXiv:2309.16609, 2023.
+ [6] Yuntao Bai, Saurav Kadavath, Sandipan Kundu, Amanda Askell, Jackson Kernion, Andy Jones,
+     Anna Chen, Anna Goldie, Azalia Mirhoseini, Cameron McKinnon, et al. Constitutional ai:
+     Harmlessness from ai feedback. arXiv preprint arXiv:2212.08073, 2022.
+ [7] Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla Dhariwal,
+     Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, et al. Language models are
+     few-shot learners. Advances in neural information processing systems, 33:1877–1901, 2020.
+ [8] c4ai-command-r-v01. C4ai-command-r-v01. https://huggingface.co/cohereforai/c4ai-command-
+     r-v01. URL https://huggingface.co/CohereForAI/c4ai-command-r-v01.
+ [9] Yupeng Chang, Xu Wang, Jindong Wang, Yuan Wu, Linyi Yang, Kaijie Zhu, Hao Chen,
+     Xiaoyuan Yi, Cunxiang Wang, Yidong Wang, et al. A survey on evaluation of large language
+     models. ACM Transactions on Intelligent Systems and Technology, 15(3):1–45, 2024.
+[10] Wenhu Chen, Ming Yin, Max Ku, Pan Lu, Yixin Wan, Xueguang Ma, Jianyu Xu, Xinyi
+     Wang, and Tony Xia. Theoremqa: A theorem-driven question answering dataset. In The 2023
+     Conference on Empirical Methods in Natural Language Processing, 2023.
+[11] Wei-Lin Chiang, Lianmin Zheng, Ying Sheng, Anastasios Nikolas Angelopoulos, Tianle Li,
+     Dacheng Li, Hao Zhang, Banghua Zhu, Michael Jordan, Joseph E Gonzalez, et al. Chatbot arena:
+     An open platform for evaluating llms by human preference. arXiv preprint arXiv:2403.04132,
+     2024.
+[12] Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa Schoenick,
+     and Oyvind Tafjord. Think you have solved question answering? try arc, the ai2 reasoning
+     challenge. arXiv preprint arXiv:1803.05457, 2018.
+[13] claude. Introducing the next generation of Claude https://www.anthropic.com/news/claude-3-
+     family. URL https://www.anthropic.com/news/claude-3-family.
+[14] OpenCompass Contributors. Opencompass: A universal evaluation platform for foundation
+     models. https://github.com/open-compass/opencompass, 2023.
+[15] DeepSeek-AI. Deepseek-v2: A strong, economical, and efficient mixture-of-experts language
+     model, 2024.
+[16] Yao Fu, Litu Ou, Mingyu Chen, Yuhao Wan, Hao Peng, and Tushar Khot. Chain-of-thought
+     hub: A continuous effort to measure large language models’ reasoning performance. arXiv
+     preprint arXiv:2305.17306, 2023.
+[17] gpt-4o. Hello gpt4-o. https://openai.com/index/hello-gpt-4o/. URL https://openai.com/
+     index/hello-gpt-4o/.
+[18] Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and
+     Jacob Steinhardt. Measuring massive multitask language understanding. arXiv preprint
+     arXiv:2009.03300, 2020.
+[19] Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn
+     Song, and Jacob Steinhardt. Measuring mathematical problem solving with the math dataset.
+     arXiv preprint arXiv:2103.03874, 2021.
+[20] Albert Q Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford, Devendra Singh
+     Chaplot, Diego de las Casas, Florian Bressand, Gianna Lengyel, Guillaume Lample, Lucile
+     Saulnier, et al. Mistral 7b. arXiv preprint arXiv:2310.06825, 2023.
+
+
+                                               10
+[21] Albert Q Jiang, Alexandre Sablayrolles, Antoine Roux, Arthur Mensch, Blanche Savary, Chris
+     Bamford, Devendra Singh Chaplot, Diego de las Casas, Emma Bou Hanna, Florian Bressand,
+     et al. Mixtral of experts. arXiv preprint arXiv:2401.04088, 2024.
+
+[22] Percy Liang, Rishi Bommasani, Tony Lee, Dimitris Tsipras, Dilara Soylu, Michihiro Yasunaga,
+     Yian Zhang, Deepak Narayanan, Yuhuai Wu, Ananya Kumar, et al. Holistic evaluation of
+     language models. arXiv preprint arXiv:2211.09110, 2022.
+
+[23] lingyiwanwu. Lingyiwanwu, yi-large. https://www.lingyiwanwu.com/en. URL https://www.
+     lingyiwanwu.com/en.
+
+[24] Meta Llama 3. Build the future of ai with meta llama 3 - https://llama.meta.com/llama3/. URL
+     https://llama.meta.com/llama3/.
+
+[25] Swaroop Mishra, Daniel Khashabi, Chitta Baral, and Hannaneh Hajishirzi. Cross-task gener-
+     alization via natural language crowdsourcing instructions. arXiv preprint arXiv:2104.08773,
+     2021.
+
+[26] Meredith Ringel Morris, Jascha Sohl-dickstein, Noah Fiedel, Tris Warkentin, Allan Dafoe,
+     Aleksandra Faust, Clement Farabet, and Shane Legg. Levels of agi: Operationalizing progress
+     on the path to agi. arXiv preprint arXiv:2311.02462, 2023.
+
+[27] open llm leaderboard. Open LLM Leaderboard - a Hugging Face Space by open-llm-leaderboard.
+     https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard. URL https://
+     huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard.
+
+[28] Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida, Carroll Wainwright, Pamela Mishkin,
+     Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, et al. Training language models to
+     follow instructions with human feedback. Advances in neural information processing systems,
+     35:27730–27744, 2022.
+
+[29] Arka Pal, Deep Karkhanis, Samuel Dooley, Manley Roberts, Siddartha Naidu, and Colin White.
+     Smaug: Fixing failure modes of preference optimisation with dpo-positive. arXiv preprint
+     arXiv:2402.13228, 2024.
+
+[30] Machel Reid, Nikolay Savinov, Denis Teplyashin, Dmitry Lepikhin, Timothy Lillicrap, Jean-
+     baptiste Alayrac, Radu Soricut, Angeliki Lazaridou, Orhan Firat, Julian Schrittwieser, et al.
+     Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context. arXiv
+     preprint arXiv:2403.05530, 2024.
+
+[31] Victor Sanh, Albert Webson, Colin Raffel, Stephen H Bach, Lintang Sutawika, Zaid Alyafeai,
+     Antoine Chaffin, Arnaud Stiegler, Teven Le Scao, Arun Raja, et al. Multitask prompted training
+     enables zero-shot task generalization. arXiv preprint arXiv:2110.08207, 2021.
+
+[32] Aarohi Srivastava, Abhinav Rastogi, Abhishek Rao, Abu Awal Md Shoeb, Abubakar Abid,
+     Adam Fisch, Adam R Brown, Adam Santoro, Aditya Gupta, Adrià Garriga-Alonso, et al.
+     Beyond the imitation game: Quantifying and extrapolating the capabilities of language models.
+     arXiv preprint arXiv:2206.04615, 2022.
+
+[33] Mirac Suzgun, Nathan Scales, Nathanael Schärli, Sebastian Gehrmann, Yi Tay, Hyung Won
+     Chung, Aakanksha Chowdhery, Quoc V Le, Ed H Chi, Denny Zhou, et al. Challenging big-
+     bench tasks and whether chain-of-thought can solve them. arXiv preprint arXiv:2210.09261,
+     2022.
+
+[34] Gemma Team, Thomas Mesnard, Cassidy Hardin, Robert Dadashi, Surya Bhupatiraju, Shreya
+     Pathak, Laurent Sifre, Morgane Rivière, Mihir Sanjay Kale, Juliette Love, et al. Gemma: Open
+     models based on gemini research and technology. arXiv preprint arXiv:2403.08295, 2024.
+
+[35] Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine Babaei,
+     Nikolay Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti Bhosale, et al. Llama 2: Open
+     foundation and fine-tuned chat models. arXiv preprint arXiv:2307.09288, 2023.
+
+
+                                                11
+[36] Lewis Tunstall, Edward Beeching, Nathan Lambert, Nazneen Rajani, Kashif Rasul, Younes
+     Belkada, Shengyi Huang, Leandro von Werra, Clémentine Fourrier, Nathan Habib, et al. Zephyr:
+     Direct distillation of lm alignment. arXiv preprint arXiv:2310.16944, 2023.
+[37] Alex Wang, Amanpreet Singh, Julian Michael, Felix Hill, Omer Levy, and Samuel R Bowman.
+     Glue: A multi-task benchmark and analysis platform for natural language understanding. arXiv
+     preprint arXiv:1804.07461, 2018.
+[38] Alex Wang, Yada Pruksachatkun, Nikita Nangia, Amanpreet Singh, Julian Michael, Felix
+     Hill, Omer Levy, and Samuel Bowman. Superglue: A stickier benchmark for general-purpose
+     language understanding systems. Advances in neural information processing systems, 32, 2019.
+[39] Guan Wang, Sijie Cheng, Xianyuan Zhan, Xiangang Li, Sen Song, and Yang Liu. Open-
+     chat: Advancing open-source language models with mixed-quality data. arXiv preprint
+     arXiv:2309.11235, 2023.
+[40] Xiaoxuan Wang, Ziniu Hu, Pan Lu, Yanqiao Zhu, Jieyu Zhang, Satyen Subramaniam, Arjun R
+     Loomba, Shichang Zhang, Yizhou Sun, and Wei Wang. Scibench: Evaluating college-level
+     scientific problem-solving abilities of large language models. arXiv preprint arXiv:2307.10635,
+     2023.
+[41] Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Fei Xia, Ed Chi, Quoc V Le,
+     Denny Zhou, et al. Chain-of-thought prompting elicits reasoning in large language models.
+     Advances in neural information processing systems, 35:24824–24837, 2022.
+[42] Huaiyuan Ying, Shuo Zhang, Linyang Li, Zhejian Zhou, Yunfan Shao, Zhaoye Fei, Yichuan
+     Ma, Jiawei Hong, Kuikun Liu, Ziyi Wang, Yudong Wang, Zijian Wu, Shuaibin Li, Fengzhe
+     Zhou, Hongwei Liu, Songyang Zhang, Wenwei Zhang, Hang Yan, Xipeng Qiu, Jiayu Wang,
+     Kai Chen, and Dahua Lin. Internlm-math: Open math large language models toward verifiable
+     reasoning, 2024.
+[43] Alex Young, Bei Chen, Chao Li, Chengen Huang, Ge Zhang, Guanwei Zhang, Heng Li,
+     Jiangcheng Zhu, Jianqun Chen, Jing Chang, et al. Yi: Open foundation models by 01. ai. arXiv
+     preprint arXiv:2403.04652, 2024.
+[44] Xiang Yue, Tuney Zheng, Ge Zhang, and Wenhu Chen. Mammoth2: Scaling instructions from
+     the web. arXiv preprint arXiv:2405.03548, 2024.
+[45] Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi. Hellaswag: Can a
+     machine really finish your sentence? arXiv preprint arXiv:1905.07830, 2019.
+[46] Ge Zhang, Scott Qu, Jiaheng Liu, Chenchen Zhang, Chenghua Lin, Chou Leuang Yu, Danny
+     Pan, Esther Cheng, Jie Liu, Qunshu Lin, Raven Yuan, Tuney Zheng, Wei Pang, Xinrun Du,
+     Yiming Liang, Yinghao Ma, Yizhi Li, Ziyang Ma, Bill Lin, Emmanouil Benetos, Huan Yang,
+     Junting Zhou, Kaijing Ma, Minghao Liu, Morry Niu, Noah Wang, Quehry Que, Ruibo Liu,
+     Sine Liu, Shawn Guo, Soren Gao, Wangchunshu Zhou, Xinyue Zhang, Yizhi Zhou, Yubo
+     Wang, Yuelin Bai, Yuhan Zhang, Yuxiang Zhang, Zenith Wang, Zhenzhu Yang, Zijian Zhao,
+     Jiajun Zhang, Wanli Ouyang, Wenhao Huang, and Wenhu Chen. Map-neo: Highly capable and
+     transparent bilingual large language model series, 2024.
+[47] Chujie Zheng, Hao Zhou, Fandong Meng, Jie Zhou, and Minlie Huang. Large language models
+     are not robust multiple choice selectors. In The Twelfth International Conference on Learning
+     Representations, 2023.
+[48] Wanjun Zhong, Ruixiang Cui, Yiduo Guo, Yaobo Liang, Shuai Lu, Yanlin Wang, Amin Saied,
+     Weizhu Chen, and Nan Duan. Agieval: A human-centric benchmark for evaluating foundation
+     models. arXiv preprint arXiv:2304.06364, 2023.
+[49] Banghua Zhu, Evan Frick, Tianhao Wu, Hanlin Zhu, and Jiantao Jiao. Starling-7b: Improving
+     llm helpfulness and harmlessness with rlaif, November 2023.
+
+
+
+
+                                                12
+A     Appendix
+A.1    Dataset Construction Details
+
+Initial Filtering Details Table 4 provides a comprehensive overview of the initial data filtering
+performed on the Massive Multitask Language Understanding (MMLU) dataset across various
+academic disciplines. It details the original number of items in each discipline, the number filtered
+out due to specific criteria, the percentage of items filtered, and the remaining number of items
+after filtering. Among the disciplines, Business, History, Other, and Psychology exhibit the highest
+filtering percentages, with more than 50% of the original questions being filtered out. This indicates
+that the questions in these disciplines are relatively simple and that many current language models
+have already mastered the relevant knowledge.
+
+            Table 4: Summary of Initial Filtering on MMLU Across Various Disciplines
+      Discipline         Original Number Filtered Out Percentage Filtered Remaining
+      Biology                           454            225                49.56%             229
+      Business                          437            263                60.18%             174

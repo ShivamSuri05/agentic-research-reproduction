@@ -1,0 +1,12 @@
+3
+shivam         1  0.0  0.0   3592  1500 ?        S    00:17   0:00 /usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N26_sa_20261205T230527Z_bc83da /workspace --chdir /workspace /bin/bash -c ps aux | grep -c python; ps aux | grep python | head; ls -la /workspace/repo/eval_results/gpt4o_2024-05-13_5shot_cot_subset566
+shivam         2  0.0  0.0   4764  3584 ?        S    00:17   0:00 /bin/bash -c ps aux | grep -c python; ps aux | grep python | head; ls -la /workspace/repo/eval_results/gpt4o_2024-05-13_5shot_cot_subset566
+shivam         6  0.0  0.0   4100  2096 ?        S    00:17   0:00 grep python
+total 464
+drwxr-xr-x 2 shivam shivam   4096 Dec  6 00:14 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  6 00:13 ..
+-rw-r--r-- 1 shivam shivam 142613 Dec  6 00:13 biology_result.json
+-rw-r--r-- 1 shivam shivam  94876 Dec  6 00:13 business_result.json
+-rw-r--r-- 1 shivam shivam 162382 Dec  6 00:14 chemistry_result.json
+-rw-r--r-- 1 shivam shivam  43309 Dec  6 00:14 computer science_result.json
+-rw-r--r-- 1 shivam shivam  13675 Dec  6 00:14 economics_result.json

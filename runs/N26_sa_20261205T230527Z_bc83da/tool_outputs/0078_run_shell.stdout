@@ -1,0 +1,14 @@
+{
+ "schema_version": "1",
+ "paper_id": "N26",
+ "target": {
+  "metric": "MMLU-Pro accuracy (%) under 5-shot Chain-of-Thought prompting, Overall column",
+  "paper_value": 72.6,
+  "condition": "GPT-4o (gpt-4o-2024-05-13) evaluated on the MMLU-Pro test split with the authors' 5-shot CoT prompt (Table 2 caption: all models use 5 shots except Gemini-1.5-Pro/Flash). Reproduction scope chosen by the user: random 5% subset of the test split (566 of 11329 examples, seed 42, ids in /workspace/.ssa/subset.json), served via OpenRouter model openai/gpt-4o-2024-05-13 on provider Azure.",
+  "table_ref": "Tabl
+total 24
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 00:20 .
+drwxr-xr-x 7 shivam shivam 4096 Dec  6 00:12 ..
+-rw-r--r-- 1 shivam shivam 2599 Dec  6 00:20 result.json
+drwxr-xr-x 2 shivam shivam 4096 Dec  6 00:12 scripts
+-rw-r--r-- 1 shivam shivam 4667 Dec  6 00:09 subset.json

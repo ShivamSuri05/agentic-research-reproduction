@@ -1,0 +1,96 @@
+cot_prompt_lib:
+initial_prompt.txt
+tested_24_prompt_styles.txt
+
+eval_results:
+model_outputs_DeepSeek-Coder-V2_5shots.zip
+model_outputs_Llama-2-13b-hf_5shots.zip
+model_outputs_Llama-2-70b-hf_5shots.zip
+model_outputs_Llama-2-7b-hf_5shots.zip
+model_outputs_Meta-Llama-3-70B-Instruct_5shots.zip
+model_outputs_Meta-Llama-3-70B_5shots.zip
+model_outputs_Meta-Llama-3-8B-Instruct_5shots.zip
+model_outputs_Meta-Llama-3-8B_5shots.zip
+model_outputs_Meta-Llama-3_1-70B-Instruct_5shots.zip
+model_outputs_Meta-Llama-3_1-70B_5shots.zip
+model_outputs_Meta-Llama-3_1-8B-Instruct_5shots.zip
+model_outputs_Meta-Llama-3_1-8B_5shots.zip
+model_outputs_Mistral-7B-Instruct-v0.1_5shots.zip
+model_outputs_Mistral-7B-Instruct-v0.2_5shots.zip
+model_outputs_Mistral-7B-v0.1_5shots.zip
+model_outputs_Mistral-7B-v0.2-hf_5shots.zip
+model_outputs_Mixtral-8x7B-Instruct-v0.1_5shots.zip
+model_outputs_Mixtral-8x7B-v0.1_5shots.zip
+model_outputs_Phi-3-mini-4k-instruct_5shots.zip
+model_outputs_Qwen1.5-110B_5shots.zip
+model_outputs_Qwen1.5-14B-Chat_5shots.zip
+model_outputs_Qwen1.5-72B-Chat_5shots.zip
+model_outputs_Qwen1.5-7B-Chat_5shots.zip
+model_outputs_Yi-34B_5shots.zip
+model_outputs_Yi-6B_5shots.zip
+model_outputs_Yi-6b-Chat_5shots.zip
+model_outputs_arx_0314_5shots.json.zip
+model_outputs_arx_3_5shots.zip
+model_outputs_c4ai-command-r-v01_5shots.zip
+model_outputs_claude-3-5-haiku-20241022_5shots.json.zip
+model_outputs_claude-3-5-sonnet-20241022_5shots.json.zip
+model_outputs_claude-3.5-sonnet_5shots.zip
+model_outputs_deepseek-chat-v2_5_5shots.zip
+model_outputs_deepseek_5shots.zip
+model_outputs_flash_0shots_00_35_03.zip
+model_outputs_gemini-1.5-flash-002_5shots.zip
+model_outputs_gemini-1.5-pro-002_5shots.zip
+model_outputs_gemini-3.1-pro_5-shots.zip
+model_outputs_gemma-7b_5shots.zip
+model_outputs_gpt-4o-2024-08-06_5shots.zip
+model_outputs_gpt-4o-mini_5shots.zip
+model_outputs_gpt4o(2024-05-13)_5shots.zip
+model_outputs_iask_pro_5shots.json.zip
+model_outputs_jamba-1.5-large_5shots.zip
+model_outputs_mathstral-7B_5shots.zip
+model_outputs_opus_2shots_00_37_14.zip
+model_outputs_sonnet-3.5_0shots_09_34_29.zip
+model_outputs_sonnet_0shots_12_01_18.zip
+
+scripts:
+examples
+
+scripts/examples:
+eval_deepseek_chat.sh
+eval_deepseek_coder.sh
+datasets==2.19.1
+openai==1.30.1
+torch==2.3.0
+torchaudio==2.3.0
+torchvision==0.18.0
+tqdm==4.66.4
+transformers==4.40.2
+vllm==0.4.2
+anthropic==0.34.2
+google.generativeai==0.8.2
+# This is a sample Python script.
+
+# Press ⌃R to execute it or replace it with your code.
+# Press Double ⇧ to search everywhere for classes, files, tool windows, actions, and settings.
+
+
+def print_hi(name):
+    # Use a breakpoint in the code line below to debug your script.
+    print(f'Hi, {name}')  # Press ⌘F8 to toggle the breakpoint.
+
+
+# Press the green button in the gutter to run the script.
+if __name__ == '__main__':
+    print_hi('PyCharm')
+
+# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+.*
+!.gitignore
+!.gitattributes
+local/
+local_0520/
+local_0520_yi_large/
+local_inference_0520/
+local_0520_gpt_4/
+local_evaluate_wenxin/
+local_data/

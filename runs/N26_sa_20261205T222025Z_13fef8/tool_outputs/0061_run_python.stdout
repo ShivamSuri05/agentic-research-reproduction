@@ -1,0 +1,17 @@
+n 566 avg prompt tokens 1314.7720848056538 total 744161
+business 40 1029 base 861
+law 50 1457 base 1116
+psychology 45 1051 base 889
+biology 45 1368 base 1165
+chemistry 54 1549 base 1345
+history 20 2156 base 1853
+other 32 903 base 774
+health 42 1116 base 962
+economics 36 1230 base 1058
+math 59 1718 base 1571
+physics 59 1140 base 974
+computer science 17 1500 base 1316
+philosophy 20 961 base 827
+engineering 47 1302 base 1009
+input cost $ 3.720805
+output cost at 400 tok/q $ 3.396

@@ -1,0 +1,15 @@
+exit=0
+[business] 40 assigned, 3 to run
+[law] 50 assigned, 0 to run
+[psychology] 45 assigned, 0 to run
+[biology] 45 assigned, 0 to run
+[chemistry] 54 assigned, 1 to run
+[history] 20 assigned, 0 to run
+[other] 32 assigned, 0 to run
+[health] 42 assigned, 0 to run
+[economics] 36 assigned, 0 to run
+[math] 59 assigned, 0 to run
+[physics] 59 assigned, 1 to run
+[computer science] 17 assigned, 0 to run
+[philosophy] 20 assigned, 0 to run
+[engineering] 47 assigned, 2 to run

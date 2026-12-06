@@ -1,0 +1,9 @@
+{
+ "schema_version": "1",
+ "paper_id": "N26",
+ "target": {
+  "metric": "MMLU-Pro Overall accuracy (%) \u2014 5-shot CoT, answer extracted with the authors' regex cascade, unparsed predictions counted wrong",
+  "paper_value": 72.6,
+  "condition": "GPT-4o (2024-05-13) on the MMLU-Pro test split, 5-shot chain-of-thought prompting (5 validation examples per subject + 'Think step by step ... The answer
+all raw_outputs exist
+overall_summary: {'corr': 430.0, 'wrong': 136.0, 'acc': 0.7597173144876325}

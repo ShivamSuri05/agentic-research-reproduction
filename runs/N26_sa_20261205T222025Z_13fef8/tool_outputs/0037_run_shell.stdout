@@ -1,0 +1,6 @@
+/usr/bin/python3: No module named pip
+venv-ok
+/usr/bin/curl
+/usr/bin/wget
+/usr/bin/git
+KEY=[]

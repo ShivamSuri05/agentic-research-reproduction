@@ -1,0 +1,5 @@
+30:merged_path = os.path.join(out_dir, "merged_result.json")
+32:    if os.path.abspath(f) == os.path.abspath(merged_path):
+37:merged_path = os.path.join(out_dir, "merged_result.json")
+38:with open(merged_path, "w") as fo:
+42:_, category_record = A.update_result(merged_path)

@@ -1,0 +1,22 @@
+ }
+}
+
+Overall MMLU-Pro accuracy (1132 questions): 75.9717%  (860/1132)
+===
+biology 91.11 82 8
+business 87.5 70 10
+chemistry 77.78 84 24
+computer science 64.71 22 12
+economics 86.11 62 10
+engineering 46.81 44 50
+health 73.81 62 22
+history 90.0 36 4
+law 52.0 52 48
+math 81.36 96 22
+other 81.25 52 12
+philosophy 70.0 28 12
+physics 81.36 96 22
+psychology 82.22 74 16
+total 75.97 860 272
+===
+records 1698 unparsed (pred=None) 3

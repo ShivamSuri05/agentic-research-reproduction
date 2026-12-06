@@ -1,0 +1,20 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating test split:   0%|          | 0/12032 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 12032/12032 [00:00<00:00, 116597.81 examples/s]Generating test split: 100%|██████████| 12032/12032 [00:00<00:00, 116278.92 examples/s]
+Generating validation split:   0%|          | 0/70 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 70/70 [00:00<00:00, 25249.51 examples/s]
+num tasks: 566
+[10/566] pt=13472 ct=3226
+[20/566] pt=27299 ct=6495
+[30/566] pt=40873 ct=9678
+[40/566] pt=55107 ct=12192
+[50/566] pt=67113 ct=14496
+[60/566] pt=77366 ct=16851
+[70/566] pt=87739 ct=21071
+[80/566] pt=97926 ct=23950
+[90/566] pt=110977 ct=28039
+[100/566] pt=126262 ct=32889
+[110/566] pt=141815 ct=37026
+[120/566] pt=157060 ct=41868
+[130/566] pt=172969 ct=46131
+[140/566] pt=188510 ct=52810
+[150/566] pt=203223 ct=55099
+[160/566] pt=217890 ct=62910

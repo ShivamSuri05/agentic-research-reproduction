@@ -1,0 +1,11 @@
+IDENTICAL
+total 24
+drwxr-xr-x 7 shivam shivam 4096 Dec  5 23:54 .
+drwxr-xr-x 9 shivam shivam  260 Dec  5 23:54 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 23:54 .ssa
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 23:20 paper
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 23:20 repo
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 23:40 venv
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 23:53 work
+MMLU-Pro_arXiv2406.01574v6.pdf
+paper.txt

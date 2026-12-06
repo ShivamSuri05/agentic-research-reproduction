@@ -1,0 +1,111 @@
+            stop_events[question_num] = stop_event
+            max_token_retries = args.retry
+            max_wrong_retries = args.retry_wrong
+
+            rerun_mode_maxtoken = getattr(args, "rerun_maxtoken", False)
+            rerun_mode_unknown = getattr(args, "rerun_unknown", False)
+
+            with file_lock:
+                existing_res, _ = update_result(output_res_path)
+                for ex in existing_res:
+                    if each["question_id"] == ex["question_id"]:
+                        should_rerun = False
+                        if (
+                            rerun_mode_maxtoken
+                            and ex.get("model_outputs") == "MaxTokensExceeded"
+                        ):
+                            should_rerun = True
+                        if (
+                            rerun_mode_unknown
+                            and ex.get("pred") is None
+                            and ex.get("model_outputs") != "MaxTokensExceeded"
+                        ):
+                            should_rerun = True
+                        if should_rerun:
+                            pass
+                        else:
+                            tracker.complete_question(
+                                question_num, token_count=0, success=False
+                            )
+                            return
+
+            task = asyncio.current_task()
+            tracker.start_question(question_num, task, stop_event)
+
+            wrong_attempts = 0
+            final_pred = None
+            final_response = None
+            final_token_count = 0
+
+            while wrong_attempts <= max_wrong_retries and not GLOBAL_QUIT_REQUESTED:
+                tracker.update_token(question_num, 0)
+                tracker.set_stalled(question_num, False)
+                token_exceed_attempts = 0
+                request_success = False
+                response = None
+                token_count = None
+
+                while True:
+                    restart_flag, kill_flag = tracker.get_flags(question_num)
+
+                    if kill_flag:
+                        tracker.log(f"Q{question_num} killed")
+                        with file_lock:
+                            each["pred"] = None
+                            each["model_outputs"] = "Killed by user"
+                            res, _ = update_result(output_res_path)
+                            res = merge_result(res, each)
+                            save_res(res, output_res_path)
+                        tracker.complete_question(
+                            question_num, token_count=0, success=False
+                        )
+                        return
+
+                    if restart_flag:
+                        tracker.log(f"Q{question_num} restarting")
+                        tracker.increment_retry_count(question_num)
+                        token_exceed_attempts = 0
+                        tracker.clear_flags(question_num)
+                        stop_event.clear()
+                        tracker.update_token(question_num, 0)
+                        await asyncio.sleep(1)
+                        continue
+
+                    category = each["category"]
+                    cot_examples = dev_df[category]
+                    prompt = (
+                        f"The following are multiple choice questions (with answers) about {category}. "
+                        f"Think step by step and then output the answer in the format of "
+                        f'"The answer is (X)" at the end.\n\n'
+                    )
+                    for ex in cot_examples:
+                        prompt += format_example(
+                            ex["question"], ex["options"], ex["cot_content"]
+                        )
+                    input_text = format_example(each["question"], each["options"])
+
+                    try:
+                        await enforce_start_delay()
+                        response, token_count = await streaming_request(
+                            client,
+                            prompt,
+                            input_text,
+                            tracker,
+                            question_num,
+                            stop_event,
+                        )
+                        request_success = True
+                        break
+
+                    except asyncio.CancelledError:
+                        if GLOBAL_QUIT_REQUESTED:
+                            raise
+                        restart_flag, kill_flag = tracker.get_flags(question_num)
+                        if kill_flag:
+                            tracker.log(f"Q{question_num} killed during req")
+                            with file_lock:
+                                each["pred"] = None
+                                each["model_outputs"] = "Killed by user"
+                                res, _ = update_result(output_res_path)
+                                res = merge_result(res, each)
+                                save_res(res, output_res_path)

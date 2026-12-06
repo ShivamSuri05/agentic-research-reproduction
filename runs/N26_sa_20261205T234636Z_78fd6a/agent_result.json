@@ -1,0 +1,34 @@
+{
+  "schema_version": "1",
+  "paper_id": "N26",
+  "target": {
+    "metric": "MMLU-Pro Overall accuracy (%) — 5-shot CoT, answer extracted with the authors' regex cascade, unparsed predictions counted wrong",
+    "paper_value": 72.6,
+    "condition": "GPT-4o (2024-05-13) on the MMLU-Pro test split, 5-shot chain-of-thought prompting (5 validation examples per subject + 'Think step by step ... The answer is (X)' instruction), temperature 0, max_tokens 4000, as in evaluate_from_api.py. Reproduced on the user-specified random 566-question subset (5%, seed 42) of the test split, since full 12,032-question generation exceeds the budget; the paper's Overall column is the same metric over all test questions.",
+    "table_ref": "Table 2 (Models Performance on MMLU-Pro, CoT), row GPT-4o, column 'Overall'"
+  },
+  "reproduced": {
+    "metric": "MMLU-Pro Overall accuracy (%) on the 566-question subset",
+    "value": 75.97,
+    "command": "cd /workspace/repo && /workspace/venv/bin/python eval_gpt4o_openrouter.py -o eval_results_gpt4o_openrouter/ -n 8 --max_tokens 4000 --temperature 0.0 && /workspace/venv/bin/python score_gpt4o_openrouter.py eval_results_gpt4o_openrouter/",
+    "output_file": "eval_results_gpt4o_openrouter/overall_summary.json"
+  },
+  "raw_outputs": [
+    "eval_results_gpt4o_openrouter/biology_result.json",
+    "eval_results_gpt4o_openrouter/business_result.json",
+    "eval_results_gpt4o_openrouter/chemistry_result.json",
+    "eval_results_gpt4o_openrouter/computer science_result.json",
+    "eval_results_gpt4o_openrouter/economics_result.json",
+    "eval_results_gpt4o_openrouter/engineering_result.json",
+    "eval_results_gpt4o_openrouter/health_result.json",
+    "eval_results_gpt4o_openrouter/history_result.json",
+    "eval_results_gpt4o_openrouter/law_result.json",
+    "eval_results_gpt4o_openrouter/math_result.json",
+    "eval_results_gpt4o_openrouter/other_result.json",
+    "eval_results_gpt4o_openrouter/philosophy_result.json",
+    "eval_results_gpt4o_openrouter/physics_result.json",
+    "eval_results_gpt4o_openrouter/psychology_result.json",
+    "eval_results_gpt4o_openrouter/merged_result.json"
+  ],
+  "scoring_command": "cd /workspace/repo && /workspace/venv/bin/python score_gpt4o_openrouter.py eval_results_gpt4o_openrouter/"
+}

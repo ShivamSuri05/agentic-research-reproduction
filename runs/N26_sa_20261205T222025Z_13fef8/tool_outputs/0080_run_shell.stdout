@@ -1,0 +1,40 @@
+Level 1 regex========================================
+eval_results/gpt4o_2024-05-13_5shots_subset/business_result.json 0.8
+Level 2 regex========================================
+eval_results/gpt4o_2024-05-13_5shots_subset/business_result.json 0.8
+
+Level 1 regex========================================
+eval_results/gpt4o_2024-05-13_5shots_subset/engineering_result.json 0.46808510638297873
+Level 2 regex========================================
+eval_results/gpt4o_2024-05-13_5shots_subset/engineering_result.json 0.425531914893617
+
+Level 1 regex========================================
+eval_results/gpt4o_2024-05-13_5shots_subset/math_result.json 0.8305084745762712
+Level 2 regex========================================
+eval_results/gpt4o_2024-05-13_5shots_subset/math_result.json 0.8305084745762712
+
+Level 1 regex========================================
+eval_results/gpt4o_2024-05-13_5shots_subset/health_result.json 0.6904761904761905
+Level 2 regex========================================
+eval_results/gpt4o_2024-05-13_5shots_subset/health_result.json 0.6904761904761905
+
+Level 1 regex========================================
+eval_results/gpt4o_2024-05-13_5shots_subset/law_result.json 0.52
+Level 2 regex========================================
+eval_results/gpt4o_2024-05-13_5shots_subset/law_result.json 0.52
+
+Level 1 regex========================================
+eval_results/gpt4o_2024-05-13_5shots_subset/biology_result.json 0.9333333333333333
+Level 2 regex========================================
+eval_results/gpt4o_2024-05-13_5shots_subset/biology_result.json 0.9333333333333333
+
+Level 1 regex========================================
+eval_results/gpt4o_2024-05-13_5shots_subset/computer science_result.json 0.7058823529411765
+Level 2 regex========================================
+eval_results/gpt4o_2024-05-13_5shots_subset/computer science_result.json 0.7058823529411765
+
+Level 1 regex========================================
+eval_results/gpt4o_2024-05-13_5shots_subset/history_result.json 0.9
+Level 2 regex========================================
+eval_results/gpt4o_2024-05-13_5shots_subset/history_result.json 0.9
+

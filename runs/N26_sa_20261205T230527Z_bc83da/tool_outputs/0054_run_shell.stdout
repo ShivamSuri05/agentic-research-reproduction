@@ -1,0 +1,24 @@
+biology_result.json
+eval_results/gpt4o_repro_test/biology_result.json 3
+{
+ "question_id": 2807,
+ "question": "In reference to a segment of DNA, which of the following molecules contains the fewest number of nucleotides?",
+ "options": [
+  "the tRNA transcript from the original DNA",
+  "a single strand of the original DNA segment after a substitution mutation",
+  "the final processed mRNA made from the original DNA",
+  "the primary RNA transcript (after splicing) from the original DNA",
+  "a single strand of the original DNA segment after a duplication mutation",
+  "the primary RNA transcript (before splicing) from the original DNA",
+  "a single strand of the original DNA segment after a deletion mutation",
+  "a single strand of the original DNA segment",
+  "a single strand of complementary DNA (cDNA) made from the original DNA",
+  "a single strand of the original DNA segment after a point mutation"
+ ],
+ "answer": "I",
+ "answer_index": 8,
+ "cot_content": "",
+ "category": "biology",
+ "src": "ori_mmlu-high_school_biology",
+ "model_outputs": "To determine which molecule contains the fewest number of nucleotides, we need to consider the nature of each option:\n\nA. The tRNA transcript from the original DNA: tRNA molecules are typically shorte",
+ "provider": 

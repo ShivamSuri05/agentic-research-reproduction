@@ -1,0 +1,7 @@
+290:We utilize a 5-shot Chain-of-Thought (CoT) [41] approach to measure model performance on
+311:models use 5 shots except Gemini-1.5-pro and Gemini-1.5-Flash, which use 0 shots.)
+671:     enables zero-shot task generalization. arXiv preprint arXiv:2110.08207, 2021.
+814:A.2      5-shot CoT Prompt example
+884:                             Table 7: 5-shot CoT Prompt Example in Physics
+1273:To determine the minimum force applied to the piston that will cause the water to boil at a temperature of 70°C, the following steps are taken:
+1382:If two gases are compared at the same temperature and pressure (as in this problem), then

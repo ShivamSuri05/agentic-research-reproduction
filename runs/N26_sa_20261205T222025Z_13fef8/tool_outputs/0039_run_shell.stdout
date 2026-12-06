@@ -1,0 +1,15 @@
+/mnt:
+total 0
+drwx------ 3 shivam shivam   60 Dec  5 23:40 .
+drwxr-xr-x 9 shivam shivam  260 Dec  5 23:40 ..
+drwxrwxrwt 2 nobody nogroup  60 Dec  4 00:51 wsl
+
+/mnt/wsl:
+total 4
+drwxrwxrwt 2 nobody nogroup  60 Dec  4 00:51 .
+drwx------ 3 shivam shivam   60 Dec  5 23:40 ..
+-rw-r--r-- 1 nobody nogroup 225 Dec  4 15:22 resolv.conf
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  5 23:24 .
+drwxr-xr-x 5 shivam shivam 4096 Dec  5 23:24 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  5 23:24 scripts

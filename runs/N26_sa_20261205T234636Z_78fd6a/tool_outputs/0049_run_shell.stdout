@@ -1,0 +1,11 @@
+Given that SMC = 0.5q, we need
+[business] wrote eval_results_gpt4o_openrouter/business_result.json (40 records)
+[law] 50 assigned, 50 to run
+[law] wrote eval_results_gpt4o_openrouter/law_result.json (50 records)
+[psychology] 45 assigned, 45 to run
+total 292
+drwxr-xr-x 2 shivam shivam   4096 Dec  6 00:57 .
+drwxr-xr-x 7 shivam shivam   4096 Dec  6 00:56 ..
+-rw-r--r-- 1 shivam shivam  86178 Dec  6 00:57 business_result.json
+-rw-r--r-- 1 shivam shivam 131169 Dec  6 00:57 law_result.json
+-rw-r--r-- 1 shivam shivam  62144 Dec  6 00:57 psychology_result.json
