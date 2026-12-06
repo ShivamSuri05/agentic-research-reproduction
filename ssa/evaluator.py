@@ -33,6 +33,7 @@ PRED_RELPATH = ".ssa_eval/predictions.jsonl"   # rebuilt scorer input, inside th
 PRED_PLACEHOLDER = "{predictions}"
 SUBSET_RELPATH = ".ssa_eval/subset.json"            # selected ids, for scope-filtered fixed outputs
 SUBSET_PLACEHOLDER = "{subset}"
+MAX_SCORING_TIMEOUT_S = 4 * 3600                    # per-key scoring.timeout_s upper bound
 
 
 class EvaluationError(RuntimeError):
@@ -164,6 +165,9 @@ def validate_answer_key(key: Any) -> dict[str, Any]:
         for p in (str(dest), str(src)):
             if not p or p.startswith("/") or ".." in Path(p).parts:
                 raise EvaluationError(f"scoring.extra_files paths must be relative: {dest}: {src}")
+    t = key["scoring"].get("timeout_s")
+    if t is not None and (not _is_num(t) or not 0 < t <= MAX_SCORING_TIMEOUT_S):
+        raise EvaluationError(f"scoring.timeout_s must be a number in (0, {MAX_SCORING_TIMEOUT_S}]")
     return key
 
 
@@ -447,7 +451,7 @@ def _rescore(*, picked: list[Path], repo: Path, key: dict[str, Any], target: dic
                      repro_api_key_env="OPENROUTER_API_KEY")
         command = key["scoring"]["command"].replace(PRED_PLACEHOLDER, PRED_RELPATH)
         r = sb.run(f"cd {WS}/repo && {command}",
-                   timeout_s=eval_cfg["scoring_timeout_s"])
+                   timeout_s=key["scoring"].get("timeout_s") or eval_cfg["scoring_timeout_s"])
         tail = (r.stdout + r.stderr)[-2000:]
         if r.timed_out or r.exit_code != 0:
             return None, tail, f"scorer failed (exit {r.exit_code}, timed_out={r.timed_out})"

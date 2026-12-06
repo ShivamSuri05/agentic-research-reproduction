@@ -161,6 +161,16 @@ def test_full_scope_writes_no_subset_and_single_key_target_asks_nothing(tmp_path
     assert n27.answer_key_for("MythoMax-L2-13b")["paper_value"] == 4.43
 
 
+def test_output_text_reaches_the_agent_for_a_target_without_subset():
+    from ssa.target_spec import TargetSpec
+
+    never = lambda _: (_ for _ in ()).throw(AssertionError("prompted"))  # noqa: E731
+    t = {"answer_keys": {"M": {"paper_value": 1.0}}, "output_text": "Write outputs to out/<model>/."}
+    extra = TargetSpec("X1", t).followup({"model": "M"}, None, never, print)
+    assert extra["agent_text"] == " Write outputs to out/<model>/."
+    assert extra["checkpoint_steps"][-1]["via"] == "not_configured"
+
+
 def test_every_paper_shows_and_logs_the_result_and_scope_steps():
     from ssa.target_spec import TargetSpec
 

@@ -180,6 +180,33 @@ def test_absolute_tolerance_block_is_rejected():
         validate_answer_key(k)
 
 
+@pytest.mark.parametrize("bad", [0, -5, "60", 4 * 3600 + 1])
+def test_scoring_timeout_override_is_validated(bad):
+    k = copy.deepcopy(KEY)
+    k["scoring"]["timeout_s"] = bad
+    with pytest.raises(EvaluationError, match="scoring.timeout_s"):
+        validate_answer_key(k)
+
+
+@needs_bwrap
+def test_key_scoring_timeout_overrides_the_global_one(setup):
+    slow = copy.deepcopy(KEY)
+    slow["scoring"]["command"] = "sleep 3 && python3 scripts/score.py"
+    cand, target, work, tmp = setup
+    cfg = {**EVAL_CFG, "scoring_timeout_s": 1}
+
+    def score(key):
+        ws = make_agent_ws(setup, raw_score=4.40)
+        return evaluate(workspace=ws, run_dir=tmp / "runs" / ws.name, answer_key=key, target=target,
+                        candidates_root=cand, work_root=work, eval_cfg=cfg, sandbox_cfg=SANDBOX_CFG,
+                        selected_model="MythoMax-L2-13b")
+
+    timed_out = score(slow)
+    assert timed_out.status == "not_scorable" and "timed_out=True" in timed_out.notes[-1]
+    slow["scoring"]["timeout_s"] = 60
+    assert score(slow).recomputed_value == pytest.approx(4.40)
+
+
 def test_no_answer_key_has_a_tolerance_block_and_none_are_left_in_config():
     from ssa.target_spec import load_target
 

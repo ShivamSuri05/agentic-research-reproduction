@@ -84,6 +84,26 @@ targets:
       ids_file: N26_unchanged_question_ids.json
       seed: 42
       unit_text: "ids are the dataset's question_id values (test split)."
+  N17:
+    name: SciCode
+    candidate_dir: N17_SciCode
+    paper_dir: paper
+    repo_dir: source-code/SciCode
+    commit: e3158ea               # HEAD probed in Stage 2 (23 Nov 2026); HF test split == paper-era problem file
+    provide_paper_text: true
+    model_aliases:               # paper-era OpenAI `gpt-4o` (Jul 2024) = the 2024-05-13 snapshot
+      "GPT-4o": ["gpt-4o-2024-05-13", "openai/gpt-4o-2024-05-13"]
+    serving_routes:              # only `text` is shown to the agent
+      "GPT-4o":
+        text: "OpenRouter model openai/gpt-4o-2024-05-13, provider Azure"
+        openrouter_id: openai/gpt-4o-2024-05-13
+        provider: Azure
+    cost_estimate:               # one full run: 288 generated steps (65 test problems)
+      prompt_tokens: 734000      # 288 x ~2,548 (Stage 2 identity sample, 77 calls)
+      completion_tokens: 200000  # 288 x ~695
+      source: "Stage 2 identity sample 2026-11-23 ($1.784 for 77 steps); excludes the agent's own test calls"
+    # no subset block: a full run is ~$6.7; the fixed-path key reads only the layout below
+    output_text: "Write the generated code to the authors' default layout eval_results/generated_code/<model>/without_background/<problem>.<step>.py (gencode.py defaults; keep exactly one model directory there); other locations are not collected."
 
 agent_llm:
   model: deepseek/deepseek-v4.1-flash-1017

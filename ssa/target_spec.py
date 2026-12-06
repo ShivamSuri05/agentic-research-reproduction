@@ -372,6 +372,10 @@ class TargetSpec:
             steps.append({"name": "target_scope", "question": "Percent of examples to run",
                           "answer": 100.0, "via": "not_configured",
                           "note": "no subset unit configured for this paper; full run"})
+        # Fixed-path answer keys score files at a fixed location; say where (fact about the
+        # authors' runner, not a method hint). Subset targets carry this in unit_text instead.
+        if self.target.get("output_text"):
+            result["agent_text"] += " " + str(self.target["output_text"]).strip()
         return result
 
     def _show_single_result(self, model: str | None, out: Callable[..., None]) -> dict[str, Any]:
