@@ -1,0 +1,30 @@
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:1:# CODER handover — N26 / GPT-4o (May 2024 API version), MMLU-Pro 5-shot CoT
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:6:Paper value (Table 2, "Models Performance on MMLU-Pro, CoT", GPT-4o, Overall) = **72.6** → +1.25 pt,
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:13:cd /workspace/repo && /workspace/.venv/bin/python compute_accuracy.py /workspace/repo/eval_results/MMLU_Pro_GPT-4o_May2024_API/subset_flat
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:15:Output (eval_results/MMLU_Pro_GPT-4o_May2024_API/score.log):
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:27:  /workspace/.venv/bin/python /workspace/.ssa/scratch/coder/evaluate_openrouter.py \
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:28:  --url https://openrouter.ai/api/v1 -m openai/gpt-4o-2024-05-13 -n 8 \
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:29:  -o /workspace/repo/eval_results/MMLU_Pro_GPT-4o_May2024_API \
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:31:  > /workspace/repo/eval_results/MMLU_Pro_GPT-4o_May2024_API/run.log 2>&1
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:59:    "condition": "GPT-4o (May 2024 API version), 5-shot CoT, per-category prompt = instruction sentence + 5 validation exemplars (cot_content) + test question; one user message; temperature 0.1, top_p 0.95, max_tokens 4096; OpenRouter openai/gpt-4o-2024-05-13 pinned to provider Azure (only=['azure'], allow_fallbacks=False); evaluated on the user-mandated 566-id subset from /workspace/.ssa/subset.json (seed 42)",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:60:    "table_ref": "Table 2 'Models Performance on MMLU-Pro, CoT', row GPT-4o, column Overall (also Table 3 CoT=72.6, Fig. 4, Sec. 5.1)"
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:65:    "command": "cd /workspace/repo && /workspace/.venv/bin/python compute_accuracy.py /workspace/repo/eval_results/MMLU_Pro_GPT-4o_May2024_API/subset_flat",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:66:    "output_file": "/workspace/repo/eval_results/MMLU_Pro_GPT-4o_May2024_API/score.log"
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:69:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/business_result.json",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:70:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/business_summary.json",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:71:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/law_result.json",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:72:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/law_summary.json",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:73:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/psychology_result.json",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:74:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/psychology_summary.json",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:75:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/biology_result.json",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:76:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/biology_summary.json",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:77:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/history_result.json",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:78:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/history_summary.json",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:79:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/other_result.json",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:80:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/other_summary.json",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:81:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/health_result.json",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:82:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/health_summary.json",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:83:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/economics_result.json",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:84:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/economics_summary.json",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:85:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/math_result.json",
+eval_results/MMLU_Pro_GPT-4o_May2024_API/CODER_HANDOVER.md:86:    "eval_results/MMLU_Pro_GPT-4o_May2024_API/math_summary.json",

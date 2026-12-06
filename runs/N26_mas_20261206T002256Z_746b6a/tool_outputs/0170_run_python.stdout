@@ -1,0 +1,7 @@
+{
+  "schema_version": "1",
+  "paper_id": "N26",
+  "target": {
+    "metric": "Overall accuracy (%) on MMLU-Pro test, pooled (micro) over all 14 subjects, 5-shot CoT, level-1 answer extraction",
+    "paper_value": 72.6,
+    "condition": "GPT-4o (OpenAI, May-2024 API version) = openai/gpt-4o-2024-05-13

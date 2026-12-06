@@ -1,0 +1,5 @@
+1. top-level keys: ['paper_id', 'raw_outputs', 'reproduced', 'schema_version', 'scoring_command', 'target'] | exactly six: True
+2. paper_id: N26 | paper_value: 72.6 float
+3. reproduced.value: 73.8516 float
+4. target keys: ['condition', 'metric', 'paper_value', 'table_ref'] | reproduced keys: ['command', 'metric', 'output_file', 'value']
+5. scoring_command: cd /workspace/repo && /workspace/.venv/bin/python compute_accuracy.py eval_results_gpt4o_subset_all

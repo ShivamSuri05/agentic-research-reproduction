@@ -1,0 +1,71 @@
+run.log:30
+rerun_maxtoken.log:0
+--- tail run.log ---
+ 53, in aclose
+    await self._stream.aclose()
+  File "/workspace/.venv/lib/python3.12/site-packages/anyio/streams/tls.py", line 262, in aclose
+    await self.transport_stream.aclose()
+  File "/workspace/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1499, in aclose
+    self._transport.abort()
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 836, in abort
+    self._force_close(None)
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 906, in _force_close
+    self._loop.call_soon(self._call_connection_lost, exc)
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 795, in call_soon
+    self._check_closed()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 541, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+
+  Final Accuracy for physics: 77.97% (46/59)
+
+Terminal not available - running in non-interactive mode
+
+  Final Accuracy for computer science: 58.82% (10/17)
+
+Terminal not available - running in non-interactive mode
+
+  Final Accuracy for philosophy: 65.00% (13/20)
+
+Terminal not available - running in non-interactive mode
+
+  Final Accuracy for engineering: 44.68% (21/47)
+
+--- files ---
+total 1280
+drwxr-xr-x 3 shivam shivam   4096 Dec  6 11:18 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  6 10:48 ..
+-rw-r--r-- 1 shivam shivam 112412 Dec  6 11:03 biology_result.json
+-rw-r--r-- 1 shivam shivam    134 Dec  6 11:03 biology_summary.json
+-rw-r--r-- 1 shivam shivam  65478 Dec  6 10:59 business_result.json
+-rw-r--r-- 1 shivam shivam    109 Dec  6 10:59 business_summary.json
+-rw-r--r-- 1 shivam shivam 110781 Dec  6 11:17 chemistry_result.json
+-rw-r--r-- 1 shivam shivam    138 Dec  6 11:17 chemistry_summary.json
+-rw-r--r-- 1 shivam shivam  28831 Dec  6 11:14 computer science_result.json
+-rw-r--r-- 1 shivam shivam    143 Dec  6 11:14 computer science_summary.json
+-rw-r--r-- 1 shivam shivam  82831 Dec  6 11:10 economics_result.json
+-rw-r--r-- 1 shivam shivam    136 Dec  6 11:10 economics_summary.json
+-rw-r--r-- 1 shivam shivam 125477 Dec  6 11:18 engineering_result.json
+-rw-r--r-- 1 shivam shivam    116 Dec  6 11:18 engineering_summary.json
+-rw-r--r-- 1 shivam shivam    540 Dec  6 11:18 flatten.log
+-rw-r--r-- 1 shivam shivam  70979 Dec  6 11:09 health_result.json
+-rw-r--r-- 1 shivam shivam    135 Dec  6 11:09 health_summary.json
+-rw-r--r-- 1 shivam shivam  54095 Dec  6 11:06 history_result.json
+-rw-r--r-- 1 shivam shivam    104 Dec  6 11:06 history_summary.json
+-rw-r--r-- 1 shivam shivam 134388 Dec  6 11:00 law_result.json
+-rw-r--r-- 1 shivam shivam    104 Dec  6 11:00 law_summary.json
+-rw-r--r-- 1 shivam shivam  94631 Dec  6 11:12 math_result.json
+-rw-r--r-- 1 shivam shivam    129 Dec  6 11:12 math_summary.json
+-rw-r--r-- 1 shivam shivam  50739 Dec  6 11:07 other_result.json
+-rw-r--r-- 1 shivam shivam    104 Dec  6 11:07 other_summary.json
+-rw-r--r-- 1 shivam shivam  33001 Dec  6 11:15 philosophy_result.json
+-rw-r--r-- 1 shivam shivam    109 Dec  6 11:15 philosophy_summary.json
+-rw-r--r-- 1 shivam shivam 105293 Dec  6 11:14 physics_result.json
+-rw-r--r-- 1 shivam shivam    136 Dec  6 11:14 physics_summary.json
+-rw-r--r-- 1 shivam shivam  99542 Dec  6 11:02 psychology_result.json
+-rw-r--r-- 1 shivam shivam    137 Dec  6 11:02 psychology_summary.json
+-rw-r--r-- 1 shivam shivam   2954 Dec  6 11:18 rerun_maxtoken.log
+-rw-r--r-- 1 shivam shivam  23269 Dec  6 11:17 run.log
+-rw-r--r-- 1 shivam shivam    343 Dec  6 11:18 score.log
+drwxr-xr-x 2 shivam shivam   4096 Dec  6 11:18 subset_flat
+2.0M	.

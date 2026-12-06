@@ -1,0 +1,4 @@
+[134] qid=2766 psychology pred=I gold=I fin=stop prov=Azure 2.41s
+[135] qid=2840 biology pred=H gold=H fin=stop prov=Azure 2.06s
+135 /workspace/scratch/gen/raw_responses.jsonl
+0

@@ -1,0 +1,18 @@
+     10 Traceback (most recent call last):
+--- total lines ---
+365 run.log
+--- per-question records per file ---
+biology_result.json 45
+business_result.json 40
+chemistry_result.json 54
+computer science_result.json 17
+economics_result.json 36
+engineering_result.json 47
+health_result.json 42
+history_result.json 20
+law_result.json 50
+math_result.json 59
+other_result.json 32
+philosophy_result.json 20
+physics_result.json 59
+psychology_result.json 45

@@ -1,0 +1,5 @@
+rows: 566 unique ids: 566
+Counter({'math': 59, 'physics': 59, 'chemistry': 54, 'law': 50, 'engineering': 47, 'psychology': 45, 'biology': 45, 'health': 42, 'business': 40, 'economics': 36, 'other': 32, 'history': 20, 'philosophy': 20, 'computer science': 17})
+prompt tokens: mean 1315 median 1255 p95 1801 max 2359
+est input cost $3.72
+est total cost (in + ~370 out tok) $6.86

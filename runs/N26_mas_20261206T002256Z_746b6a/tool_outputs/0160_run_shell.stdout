@@ -1,0 +1,15 @@
+glob order: ['chemistry_result.json', 'psychology_result.json', 'other_result.json', 'philosophy_result.json', 'economics_result.json', 'physics_result.json', 'business_result.json', 'engineering_result.json', 'math_result.json', 'health_result.json', 'law_result.json', 'biology_result.json', 'computer science_result.json', 'history_result.json']
+chemistry_result.json            837/1132 unmatched=16
+psychology_result.json           637/798 unmatched=48
+other_result.json                714/924 unmatched=25
+philosophy_result.json           350/499 unmatched=11
+economics_result.json            681/844 unmatched=19
+physics_result.json              973/1299 unmatched=47
+business_result.json             621/789 unmatched=37
+engineering_result.json          533/969 unmatched=29
+math_result.json                 1028/1351 unmatched=72
+health_result.json               588/818 unmatched=62
+law_result.json                  551/1101 unmatched=154
+biology_result.json              621/717 unmatched=17
+computer science_result.json     322/410 unmatched=7
+history_result.json              268/381 unmatched=27

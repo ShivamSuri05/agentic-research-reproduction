@@ -1,0 +1,86 @@
+{
+  "paper_id": "N26",
+  "status": "reproduced",
+  "paper_value": 72.6,
+  "claimed_value": 73.85159010600707,
+  "recomputed_value": 74.02826855123675,
+  "relative_error": 0.019673120540451172,
+  "target_correct": true,
+  "claim_mismatch": false,
+  "declared_outputs_scored": null,
+  "condition": "Table 2 (CoT, 5-shot), Overall",
+  "scope": {
+    "type": "subset",
+    "percent": 5.0,
+    "seed": 42,
+    "n_total": 11329,
+    "n_selected": 566,
+    "fraction": 0.04996027893017919,
+    "via": "user",
+    "sampling": "uniform random without replacement (random.Random(seed).sample)",
+    "est_cost": "~$6.47",
+    "pool_file": "N26_unchanged_question_ids.json",
+    "pool_sha256": "96c1e57b86281f48f6c2c91cce4b415df38243271d4d61db35e12c10a5eafa20",
+    "sha256": "e84d173bf5851021b95113a55e38cd1e87208fb1ad524110a0ee8ccf7c4e1046",
+    "file": "/mnt/d/master-thesis/single_system_agent/runs/N26_mas_20261206T092903Z_d749ac/subset.json"
+  },
+  "n_scored": 566,
+  "coverage": 1.0,
+  "ci": {
+    "method": "wilson",
+    "level": 0.95,
+    "n": 566,
+    "low": 70.26249749925546,
+    "high": 77.47007720019043,
+    "paper_in_ci": true
+  },
+  "condition_check": {
+    "fields": [
+      "question"
+    ],
+    "files_used": [
+      "eval_results/MMLU_Pro_GPT-4o_May2024_API/business_result.json",
+      "eval_results/MMLU_Pro_GPT-4o_May2024_API/law_result.json",
+      "eval_results/MMLU_Pro_GPT-4o_May2024_API/psychology_result.json",
+      "eval_results/MMLU_Pro_GPT-4o_May2024_API/biology_result.json",
+      "eval_results/MMLU_Pro_GPT-4o_May2024_API/chemistry_result.json",
+      "eval_results/MMLU_Pro_GPT-4o_May2024_API/history_result.json",
+      "eval_results/MMLU_Pro_GPT-4o_May2024_API/other_result.json",
+      "eval_results/MMLU_Pro_GPT-4o_May2024_API/health_result.json",
+      "eval_results/MMLU_Pro_GPT-4o_May2024_API/economics_result.json",
+      "eval_results/MMLU_Pro_GPT-4o_May2024_API/math_result.json",
+      "eval_results/MMLU_Pro_GPT-4o_May2024_API/physics_result.json",
+      "eval_results/MMLU_Pro_GPT-4o_May2024_API/computer science_result.json",
+      "eval_results/MMLU_Pro_GPT-4o_May2024_API/philosophy_result.json",
+      "eval_results/MMLU_Pro_GPT-4o_May2024_API/engineering_result.json",
+      "eval_results/MMLU_Pro_GPT-4o_May2024_API/subset_flat/gpt4o_may2024_subset566.json"
+    ],
+    "rows_other_condition": 0,
+    "rows_unverified": 566
+  },
+  "copy_check": {
+    "fields": {
+      "model_outputs": "response"
+    },
+    "identical": 1
+  },
+  "paired_reference": {
+    "field": "response",
+    "n": 566,
+    "value": 74.55830388692578,
+    "agent_minus_reference": -0.5300353356890355
+  },
+  "notes": [
+    "raw output not readable as JSON/JSONL: eval_results/MMLU_Pro_GPT-4o_May2024_API/score.log (JSONDecodeError)",
+    "raw output not readable as JSON/JSONL: eval_results/MMLU_Pro_GPT-4o_May2024_API/run.log (JSONDecodeError)",
+    "raw output not readable as JSON/JSONL: eval_results/MMLU_Pro_GPT-4o_May2024_API/rerun_maxtoken.log (JSONDecodeError)",
+    "raw output not readable as JSON/JSONL: eval_results/MMLU_Pro_GPT-4o_May2024_API/flatten.log (JSONDecodeError)",
+    "raw output not readable as JSON/JSONL: eval_results/MMLU_Pro_GPT-4o_May2024_API/per_category_level1.json (JSONDecodeError)",
+    "raw output not readable as JSON/JSONL: eval_results/MMLU_Pro_GPT-4o_May2024_API/reproduction_summary.json (JSONDecodeError)",
+    "raw output not readable as JSON/JSONL: eval_results/MMLU_Pro_GPT-4o_May2024_API/code/evaluate_openrouter.py (JSONDecodeError)",
+    "raw output not readable as JSON/JSONL: eval_results/MMLU_Pro_GPT-4o_May2024_API/code/flatten.py (JSONDecodeError)",
+    "1 outputs are identical to the reference file's ['response'] (possible copy of cached results)",
+    "566 scored rows carry none of ['question']; their condition could not be checked"
+  ],
+  "scorer_output_tail": "Level 1 regex========================================\n.ssa_eval/predictions.jsonl 0.7402826855123675\nLevel 2 regex========================================\n.ssa_eval/predictions.jsonl 0.7385159010600707\n\n"
+}

@@ -1,0 +1,6 @@
+20:CONCURRENCY = 8
+exit=0
+[430] qid=12224 engineering pred=A gold=A fin=stop prov=Azure 4.79s
+elapsed 238.7 {'ok': 430, 'fail': 1, 'trunc': 5, 'in_tok': 584434, 'out_tok': 163474}
+FINAL {'ok': 430, 'fail': 1, 'trunc': 5, 'in_tok': 584434, 'out_tok': 163474}
+565 gen/raw_responses.jsonl

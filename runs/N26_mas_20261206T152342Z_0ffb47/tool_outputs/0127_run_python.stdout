@@ -1,0 +1,5 @@
+archive rows on subset: 566
+archive l1 421 74.38%
+archive l2 434 76.68%
+archive stored pred 421 74.38%
+pred agreement mine vs archive l2: 490 / 566

@@ -1,0 +1,2 @@
+{'math': 5, 'health': 5, 'physics': 5, 'business': 5, 'biology': 5, 'chemistry': 5, 'computer science': 5, 'economics': 5, 'engineering': 5, 'philosophy': 5, 'other': 5, 'history': 5, 'psychology': 5, 'law': 5}
+prompt tokens mean 1159.675 max 1470 min 1034

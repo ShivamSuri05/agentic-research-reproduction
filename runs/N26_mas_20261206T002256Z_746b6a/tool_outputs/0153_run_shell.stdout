@@ -1,0 +1,2 @@
+control pooled from scorer log: 425 / 566 = 75.0883
+per-subject: {'chemistry_result.json': 75.93, 'psychology_result.json': 86.67, 'other_result.json': 68.75, 'philosophy_result.json': 75.0, 'economics_result.json': 77.78, 'physics_result.json': 86.44, 'business_result.json': 77.5, 'engineering_result.json': 55.32, 'math_result.json': 84.75, 'health_result.json': 69.05, 'law_result.json': 46.0, 'biology_result.json': 93.33, 'computer science_result.json': 64.71, 'history_result.json': 85.0}

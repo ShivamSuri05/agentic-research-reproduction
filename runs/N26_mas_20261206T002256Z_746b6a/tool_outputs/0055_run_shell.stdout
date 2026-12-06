@@ -1,0 +1,14 @@
+DatasetDict({
+    test: Dataset({
+        features: ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src'],
+        num_rows: 12032
+    })
+    validation: Dataset({
+        features: ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src'],
+        num_rows: 70
+    })
+})
+dict_keys(['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src'])
+math
+Counter({'math': 5, 'health': 5, 'physics': 5, 'business': 5, 'biology': 5, 'chemistry': 5, 'computer science': 5, 'economics': 5, 'engineering': 5, 'philosophy': 5, 'other': 5, 'history': 5, 'psychology': 5, 'law': 5})
+12032 70

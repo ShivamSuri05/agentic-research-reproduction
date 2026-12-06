@@ -1,0 +1,4 @@
+12032 ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src']
+missing in dataset []
+gold mismatches vs dataset: 0 []
+cat mismatches: 0 []

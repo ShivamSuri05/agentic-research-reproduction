@@ -1,0 +1,61 @@
+73:def call_api(client, instruction, inputs):
+74-    start = time.time()
+75-    if args.model_name in ["gpt-4", "gpt-4o", "deepseek-chat", "deepseek-coder"]:
+76-        message_text = [{"role": "user", "content": instruction + inputs}]
+77-        completion = client.chat.completions.create(
+78-          model=args.model_name,
+79-          messages=message_text,
+80-          temperature=0,
+81-          max_tokens=4000,
+82-          top_p=1,
+83-          frequency_penalty=0,
+84-          presence_penalty=0,
+85-        )
+86-        result = completion.choices[0].message.content
+87-    elif args.model_name in ["o1-preview"]:
+88-        message_text = [{"role": "user", "content": instruction + inputs}]
+89-        completion = client.chat.completions.create(
+90-          model=args.model_name,
+91-          messages=message_text,
+92-        )
+93-        result = completion.choices[0].message.content
+94-    elif args.model_name in ["gemini-1.5-flash-latest", "gemini-1.5-pro-latest", "gemini-1.5-flash-8b"]:
+95-        chat_session = client.start_chat(
+96-            history=[]
+97-        )
+98-        result = chat_session.send_message(instruction + inputs).text
+99-    elif args.model_name in ["claude-3-opus-20240229", "claude-3-sonnet-20240229"]:
+100-        message = client.messages.create(
+101-            model=args.model_name,
+102-            max_tokens=4000,
+103-            system="",
+104-            messages=[
+105-                {"role": "user", "content": instruction + inputs}
+106-            ],
+107-            temperature=0.0,
+108-            top_p=1,
+109-        )
+110-        result = message.content[0].text
+111-    elif args.model_name in ["jamba-1.5-large"]:
+112-        message_text = [ChatMessage(content=instruction + inputs, role="user")]
+113-        completion = client.chat.completions.create(
+114-            model=args.model_name,
+115-            messages=message_text,
+116-            documents=[],
+117-            tools=[],
+118-            n=1,
+119-            max_tokens=2048,
+120-            temperature=0,
+121-            top_p=1,
+122-            stop=[],
+123-            response_format=ResponseFormat(type="text"),
+124-        )
+125-        result = completion.choices[0].message.content
+126-    elif args.model_name in ["iask"]:
+127-        payload = {
+128-            "prompt": instruction + inputs,
+129-            "mode": "truth",
+130-            "detail_level": "detailed",
+131-            "stream": False
+132-        }
+133-        response = requests.post("https://api.iask.ai/v1/query", headers=client, json=payload, timeout=300)

@@ -1,0 +1,149 @@
+
+    def calculate_accuracy(self):
+        finished = [
+            v for v in self.question_results.values() if v in ("success", "wrong")
+        ]
+        total = len(finished)
+        if total == 0:
+            return 0.0
+        return sum(1 for v in finished if v == "success") / total * 100
+
+    # -----------------------------------------------------------------------
+    # Feature 8: age-based colour for active question cells
+    # -----------------------------------------------------------------------
+    def _age_style(self, elapsed_secs: float) -> str:
+        if elapsed_secs < 30:
+            return "white"
+        elif elapsed_secs < 90:
+            return "yellow"
+        elif elapsed_secs < 180:
+            return "color(208)"  # orange
+        else:
+            return "red"
+
+    # -----------------------------------------------------------------------
+    # FIX 4: Stall detection — called once per render tick so no extra thread needed.
+    # -----------------------------------------------------------------------
+    def _check_stalls(self, now: float):
+        """Mark questions stalled if their token history hasn't advanced recently."""
+        with self.lock:
+            for q_num, hist in self.token_history.items():
+                if not hist:
+                    # No samples yet (just started) — not stalled
+                    continue
+                last_ts = hist[-1][0]
+                if now - last_ts > _STALL_THRESHOLD_SECS:
+                    self.stalled[q_num] = True
+
+    # -----------------------------------------------------------------------
+    # Rich Rendering
+    # Feature 1 : two-column Layout (grid left, detail+log right)
+    # Feature 2 : active-questions detail Table  (right-top panel)
+    # Feature 3 : subject header wrapped in a Panel with border title
+    # Features 8,9,10 applied inside the grid and the detail table
+    # -----------------------------------------------------------------------
+    def get_renderable(self):
+        now = time.time()
+
+        # FIX 4: Detect stalls on every render tick (cheap, lock-free from caller's pov)
+        self._check_stalls(now)
+
+        try:
+            term_size = os.get_terminal_size()
+            cols = term_size.columns
+            rows = term_size.lines
+            self.last_cols, self.last_rows = cols, rows
+        except OSError:
+            cols = self.last_cols or 80
+            rows = self.last_rows or 24
+
+        # Advance animation state once per render tick
+        self._spinner_idx += 1
+        self._stall_pulse = not self._stall_pulse
+        spinner_char = SPINNER_FRAMES[self._spinner_idx % len(SPINNER_FRAMES)]
+
+        # Thread-safe snapshot - read from global buffer
+        q_results = dict(self.question_results)
+        active_qs = dict(self.active_questions)
+
+        # Read active question state from global buffer
+        buffer_state = buffer_get_state_snapshot()
+        tok_counts = {q: s.get("tokens", 0) for q, s in buffer_state.items()}
+        tok_rates = {q: s.get("rate", 0.0) for q, s in buffer_state.items()}
+        stalled = {q: s.get("stalled", False) for q, s in buffer_state.items()}
+
+        log_msgs = buffer_get_log_snapshot()
+
+        correct = sum(1 for v in q_results.values() if v == "success")
+        wrong_count = sum(1 for v in q_results.values() if v == "wrong")
+        acc = self.calculate_accuracy()
+        elapsed = int(now - self.start_time)
+        total_rate = sum(tok_rates.values())
+        total_toks = sum(tok_counts.values())
+
+        # ----------------------------------------------------------------
+        # Feature 3: Header Panel
+        # ----------------------------------------------------------------
+        hdr = Text(justify="left")
+        hdr.append("Progress ", style="dim")
+        hdr.append(f"{correct}", style="bold green")
+        hdr.append(f"/{self.total_questions}   ", style="dim")
+        hdr.append("Acc ", style="dim")
+        hdr.append(f"{acc:.1f}%   ", style="bold yellow")
+        hdr.append("Wrong ", style="dim")
+        hdr.append(f"{wrong_count}   ", style="bold color(208)")
+        hdr.append("Elapsed ", style="dim")
+        hdr.append(f"{elapsed}s   ", style="dim")
+        hdr.append("Tokens ", style="dim")
+        hdr.append(f"{total_toks:,}   ", style="bold magenta")
+        hdr.append("∑tok/s ", style="dim")
+        hdr.append(f"{total_rate:.0f}", style="bold cyan")
+
+    for subject in assigned_subjects:
+        if GLOBAL_QUIT_REQUESTED:
+            console.print("\n[red]Evaluation terminated by user[/red]")
+            break
+
+        test_data = test_df[subject]
+        output_res_path = os.path.join(args.output_dir, f"{subject}_result.json")
+        total_q = len(test_data)
+        SCROLL_OFFSET = 0
+        AUTO_SCROLL = True
+
+        try:
+            asyncio.run(
+                evaluate_subject_async(
+                    subject,
+                    test_data,
+                    dev_df,
+                    output_res_path,
+                    total_q,
+                    args.num_workers,
+                )
+            )
+        except KeyboardInterrupt:
+            console.print("\n[red]Interrupted by user[/red]")
+            GLOBAL_QUIT_REQUESTED = True
+            break
+        except Exception as e:
+            console.print(f"\nError processing {subject}: {e}", style="red")
+            import traceback
+
+            traceback.print_exc()
+            continue
+
+        summary_path = os.path.join(args.output_dir, f"{subject}_summary.json")
+        if os.path.exists(summary_path):
+            try:
+                with open(summary_path, "r") as f:
+                    summary = json.load(f)
+                    if "total" in summary:
+                        acc = summary["total"]["acc"] * 100
+                        corr = int(summary["total"]["corr"])
+                        wrong = int(summary["total"]["wrong"])
+                        console.print(
+                            f"\n  [bold]Final Accuracy for {subject}: "
+                            f"{acc:.2f}% ({corr}/{corr + wrong})[/bold]"
+                        )
+            except Exception:
+                pass

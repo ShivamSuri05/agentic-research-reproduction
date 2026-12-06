@@ -1,0 +1,24 @@
+cat                      n  prompt     q       intok
+biology                717    1256   206     1048271
+business               789     883   160      822802
+chemistry             1132    1359   209     1775320
+computer science       410    1334   187      623488
+economics              844    1072   164     1043061
+engineering            969    1027   261     1247883
+health                 818     975   160      928267
+history                381    1866   296      823648
+law                   1101    1142   333     1624093
+math                  1351    1596   141     2347152
+other                  924     798   130      857202
+philosophy             499     876   131      502686
+physics               1299     998   182     1533032
+psychology             798     906   165      854374
+total questions 12032 total input tokens 16031279
+est output tokens 5053
+cost @ $5/$15 per M: $80.2
+history in 823648 cost $4.12
+math in 2347152 cost $11.74
+law in 1624093 cost $8.13
+psychology in 854374 cost $4.28
+engineering in 1247883 cost $6.25
+physics in 1533032 cost $7.67

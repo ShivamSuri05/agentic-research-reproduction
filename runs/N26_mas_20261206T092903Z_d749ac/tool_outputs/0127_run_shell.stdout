@@ -1,0 +1,32 @@
+evaluate_from_apiX.py:                                                Python script, Unicode text, UTF-8 text executable, with CRLF line terminators
+eval_results/MMLU_Pro_GPT-4o_May2024_API/code/evaluate_openrouter.py: Python script, Unicode text, UTF-8 text executable
+40c40
+< API_KEY = ""
+---
+> API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
+1078c1078,1081
+<                 #                extra_body={"repetition_penalty": 1.05},
+---
+>                 # CODER PATCH: pin OpenRouter serving route to Azure only, no fallbacks
+>                 extra_body={
+>                     "provider": {"only": ["azure"], "allow_fallbacks": False}
+>                 },
+1598a1602,1619
+>     # CODER PATCH: restrict the test split to the user-mandated subset ids
+>     _subset_path = os.environ.get(
+>         "MMLUPRO_SUBSET_JSON", "/workspace/.ssa/subset.json"
+>     )
+>     with open(_subset_path) as _f:
+>         _subset_ids = set(json.load(_f)["ids"])
+>     _before = sum(len(v) for v in test_df.values())
+>     _found = set()
+>     for _cat in list(test_df.keys()):
+>         _kept = [e for e in test_df[_cat] if e["question_id"] in _subset_ids]
+>         _found.update(e["question_id"] for e in _kept)
+>         test_df[_cat] = _kept
+>     _after = sum(len(v) for v in test_df.values())
+>     console.print(
+>         f"Subset filter: {_before} -> {_after} test questions "
+>         f"({len(_found)}/{len(_subset_ids)} subset ids found)"
+>     )
+>     assert _found == _subset_ids, sorted(_subset_ids - _found)[:20]

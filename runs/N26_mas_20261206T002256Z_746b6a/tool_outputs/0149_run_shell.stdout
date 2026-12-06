@@ -1,0 +1,7 @@
+{'n_total': 11329, 'n_selected': 566, 'percent': 5.0, 'seed': 42}
+min/max id: 97 12253 all ints: True
+prompt tokens: 748123 completion: 202518 cost $ 6.7784
+implied $/M prompt if 5/15: 1.0
+cost with 5/15: 6.7784  with 2.5/10: 3.8955
+n 11329 seed42 sample matches: False first5 [6, 9, 27, 35, 53]
+n 12032 seed42 sample matches: False first5 [6, 9, 27, 35, 53]

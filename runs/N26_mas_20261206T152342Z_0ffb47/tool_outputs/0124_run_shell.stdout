@@ -1,0 +1,36 @@
+exit=0
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/physics_result.json 0.7966101694915254
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/physics_result.json 0.7966101694915254
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/business_result.json 0.825
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/business_result.json 0.825
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/engineering_result.json 0.48936170212765956
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/engineering_result.json 0.48936170212765956
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/math_result.json 0.847457627118644
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/math_result.json 0.847457627118644
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/health_result.json 0.7142857142857143
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/health_result.json 0.7142857142857143
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/law_result.json 0.54
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/law_result.json 0.54
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/biology_result.json 0.9111111111111111
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/biology_result.json 0.9111111111111111
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/computer science_result.json 0.6470588235294118
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/computer science_result.json 0.6470588235294118
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/history_result.json 0.85
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/history_result.json 0.85

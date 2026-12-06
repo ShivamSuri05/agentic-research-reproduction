@@ -1,0 +1,84 @@
+LICENSE
+README.md
+compute_accuracy.py
+cot_prompt_lib
+eval_results
+evalshowpro.py
+evaluate_from_api.py
+evaluate_from_apiX.py
+evaluate_from_local.py
+main.py
+requirements.txt
+scripts
+---SSA---
+total 24
+drwxr-xr-x 4 shivam shivam 4096 Dec  6 10:46 .
+drwxr-xr-x 6 shivam shivam 4096 Dec  6 10:33 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 10:46 mas
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 10:31 scratch
+-rw-r--r-- 1 shivam shivam 4667 Dec  6 10:44 subset.json
+{
+ "n_total": 11329,
+ "n_selected": 566,
+ "percent": 5.0,
+ "seed": 42,
+ "ids": [
+  97,
+  149,
+  174,
+  176,
+  187,
+  256,
+  294,
+  363,
+  366,
+  369,
+  372,
+  392,
+  396,
+  403,
+  417,
+  482,
+  511,
+  512,
+  516,
+  523,
+  550,
+  590,
+  601,
+  688,
+  698,
+  700,
+  707,
+  713,
+  727,
+  740,
+  749,
+  758,
+  759,
+  767,
+  784,
+  823,
+  839,
+  850,
+  855,
+  865,
+  926,
+  934,
+  936,
+  941,
+  949,
+  952,
+  978,
+  999,
+  1037,
+  1044,
+  1135,
+  1231,
+  1233,
+  1277,
+  1286,
+  1293,
+  1298,
+  1321,
+  13

@@ -1,0 +1,18 @@
+n files 14
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/biology_result.json 45 ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'model_outputs']
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/business_result.json 40 ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'model_outputs']
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/chemistry_result.json 54 ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'model_outputs']
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/computer science_result.json 17 ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'model_outputs']
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/economics_result.json 36 ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'model_outputs']
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/engineering_result.json 47 ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'model_outputs']
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/health_result.json 42 ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'model_outputs']
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/history_result.json 20 ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'model_outputs']
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/law_result.json 50 ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'model_outputs']
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/math_result.json 59 ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'model_outputs']
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/other_result.json 32 ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'model_outputs']
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/philosophy_result.json 20 ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'model_outputs']
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/physics_result.json 59 ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'model_outputs']
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/psychology_result.json 45 ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'model_outputs']
+total rows 566 unique 566
+match subset: True missing 0 extra 0
+combined rows 566 unique 566 match True

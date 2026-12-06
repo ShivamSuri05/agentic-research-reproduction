@@ -1,0 +1,15 @@
+biology_result.json              emu 621/717=0.866109 printed 0.8688981868898187  <<< DIFF
+business_result.json             emu 621/789=0.787072 printed 0.7934093789607097  <<< DIFF
+chemistry_result.json            emu 837/1132=0.739399 printed 0.7393992932862191
+computer science_result.json     emu 322/410=0.785366 printed 0.7853658536585366
+economics_result.json            emu 681/844=0.806872 printed 0.806872037914692
+engineering_result.json          emu 533/969=0.550052 printed 0.5500515995872033
+health_result.json               emu 588/818=0.718826 printed 0.7237163814180929  <<< DIFF
+history_result.json              emu 268/381=0.703412 printed 0.7007874015748031  <<< DIFF
+law_result.json                  emu 551/1101=0.500454 printed 0.5068119891008175  <<< DIFF
+math_result.json                 emu 1028/1351=0.760918 printed 0.7616580310880829  <<< DIFF
+other_result.json                emu 714/924=0.772727 printed 0.7727272727272727
+philosophy_result.json           emu 350/499=0.701403 printed 0.7014028056112225
+physics_result.json              emu 973/1299=0.749038 printed 0.7490377213240954
+psychology_result.json           emu 637/798=0.798246 printed 0.7919799498746867  <<< DIFF
+emu total 8724 printed-implied 8737

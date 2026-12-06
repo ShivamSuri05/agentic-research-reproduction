@@ -1,0 +1,6 @@
+n summaries: 14
+corr 418.0 wrong 148.0 total 566.0 acc 73.8516
+eval_results_gpt4o_subset/biology_summary.json {'biology': {'corr': 42.0, 'wrong': 3.0, 'acc': 0.9333333333333333}, 'total': {'corr': 42.0, 'wrong': 3.0, 'acc': 0.9333333333333333}}
+eval_results_gpt4o_subset/business_summary.json {'business': {'corr': 31.0, 'wrong': 9.0, 'acc': 0.775}, 'total': {'corr': 31.0, 'wrong': 9.0, 'acc': 0.775}}
+eval_results_gpt4o_subset/chemistry_summary.json {'chemistry': {'corr': 37.0, 'wrong': 17.0, 'acc': 0.6851851851851852}, 'total': {'corr': 37.0, 'wrong': 17.0, 'acc': 0.6851851851851852}}
+independent level1: 418 / 566 = 0.7385159010600707 regex-matched: 557

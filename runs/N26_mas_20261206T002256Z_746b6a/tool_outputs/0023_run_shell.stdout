@@ -1,0 +1,22 @@
+/tmp:
+total 0
+drwxr-xr-x 2 shivam shivam  40 Dec  6 01:26 .
+drwxr-xr-x 9 shivam shivam 260 Dec  6 01:26 ..
+/etc/console-setup/cached_setup_keyboard.sh
+/etc/apt/keyrings
+/etc/init.d/keyboard-setup.sh
+/etc/apparmor.d/keybase
+/etc/rcS.d/S01keyboard-setup.sh
+/etc/default/keyboard
+/usr/bin/ssh-keygen
+/usr/bin/apt-key
+/usr/bin/getkeycodes
+/usr/bin/setkeycodes
+/usr/bin/showkey
+/usr/bin/loadkeys
+/usr/bin/lesskey
+/usr/bin/byobu-keybindings
+/usr/bin/ssh-keyscan
+/usr/bin/dumpkeys
+/usr/bin/ckeygen3
+/usr/share/keyrings

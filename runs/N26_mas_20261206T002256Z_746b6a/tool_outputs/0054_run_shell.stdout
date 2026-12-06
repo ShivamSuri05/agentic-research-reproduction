@@ -1,0 +1,9 @@
+chars mean 1528.5836103723404 median 1417.0 p90 2443
+approx tokens (chars/3.6): 424.60655843676125
+openai/gpt-4.1-mini {'prompt': '0.0000004', 'completion': '0.0000016', 'web_search': '0.01', 'input_cache_read': '0.0000001'} 1047576
+openai/gpt-4o-2024-08-06 {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'} 128000
+meta-llama/llama-3.1-70b-instruct {'prompt': '0.00000072', 'completion': '0.00000072'} 131072
+openai/gpt-4o-mini {'prompt': '0.00000015', 'completion': '0.0000006', 'input_cache_read': '0.000000075'} 128000
+google/gemma-2-27b-it {'prompt': '0.00000065', 'completion': '0.00000065'} 8192
+openai/gpt-4o {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'} 128000
+openai/gpt-4o-2024-05-13 {'prompt': '0.000005', 'completion': '0.000015'} 128000

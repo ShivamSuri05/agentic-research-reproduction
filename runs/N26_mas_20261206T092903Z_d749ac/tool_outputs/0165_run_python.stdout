@@ -1,0 +1,4 @@
+new len 333 arch len 333
+NEW full: 'A session symmetric key is typically used for the duration of a session between two parties. This means it is used until one of the parties terminates the session. The key is not necessarily used only once, but it is used multiple times during the session until the session ends. Therefore, the correct answer is:\n\nThe answer is (B).'
+ARC full: 'A session symmetric key is typically used for the duration of a session between two parties. This means it is used until one of the parties terminates the session. The key is not necessarily used only once, but it is used multiple times during the session until the session ends. Therefore, the correct answer is:\n\nThe answer is (B).'
+gold J J cat computer science

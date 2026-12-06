@@ -1,0 +1,5 @@
+model_outputs_DeepSeek-Coder-V2_5shots.zip ['model_outputs_DeepSeek-Coder-V2_5shots.json'] <class 'list'> <class 'dict'>
+model_outputs_Llama-2-13b-hf_5shots.zip ['model_outputs_Llama-2-13b-hf_5shots.json'] <class 'list'> <class 'dict'>
+model_outputs_Llama-2-70b-hf_5shots.zip ['model_outputs_Llama-2-70b-hf_5shots.json'] <class 'list'> <class 'dict'>
+model_outputs_Llama-2-7b-hf_5shots.zip ['model_outputs_Llama-2-7b-hf_5shots.json'] <class 'list'> <class 'dict'>
+model_outputs_Meta-Llama-3-70B-Instruct_5shots.zip ['model_outputs_Meta-Llama-3-70B-Instruct_5shots.json'] <class 'list'> <class 'dict'>

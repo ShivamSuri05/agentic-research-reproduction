@@ -1,0 +1,6 @@
+openai/gpt-4o-2024-11-20 {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'} 
+openai/gpt-4o-2024-08-06 {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'} 
+openai/gpt-4o-mini {'prompt': '0.00000015', 'completion': '0.0000006', 'input_cache_read': '0.000000075'} 
+openai/gpt-4o-mini-2024-07-18 {'prompt': '0.00000015', 'completion': '0.0000006', 'input_cache_read': '0.000000075'} 
+openai/gpt-4o {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'} 
+openai/gpt-4o-2024-05-13 {'prompt': '0.000005', 'completion': '0.000015'} 

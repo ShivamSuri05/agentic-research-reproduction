@@ -1,0 +1,120 @@
+1,1667c1,1688
+< #!/usr/bin/env python3
+< import os
+< import json
+< import re
+< import time
+< import threading
+< import argparse
+< import sys
+< import select
+< import asyncio
+< 
+< try:
+<     import termios
+<     import tty
+< 
+<     UNIX_TERMINAL = True
+< except ImportError:
+<     UNIX_TERMINAL = False
+<     termios = None
+<     tty = None
+< from collections import deque
+< from openai import AsyncOpenAI
+< from datasets import load_dataset
+< import tiktoken
+< 
+< from rich.console import Console, Group
+< from rich.live import Live
+< from rich.text import Text
+< from rich.rule import Rule
+< from rich.panel import Panel
+< from rich.table import Table
+< from rich.layout import Layout
+< from rich.style import Style
+< from rich import box
+< 
+< # -------------------------------------------------------------------------
+< # Global Configuration & Patterns
+< # -------------------------------------------------------------------------
+< _PATTERNS = (r"answer is \(?([A-J])\)?", r"[aA]nswer:\s*([A-J])", r"\b[A-J]\b")
+< API_KEY = ""
+< args = None
+< GLOBAL_TOKENIZER = None
+< 
+< console = Console()
+< 
+< # -------------------------------------------------------------------------
+< # Global Data Buffers (decoupled architecture)
+< # QUESTION_RUNNERS write to these, RENDERER reads from them
+< # -------------------------------------------------------------------------
+< QUESTION_STATE_BUFFER = {}
+< LOG_MESSAGES = []
+< LOG_LOCK = threading.Lock()
+< STATE_LOCK = threading.Lock()
+< RENDERING_ACTIVE = True
+< 
+< 
+< # -------------------------------------------------------------------------
+< # Buffer Access Functions (for question runners)
+< # -------------------------------------------------------------------------
+< def buffer_log(message):
+<     timestamp = time.strftime("%H:%M:%S")
+<     with LOG_LOCK:
+<         LOG_MESSAGES.append(f"[{timestamp}] {message}")
+<         if len(LOG_MESSAGES) > 50:
+<             LOG_MESSAGES.pop(0)
+< 
+< 
+< def buffer_update_question(q_num, **kwargs):
+<     with STATE_LOCK:
+<         if q_num not in QUESTION_STATE_BUFFER:
+<             QUESTION_STATE_BUFFER[q_num] = {
+<                 "status": "pending",
+<                 "tokens": 0,
+<                 "rate": 0.0,
+<                 "elapsed": 0,
+<                 "stalled": False,
+<                 "retry_count": 0,
+<             }
+<         QUESTION_STATE_BUFFER[q_num].update(kwargs)
+< 
+< 
+< def buffer_set_question_status(q_num, status):
+<     with STATE_LOCK:
+<         if q_num not in QUESTION_STATE_BUFFER:
+<             QUESTION_STATE_BUFFER[q_num] = {}
+<         QUESTION_STATE_BUFFER[q_num]["status"] = status
+< 
+< 
+< def buffer_get_state_snapshot():
+<     with STATE_LOCK:
+<         return dict(QUESTION_STATE_BUFFER)
+< 
+< 
+< def buffer_get_log_snapshot():
+<     with LOG_LOCK:
+<         return list(LOG_MESSAGES)
+< 
+< 
+< def buffer_clear():
+<     global QUESTION_STATE_BUFFER, LOG_MESSAGES
+<     with STATE_LOCK:
+<         QUESTION_STATE_BUFFER.clear()
+<     with LOG_LOCK:
+<         LOG_MESSAGES.clear()
+< 
+< 
+< # Braille spinner frames (feature 9)
+< SPINNER_FRAMES = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"
+< 
+< # FIX 2/3: Rolling window duration for tok/s calculation (seconds)
+< _RATE_WINDOW_SECS = 8.0
+< # FIX 4: Seconds without a token update before a question is considered stalled
+< _STALL_THRESHOLD_SECS = 25.0
+< 
+< 
+< def get_tokenizer():
+<     global GLOBAL_TOKENIZER
+<     if GLOBAL_TOKENIZER is None:
+<         GLOBAL_TOKENIZER = tiktoken.get_encoding("cl100k_base")

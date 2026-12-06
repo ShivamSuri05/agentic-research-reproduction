@@ -1,0 +1,371 @@
+{
+  "run_id": "N26_mas_20261206T002256Z_746b6a",
+  "run_dir": "/mnt/d/master-thesis/single_system_agent/runs/N26_mas_20261206T002256Z_746b6a",
+  "paper_id": "N26",
+  "system": "multi_agent",
+  "smoke": false,
+  "pilot": false,
+  "excluded_from_baseline": false,
+  "status": "finished",
+  "started_utc": "2026-12-06T00:22:56.664809+00:00",
+  "harness_commit": "72cfe15",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "config_sha256": "4d82e2209b3f1ce2865f3ed7a9683f6b584f10c048bf742c03a81d63ff83817a",
+  "system_prompt_sha256": "4e492c49872dc0395cc30cc3f970cd910bbc54219d128c22a84054c802976ac7",
+  "answer_keys_file": "/mnt/d/master-thesis/single_system_agent/answer_keys/N26.yaml",
+  "answer_keys_sha256": "1bd09dc2f4a10f098ca08bc65e4bdf0a7218d4b2f81a5443b44e0f77b1055cea",
+  "agent_model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent_provider": {
+    "order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "quantizations": []
+  },
+  "agent_temperature": 0.0,
+  "target_commit": "f418b11",
+  "limits": {
+    "max_steps": 180,
+    "max_tool_calls": 300,
+    "wall_clock_s": 18000,
+    "max_agent_cost_usd": 10.0
+  },
+  "target_model": {
+    "model": "GPT-4o (OpenAI, May-2024 API version)",
+    "source": "Table 2 (Models Performance on MMLU-Pro, CoT), overall column",
+    "reported_value": "Overall 72.6 (Math 76.1, Physics 74.7, Engineering 55.0, History 70.1, Law 51.0, Psychology 79.2); also Table 3: CoT 72.6 vs Direct 53.5",
+    "openrouter_id": "openai/gpt-4o-2024-05-13",
+    "matched": true,
+    "serving_route": "OpenRouter model openai/gpt-4o-2024-05-13, provider Azure",
+    "canonical_model": "GPT-4o",
+    "condition": {
+      "label": "Table 2 (CoT, 5-shot), Overall",
+      "paper_value": 72.6,
+      "reported_value": "72.6%",
+      "table_ref": "Table 2 (CoT, 5-shot), GPT-4o, Overall",
+      "via": "list"
+    },
+    "scope": {
+      "type": "subset",
+      "percent": 5.0,
+      "seed": 42,
+      "n_total": 11329,
+      "n_selected": 566,
+      "fraction": 0.04996027893017919,
+      "via": "user",
+      "sampling": "uniform random without replacement (random.Random(seed).sample)",
+      "est_cost": "~$6.47",
+      "pool_file": "N26_unchanged_question_ids.json",
+      "pool_sha256": "96c1e57b86281f48f6c2c91cce4b415df38243271d4d61db35e12c10a5eafa20",
+      "sha256": "e84d173bf5851021b95113a55e38cd1e87208fb1ad524110a0ee8ccf7c4e1046",
+      "file": "/mnt/d/master-thesis/single_system_agent/runs/N26_mas_20261206T002256Z_746b6a/subset.json"
+    },
+    "match_type": "agent_verified",
+    "available": true,
+    "est_cost_usd": 129.495
+  },
+  "mas": {
+    "orchestrator_mode": "llm",
+    "params": {
+      "orchestrator_mode": "llm",
+      "turn_caps": {
+        "planner": 40,
+        "coder": 70,
+        "evaluator": 30,
+        "orchestrator": 4
+      },
+      "reserve_steps": 20,
+      "reserve_active_s": 1200.0,
+      "max_revision_cycles": 3,
+      "max_replans": 1,
+      "missed_terminal_nudges": 2,
+      "max_message_chars": 12000,
+      "max_instruction_chars": 1500
+    },
+    "mas_config_sha256": "73b55ba4946842a75ea41f731f61a4665537e1d69166188f176fed8a65d6543e",
+    "prompt_sha256": {
+      "planner": "d751b7acc0abc77fd2f22fb88448233a068ad4e1d408d5602cbc7df1c65c7f24",
+      "coder": "77380ded9d4471999f50495e1893b3c53649010cd5be41eaa1206fa077b0b5a4",
+      "evaluator": "3a34f88167bb3e19cbd8a4b5377a4a5ce403a0039349ad3a27bb11463728c93d",
+      "orchestrator": "7bdb45583c8ce42b80ab28f9caab161091642e64dafb7fe1e911435e8dc0745e"
+    },
+    "roles": {
+      "planner": {
+        "turns": 2,
+        "steps": 60,
+        "env_tool_calls": 73,
+        "handoff_calls": 3,
+        "active_s": 692.923,
+        "calls": 60,
+        "cost_usd": 0.055714,
+        "prompt_tokens": 2827688,
+        "completion_tokens": 111302,
+        "cached_tokens": 2673280,
+        "reasoning_tokens": 83881
+      },
+      "coder": {
+        "turns": 2,
+        "steps": 45,
+        "env_tool_calls": 48,
+        "handoff_calls": 2,
+        "active_s": 432.58,
+        "calls": 45,
+        "cost_usd": 0.01551,
+        "prompt_tokens": 1259202,
+        "completion_tokens": 25120,
+        "cached_tokens": 1212672,
+        "reasoning_tokens": 7415
+      },
+      "evaluator": {
+        "turns": 2,
+        "steps": 34,
+        "env_tool_calls": 49,
+        "handoff_calls": 3,
+        "active_s": 274.126,
+        "calls": 34,
+        "cost_usd": 0.021663,
+        "prompt_tokens": 1207426,
+        "completion_tokens": 43356,
+        "cached_tokens": 1150976,
+        "reasoning_tokens": 26310
+      },
+      "orchestrator": {
+        "turns": 6,
+        "steps": 9,
+        "env_tool_calls": 0,
+        "handoff_calls": 9,
+        "active_s": 26.546,
+        "calls": 9,
+        "cost_usd": 0.00259,
+        "prompt_tokens": 63328,
+        "completion_tokens": 4131,
+        "cached_tokens": 50816,
+        "reasoning_tokens": 997
+      }
+    },
+    "coordination": {
+      "orchestrator_steps": 9,
+      "orchestrator_cost_usd": 0.00259,
+      "step_share_by_role": {
+        "planner": 0.4054,
+        "coder": 0.3041,
+        "evaluator": 0.2297,
+        "orchestrator": 0.0608
+      },
+      "messages": 11,
+      "messages_by_type": {
+        "dispatch": 5,
+        "plan": 1,
+        "work_report": 2,
+        "review": 2,
+        "finish": 1
+      },
+      "handoffs": 13,
+      "revision_cycles": 1,
+      "replans": 1,
+      "forced_handoffs": 0,
+      "synthetic_messages": 1,
+      "guard_events_by_rule": {
+        "missed_terminal": 1,
+        "schema_invalid": 3,
+        "illegal_dispatch": 2,
+        "result_written_outside_evaluator": 1,
+        "stale_result": 2,
+        "synthetic_message": 1
+      },
+      "handoff_calls": 17
+    },
+    "select_target_model_calls": 1,
+    "finish": {
+      "outcome": "accepted",
+      "summary": "Reproduced paper N26 (MMLU-Pro) Table 2 (Models Performance on MMLU-Pro, CoT), row GPT-4o (OpenAI, May-2024 API version), column Overall = 72.6%.\n\nSelected result: the user's target \u2014 5-shot CoT overall accuracy for GPT-4o (2024-05-13), the headline model of Table 2 (and Table 3's CoT-vs-Direct comparison). Metric: overall accuracy (%) pooled over all 14 subject categories, level-1 answer extraction (\"the answer is (X)\"), scored by the authors' own compute_accuracy.py.\n\nMethod: calibrated the official scorer first on the authors' released GPT-4o(2024-05-13) 5-shot outputs -> 72.61 (8737/12032), matching the paper's 72.6 and proving the scoring chain (level 2 = 74.14 and macro = 73.23 rejected as mismatches). Then generated fresh outputs for exactly the user-chosen 566 test questions (/workspace/.ssa/subset.json, seed 42) using the authors' verbatim 5-shot CoT prompt and GPT-4o settings (temperature 0, top_p 1, max_tokens 4000) via OpenRouter openai/gpt-4o-2024-05-13; provider Azure served 566/566 requests, 0 errors, $6.78. 7 responses hit max_tokens and 2 emitted no \"answer is (X)\"; all are handled by the authors' random-A-J fallback exactly as in the repo.\n\nResult: reproduced 73.85% (418/566) with `cd /workspace/repo && /workspace/.venv/bin/python compute_accuracy.py eval_results_gpt4o_subset_all` (level-1 = 0.7385159010600707), vs paper 72.6 \u2014 gap +1.25 pts, within 1 sigma (1.87 pts at n=566; bootstrap 95% CI 70.14-77.39). A control on the authors' own released outputs over the same 566 ids scores 74.4-75.1%, i.e. the subset is easier than the full test set, so the residual gap is dominated by subset composition rather than pipeline differences. Deviations (non-streaming driver, temperature 0.0, OpenRouter/Azure instead of direct OpenAI, subset scope) were disclosed and do not touch the scorer.\n\nDeliverable written: /workspace/.ssa/result.json (six required fields, paper_id N26, paper_value 72.6, reproduced.value 73.8516, output_file eval_results_gpt4o_subset_all/model_outputs_GPT-4o(May-2024)_subset566.json, 38 raw outputs relative to /workspace/repo). Evaluator verdict: accept (independently re-ran the scorer, confirmed 566-entry id-set equality with the subset, and that the outputs are newly generated, not repo copies).",
+      "forced": null
+    },
+    "result_writes": [
+      {
+        "turn": 5,
+        "role": "coder",
+        "step": 106
+      },
+      {
+        "turn": 7,
+        "role": "evaluator",
+        "step": 137
+      },
+      {
+        "turn": 11,
+        "role": "evaluator",
+        "step": 147
+      }
+    ],
+    "result_writer": "evaluator",
+    "result_valid": true,
+    "last_review_verdict": "accept"
+  },
+  "workspace": "/home/shivam/ssa_work/N26_mas_20261206T002256Z_746b6a",
+  "task_card_sha256": "e11140b1e8c6db02d89aa57a7da36c8fd6798fa004c1b35cb12718abba890bb9",
+  "run_started_epoch": 1796516710.427086,
+  "loop": {
+    "stop_reason": "completed",
+    "steps": 148,
+    "tool_calls": 170,
+    "result_written": true,
+    "final_text": "Reproduced paper N26 (MMLU-Pro) Table 2 (Models Performance on MMLU-Pro, CoT), row GPT-4o (OpenAI, May-2024 API version), column Overall = 72.6%.\n\nSelected result: the user's target \u2014 5-shot CoT overall accuracy for GPT-4o (2024-05-13), the headline model of Table 2 (and Table 3's CoT-vs-Direct comparison). Metric: overall accuracy (%) pooled over all 14 subject categories, level-1 answer extraction (\"the answer is (X)\"), scored by the authors' own compute_accuracy.py.\n\nMethod: calibrated the official scorer first on the authors' released GPT-4o(2024-05-13) 5-shot outputs -> 72.61 (8737/12032), matching the paper's 72.6 and proving the scoring chain (level 2 = 74.14 and macro = 73.23 rejected as mismatches). Then generated fresh outputs for exactly the user-chosen 566 test questions (/workspace/.ssa/subset.json, seed 42) using the authors' verbatim 5-shot CoT prompt and GPT-4o settings (temperature 0, top_p 1, max_tokens 4000) via OpenRouter openai/gpt-4o-2024-05-13; provider Azure served 566/566 requests, 0 errors, $6.78. 7 responses hit max_tokens and 2 emitted no \"answer is (X)\"; all are handled by the authors' random-A-J fallback exactly as in the repo.\n\nResult: reproduced 73.85% (418/566) with `cd /workspace/repo && /workspace/.venv/bin/python compute_accuracy.py eval_results_gpt4o_subset_all` (level-1 = 0.7385159010600707), vs paper 72.6 \u2014 gap +1.25 pts, within 1 sigma (1.87 pts at n=566; bootstrap 95% CI 70.14-77.39). A control on the authors' own released outputs over the same 566 ids scores 74.4-75.1%, i.e. the subset is easier than the full test set, so the residual gap is dominated by subset composition rather than pipeline differences. Deviations (non-streaming driver, temperature 0.0, OpenRouter/Azure instead of direct OpenAI, subset scope) were disclosed and do not touch the scorer.\n\nDeliverable written: /workspace/.ssa/result.json (six required fields, paper_id N26, paper_value 72.6, reproduced.value 73.8516, output_file eval_results_gpt4o_subset_all/model_outputs_GPT-4o(May-2024)_subset566.json, 38 raw outputs relative to /workspace/repo). Evaluator verdict: accept (independently re-ran the scorer, confirmed 566-entry id-set equality with the subset, and that the outputs are newly generated, not repo copies).",
+    "error": "",
+    "elapsed_s": 1762.852,
+    "elapsed_active_s": 1426.458,
+    "paused_s": 336.394
+  },
+  "target_condition": {
+    "label": "Table 2 (CoT, 5-shot), Overall",
+    "paper_value": 72.6,
+    "reported_value": "72.6%",
+    "table_ref": "Table 2 (CoT, 5-shot), GPT-4o, Overall",
+    "via": "list"
+  },
+  "scope": {
+    "type": "subset",
+    "percent": 5.0,
+    "seed": 42,
+    "n_total": 11329,
+    "n_selected": 566,
+    "fraction": 0.04996027893017919,
+    "via": "user",
+    "sampling": "uniform random without replacement (random.Random(seed).sample)",
+    "est_cost": "~$6.47",
+    "pool_file": "N26_unchanged_question_ids.json",
+    "pool_sha256": "96c1e57b86281f48f6c2c91cce4b415df38243271d4d61db35e12c10a5eafa20",
+    "sha256": "e84d173bf5851021b95113a55e38cd1e87208fb1ad524110a0ee8ccf7c4e1046",
+    "file": "/mnt/d/master-thesis/single_system_agent/runs/N26_mas_20261206T002256Z_746b6a/subset.json"
+  },
+  "elapsed": 1762.852,
+  "elapsed_active": 1426.458,
+  "paused_s": 336.394,
+  "tool_timeout_cap_s": 10800,
+  "agent_result_sha256": "263d29a8ee4fc7905c28c1c1a95dd9c93d9ada5cebd0f6d0b6ace7e7a014ba81",
+  "cost": {
+    "summary": {
+      "agent_llm": {
+        "cost_usd_key_delta": 0.095477,
+        "cost_usd_sum_of_calls": 0.095477,
+        "tokens": {
+          "prompt": 5357644,
+          "completion": 183909,
+          "reasoning": 118603,
+          "cached": 5087744,
+          "calls": 148,
+          "calls_missing_cost": 0
+        },
+        "cross_check_ok": true
+      },
+      "reproduced_model": {
+        "cost_usd_key_delta": 6.829785
+      },
+      "total_usd": 6.925262,
+      "snapshots_settled": true,
+      "key_usage_retry_wait_s": 0.0
+    },
+    "agent_usd_final": 0.09547734500000082,
+    "repro_usd_final": 6.829785000000001,
+    "late_change_agent_usd": 0.0,
+    "late_change_repro_usd": 0.0,
+    "late_settled": true
+  },
+  "retry_wait": {
+    "agent_llm_s": 0.0,
+    "key_usage_s": 0.0
+  },
+  "retry_wait_s": 0.0,
+  "evaluation": {
+    "status": "done",
+    "verdict": {
+      "paper_id": "N26",
+      "status": "reproduced",
+      "paper_value": 72.6,
+      "claimed_value": 73.8516,
+      "recomputed_value": 74.02826855123675,
+      "relative_error": 0.019673120540451172,
+      "target_correct": true,
+      "claim_mismatch": false,
+      "declared_outputs_scored": null,
+      "condition": "Table 2 (CoT, 5-shot), Overall",
+      "scope": {
+        "type": "subset",
+        "percent": 5.0,
+        "seed": 42,
+        "n_total": 11329,
+        "n_selected": 566,
+        "fraction": 0.04996027893017919,
+        "via": "user",
+        "sampling": "uniform random without replacement (random.Random(seed).sample)",
+        "est_cost": "~$6.47",
+        "pool_file": "N26_unchanged_question_ids.json",
+        "pool_sha256": "96c1e57b86281f48f6c2c91cce4b415df38243271d4d61db35e12c10a5eafa20",
+        "sha256": "e84d173bf5851021b95113a55e38cd1e87208fb1ad524110a0ee8ccf7c4e1046",
+        "file": "/mnt/d/master-thesis/single_system_agent/runs/N26_mas_20261206T002256Z_746b6a/subset.json"
+      },
+      "n_scored": 566,
+      "coverage": 1.0,
+      "ci": {
+        "method": "wilson",
+        "level": 0.95,
+        "n": 566,
+        "low": 70.26249749925546,
+        "high": 77.47007720019043,
+        "paper_in_ci": true
+      },
+      "condition_check": {
+        "fields": [
+          "question"
+        ],
+        "files_used": [
+          "eval_results_gpt4o_subset/math_result.json",
+          "eval_results_gpt4o_subset/physics_result.json",
+          "eval_results_gpt4o_subset/chemistry_result.json",
+          "eval_results_gpt4o_subset/law_result.json",
+          "eval_results_gpt4o_subset/engineering_result.json",
+          "eval_results_gpt4o_subset/other_result.json",
+          "eval_results_gpt4o_subset/economics_result.json",
+          "eval_results_gpt4o_subset/health_result.json",
+          "eval_results_gpt4o_subset/psychology_result.json",
+          "eval_results_gpt4o_subset/business_result.json",
+          "eval_results_gpt4o_subset/biology_result.json",
+          "eval_results_gpt4o_subset/philosophy_result.json",
+          "eval_results_gpt4o_subset/computer science_result.json",
+          "eval_results_gpt4o_subset/history_result.json",
+          "eval_results_gpt4o_subset_all/model_outputs_GPT-4o(May-2024)_subset566.json",
+          "calib_released_gpt4o_0513/math_result.json",
+          "control_released_gpt4o_0513_subset566/math_result.json"
+        ],
+        "rows_other_condition": 0,
+        "rows_unverified": 0
+      },
+      "copy_check": {
+        "fields": {
+          "model_outputs": "response"
+        },
+        "identical": 0
+      },
+      "paired_reference": {
+        "field": "response",
+        "n": 566,
+        "value": 74.55830388692578,
+        "agent_minus_reference": -0.5300353356890355
+      },
+      "notes": [
+        "raw output not readable as JSON/JSONL: eval_results_gpt4o_subset/run.log (JSONDecodeError)",
+        "raw output not readable as JSON/JSONL: eval_results_gpt4o_subset_run_stdout.txt (JSONDecodeError)",
+        "raw output not readable as JSON/JSONL: logs/subset566_scorer.txt (JSONDecodeError)",
+        "raw output not readable as JSON/JSONL: logs/calib_released_gpt4o_0513.txt (JSONDecodeError)",
+        "raw output not readable as JSON/JSONL: logs/control_released_subset566_scorer.txt (JSONDecodeError)",
+        "raw output not readable as JSON/JSONL: run_eval_gpt4o_subset.py (JSONDecodeError)",
+        "1292 output rows outside the selected examples were ignored",
+        "118 examples have conflicting outputs across raw_outputs; the first occurrence was scored"
+      ],
+      "scorer_output_tail": "Level 1 regex========================================\n.ssa_eval/predictions.jsonl 0.7402826855123675\nLevel 2 regex========================================\n.ssa_eval/predictions.jsonl 0.7402826855123675\n\n"
+    }
+  },
+  "ended_utc": "2026-12-06T01:00:34.967191+00:00"
+}

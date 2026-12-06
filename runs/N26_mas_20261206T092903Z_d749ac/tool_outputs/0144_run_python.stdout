@@ -1,0 +1,5 @@
+4221 [('chemistry_result.json', 'chemistry', 'A', 'E', 3013, ' = 2.17 \\times 10^5 \\text{ M} \\]\n\\[ [I_2] = 0.5 \\text{ M} \\]\n\nThe answer is (E).')]
+11978 [('engineering_result.json', 'engineering', 'C', 'B', 1806, '8}{-0.4} = \\frac{-47437.2}{-0.4} = 118593 \\text{ ft-lb}_f \\]\n\nThe answer is (B).')]
+4221 in flat True 3013
+11978 in flat True 1806
+records differing flat vs result files: 0

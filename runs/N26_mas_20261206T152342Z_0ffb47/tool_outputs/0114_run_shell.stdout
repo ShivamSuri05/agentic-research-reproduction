@@ -1,0 +1,12 @@
+total 52
+drwxr-xr-x 7 shivam shivam 4096 Dec  6 17:27 .
+drwxr-xr-x 7 shivam shivam 4096 Dec  6 17:25 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  6 17:25 archive
+-rw-r--r-- 1 shivam shivam 2525 Dec  6 17:26 build_prompts.py
+drwxr-xr-x 2 shivam shivam 4096 Dec  6 17:27 gen
+-rw-r--r-- 1 shivam shivam 8331 Dec  6 17:28 gen.log
+-rw-r--r-- 1 shivam shivam 4745 Dec  6 17:26 generate.py
+drwxr-xr-x 5 shivam shivam 4096 Dec  6 17:25 hf
+drwxr-xr-x 2 shivam shivam 4096 Dec  6 17:26 prompts
+drwxr-xr-x 5 shivam shivam 4096 Dec  6 17:26 stubs
+3

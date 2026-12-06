@@ -1,0 +1,29 @@
+total 15844
+drwxr-xr-x 2 shivam shivam     4096 Dec  6 01:26 .
+drwxr-xr-x 3 shivam shivam     4096 Dec  6 01:26 ..
+-rw-r--r-- 1 shivam shivam 16213116 Dec  6 01:26 model_outputs_gemini-1.5-flash-002_5shots.json
+<class 'list'> 12012
+['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'model_outputs']
+{
+ "question_id": 11285,
+ "question": "What will be the number of lamps, each having 300 lumens, required to obtain an average illuminance of 50 lux on a 4m * 3m rectangular room?",
+ "options": [
+  "6",
+  "1",
+  "2",
+  "5",
+  "7",
+  "3",
+  "9",
+  "10",
+  "8",
+  "4"
+ ],
+ "answer": "C",
+ "answer_index": 2,
+ "cot_content": "",
+ "category": "engineering",
+ "src": "ori_mmlu-electrical_engineering",
+ "pred": "C",
+ "model_outputs": "The area of the room is 4m * 3m = 12 m\u00b2.  The total lumens needed are 50 lux * 12 m\u00b2 = 600 lumens.  Each lamp provides 300 lumens, so 600 lumens / 300 lumens/lamp = 2 lamps. The answer is (C).\n"
+}

@@ -1,0 +1,6 @@
+4
+97 F 'F' 'First, we need to calculate the discount amount. The discount rate is 30%, and the list price is $32.\n\nDiscount amount = List price * Discount rate\nDiscount amount = $32 * 0.30\nDiscount amount = 
+149 I 'I' 'To solve this problem, we need to use the formula for compound interest:\n\n\\[ A = P \\left(1 + \\frac{r}{n}\\right)^{nt} \\]\n\nWhere:\n- \\( A \\) is the amount of money accumulated after n years,
+174 F 'F' 'To find the average cost per gallon, we need to calculate the total cost and the total number of gallons purchased, then divide the total cost by the total number of gallons.\n\n1. Calculate the tota
+176 B 'B' "Let's break down the problem step by step:\n\n1. Mr. Carson signed the note on March 15.\n2. The note has a term of two months.\n3. To find the maturity date, we need to add two months to the date of
+{'business': {'corr': 4.0, 'wrong': 0.0, 'acc': 1.0}, 'total': {'corr': 4.0, 'wrong': 0.0, 'acc': 1.0}}

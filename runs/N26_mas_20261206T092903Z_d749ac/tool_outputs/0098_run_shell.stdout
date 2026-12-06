@@ -1,0 +1,44 @@
+EXIT=0
+biology_result.json
+biology_summary.json
+business_result.json
+business_summary.json
+chemistry_result.json
+chemistry_summary.json
+computer science_result.json
+computer science_summary.json
+economics_result.json
+economics_summary.json
+engineering_result.json
+engineering_summary.json
+health_result.json
+health_summary.json
+history_result.json
+history_summary.json
+law_result.json
+law_summary.json
+math_result.json
+math_summary.json
+other_result.json
+other_summary.json
+philosophy_result.json
+philosophy_summary.json
+physics_result.json
+physics_summary.json
+psychology_result.json
+psychology_summary.json
+run.log
+biology_summary.json {"biology": {"corr": 42.0, "wrong": 3.0, "acc": 0.9333333333333333}, "total": {"corr": 42.0, "wrong": 3.0, "acc": 0.9333333333333333}}
+business_summary.json {"business": {"corr": 33.0, "wrong": 7.0, "acc": 0.825}, "total": {"corr": 33.0, "wrong": 7.0, "acc": 0.825}}
+chemistry_summary.json {"chemistry": {"corr": 40.0, "wrong": 14.0, "acc": 0.7407407407407407}, "total": {"corr": 40.0, "wrong": 14.0, "acc": 0.7407407407407407}}
+computer 
+economics_summary.json {"economics": {"corr": 30.0, "wrong": 6.0, "acc": 0.8333333333333334}, "total": {"corr": 30.0, "wrong": 6.0, "acc": 0.8333333333333334}}
+engineering_summary.json {"engineering": {"corr": 21.0, "wrong": 26.0, "acc": 0.44680851063829785}, "total": {"corr": 21.0, "wrong": 26.0, "acc": 0.44680851063829785}}
+health_summary.json {"health": {"corr": 29.0, "wrong": 13.0, "acc": 0.6904761904761905}, "total": {"corr": 29.0, "wrong": 13.0, "acc": 0.6904761904761905}}
+history_summary.json {"history": {"corr": 18.0, "wrong": 2.0, "acc": 0.9}, "total": {"corr": 18.0, "wrong": 2.0, "acc": 0.9}}
+law_summary.json {"law": {"corr": 23.0, "wrong": 27.0, "acc": 0.46}, "total": {"corr": 23.0, "wrong": 27.0, "acc": 0.46}}
+math_summary.json {"math": {"corr": 51.0, "wrong": 8.0, "acc": 0.864406779661017}, "total": {"corr": 51.0, "wrong": 8.0, "acc": 0.864406779661017}}
+other_summary.json {"other": {"corr": 24.0, "wrong": 8.0, "acc": 0.75}, "total": {"corr": 24.0, "wrong": 8.0, "acc": 0.75}}
+philosophy_summary.json {"philosophy": {"corr": 13.0, "wrong": 7.0, "acc": 0.65}, "total": {"corr": 13.0, "wrong": 7.0, "acc": 0.65}}
+physics_summary.json {"physics": {"corr": 46.0, "wrong": 13.0, "acc": 0.7796610169491526}, "total": {"corr": 46.0, "wrong": 13.0, "acc": 0.7796610169491526}}
+psychology_summary.json {"psychology": {"corr": 38.0, "wrong": 7.0, "acc": 0.8444444444444444}, "total": {"corr": 38.0, "wrong": 7.0, "acc": 0.8444444444444444}}

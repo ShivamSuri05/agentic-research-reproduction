@@ -1,0 +1,66 @@
+Level 1 regex========================================
+eval_results/reference_archive_gpt-4o-2024-05-13_full12032/gpt-4o-2024-05-13_full12032_result.json 0.7244847074468085
+Level 2 regex========================================
+eval_results/reference_archive_gpt-4o-2024-05-13_full12032/gpt-4o-2024-05-13_full12032_result.json 0.7411901595744681
+
+=== assemble.py ===
+"""Assemble per-subject result files in evaluate_from_api.py format and score with compute_accuracy.py."""
+import os, sys, json, glob, shutil
+
+sys.path.insert(0, "/workspace/scratch/stubs")
+sys.path.insert(0, "/workspace/repo")
+import evaluate_from_api as E   # authors' module: update_result / save_summary / extract_answer
+
+RAW = "/workspace/scratch/gen/raw_responses.jsonl"
+RES = "/workspace/repo/eval_results/subset_gpt-4o-2024-05-13_5shots_cot"        # scored dir: *_result.json only
+LOG = "/workspace/repo/eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs"   # logs / summaries / prompts
+os.makedirs(RES, exist_ok=True)
+os.makedirs(LOG, exist_ok=True)
+
+sub = json.load(open("/workspace/.ssa/subset.json"))
+ids = sub["ids"]
+idset = set(ids)
+
+recs = {}
+for l in open(RAW):
+    r = json.loads(l)
+    if r.get("response") is None:
+        continue
+    if r["question_id"] in idset:
+        recs[r["question_id"]] = r
+print("collected:", len(recs), "of", len(ids))
+missing = [i for i in ids if i not in recs]
+print("missing:", missing[:20], "count", len(missing))
+assert not missing, "missing questions"
+
+by_cat = {}
+for qid in ids:
+    r = recs[qid]
+    entry = {
+        "question_id": r["question_id"],
+        "question": r["question"],
+        "options": r["options"],
+        "answer": r["answer"],
+        "answer_index": r["answer_index"],
+        "cot_content": r["cot_content"],
+        "category": r["category"],
+        "src": r["src"],
+        "pred": r["pred"],
+        "model_outputs": r["response"],     # key expected by compute_accuracy.py
+    }
+    by_cat.setdefault(r["category"], []).append(entry)
+
+# per-subject result files (kept in the scored dir)
+total = 0
+for cat, entries in sorted(by_cat.items()):
+    path = os.path.join(RES, cat + "_result.json")
+    with open(path, "w") as fo:
+        json.dump(entries, fo)
+    total += len(entries)
+    # per-subject summary in evaluate_from_api.py format (authors' update_result)
+    _, cat_rec = E.update_result(path)
+    E.save_summary(cat_rec, os.path.join(LOG, cat + "_summary.json"))
+print("per-subject files:", len(by_cat), "entries:", total)
+
+# combined single file with all 566 (for one printed overall number from compute_accuracy.py)
+allentries = [recs[qid] and {

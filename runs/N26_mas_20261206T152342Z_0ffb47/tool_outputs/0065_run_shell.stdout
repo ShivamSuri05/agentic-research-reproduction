@@ -1,0 +1,62 @@
+75:GPT-4o has achieved remarkable performance boost (10+% improvement) on MATH [19], Chatbot
+111:1. MMLU-Pro presents significant challenges; notably, the leading model, GPT-4o, only achieves an
+117:   For example, the gap between GPT-4o and GPT-4-Turbo is 1% on MMLU, while it becomes 9%
+120:   not yet performing at the level of leading closed-source models such as GPT-4o and Claude-3-Opus,
+123:   CoT can boost the performance of GPT-4o by 19%. In contrast, CoT will actually hurt the
+126:5. Our error analysis on 120 erroneous cases of GPT-4o, the current top-performing model, reveals
+138:models including GPT-4o, GPT-4, Claude-3, Gemini, and Llama-3, have shown notable improvements
+314:    GPT-4o [17]                        72.6      76.1     74.7         55.0      70.1     51.0      79.2
+361:GPT-4o [17] emerges as the strongest model with an overall accuracy of 72.6%, showing superior
+368:significantly lags behind GPT-4o and Claude-3-Opus in all subjects.
+379:for GPT-4o to just over 20% for Mistral-7B-v0.1, illustrating a wide range in capabilities and
+394:In this section, we explore an error analysis of GPT-4o, currently the best-performing model on the
+398:randomly selected erroneous predictions made by GPT-4o. These errors were analyzed by expert
+408:GPT-4o model is the lack of specialized knowledge. Errors such as incorrect financial calculations
+482:                              GPT-4o                                                 88.7                       87.2                    1.5                              72.6                 53.5                       19.1
+493:  the score difference between models like GPT-4o, Claude-3-Opus, and GPT-4-Turbo has widened
+496:  model, GPT-4o, scores 72.6% on MMLU-Pro, leaving a substantial margin of 27.4% for potential
+505:  Specifically, GPT-4o improves by 1.5% using the Chain of Thought (CoT) method compared to
+546:even leading models like GPT-4o encounter significant challenges, indicating a successful increase in
+964:• OpenAI GPT including GPT-4o and GPT-4-Turbo. Currently strongest GPT models.
+1018:In this section, we explore an error analysis of GPT-4o, currently the best-performing model on the
+1022:randomly selected erroneous predictions made by GPT-4o. These errors were analyzed by expert
+1033:GPT-4o model is the lack of specialized knowledge. For example, as shown in Table 8, the model
+1076:GPT-4o’s output:
+1159:GPT-4o’s output:
+1250:The error made by GPT-4o in calculating the focal length of a lens in water was due to a lack of specific subject knowledge. It did not
+1272:GPT-4o’s output:
+1344:GPT-4o’s output:
+1426:The molecular weight calculation error in GPT-4o’s output is incorrect. The correct molecular weights should be calculated as 12 * 18 + 1 * 34 + 16 * 3 =
+1427:298 g/mol instead of 218 g/mol in the GPT-4o’s output.
+---
+
+Calculation Errors (12%) We distinguish calculation errors from reasoning errors to aid model
+developers, as many AI systems can utilize calculators or Python for complex, multi-step calculations.
+For example, as in Table 11, the model had the correct formula for calculating the molecular weight
+of a compound but made an error in summing the values, leading to an incorrect final answer.
+
+Other Errors The remaining errors include No Selection Made (5%), Question Understanding
+Errors (4%), Generation Issues (2%), Annotation Errors (2%), and Answer Extraction Errors (1%).
+“No Selection Made” refers to instances where the model responded but did not select a final option as
+dictated by the prompt and few-shot format. "Question Understanding Errors" occur when the model
+incorrectly interprets the question or options, such as in Table 13 in the appendix, where the model
+incorrectly focused on Singer’s broader views on equality for all beings rather than strictly on the
+equality principle as it applies to humans. The correct answer (E), focusing solely on human beings,
+was overlooked in favor of a broader interpretation (H). “Generation Issues” refer to anomalies in the
+generation process, such as in Table 12 in the appendix, where the model repeatedly generated one
+sentence until it exceeded the maximum length and terminated. “Annotation Errors” occur when the
+ground truth answer is incorrect. “Answer Extraction Errors” refer to failures in extracting the chosen
+option due to an unusual format, causing the extraction script to fail in extracting the answer choice.
+
+
+
+
+                                                   18
+                     Table 8: Error Analysis Case 1: Lack of Specific Knowledge
+
+Question ID: 799
+Category: Business
+
+Question:
+Ms. Chen purchased a used car, worth $1650, on the installment plan, paying $50 down and $1,840 in monthly installment payments over a
+period of two years. What annual interest rate did she pay?

@@ -1,0 +1,295 @@
+def load_mmlu_pro():
+    dataset = load_dataset("TIGER-Lab/MMLU-Pro")
+    test_df, val_df = dataset["test"], dataset["validation"]
+    return preprocess(test_df), preprocess(val_df)
+
+
+def preprocess(raw):
+    cleaned = []
+    for each in raw:
+        opts = [opt for opt in each["options"] if opt != "N/A"]
+        each["options"] = opts
+        cleaned.append(each)
+    grouped = {}
+    for each in cleaned:
+        grouped.setdefault(each["category"], []).append(each)
+    return grouped
+
+
+def format_example(question, options, cot_content=""):
+    if not cot_content:
+        cot_content = "Let's think step by step."
+    if cot_content.startswith("A: "):
+        cot_content = cot_content[3:]
+    example = f"Question: {question}\nOptions: "
+    choice_map = "ABCDEFGHIJ"
+    for i, opt in enumerate(options):
+        example += f"{choice_map[i]}. {opt}\n"
+    if cot_content:
+        example += f"Answer: {cot_content}\n\n"
+    else:
+        example += "Answer: "
+    return example
+
+
+def extract_answer(text):
+    for pattern in _PATTERNS:
+        if matches := re.findall(pattern, text):
+            return matches[-1]
+    return None
+
+
+# -------------------------------------------------------------------------
+# Exceptions
+# -------------------------------------------------------------------------
+class MaxTokensExceeded(Exception):
+    pass
+
+
+class MissingUsageError(Exception):
+    pass
+
+
+# -------------------------------------------------------------------------
+# Active Question Tracker (Display & State)
+# -------------------------------------------------------------------------
+class ActiveQuestionTracker:
+    def __init__(self, subject, total_questions, max_concurrent=4, loop=None):
+        self.subject = subject
+=== 1225-1450 ===
+async def evaluate_subject_async(
+    subject, test_data, dev_df, output_res_path, total_q, num_workers
+):
+    global RENDERING_ACTIVE
+    buffer_clear()
+    RENDERING_ACTIVE = True
+
+    client = get_async_client()
+    event_loop = asyncio.get_event_loop()
+    tracker = ActiveQuestionTracker(
+        subject, total_q, max_concurrent=num_workers, loop=event_loop
+    )
+
+    keyboard_thread = threading.Thread(
+        target=keyboard_listener,
+        args=(tracker, event_loop),
+        daemon=True,
+    )
+
+    with Live(
+        tracker.get_renderable(),
+        console=console,
+        screen=True,
+        auto_refresh=False,
+    ) as live:
+        tracker.live = live
+
+        keyboard_thread.start()
+        await asyncio.sleep(0.5)
+
+        existing_res, _ = update_result(output_res_path)
+        processed_ids = {e["question_id"] for e in existing_res}
+
+        rerun_maxtoken = getattr(args, "rerun_maxtoken", False)
+        rerun_unknown = getattr(args, "rerun_unknown", False)
+        maxtoken_ids = set()
+        unknown_ids = set()
+        if rerun_maxtoken:
+            for ex in existing_res:
+                if ex.get("model_outputs") == "MaxTokensExceeded":
+                    maxtoken_ids.add(ex["question_id"])
+            if maxtoken_ids:
+                tracker.log(
+                    f"Found {len(maxtoken_ids)} questions to rerun (MaxTokensExceeded)"
+                )
+            else:
+                tracker.log("No MaxTokensExceeded questions found to rerun")
+        if rerun_unknown:
+            for ex in existing_res:
+                if (
+                    ex.get("pred") is None
+                    and ex.get("model_outputs") != "MaxTokensExceeded"
+                ):
+                    unknown_ids.add(ex["question_id"])
+            if unknown_ids:
+                tracker.log(
+                    f"Found {len(unknown_ids)} questions to rerun (Unknown prediction)"
+                )
+            else:
+                tracker.log("No Unknown prediction questions found to rerun")
+
+        pending = []
+        rerun_ids = maxtoken_ids | unknown_ids
+        for idx, each in enumerate(test_data):
+            if each["question_id"] in processed_ids:
+                if (rerun_maxtoken or rerun_unknown) and each[
+                    "question_id"
+                ] in rerun_ids:
+                    pending.append((idx, each))
+                    tracker.question_results[idx + 1] = "pending"
+                else:
+                    tracker.completed += 1
+                    for ex in existing_res:
+                        if ex["question_id"] == each["question_id"]:
+                            pred = ex.get("pred")
+                            ans = ex.get("answer")
+                            res_status = (
+                                "success"
+                                if pred == ans and pred is not None
+                                else "wrong"
+                            )
+                            tracker.question_results[idx + 1] = res_status
+                            break
+            else:
+                pending.append((idx, each))
+
+        last_start_time = 0
+        start_lock = asyncio.Lock()
+        running_tasks = set()
+        task_to_qnum = {}
+        stop_events = {}
+
+        async def enforce_start_delay():
+            nonlocal last_start_time
+            async with start_lock:
+                now = time.time()
+                if last_start_time > 0:
+                    delay = max(0.0, 2.0 - (now - last_start_time))
+                    if delay > 0:
+                        await asyncio.sleep(delay)
+                last_start_time = time.time()
+
+        async def process_one(question_num, each):
+            nonlocal client, tracker
+            stop_event = threading.Event()
+            stop_events[question_num] = stop_event
+            max_token_retries = args.retry
+            max_wrong_retries = args.retry_wrong
+
+            rerun_mode_maxtoken = getattr(args, "rerun_maxtoken", False)
+            rerun_mode_unknown = getattr(args, "rerun_unknown", False)
+
+            with file_lock:
+                existing_res, _ = update_result(output_res_path)
+                for ex in existing_res:
+                    if each["question_id"] == ex["question_id"]:
+                        should_rerun = False
+                        if (
+                            rerun_mode_maxtoken
+                            and ex.get("model_outputs") == "MaxTokensExceeded"
+                        ):
+                            should_rerun = True
+                        if (
+                            rerun_mode_unknown
+                            and ex.get("pred") is None
+                            and ex.get("model_outputs") != "MaxTokensExceeded"
+                        ):
+                            should_rerun = True
+                        if should_rerun:
+                            pass
+                        else:
+                            tracker.complete_question(
+                                question_num, token_count=0, success=False
+                            )
+                            return
+
+            task = asyncio.current_task()
+            tracker.start_question(question_num, task, stop_event)
+
+            wrong_attempts = 0
+            final_pred = None
+            final_response = None
+            final_token_count = 0
+
+            while wrong_attempts <= max_wrong_retries and not GLOBAL_QUIT_REQUESTED:
+                tracker.update_token(question_num, 0)
+                tracker.set_stalled(question_num, False)
+                token_exceed_attempts = 0
+                request_success = False
+                response = None
+                token_count = None
+
+                while True:
+                    restart_flag, kill_flag = tracker.get_flags(question_num)
+
+                    if kill_flag:
+                        tracker.log(f"Q{question_num} killed")
+                        with file_lock:
+                            each["pred"] = None
+                            each["model_outputs"] = "Killed by user"
+                            res, _ = update_result(output_res_path)
+                            res = merge_result(res, each)
+                            save_res(res, output_res_path)
+                        tracker.complete_question(
+                            question_num, token_count=0, success=False
+                        )
+                        return
+
+                    if restart_flag:
+                        tracker.log(f"Q{question_num} restarting")
+                        tracker.increment_retry_count(question_num)
+                        token_exceed_attempts = 0
+                        tracker.clear_flags(question_num)
+                        stop_event.clear()
+                        tracker.update_token(question_num, 0)
+                        await asyncio.sleep(1)
+                        continue
+
+                    category = each["category"]
+                    cot_examples = dev_df[category]
+                    prompt = (
+                        f"The following are multiple choice questions (with answers) about {category}. "
+                        f"Think step by step and then output the answer in the format of "
+                        f'"The answer is (X)" at the end.\n\n'
+                    )
+                    for ex in cot_examples:
+                        prompt += format_example(
+                            ex["question"], ex["options"], ex["cot_content"]
+                        )
+                    input_text = format_example(each["question"], each["options"])
+
+                    try:
+                        await enforce_start_delay()
+                        response, token_count = await streaming_request(
+                            client,
+                            prompt,
+                            input_text,
+                            tracker,
+                            question_num,
+                            stop_event,
+                        )
+                        request_success = True
+                        break
+
+                    except asyncio.CancelledError:
+                        if GLOBAL_QUIT_REQUESTED:
+                            raise
+                        restart_flag, kill_flag = tracker.get_flags(question_num)
+                        if kill_flag:
+                            tracker.log(f"Q{question_num} killed during req")
+                            with file_lock:
+                                each["pred"] = None
+                                each["model_outputs"] = "Killed by user"
+                                res, _ = update_result(output_res_path)
+                                res = merge_result(res, each)
+                                save_res(res, output_res_path)
+                            tracker.complete_question(
+                                question_num, token_count=0, success=False
+                            )
+                            return
+                        if restart_flag:
+                            continue
+                        tracker.log(f"Q{question_num} cancelled")
+                        tracker.increment_retry_count(question_num)
+                        tracker.update_token(question_num, 0)
+                        await asyncio.sleep(2)
+                        continue
+
+                    except MaxTokensExceeded:
+                        token_exceed_attempts += 1
+                        tracker.increment_retry_count(question_num)
+                        if token_exceed_attempts >= max_token_retries:
+                            tracker.log(f"Q{question_num} MaxTokens abort")
+                            final_response = "MaxTokensExceeded"
+                            request_success = False
+                            break

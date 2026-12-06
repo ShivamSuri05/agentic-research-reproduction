@@ -1,0 +1,11 @@
+collected: 566 of 566
+missing: [] count 0
+per-subject files: 14 entries: 566
+combined summary: {"corr": 422.0, "wrong": 144.0, "acc": 0.7455830388692579}
+unresolved (pred None): 3 [3781, 3862, 8949]
+truncated (finish_reason=length): 6 [3862, 3781, 11690, 12064, 12180, 9741]
+providers: {'Azure'}
+models: {'openai/gpt-4o-2024-05-13'}
+tokens in/out: 748123 / 199586  cost $6.734
+stored-pred accuracy: 422/566 = 74.56%
+done

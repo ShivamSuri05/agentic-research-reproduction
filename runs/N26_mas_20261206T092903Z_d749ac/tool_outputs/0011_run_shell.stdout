@@ -1,0 +1,27 @@
+2:import openai
+3:from openai import OpenAI
+18:API_KEY = ""
+23:        openai.api_key = API_KEY
+24:        client = openai
+26:        client = OpenAI(api_key=API_KEY, base_url="https://api.deepseek.com/")
+29:        genai.configure(api_key=API_KEY)
+61:            api_key=API_KEY,
+64:        client = AI21Client(api_key=API_KEY)
+66:        client = {"Authorization": f"Bearer {API_KEY}"}
+189:def extract_answer(text):
+190:    pattern = r"answer is \(?([A-J])\)?"
+195:        print("1st answer extract failed\n" + text)
+221:            pred = extract_answer(each["model_outputs"])
+222:            return pred, each["model_outputs"], exist
+228:    prompt = "The following are multiple choice questions (with answers) about {}. Think step by" \
+229:             " step and then output the answer in the format of \"The answer is (X)\" at the end.\n\n" \
+240:    pred = extract_answer(response)
+259:                            if x == each["answer_index"]:
+263:                        elif each["pred"] == each["answer"]:
+298:            label = each["answer"]
+306:                each["model_outputs"] = response
+333:        fo.write(json.dumps(res))
+349:        fo.write(json.dumps(category_record))
+354:    parser.add_argument("--output_dir", "-o", type=str, default="eval_results/")
+355:    parser.add_argument("--model_name", "-m", type=str, default="gpt-4",
+365:    parser.add_argument("--assigned_subjects", "-a", type=str, default="all")

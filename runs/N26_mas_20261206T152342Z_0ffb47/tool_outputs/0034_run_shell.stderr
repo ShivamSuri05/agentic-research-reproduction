@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scratch/planner/check_acc.py", line 22, in <module>
+    pred = extract_answer(e[field] or '')
+                          ~^^^^^^^
+TypeError: string indices must be integers, not 'str'

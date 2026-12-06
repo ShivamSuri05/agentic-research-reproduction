@@ -1,0 +1,40 @@
+total 35800
+drwxr-xr-x 2 shivam shivam     4096 Dec  6 17:38 .
+drwxr-xr-x 6 shivam shivam     4096 Dec  6 17:38 ..
+-rw-r--r-- 1 shivam shivam     9112 Dec  6 17:38 api_errors.jsonl
+-rw-r--r-- 1 shivam shivam     4821 Dec  6 17:38 assemble.py
+-rw-r--r-- 1 shivam shivam      134 Dec  6 17:38 biology_summary.json
+-rw-r--r-- 1 shivam shivam     2525 Dec  6 17:38 build_prompts.py
+-rw-r--r-- 1 shivam shivam      109 Dec  6 17:38 business_summary.json
+-rw-r--r-- 1 shivam shivam      138 Dec  6 17:38 chemistry_summary.json
+-rw-r--r-- 1 shivam shivam      973 Dec  6 17:38 combined_summary.json
+-rw-r--r-- 1 shivam shivam      393 Dec  6 17:38 compute_accuracy_combined.log
+-rw-r--r-- 1 shivam shivam     3884 Dec  6 17:38 compute_accuracy_per_subject.log
+-rw-r--r-- 1 shivam shivam      143 Dec  6 17:38 computer science_summary.json
+-rw-r--r-- 1 shivam shivam      488 Dec  6 17:38 diagnostics.json
+-rw-r--r-- 1 shivam shivam      136 Dec  6 17:38 economics_summary.json
+-rw-r--r-- 1 shivam shivam      142 Dec  6 17:38 engineering_summary.json
+-rw-r--r-- 1 shivam shivam    85895 Dec  6 17:38 gen.log
+-rw-r--r-- 1 shivam shivam    12826 Dec  6 17:38 gen2.log
+-rw-r--r-- 1 shivam shivam     4745 Dec  6 17:38 generate.py
+-rw-r--r-- 1 shivam shivam      135 Dec  6 17:38 health_summary.json
+-rw-r--r-- 1 shivam shivam      106 Dec  6 17:38 history_summary.json
+-rw-r--r-- 1 shivam shivam      104 Dec  6 17:38 law_summary.json
+-rw-r--r-- 1 shivam shivam      129 Dec  6 17:38 math_summary.json
+-rw-r--r-- 1 shivam shivam 30719423 Dec  6 17:38 model_outputs_gpt4o(2024-05-13)_5shots.json
+-rw-r--r-- 1 shivam shivam      110 Dec  6 17:38 other_summary.json
+-rw-r--r-- 1 shivam shivam      107 Dec  6 17:38 philosophy_summary.json
+-rw-r--r-- 1 shivam shivam      136 Dec  6 17:38 physics_summary.json
+-rw-r--r-- 1 shivam shivam  3340298 Dec  6 17:38 prompts_566.jsonl
+-rw-r--r-- 1 shivam shivam      137 Dec  6 17:38 psychology_summary.json
+-rw-r--r-- 1 shivam shivam  2374469 Dec  6 17:38 raw_api_responses.jsonl
+-rw-r--r-- 1 shivam shivam      345 Dec  6 17:38 reference_archive_full12032_sanity.log
+---
+        "acc": 0.48936170212765956
+    },
+    "total": {
+        "corr": 422.0,
+        "wrong": 144.0,
+        "acc": 0.7455830388692579
+    }
+}

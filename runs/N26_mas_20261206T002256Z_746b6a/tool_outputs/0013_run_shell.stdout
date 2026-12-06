@@ -1,0 +1,233 @@
+
+                                                                                          4.5
+                                                       Philosophy
+                          7.01% 6.8%
+                                                       Computer Science
+
+
+  (a) Distribution of Disciplines in MMLU-Pro                                    (b) Data Source Distribution in MMLU-Pro
+              Figure 3: Distribution of disciplines and question sources in the MMLU-Pro dataset
+
+
+Questions, which form the core of our dataset and include questions adapted from the original MMLU
+dataset with trivial and erroneous questions removed; (2) the STEM Website, providing selected
+high-quality STEM problems from online platforms; (3) TheoremQA, featuring high-quality, human-
+annotated questions that necessitate the application of theorems for resolution; and (4) SciBench,
+which includes advanced science questions derived from college exams, ensuring the inclusion of
+curriculum-aligned questions. For more details about detailed data statistics, prompt instructions, and
+incorrect answer cases we eliminated, please refer to Appendix A.1.
+
+3.2        Dataset Construction Pipeline
+
+Initial Filtering As shown in Figure 2, our dataset construction begins with a comprehensive review
+of the original MMLU dataset, which we streamline by merging the previous 57 subject categories
+into 14 broader categories. This restructuring aims to better focus the evaluation on key areas of
+knowledge and reduce redundancy. We also aim to eliminate overly simple questions that fail to
+challenge the models effectively. We employ eight models: Llama-2-7B, Llama-2-7B-Chat, Llama-2-
+13B, Llama-2-13B-Chat [35], Mistral-7B [20], Gemma-7B [34], Yi-6B, and Yi-6B-Chat [43]. Each
+model is evaluated on the MMLU, and questions answered correctly by more than four models are
+considered as “too easy” and subsequently excluded from consideration. Using this criterion, a total
+of 5,886 questions are filtered out across the various subjects.
+
+Question Collection and Integration We then expand our dataset by incorporating questions from
+the STEM Website 2 , TheoremQA [10], and SciBench [40]. It is important to note that the questions
+from the STEM Website are in the form of problem statements with solutions, while those from
+TheoremQA are in the format of questions accompanied by brief answers. To adapt these for our
+dataset, we utilize GPT-4-Turbo3 to extract short answers from the solutions, serving as the correct
+answer options. We also generate three additional distractors for each question. We then compare
+the solutions with the extracted answers manually, to remove questions where the extracted answers
+are incomplete or incorrect. This step is essential for aligning the STEM Website and TheoremQA
+questions with those from other sources, preparing them for future option augmentation.
+
+Option Augmentation We enhance the question options from four to ten using GPT-4-Turbo,
+introducing six additional choices. These are not merely quantitative additions; rather, they serve
+as plausible distractors that necessitate discerning reasoning for correct selection. This approach
+      2
+   https://stemez.com/subjects
+      3
+   In this paper, GPT-4-Turbo refers to GPT-4-turbo-2024-04-09. For more details, see https://platform.
+openai.com/docs/models/gpt-4-turbo-and-gpt-4.
+
+
+                                                                          4
+            Table 1: Distribution of Issues Identified during the Expert Review Process
+                                      MMLU      TheoremQA      SciBench    STEM Website
+             Incorrect Answer           350            0           11            483
+             False Negative Options    1953            5           15            293
+             Bad Question               385            1           15            862
+
+
+significantly lowers the likelihood of correctly guessing an answer, thereby increasing both the
+difficulty and the robustness of the benchmark. In experiments, we found that GPT-4-Turbo does not
+gain additional advantage from such an augmentation procedure.
+
+Expert Review The expert review process for our dataset construction comprises two main phases
+to ensure its quality and reliability. Phase 1: Verification of Correctness and Appropriateness
+involves experts verifying the accuracy of each answer, removing questions unsuitable for a multiple-
+choice format, and discarding questions that lack necessary information or require non-textual
+elements like images or tables. Phase 2: Ensuring Distractor Validity involves the Gemini-1.5-Pro
+model re-evaluating all answer options to identify potential false negatives. In this context, a ‘false
+negative’ refers to a correct option initially misclassified as incorrect. Subsequently, human experts
+rigorously review these identified options to ensure that actual distractors are indeed incorrect and
+distinctly different from the correct answer. In Table 1, we present a distribution of issues identified
+during the expert review process. For better illustration, we categorize them into three types:
+
+• Incorrect Answers: refer to instances where the provided answer is incorrect. There are two main
+  sources of these errors: the pre-existing errors within the original MMLU dataset and errors on the
+  STEM Website arising from flawed or incomplete answer extraction.
+• False Negative Options: primarily arise from distractors generated in two key stages: converting
+  single answers into four options from sources like the STEM Website and TheoremQA, and further
+  expanding these four options to ten in the option augmentation phase. Human experts will remove
+  each False Negative Option, keeping the correct answer and suitable distractors. In our dataset,
+  83% have ten options, 17% have fewer, and the average options count per question is 9.47.
+• Bad Questions: include several problematic aspects: (1) Questions that require non-text infor-
+  mation such as images or tables. (2) Questions that lack sufficient textual information to derive a
+  conclusive answer. (3) Questions that are unsuitable for a multiple-choice format, such as proof
+  problems, true or false questions, and open-ended questions.
+
+
+4   Experimental Setup
+Few-Shot Chain-of-Thought Prompting
+We utilize a 5-shot Chain-of-Thought (CoT) [41] approach to measure model performance on
+challenging tasks presented by MMLU-Pro. This CoT reasoning, adapted from Chain-of-Thought
+Hub [16], incorporates essential reasoning steps from the original MMLU dataset. Our approach
+introduces two enhancements: firstly, extending the original options available from the Chain-of-
+Thought Hub, and secondly, selecting five representative demonstration examples for each discipline.
+Unlike traditional performance measures such as Perplexity (PPL) which primarily focus on linguistic
+probabilities, our method emphasizes reasoning capabilities, crucial for handling the complexities of
+MMLU-Pro. A comprehensive comparison of performances using direct answering and CoT methods
+will be presented in Section 6.2, demonstrating the effectiveness of the CoT approach.
+Answer Extraction
+To extract answers from the model-generated reasoning content in response to the MMLU-Pro
+=====
+ Law                      1101         1101 (100%)            0                 0              0
+ Engineering               969          67 (6.92%)      902 (93.08%)            0              0
+ Other                     924          924 (100%)            0                 0              0
+ Economics                 844         444 (52.61%)     400 (47.39%)            0              0
+ Health                    818          818 (100%)            0                 0              0
+ Psychology                798         493 (61.78%)     305 (38.22%)            0              0
+ Business                  789         155 (19.65%)     560 (70.99%)       74 (9.38%)          0
+ Biology                   717         219 (30.54%)     498 (69.46%)            0              0
+ Philosophy                499          499 (100%)            0                 0              0
+ Computer Science          410         274 (66.83%)      60 (14.63%)      76 (18.54%)          0
+ History                   381          381 (100%)            0                 0              0
+ Total                   12032        6810 (56.60%)     4083 (33.93%)     598 (4.97%)    541 (4.50%)
+
+
+A.2      5-shot CoT Prompt example
+
+As shown as Table 7, when evaluating models on MMLU-Pro, the prompt consists of an initial
+prompt, 5 demonstration examples and a question to be answered. These demonstration examples are
+defined in the validation subset of the MMLU-Pro dataset.
+
+
+
+
+                                                 14
+                  Table 6: Prompt Instructions for Dataset Construction Pipeline
+STEM Website Prompt Instruction
+You are a helpful assistant to analyze a given exam question and solution. There are four things you need
+to do:
+- image_question: decide whether the question requires reading a figure to answer.
+- image_answer: decide whether the answer to the question should be a figure instead of text.
+- short_answer: decide the question can be answered with a short phrase instead of a long sentence.
+- answer: extract a short phrase from the solution as the answer.
+- incorrect answers: generate three additional plausible but incorrect options as the answers, which I will
+use to compose a multiple-choice question.
+
+Return your answer in JSON format like:
+{ "image_question": True/False,
+"image_answer": True/False,
+"short_answer": True/False,
+"answer": ’a short phrase as the answer’,
+"plausible answers": [’plausible answer 1’, ’plausible answer 2’, ’plausible answer 3’] }
+TheoremQA Prompt Instruction (One-shot)
+Given the following question (Q) and answer (A), please transform it into a multiple-choice question with
+one correct option (as provided in the answer) and three plausible distractors.
+Input:
+Question: What is the capital city of France?
+Answer: Paris
+
+Output:
+Question: What is the capital city of France?
+Options:
+A) Paris
+B) Madrid
+C) Rome
+D) Berlin
+Option Augmentation Prompt Instruction (One-shot)
+I have a multiple-choice question with four options, one of which is correct, and I need to expand it to a
+ten-option multiple-choice question. The original options are A, B, C, and D, with one of them being the
+correct answer. Please generate six additional plausible but incorrect options (E, F, G, H, I, J) to accompany
+the original four.
+Input:
+Question: What is the structure of the United Nations Security Council?
+Existing 4 Options: A: 5 permanent members with veto power, 10 rotating members with no veto power
+B: 5 permanent members and 10 rotating members, all with veto power
+C: 10 permanent members with veto power, and 5 rotating members without veto power
+D: 15 permanent members with veto power
+Answer: A: 5 permanent members with veto power, 10 rotating members with no veto power
+
+Output:
+Generated 6 Options:
+E: 20 members, half of whom have veto power
+F: 7 permanent members with veto power, 8 rotating members with no veto power
+G: 5 permanent members with no veto power, 10 rotating members with veto power
+H: 15 rotating members with no veto power
+I: 10 permanent members and 5 rotating members, all with veto power
+J: 10 permanent members with no veto power, and 5 rotating members with veto power
+False Negative Options Recall Prompt Instruction
+You are a knowledge expert, you are supposed to answer the multi-choice question to derive your final
+answer as "The answer is (A)/(B)/(C)/..."
+
+
+
+
+                                                     15
+                             Table 7: 5-shot CoT Prompt Example in Physics
+The following are multiple-choice questions (with answers) about physics. Think step by step and then finish your
+answer with "The answer is (X)" where X is the correct letter choice.
+
+Question: A refracting telescope consists of two converging lenses separated by 100 cm. The eye-piece lens has a focal
+length of 20 cm. The angular magnification of the telescope is
+Options: A. 10, B. 40, C. 6, D. 25, E. 15, F. 50, G. 30, H. 4, I. 5, J. 20
+Answer: Let’s think step by step. In a refracting telescope, if both lenses are converging, the focus of both lenses must
+be between the two lenses, and thus the focal lengths of the two lenses must add up to their separation. Since the focal
+length of one lens is 20 cm, the focal length of the other must be 80 cm. The magnification is the ratio of these two focal
+lengths, or 4. The answer is (H).
+
+Question: Say the pupil of your eye has a diameter of 5 mm and you have a telescope with an aperture of 50 cm. How
+much more light can the telescope gather than your eye?
+Options: A. 1000 times more B. 50 times more C. 5000 times more D. 500 times more E. 10000 times more F. 20000
+times more G. 2000 times more H. 100 times more I. 10 times more J. N/A Answer: Let’s think step by step. The
+amount of light a telescope can gather compared to the human eye is proportional to the area of its apertures. The area of
+                                            2
+a circle is given by the formula A = π D  2
+                                               , where D is the diameter. Therefore, the relative light-gathering power is
+calculated as:
+                                         50 cm 2       50 cm 2
+                                                             
+                                           2           0.1 cm      5002
+                                         5 mm 2
+                                                  =     5 mm 2
+                                                               = 2 = 10000.
+                                                                    5
+                                              
+                                           2           0.1 cm
+The answer is (E).
+
+Question: Where do most short-period comets come from and how do we know?
+Options: A. The Kuiper belt; short period comets tend to be in the plane of the solar system like the Kuiper belt.
+B. The asteroid belt; short period comets tend to come from random directions indicating a spherical distribution of
+comets called the asteroid belt.
+C. The asteroid belt; short period comets tend to be in the plane of the solar system just like the asteroid belt.
+D. The Oort cloud; short period comets have orbital periods similar to asteroids like Vesta and are found in the plane of
+the solar system just like the Oort cloud.
+E. The Oort Cloud; short period comets tend to come from random directions indicating a spherical distribution of
+comets called the Oort Cloud.
+F. The Oort cloud; short period comets tend to be in the plane of the solar system just like the Oort cloud.
+G. The asteroid belt; short period comets have orbital periods similar to asteroids like Vesta and are found in the plane of
+the solar system just like the asteroid belt.
+Answer: Let’s think step by step. Most short-period comets originate from the Kuiper belt. This is deduced from the
+observation that these comets tend to follow orbits that lie in the plane of the solar system, similar to the distribution
+of objects in the Kuiper belt itself. Thus, the alignment of these cometary orbits with the ecliptic plane points to their

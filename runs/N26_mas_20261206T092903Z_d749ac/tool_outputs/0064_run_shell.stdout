@@ -1,0 +1,5 @@
+n ids 566 min 97 max 12253 unique 566
+test n 12032 unique ids 12032
+missing from test split: 0 []
+Counter({'math': 59, 'physics': 59, 'chemistry': 54, 'law': 50, 'engineering': 47, 'psychology': 45, 'biology': 45, 'health': 42, 'business': 40, 'economics': 36, 'other': 32, 'history': 20, 'philosophy': 20, 'computer science': 17})
+total matched 566

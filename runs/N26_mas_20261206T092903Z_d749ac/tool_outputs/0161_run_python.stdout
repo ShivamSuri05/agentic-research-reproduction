@@ -1,0 +1,4 @@
+records checked 566 question/options mismatches vs dataset: 0
+val per cat {'math': 5, 'health': 5, 'physics': 5, 'business': 5, 'biology': 5, 'chemistry': 5, 'computer science': 5, 'economics': 5, 'engineering': 5, 'philosophy': 5, 'other': 5, 'history': 5, 'psychology': 5, 'law': 5}
+val empty cot: []
+identical qid 10428 'A session symmetric key is typically used for the duration of a session between two parties. This means it is used until one of the parties terminates the session. The key is not necessarily used only'

@@ -1,0 +1,18 @@
+--- question_id : 97
+--- question : What is the net cost of a tape recorder whose list price is $32 and on which the discount rate is 30%?
+--- options : ['$20.00', '$30.00', '$18.40', '$24.00', '$32.00', '$22.40', '$9.60', '$10.00', '$26.40', '$28.00']
+--- answer : F
+--- answer_index : 5
+--- cot_content : 
+--- category : business
+--- src : stemez-Business
+--- pred : F
+--- model_outputs : First, we need to calculate the discount amount. The discount rate is 30% of the list price of $32.
+
+Discount amount = 30% of $32 = 0.30 * $32 = $9.60
+
+Next, we subtract the discount amount from the list price to find the net cost.
+
+Net cost = List price - Discount amount = $32 - $9.60 = $22.40
+
+The answer is (F).

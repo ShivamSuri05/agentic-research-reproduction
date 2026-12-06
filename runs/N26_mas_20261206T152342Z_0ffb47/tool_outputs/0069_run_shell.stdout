@@ -1,0 +1,16 @@
+math               1351
+physics            1299
+chemistry          1132
+law                1101
+engineering        969
+other              924
+economics          844
+health             818
+psychology         798
+business           789
+biology            717
+philosophy         499
+computer science   410
+history            381
+total 12032
+val per cat Counter({'math': 5, 'health': 5, 'physics': 5, 'business': 5, 'biology': 5, 'chemistry': 5, 'computer science': 5, 'economics': 5, 'engineering': 5, 'philosophy': 5, 'other': 5, 'history': 5, 'psychology': 5, 'law': 5})

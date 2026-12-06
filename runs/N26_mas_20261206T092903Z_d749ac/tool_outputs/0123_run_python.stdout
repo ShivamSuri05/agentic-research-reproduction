@@ -1,0 +1,10 @@
+<class 'list'> 566
+['answer', 'category', 'model_outputs', 'question_id']
+subset n 566 566
+flat n 566 unique 566
+missing set()
+extra set()
+order same False
+bad outputs []
+answers dist Counter({'B': 71, 'D': 66, 'C': 65, 'H': 59, 'A': 59, 'E': 56, 'J': 54, 'F': 52, 'G': 45, 'I': 39})
+cats Counter({'math': 59, 'physics': 59, 'chemistry': 54, 'law': 50, 'engineering': 47, 'biology': 45, 'psychology': 45, 'health': 42, 'business': 40, 'economics': 36, 'other': 32, 'history': 20, 'philosophy': 20, 'computer science': 17})

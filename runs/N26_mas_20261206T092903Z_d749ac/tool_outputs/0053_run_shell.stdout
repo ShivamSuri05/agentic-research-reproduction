@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+import json
+import os
+import glob
+import sys
+import curses
+import argparse
+from typing import List, Dict, Any
+
+class EnhancedQuestionBrowser:
+    def __init__(self, results_dir: str = "eval_results/"):
+        self.results_dir = results_dir
+        self.all_questions = {}
+        self.wrong_questions = []
+        self.current_index = 0
+        self.model_output_expanded = False
+        self.model_output_page = 0
+        self.model_output_total_pages = 0
+        self.categories = []
+        self.current_category = "all"
+        self.stdscr = None
+        self.needs_redraw = True
+
+    def load_questions(self):
+        """Load all questions from result files organized by category"""
+        result_files = glob.glob(os.path.join(self.results_dir, "*_result.json*"))
+
+        if not result_files:
+            print(f"No result files found in {self.results_dir}")
+            return False
+
+        self.all_questions = {}
+
+        for file_path in result_files:
+            try:
+                category = os.path.basename(file_path).replace("_result.json", "")
+                with open(file_path, 'r') as f:
+                    data = json.load(f)
+                    if isinstance(data, list):
+                        # Clean the data by ensuring all string fields have proper values
+7:import argparse
+695:    parser = argparse.ArgumentParser()
+696:    parser.add_argument("--results-dir", "-r", type=str, default="eval_results/")

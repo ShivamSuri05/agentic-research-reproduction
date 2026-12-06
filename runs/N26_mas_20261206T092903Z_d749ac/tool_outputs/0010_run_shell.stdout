@@ -1,0 +1,13 @@
+40:API_KEY = ""
+137:    return AsyncOpenAI(api_key=API_KEY, base_url=args.url, timeout=3600.0)
+1570:    parser.add_argument("--output_dir", "-o", type=str, default="eval_results/")
+1571:    parser.add_argument("--model_name", "-m", type=str, default="local")
+1572:    parser.add_argument("--assigned_subjects", "-a", type=str, default="all")
+1573:    parser.add_argument("--url", "-u", type=str, default="http://127.0.0.1:8080/")
+1574:    parser.add_argument("--num_workers", "-n", type=int, default=4)
+1575:    parser.add_argument("--retry", "-r", type=int, default=3)
+1576:    parser.add_argument("--max_tokens", type=int, default=32768)
+1577:    parser.add_argument("--retry_wrong", type=int, default=0)
+1578:    parser.add_argument("--save-thinking", action="store_true", default=False)
+1579:    parser.add_argument(
+1585:    parser.add_argument(

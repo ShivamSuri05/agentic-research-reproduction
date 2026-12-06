@@ -1,0 +1,120 @@
+n 566
+model_returned Counter({'openai/gpt-4o-2024-05-13': 566})
+finish_reason Counter({'stop': 560, 'length': 6})
+pred dist Counter({'C': 79, 'A': 73, 'B': 65, 'D': 61, 'H': 59, 'F': 52, 'E': 51, 'J': 45, 'G': 45, 'I': 33, None: 3})
+=== generate.py ===
+"""Generate GPT-4o (gpt-4o-2024-05-13) 5-shot CoT outputs for the 566-question subset via OpenRouter (Azure).
+
+Prompts are taken verbatim from build_prompts.py, which reuses evaluate_from_api.py's
+format_example()/single_request() prompt construction. Decoding matches evaluate_from_api.py
+call_api() for gpt-4o: temperature=0, top_p=1, max_tokens=4000, frequency_penalty=0,
+presence_penalty=0. Answer extraction is the authors' extract_answer() chain.
+"""
+import os, sys, json, asyncio, time, random
+
+sys.path.insert(0, "/workspace/scratch/stubs")
+sys.path.insert(0, "/workspace/repo")
+import evaluate_from_api as E
+from openai import AsyncOpenAI
+
+MODEL = "openai/gpt-4o-2024-05-13"
+OUTDIR = "/workspace/scratch/gen"
+os.makedirs(OUTDIR, exist_ok=True)
+RAW = os.path.join(OUTDIR, "raw_responses.jsonl")
+ERRLOG = os.path.join(OUTDIR, "errors.jsonl")
+CONCURRENCY = 8
+MAX_ATTEMPTS = 6
+
+rows = [json.loads(l) for l in open("/workspace/scratch/prompts/prompts.jsonl")]
+done = {}
+if os.path.exists(RAW):
+    for l in open(RAW):
+        r = json.loads(l)
+        if r.get("response") is not None:
+            done[r["question_id"]] = r
+print("already done:", len(done), "todo:", len(rows) - len(done))
+
+client = AsyncOpenAI(
+    api_key=os.environ["OPENROUTER_API_KEY"],
+    base_url="https://openrouter.ai/api/v1",
+)
+lock = asyncio.Lock()
+fraw = open(RAW, "a")
+ferr = open(ERRLOG, "a")
+stats = {"ok": 0, "fail": 0, "trunc": 0, "in_tok": 0, "out_tok": 0}
+
+
+async def one(row, sem):
+    if row["question_id"] in done:
+        return
+    async with sem:
+        for attempt in range(1, MAX_ATTEMPTS + 1):
+            t0 = time.time()
+            try:
+                comp = await client.chat.completions.create(
+                    model=MODEL,
+                    messages=[{"role": "user", "content": row["instruction"] + row["inputs"]}],
+                    temperature=0,
+                    max_tokens=4000,
+                    top_p=1,
+                    frequency_penalty=0,
+                    presence_penalty=0,
+                    extra_body={"provider": {"only": ["Azure"], "allow_fallbacks": False}},
+                )
+                text = comp.choices[0].message.content
+                finish = comp.choices[0].finish_reason
+                rec = {
+                    "question_id": row["question_id"],
+                    "category": row["category"],
+                    "answer": row["answer"],
+                    "answer_index": row["answer_index"],
+                    "options": row["options"],
+                    "question": row["question"],
+                    "cot_content": row["cot_content"],
+                    "src": row["src"],
+                    "response": None if text is None else text.replace("**", ""),
+                    "raw_response": text,
+                    "finish_reason": finish,
+                    "provider": getattr(comp, "provider", None),
+                    "model_returned": comp.model,
+                    "usage": None if comp.usage is None else comp.usage.model_dump(),
+                    "attempt": attempt,
+                    "elapsed_s": round(time.time() - t0, 2),
+                }
+                if comp.usage is not None:
+                    stats["in_tok"] += comp.usage.prompt_tokens or 0
+                    stats["out_tok"] += comp.usage.completion_tokens or 0
+                if finish == "length":
+                    stats["trunc"] += 1
+                if rec["response"] is None:
+                    raise RuntimeError("empty content")
+                rec["pred"] = E.extract_answer(rec["response"])
+                async with lock:
+                    fraw.write(json.dumps(rec) + "\n")
+                    fraw.flush()
+                    stats["ok"] += 1
+                    n = stats["ok"]
+                print(f"[{n}] qid={row['question_id']} {row['category']} pred={rec['pred']} gold={row['answer']} fin={finish} prov={rec['provider']} {rec['elapsed_s']}s", flush=True)
+                return
+            except Exception as e:
+                async with lock:
+                    ferr.write(json.dumps({"question_id": row["question_id"], "attempt": attempt,
+                                           "error": repr(e)[:600]}) + "\n")
+                    ferr.flush()
+                print(f"ERR qid={row['question_id']} attempt={attempt}: {repr(e)[:300]}", flush=True)
+                await asyncio.sleep(min(60, 2 ** attempt + random.random()))
+        async with lock:
+            stats["fail"] += 1
+
+
+async def main():
+    sem = asyncio.Semaphore(CONCURRENCY)
+    t0 = time.time()
+    await asyncio.gather(*[one(r, sem) for r in rows])
+    print("elapsed", round(time.time() - t0, 1), stats)
+
+
+asyncio.run(main())
+fraw.close()
+ferr.close()
+print("FINAL", stats)

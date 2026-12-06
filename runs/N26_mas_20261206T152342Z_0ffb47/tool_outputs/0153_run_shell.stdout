@@ -1,0 +1,15 @@
+Using the latest cached version of the dataset since TIGER-Lab/MMLU-Pro couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /workspace/scratch/hf/datasets/TIGER-Lab___mmlu-pro/default/0.0.0/b189ec765aa7ed75c8acfea42df31fdae71f97be (last modified on Sun Dec  6 17:25:41 2026).
+DatasetDict({
+    test: Dataset({
+        features: ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src'],
+        num_rows: 12032
+    })
+    validation: Dataset({
+        features: ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src'],
+        num_rows: 70
+    })
+})
+dict_keys(['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src'])
+n test 12032 n val 70
+70 I 8 business

@@ -1,0 +1,105 @@
+36:# -------------------------------------------------------------------------
+38:# -------------------------------------------------------------------------
+46:# -------------------------------------------------------------------------
+49:# -------------------------------------------------------------------------
+57:# -------------------------------------------------------------------------
+59:# -------------------------------------------------------------------------
+60:def buffer_log(message):
+68:def buffer_update_question(q_num, **kwargs):
+82:def buffer_set_question_status(q_num, status):
+89:def buffer_get_state_snapshot():
+94:def buffer_get_log_snapshot():
+99:def buffer_clear():
+116:def get_tokenizer():
+123:# -------------------------------------------------------------------------
+125:# -------------------------------------------------------------------------
+133:# -------------------------------------------------------------------------
+135:# -------------------------------------------------------------------------
+136:def get_async_client():
+140:# -------------------------------------------------------------------------
+142:# -------------------------------------------------------------------------
+143:def load_mmlu_pro():
+149:def preprocess(raw):
+161:def format_example(question, options, cot_content=""):
+177:def extract_answer(text):
+184:# -------------------------------------------------------------------------
+186:# -------------------------------------------------------------------------
+195:# -------------------------------------------------------------------------
+197:# -------------------------------------------------------------------------
+199:    def __init__(self, subject, total_questions, max_concurrent=4, loop=None):
+242:    # -----------------------------------------------------------------------
+244:    # -----------------------------------------------------------------------
+245:    def log(self, message):
+252:    def start_question(self, question_num, task, stop_event):
+280:    def update_token(self, question_num, token_count, count_only=False):
+320:    def set_stalled(self, question_num, stalled):
+326:    def complete_question(self, question_num, token_count=None, success=True):
+347:    def kill_question(self, question_num):
+369:    def restart_question(self, question_num):
+391:    def increment_retry_count(self, question_num):
+409:    def get_retry_count(self, question_num):
+416:    def get_flags(self, question_num):
+425:    def clear_flags(self, question_num):
+440:    def stop_all_questions(self):
+457:    def any_stalled(self):
+461:    def calculate_accuracy(self):
+470:    # -----------------------------------------------------------------------
+472:    # -----------------------------------------------------------------------
+473:    def _age_style(self, elapsed_secs: float) -> str:
+483:    # -----------------------------------------------------------------------
+485:    # -----------------------------------------------------------------------
+486:    def _check_stalls(self, now: float):
+497:    # -----------------------------------------------------------------------
+503:    # -----------------------------------------------------------------------
+504:    def get_renderable(self):
+543:        # ----------------------------------------------------------------
+545:        # ----------------------------------------------------------------
+568:        # ----------------------------------------------------------------
+570:        # ----------------------------------------------------------------
+623:        # ----------------------------------------------------------------
+625:        # ----------------------------------------------------------------
+639:        # ----------------------------------------------------------------
+642:        # ----------------------------------------------------------------
+748:        # ----------------------------------------------------------------
+750:        # ----------------------------------------------------------------
+767:        # ----------------------------------------------------------------
+769:        # ----------------------------------------------------------------
+787:    def render_screen(self):
+803:# -------------------------------------------------------------------------
+806:# -------------------------------------------------------------------------
+807:def keyboard_listener(tracker, event_loop):
+838:    def read_key_nonblocking():
+864:    def drain_input():
+871:    def restore_terminal_and_get_input(prompt_text):
+1053:# -------------------------------------------------------------------------
+1055:# -------------------------------------------------------------------------
+1056:async def streaming_request(
+1146:# -------------------------------------------------------------------------
+1148:# -------------------------------------------------------------------------
+1149:def update_result(output_res_path):
+1173:def merge_result(res, curr):
+1185:def save_res(res, output_res_path):
+1197:def save_summary(category_record, output_summary_path):
+1222:# -------------------------------------------------------------------------
+1224:# -------------------------------------------------------------------------
+1225:async def evaluate_subject_async(
+1317:        async def enforce_start_delay():
+1327:        async def process_one(question_num, each):
+1522:        # ---- Main scheduling loop ----
+1565:# -------------------------------------------------------------------------
+1567:# -------------------------------------------------------------------------
+1570:    parser.add_argument("--output_dir", "-o", type=str, default="eval_results/")
+1571:    parser.add_argument("--model_name", "-m", type=str, default="local")
+1572:    parser.add_argument("--assigned_subjects", "-a", type=str, default="all")
+1573:    parser.add_argument("--url", "-u", type=str, default="http://127.0.0.1:8080/")
+1574:    parser.add_argument("--num_workers", "-n", type=int, default=4)
+1575:    parser.add_argument("--retry", "-r", type=int, default=3)
+1576:    parser.add_argument("--max_tokens", type=int, default=32768)
+1577:    parser.add_argument("--retry_wrong", type=int, default=0)
+1578:    parser.add_argument("--save-thinking", action="store_true", default=False)
+1579:    parser.add_argument(
+1580:        "--rerun-maxtoken",
+1585:    parser.add_argument(
+1586:        "--rerun-unknown",
+1605:            "[yellow]--rerun-maxtoken enabled: will retry questions that previously failed with MaxTokensExceeded[/yellow]"
+1609:            "[yellow]--rerun-unknown enabled: will retry questions where prediction was Unknown[/yellow]"

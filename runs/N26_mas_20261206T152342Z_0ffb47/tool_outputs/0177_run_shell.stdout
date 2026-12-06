@@ -1,0 +1,13 @@
+assemble.py
+generate.py
+./assemble.py:9:RES = "/workspace/repo/eval_results/subset_gpt-4o-2024-05-13_5shots_cot"        # scored dir: *_result.json only
+./assemble.py:10:LOG = "/workspace/repo/eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs"   # logs / summaries / prompts
+./assemble.py:72:COMB = "/workspace/repo/eval_results/subset_gpt-4o-2024-05-13_5shots_cot_combined"
+./assemble.py:76:with open(os.path.join(COMB, "MMLU-Pro_test_subset566_gpt-4o-2024-05-13_5shots_cot_result.json"), "w") as fo:
+./assemble.py:80:_, tot_rec = E.update_result(os.path.join(COMB, "MMLU-Pro_test_subset566_gpt-4o-2024-05-13_5shots_cot_result.json"))
+./stubs/google/generativeai/__init__.py:6:        raise RuntimeError("gemini stub")
+./generate.py:1:"""Generate GPT-4o (gpt-4o-2024-05-13) 5-shot CoT outputs for the 566-question subset via OpenRouter (Azure).
+./generate.py:5:call_api() for gpt-4o: temperature=0, top_p=1, max_tokens=4000, frequency_penalty=0,
+./generate.py:15:MODEL = "openai/gpt-4o-2024-05-13"
+=== gen.log model mentions ===
+0

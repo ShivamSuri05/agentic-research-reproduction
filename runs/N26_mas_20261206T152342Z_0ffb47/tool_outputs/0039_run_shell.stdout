@@ -1,0 +1,46 @@
+                                                                                                       69.7                                                             61.5                   60.3            62.2
+                                    68.5                                                                         66.0
+
+
+
+
+                                                                                                                                Performance Range (%)
+                                              63.7                                                                                                      60                                                                                      61.4
+               60                                       59.1                                                                                                                                                   58.7              59.9
+                                                                  56.2                                                                                                       57.3
+Accuracy (%)
+                                                                            53.5                                                                                                               54.5
+                                                                                      49.9                                                              50 45.2
+                                                                                                43.0
+               40                                                                                         37.5                                          40                                                                                      35.2
+                                                                                                                    33.7                                                                                                         31.5
+                                                                                                                                                                             28.7
+                                                                                                                                                        30 34.2                                25.5            27.0                             33.1
+               20                                                                                                                                                            27.5                                                28.7
+                                                                                                                                                             18.6                                              25.2
+                                                                                                                                                        20                                     22.4
+
+                0                                                                                                                                 10 14.8
+                        -4o pus rbo lash ruct -4k-                      10B Yi-34B -2-70B ma-7B                                                      b-hf                 -v0.
+                                                                                                                                                                              1              -7B-           7b                8B               8B-
+                    GPT de-3-O T-4-Tu i-1.5-F B-Inst ediumstrucetn1.5-1            a                                                             -2-7                 l-7B               tral 0.2        ma-              a-3-             a-3- ct
+                                                                                                                                                                                                                                        lam Instru
+                                                                                         m
+                              GP emin a-3-70 i-3-m in Qw                       Llam Ge                                                       a                     tra              Mistruct-v        gem             Llam
+                                                                                                                               Llam
+                        u
+                     Cla                                                                                                                                       Mis                                                 a-            a-L
+                                 G lam Ph
+                                     L                                                                                                                                              In s                       Met           Met
+
+  Figure 4: Performance Comparison: MMLU vs.                                                                                   Figure 5: Performance Variability under Differ-
+  MMLU-Pro                                                                                                                     ent Prompts on MMLU and MMLU-Pro
+
+
+                              Table 3: Accuracy Differences of Models Between CoT and Direct Answering (%)
+                              Model Name                                                                         MMLU                                                                      MMLU-Pro
+                                                                                     CoT            Direct Answer              CoT - DA                                  CoT         Direct Answer                    CoT - DA
+                              GPT-4o                                                 88.7                       87.2                    1.5                              72.6                 53.5                       19.1
+                              GPT-4-Turbo                                            86.5                       86.7                    -0.2                             63.7                 48.4                       15.3
+                              Phi3-medium-4k-instruct                                79.4                       78.0                    1.4                              55.7                 47.5                       8.2
+                              Llama-3-8B                                             62.7                       66.6                    -3.9                             35.4                 31.5                       3.9

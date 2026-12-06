@@ -1,0 +1,8 @@
+calib_released_gpt4o_0513
+  faithful l1 pooled: 8737 / 12032 = 72.6147
+  faithful l2 pooled: 8921 / 12032 = 74.1439
+  per-subject l1: {'chemistry_result.json': '837/1132', 'psychology_result.json': '632/798', 'other_result.json': '714/924', 'philosophy_result.json': '350/499', 'economics_result.json': '681/844', 'physics_result.json': '973/1299', 'business_result.json': '626/789', 'engineering_result.json': '533/969', 'math_result.json': '1029/1351', 'health_result.json': '592/818', 'law_result.json': '558/1101', 'biology_result.json': '623/717', 'computer science_result.json': '322/410', 'history_result.json': '267/381'}
+control_released_gpt4o_0513_subset566
+  faithful l1 pooled: 425 / 566 = 75.0883
+  faithful l2 pooled: 435 / 566 = 76.8551
+  per-subject l1: {'chemistry_result.json': '41/54', 'psychology_result.json': '39/45', 'other_result.json': '22/32', 'philosophy_result.json': '15/20', 'economics_result.json': '28/36', 'physics_result.json': '51/59', 'business_result.json': '31/40', 'engineering_result.json': '26/47', 'math_result.json': '50/59', 'health_result.json': '29/42', 'law_result.json': '23/50', 'biology_result.json': '42/45', 'computer science_result.json': '11/17', 'history_result.json': '17/20'}

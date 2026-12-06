@@ -1,0 +1,6 @@
+./compute_accuracy.py:7:assert len(sys.argv) > 1, 'You need to pass the directory'
+---
+145:        generated_text = output.outputs[0].text
+146:        response_batch.append(generated_text)
+147:        pred = extract_answer(generated_text)
+200:        curr["model_outputs"] = response_batch[j]

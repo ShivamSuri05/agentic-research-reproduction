@@ -1,0 +1,5 @@
+mine 418/566 = 73.85 | released-on-same-ids 421/566 = 74.38 | identical correctness decisions 499 (88.2%)
+paired delta (mine - released): -0.53 pts
+my acc bootstrap 95% CI: 70.14 - 77.39  sd 1.87
+binomial 1 sigma at p=0.726, n=566: 1.87 pts
+gap to paper 72.6: 1.25

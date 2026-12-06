@@ -1,0 +1,15 @@
+business           n= 40 min=924 max=1338 median=1015.0
+law                n= 50 min=1181 max=1842 median=1453.0
+psychology         n= 45 min=965 max=1374 median=1030
+biology            n= 45 min=1255 max=1650 median=1377
+chemistry          n= 54 min=1419 max=1770 median=1520.0
+history            n= 20 min=1943 max=2366 median=2198.0
+other              n= 32 min=844 max=1021 median=899.0
+health             n= 42 min=1030 max=1360 median=1104.5
+economics          n= 36 min=1126 max=1512 median=1208.0
+math               n= 59 min=1649 max=2248 median=1705
+physics            n= 59 min=1047 max=1369 median=1131
+computer science   n= 17 min=1396 max=1966 median=1443
+philosophy         n= 20 min=883 max=1052 median=958.0
+engineering        n= 47 min=1089 max=2249 median=1250
+completion tokens max: 4000

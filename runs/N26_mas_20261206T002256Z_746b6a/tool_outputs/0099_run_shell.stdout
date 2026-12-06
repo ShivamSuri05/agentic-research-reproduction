@@ -1,0 +1,23 @@
+total 0
+drwxr-xr-x 2 shivam shivam  40 Dec  6 01:41 .
+drwxr-xr-x 9 shivam shivam 260 Dec  6 01:41 ..
+---
+total 200
+drwxr-xr-x 7 shivam shivam  4096 Dec  6 01:41 .
+drwxr-xr-x 6 shivam shivam  4096 Dec  6 01:28 ..
+-rw-r--r-- 1 shivam shivam   146 Mar 18  2026 .gitignore
+-rw-r--r-- 1 shivam shivam 11357 Mar 18  2026 LICENSE
+-rw-r--r-- 1 shivam shivam  5993 Mar 18  2026 README.md
+drwxr-xr-x 2 shivam shivam  4096 Dec  6 01:40 calib_released_gpt4o_0513
+-rw-r--r-- 1 shivam shivam  2041 Mar 18  2026 compute_accuracy.py
+drwxr-xr-x 2 shivam shivam  4096 Mar 18  2026 cot_prompt_lib
+drwxr-xr-x 2 shivam shivam  4096 Mar 18  2026 eval_results
+-rw-r--r-- 1 shivam shivam 29866 Mar 18  2026 evalshowpro.py
+-rw-r--r-- 1 shivam shivam 13486 Mar 18  2026 evaluate_from_api.py
+-rw-r--r-- 1 shivam shivam 64805 Mar 18  2026 evaluate_from_apiX.py
+-rw-r--r-- 1 shivam shivam 10809 Mar 18  2026 evaluate_from_local.py
+drwxr-xr-x 2 shivam shivam  4096 Dec  6 01:40 logs
+-rw-r--r-- 1 shivam shivam   519 Mar 18  2026 main.py
+-rw-r--r-- 1 shivam shivam   174 Mar 18  2026 requirements.txt
+-rw-r--r-- 1 shivam shivam 11235 Dec  6 01:41 run_eval_gpt4o_subset.py
+drwxr-xr-x 3 shivam shivam  4096 Mar 18  2026 scripts

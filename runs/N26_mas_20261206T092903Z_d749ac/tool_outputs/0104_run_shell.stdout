@@ -1,0 +1,13 @@
+Level 1 regex========================================
+/workspace/repo/eval_results/MMLU_Pro_GPT-4o_May2024_API/subset_flat/gpt4o_may2024_subset566.json 0.7385159010600707
+Level 2 regex========================================
+/workspace/repo/eval_results/MMLU_Pro_GPT-4o_May2024_API/subset_flat/gpt4o_may2024_subset566.json 0.7385159010600707
+
+--- summaries aggregate ---
+runner pred-based corr 418.0 wrong 150.0 acc 73.59154929577466
+--- extraction misses detail ---
+11608 engineering gold H | tail: ' Therefore, there might be an error in the problem statement or the options provided.\n\nThe answer is (None of the provided options match the calculated values).'
+7752 math gold D | tail: 'ore, we need to re-evaluate the problem or consider the possibility of an error in the provided options.\n\nThe answer is (not available in the provided options).'
+10131 physics gold A | tail: 'e answer is not directly available in the given options, but based on the calculations, the lens is converging with a focal length of approximately 6.67 inches.'
+10156 physics gold D | tail: ' them correctly describe a field that decreases as \\(1/r^2\\). Therefore, there is no correct answer among the given choices.\n\nThe answer is (none of the above).'
+2178 psychology gold F | tail: 'tion. Without the specific options, we cannot definitively choose the correct answer.\n\nTherefore, the answer cannot be determined from the information provided.'

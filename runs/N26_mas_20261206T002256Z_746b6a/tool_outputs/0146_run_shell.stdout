@@ -1,0 +1,25 @@
+[01:42:08] subset ids: 566, resolved in test split: 566, missing: []
+[01:42:08] subjects: ['business', 'law', 'psychology', 'biology', 'chemistry', 'history', 'other', 'health', 'economics', 'math', 'physics', 'computer science', 'philosophy', 'engineering']
+[01:42:08] business: 40 rows, 0 already done, 40 pending
+[01:42:13] business: 10/40 done
+[01:42:16] business: 20/40 done
+[01:42:20] business: 30/40 done
+[01:42:25] business: 40/40 done
+[01:42:25] law: 50 rows, 0 already done, 50 pending
+=== stdout head ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating test split:   0%|          | 0/12032 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 12032/12032 [00:00<00:00, 147888.79 examples/s]
+Generating validation split:   0%|          | 0/70 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 70/70 [00:00<00:00, 19455.39 examples/s]
+[01:42:08] subset ids: 566, resolved in test split: 566, missing: []
+[01:42:08] subjects: ['business', 'law', 'psychology', 'biology', 'chemistry', 'history', 'other', 'health', 'economics', 'math', 'physics', 'computer science', 'philosophy', 'engineering']
+[01:42:08] business: 40 rows, 0 already done, 40 pending
+[01:42:13] business: 10/40 done
+[01:42:16] business: 20/40 done
+[01:42:20] business: 30/40 done
+[01:42:25] business: 40/40 done
+[01:42:25] law: 50 rows, 0 already done, 50 pending
+[01:42:29] law: 10/50 done
+=== lengths ===
+length rows: 7 completion_tokens: [4000, 4000, 4000, 4000, 4000, 4000, 4000]
+qids: [3708, 4152, 4221, 11690, 11811, 11978, 12114]
+model field in requests? keys: ['subject', 'question_id', 'pred', 'answer', 'meta', 'error']

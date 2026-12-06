@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+import os
+import json
+import re
+import time
+import threading
+import argparse
+import sys
+import select
+import asyncio
+
+try:
+    import termios
+    import tty
+
+    UNIX_TERMINAL = True
+except ImportError:
+    UNIX_TERMINAL = False
+    termios = None
+    tty = None
+from collections import deque
+from openai import AsyncOpenAI
+from datasets import load_dataset
+import tiktoken
+
+from rich.console import Console, Group
+from rich.live import Live
+from rich.text import Text
+from rich.rule import Rule
+from rich.panel import Panel
+from rich.table import Table
+from rich.layout import Layout
+from rich.style import Style
+from rich import box
+
+# -------------------------------------------------------------------------
+# Global Configuration & Patterns
+# -------------------------------------------------------------------------
+_PATTERNS = (r"answer is \(?([A-J])\)?", r"[aA]nswer:\s*([A-J])", r"\b[A-J]\b")
+API_KEY = ""
+args = None
+GLOBAL_TOKENIZER = None
+
+console = Console()
+
+# -------------------------------------------------------------------------
+# Global Data Buffers (decoupled architecture)
+# QUESTION_RUNNERS write to these, RENDERER reads from them
+# -------------------------------------------------------------------------
+QUESTION_STATE_BUFFER = {}
+LOG_MESSAGES = []
+LOG_LOCK = threading.Lock()
+STATE_LOCK = threading.Lock()
+RENDERING_ACTIVE = True
+
+
+# -------------------------------------------------------------------------
+# Buffer Access Functions (for question runners)
+# -------------------------------------------------------------------------
+def buffer_log(message):
+    timestamp = time.strftime("%H:%M:%S")
+    with LOG_LOCK:
+        LOG_MESSAGES.append(f"[{timestamp}] {message}")
+        if len(LOG_MESSAGES) > 50:
+            LOG_MESSAGES.pop(0)
+
+
+def buffer_update_question(q_num, **kwargs):
+    with STATE_LOCK:
+        if q_num not in QUESTION_STATE_BUFFER:
+            QUESTION_STATE_BUFFER[q_num] = {
+                "status": "pending",
+                "tokens": 0,
+                "rate": 0.0,
+                "elapsed": 0,
+                "stalled": False,
+                "retry_count": 0,
+            }
+        QUESTION_STATE_BUFFER[q_num].update(kwargs)
+
+...
+7:import argparse
+40:API_KEY = ""
+60:def buffer_log(message):
+68:def buffer_update_question(q_num, **kwargs):
+82:def buffer_set_question_status(q_num, status):
+89:def buffer_get_state_snapshot():
+94:def buffer_get_log_snapshot():
+99:def buffer_clear():
+116:def get_tokenizer():
+136:def get_async_client():
+137:    return AsyncOpenAI(api_key=API_KEY, base_url=args.url, timeout=3600.0)
+143:def load_mmlu_pro():
+149:def preprocess(raw):
+161:def format_example(question, options, cot_content=""):
+177:def extract_answer(text):
+199:    def __init__(self, subject, total_questions, max_concurrent=4, loop=None):
+245:    def log(self, message):
+252:    def start_question(self, question_num, task, stop_event):
+278:    # usage_data flush (which would cause a spike: large token jump, near-zero dt).
+280:    def update_token(self, question_num, token_count, count_only=False):
+320:    def set_stalled(self, question_num, stalled):
+326:    def complete_question(self, question_num, token_count=None, success=True):
+347:    def kill_question(self, question_num):
+369:    def restart_question(self, question_num):
+391:    def increment_retry_count(self, question_num):
+409:    def get_retry_count(self, question_num):
+416:    def get_flags(self, question_num):
+425:    def clear_flags(self, question_num):
+440:    def stop_all_questions(self):
+457:    def any_stalled(self):
+461:    def calculate_accuracy(self):
+473:    def _age_style(self, elapsed_secs: float) -> str:
+486:    def _check_stalls(self, now: float):
+504:    def get_renderable(self):
+787:    def render_screen(self):
+807:def keyboard_listener(tracker, event_loop):
+838:    def read_key_nonblocking():
+864:    def drain_input():
+871:    def restore_terminal_and_get_input(prompt_text):
+1056:async def streaming_request(
+1067:    usage_data = None
+1068:    stream = None
+1071:            stream = await client.chat.completions.create(
+1077:                stream=True,
+1079:                stream_options={"include_usage": True},
+1081:            async for chunk in stream:
+1084:                if hasattr(chunk, "usage") and chunk.usage:
+1085:                    usage_data = chunk.usage
+1099:                        # Normal streaming update — rate calculation included
+1116:            if usage_data is None:
+1117:                raise MissingUsageError("Server did not provide usage statistics")
+1121:            # estimated total_tokens may differ from usage_data.total_tokens, and
+1124:            total_tokens = usage_data.total_tokens
+1139:        if stream is not None:
+1141:                await stream.close()
+1149:def update_result(output_res_path):
+1173:def merge_result(res, curr):
+1185:def save_res(res, output_res_path):
+1197:def save_summary(category_record, output_summary_path):
+1225:async def evaluate_subject_async(
+1317:        async def enforce_start_delay():
+1327:        async def process_one(question_num, each):
+1418:                        response, token_count = await streaming_request(
+1569:    parser = argparse.ArgumentParser()
+1570:    parser.add_argument("--output_dir", "-o", type=str, default="eval_results/")
+1571:    parser.add_argument("--model_name", "-m", type=str, default="local")
+1572:    parser.add_argument("--assigned_subjects", "-a", type=str, default="all")
+1573:    parser.add_argument("--url", "-u", type=str, default="http://127.0.0.1:8080/")
+1574:    parser.add_argument("--num_workers", "-n", type=int, default=4)
+1575:    parser.add_argument("--retry", "-r", type=int, default=3)
+1576:    parser.add_argument("--max_tokens", type=int, default=32768)
+1577:    parser.add_argument("--retry_wrong", type=int, default=0)
+1578:    parser.add_argument("--save-thinking", action="store_true", default=False)
+1579:    parser.add_argument(
+1585:    parser.add_argument(

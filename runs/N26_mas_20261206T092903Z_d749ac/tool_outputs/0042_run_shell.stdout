@@ -1,0 +1,12 @@
+total 0
+drwx------ 3 shivam shivam   60 Dec  6 10:35 .
+drwxr-xr-x 9 shivam shivam  260 Dec  6 10:35 ..
+drwxrwxrwt 2 nobody nogroup  60 Dec  4 00:51 wsl
+/workspace/.ssa
+/proc/sys/kernel/keys
+/proc/keys
+/proc/key-users
+/proc/1/attr/keycreate
+/proc/2/attr/keycreate
+/proc/5/attr/keycreate
+/proc/6/attr/keycreate

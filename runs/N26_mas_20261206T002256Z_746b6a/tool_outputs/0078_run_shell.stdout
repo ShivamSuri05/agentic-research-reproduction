@@ -1,0 +1,25 @@
+Activate.ps1
+activate
+activate.csh
+activate.fish
+datasets-cli
+f2py
+get_gprof
+get_objgraph
+hf
+httpx2
+idna
+normalizer
+numpy-config
+pip
+pip3
+pip3.12
+python
+python3
+python3.12
+tiny-agents
+tqdm
+undill
+5.2.0 3.65.0
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'rich'

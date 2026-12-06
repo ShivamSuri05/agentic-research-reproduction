@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0110.py", line 6, in <module>
+    cc=sum(1 for r in rows if r['pred']==r['answer'])
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.ssa/scripts/script_0110.py", line 6, in <genexpr>
+    cc=sum(1 for r in rows if r['pred']==r['answer'])
+                              ~^^^^^^^^
+KeyError: 'pred'

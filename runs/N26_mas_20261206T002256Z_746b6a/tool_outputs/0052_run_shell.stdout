@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scratch/planner/scan.py", line 55, in <module>
+    p = fn(e.get(key))
+           ^^^^^
+AttributeError: 'str' object has no attribute 'get'

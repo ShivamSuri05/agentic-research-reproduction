@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scratch/planner/score_probe.py", line 22, in <module>
+    z=zipfile.ZipFile(p); d=json.loads(z.read(z.namelist()[0]))
+      ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/zipfile/__init__.py", line 1347, in __init__
+    self.fp = io.open(file, filemode)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/repo/eval_results/model_outputs_Llama-2-70B-hf_5shots.zip'

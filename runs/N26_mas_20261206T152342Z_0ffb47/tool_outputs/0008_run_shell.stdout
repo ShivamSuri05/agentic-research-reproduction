@@ -1,0 +1,29 @@
+37:                                                     we found that models utilizing Chain of Thought (CoT) reasoning achieved better
+38:                                                     performance on MMLU-Pro compared to direct answering, which is in stark con-
+48:                                        shorter and wider profiles indicating greater fluctuations; (Right) Performance using CoT vs. Direct.
+87:   performance with ‘direct’ answer prediction without chain-of-thought [41].
+122:4. MMLU-Pro necessitates chain-of-thought (CoT) [41] to achieve promising results. For instance,
+123:   CoT can boost the performance of GPT-4o by 19%. In contrast, CoT will actually hurt the
+290:We utilize a 5-shot Chain-of-Thought (CoT) [41] approach to measure model performance on
+291:challenging tasks presented by MMLU-Pro. This CoT reasoning, adapted from Chain-of-Thought
+297:MMLU-Pro. A comprehensive comparison of performances using direct answering and CoT methods
+298:will be presented in Section 6.2, demonstrating the effectiveness of the CoT approach.
+310:Table 2: Models Performance on MMLU-Pro, CoT. Values are accuracies in percentages. (All the
+479:                              Table 3: Accuracy Differences of Models Between CoT and Direct Answering (%)
+481:                                                                                     CoT            Direct Answer              CoT - DA                                  CoT         Direct Answer                    CoT - DA
+501: According to Table 3, we can observe differences in performance between the Chain of Thought
+502: (CoT) method and Direct Answering (DA) across various models on MMLU and MMLU-Pro.
+503: The comparison shows that the CoT method generally results in more significant performance
+505:  Specifically, GPT-4o improves by 1.5% using the Chain of Thought (CoT) method compared to
+506:  direct answering on MMLU, while on MMLU-Pro, its improvement reaches 19.1%. Similarly,
+507:  GPT-4-Turbo shows a 15.3% increase in performance using CoT over direct answering on MMLU-
+510:  performance improvements using CoT on MMLU-Pro compared to direct answering. These findings
+512:  reasoning skills, as evidenced by the enhanced performance of models using chain-of-thought (CoT),
+695:     Direct distillation of lm alignment. arXiv preprint arXiv:2310.16944, 2023.
+724:[46] Ge Zhang, Scott Qu, Jiaheng Liu, Chenchen Zhang, Chenghua Lin, Chou Leuang Yu, Danny
+814:A.2      5-shot CoT Prompt example
+884:                             Table 7: 5-shot CoT Prompt Example in Physics
+918:B. The asteroid belt; short period comets tend to come from random directions indicating a spherical distribution of
+923:E. The Oort Cloud; short period comets tend to come from random directions indicating a spherical distribution of
+1038:the medium should be considered, rather than directly subtracting their numerical values. This lack
+1252:considered, rather than directly subtracting their numerical values. This lack of understanding of how to properly apply optical principles led to a

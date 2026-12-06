@@ -1,0 +1,6 @@
+Level 1 regex========================================
+eval_results_gpt4o_subset_all/model_outputs_GPT-4o(May-2024)_subset566.json 0.7385159010600707
+['paper_id', 'raw_outputs', 'reproduced', 'schema_version', 'scoring_command', 'target'] N26 72.6 73.8516
+n 566 idset_eq True empty 0
+raw ok True 38
+calib level1 pooled = 72.61 (verified earlier by faithful emulation; scorer log matches)

@@ -1,0 +1,8 @@
+per-category counts: {'biology': 45, 'business': 40, 'chemistry': 54, 'computer science': 17, 'economics': 36, 'engineering': 47, 'health': 42, 'history': 20, 'law': 50, 'math': 59, 'other': 32, 'philosophy': 20, 'physics': 59, 'psychology': 45}
+total records: 566 unique ids: 566
+duplicates: []
+missing vs subset.json: []
+extra vs subset.json: []
+failed/empty outputs: []
+Level-1 extraction misses: 5 [11608, 7752, 10131, 10156, 2178]
+wrote /workspace/repo/eval_results/MMLU_Pro_GPT-4o_May2024_API/subset_flat/gpt4o_may2024_subset566.json

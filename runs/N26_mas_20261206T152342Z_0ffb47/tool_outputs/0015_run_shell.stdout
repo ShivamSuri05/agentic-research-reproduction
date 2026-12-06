@@ -1,0 +1,81 @@
+39:_PATTERNS = (r"answer is \(?([A-J])\)?", r"[aA]nswer:\s*([A-J])", r"\b[A-J]\b")
+60:def buffer_log(message):
+68:def buffer_update_question(q_num, **kwargs):
+82:def buffer_set_question_status(q_num, status):
+89:def buffer_get_state_snapshot():
+94:def buffer_get_log_snapshot():
+99:def buffer_clear():
+116:def get_tokenizer():
+136:def get_async_client():
+143:def load_mmlu_pro():
+149:def preprocess(raw):
+161:def format_example(question, options, cot_content=""):
+162:    if not cot_content:
+163:        cot_content = "Let's think step by step."
+164:    if cot_content.startswith("A: "):
+165:        cot_content = cot_content[3:]
+170:    if cot_content:
+171:        example += f"Answer: {cot_content}\n\n"
+177:def extract_answer(text):
+199:    def __init__(self, subject, total_questions, max_concurrent=4, loop=None):
+245:    def log(self, message):
+252:    def start_question(self, question_num, task, stop_event):
+280:    def update_token(self, question_num, token_count, count_only=False):
+320:    def set_stalled(self, question_num, stalled):
+326:    def complete_question(self, question_num, token_count=None, success=True):
+347:    def kill_question(self, question_num):
+369:    def restart_question(self, question_num):
+391:    def increment_retry_count(self, question_num):
+409:    def get_retry_count(self, question_num):
+416:    def get_flags(self, question_num):
+425:    def clear_flags(self, question_num):
+440:    def stop_all_questions(self):
+457:    def any_stalled(self):
+461:    def calculate_accuracy(self):
+473:    def _age_style(self, elapsed_secs: float) -> str:
+486:    def _check_stalls(self, now: float):
+504:    def get_renderable(self):
+538:        acc = self.calculate_accuracy()
+551:        hdr.append(f"{acc:.1f}%   ", style="bold yellow")
+787:    def render_screen(self):
+807:def keyboard_listener(tracker, event_loop):
+838:    def read_key_nonblocking():
+864:    def drain_input():
+871:    def restore_terminal_and_get_input(prompt_text):
+888:            result = input(prompt_text)
+1056:async def streaming_request(
+1057:    client, prompt, input_text, tracker, question_num, stop_event
+1060:    full_messages = [{"role": "user", "content": prompt + input_text}]
+1061:    prompt_tokens = len(encoding.encode(prompt + input_text))
+1062:    total_tokens = prompt_tokens
+1149:def update_result(output_res_path):
+1173:def merge_result(res, curr):
+1185:def save_res(res, output_res_path):
+1194:        fo.write(json.dumps(uniq))
+1197:def save_summary(category_record, output_summary_path):
+1202:        acc = (
+1207:        category_record[cat]["acc"] = acc
+1213:        "acc": total_corr / (total_corr + total_wrong)
+1218:    with open(output_summary_path, "w") as fo:
+1219:        fo.write(json.dumps(category_record))
+1225:async def evaluate_subject_async(
+1317:        async def enforce_start_delay():
+1327:        async def process_one(question_num, each):
+1404:                    cot_examples = dev_df[category]
+1405:                    prompt = (
+1408:                        f'"The answer is (X)" at the end.\n\n'
+1410:                    for ex in cot_examples:
+1411:                        prompt += format_example(
+1412:                            ex["question"], ex["options"], ex["cot_content"]
+1420:                            prompt,
+1510:                save_summary(
+1512:                    os.path.join(args.output_dir, f"{subject}_summary.json"),
+1653:        summary_path = os.path.join(args.output_dir, f"{subject}_summary.json")
+1654:        if os.path.exists(summary_path):
+1656:                with open(summary_path, "r") as f:
+1657:                    summary = json.load(f)
+1658:                    if "total" in summary:
+1659:                        acc = summary["total"]["acc"] * 100
+1660:                        corr = int(summary["total"]["corr"])
+1661:                        wrong = int(summary["total"]["wrong"])
+1664:                            f"{acc:.2f}% ({corr}/{corr + wrong})[/bold]"

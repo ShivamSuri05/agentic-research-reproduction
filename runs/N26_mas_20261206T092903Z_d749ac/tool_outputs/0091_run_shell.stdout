@@ -1,0 +1,10 @@
+PID=3
+total 56
+drwxr-xr-x 2 shivam shivam  4096 Dec  6 10:48 .
+drwxr-xr-x 3 shivam shivam  4096 Dec  6 10:48 ..
+-rw-r--r-- 1 shivam shivam 39142 Dec  6 10:49 business_result.json
+-rw-r--r-- 1 shivam shivam   107 Dec  6 10:49 business_summary.json
+-rw-r--r-- 1 shivam shivam  1252 Dec  6 10:48 run.log
+engineering
+
+Terminal not available - running in non-interactive mode

@@ -1,0 +1,4 @@
+usage sample: {'completion_tokens': 109, 'prompt_tokens': 1163, 'total_tokens': 1272, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None, 'image_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cache_write_tokens': 0, 'cached_tokens': 1152, 'image_tokens': None, 'text_tokens': None, 'video_tokens': 0}, 'cost': 0.00745, 'is_byok': False, 'cost_details': {'upstream_inference_cost': 0.00745, 'upstream_inference_prompt_cost': 0.005815, 'upstream_inference_completions_cost': 0.001635}}
+duplicate outputs: 0
+attempts dist: Counter({1: 545, 2: 12, 3: 5, 4: 4})
+api errors: 40 [("APIStatusError('Error code: 402 - This request would exceed ", 40)]

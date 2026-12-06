@@ -1,0 +1,22 @@
+Sun Dec  6 01:47:52 CET 2026
+---
+-rw-r--r-- 1 shivam shivam  2041 2026-03-18 04:57:33.000000000 +0100 compute_accuracy.py
+-rw-r--r-- 1 shivam shivam  3000 2026-12-06 01:46:13.896730073 +0100 eval_results_gpt4o_subset/run.log
+-rw-r--r-- 1 shivam shivam 11235 2026-12-06 01:41:25.446666463 +0100 run_eval_gpt4o_subset.py
+
+eval_results_gpt4o_subset_all/:
+total 1216
+drwxr-xr-x  2 shivam shivam    4096 2026-12-06 01:46:23.695115030 +0100 .
+drwxr-xr-x 11 shivam shivam    4096 2026-12-06 01:46:37.615249173 +0100 ..
+-rw-r--r--  1 shivam shivam 1234932 2026-12-06 01:46:23.703115102 +0100 model_outputs_GPT-4o(May-2024)_subset566.json
+
+logs/:
+total 20
+drwxr-xr-x  2 shivam shivam 4096 2026-12-06 01:46:38.643257659 +0100 .
+drwxr-xr-x 11 shivam shivam 4096 2026-12-06 01:46:37.615249173 +0100 ..
+-rw-r--r--  1 shivam shivam 3373 2026-12-06 01:40:42.167798675 +0100 calib_released_gpt4o_0513.txt
+-rw-r--r--  1 shivam shivam 3569 2026-12-06 01:46:38.735258415 +0100 control_released_subset566_scorer.txt
+-rw-r--r--  1 shivam shivam  299 2026-12-06 01:46:24.731124298 +0100 subset566_scorer.txt
+=== git-less diff of scorer vs any backup? ===
+33c31789e5b4aadc44a3c7a05a8d490b  compute_accuracy.py
+=== HF cache ===

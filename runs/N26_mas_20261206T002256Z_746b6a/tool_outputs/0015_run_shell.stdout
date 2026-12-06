@@ -1,0 +1,178 @@
+# -------------------------------------------------------------------------
+# Streaming Request
+# -------------------------------------------------------------------------
+async def streaming_request(
+    client, prompt, input_text, tracker, question_num, stop_event
+):
+    encoding = get_tokenizer()
+    full_messages = [{"role": "user", "content": prompt + input_text}]
+    prompt_tokens = len(encoding.encode(prompt + input_text))
+    total_tokens = prompt_tokens
+    tracker.update_token(question_num, total_tokens)
+    buffer_update_question(question_num, tokens=total_tokens, status="active")
+
+    full_response_parts = []
+    usage_data = None
+    stream = None
+    try:
+        async with asyncio.timeout(3600):
+            stream = await client.chat.completions.create(
+                model=args.model_name,
+                messages=full_messages,
+                temperature=0.1,
+                max_tokens=args.max_tokens,
+                top_p=0.95,
+                stream=True,
+                #                extra_body={"repetition_penalty": 1.05},
+                stream_options={"include_usage": True},
+            )
+            async for chunk in stream:
+                if stop_event.is_set():
+                    raise asyncio.CancelledError("Stop requested")
+                if hasattr(chunk, "usage") and chunk.usage:
+                    usage_data = chunk.usage
+                    continue
+                if chunk.choices:
+                    delta = chunk.choices[0].delta
+                    content = delta.content or ""
+                    thinking = (
+                        getattr(delta, "reasoning_content", None)
+                        or getattr(delta, "reasoning", None)
+                        or ""
+                    )
+                    if content or thinking:
+                        combined_text = thinking + content
+                        delta_tokens = len(encoding.encode(combined_text))
+                        total_tokens += delta_tokens
+                        # Normal streaming update — rate calculation included
+                        tracker.update_token(question_num, total_tokens)
+                        buffer_update_question(
+                            question_num, tokens=total_tokens, status="active"
+                        )
+
+                        if total_tokens > args.max_tokens:
+                            raise MaxTokensExceeded(
+                                f"Token count {total_tokens} exceeds max_tokens {args.max_tokens}"
+                            )
+
+                        if args.save_thinking:
+                            full_response_parts.append(combined_text)
+                        else:
+                            if content:
+                                full_response_parts.append(content)
+
+            if usage_data is None:
+                raise MissingUsageError("Server did not provide usage statistics")
+
+            # FIX 3: Use count_only=True so the authoritative server token count is
+            # stored without triggering a rate recalculation.  The client-side
+            # estimated total_tokens may differ from usage_data.total_tokens, and
+            # applying it as a normal delta update would cause a huge momentary spike
+            # (large count jump / near-zero dt = infinite apparent tok/s).
+            total_tokens = usage_data.total_tokens
+            tracker.update_token(question_num, total_tokens, count_only=True)
+            buffer_update_question(question_num, tokens=total_tokens, status="active")
+
+        return "".join(full_response_parts), total_tokens
+
+    except (
+        asyncio.CancelledError,
+        MaxTokensExceeded,
+        MissingUsageError,
+        asyncio.TimeoutError,
+        Exception,
+    ):
+        raise
+    finally:
+        if stream is not None:
+            try:
+                await stream.close()
+            except Exception:
+                pass
+
+
+# -------------------------------------------------------------------------
+# Result Management
+# -------------------------------------------------------------------------
+def update_result(output_res_path):
+    category_record = {}
+    res = []
+    success = False
+    while not success:
+        try:
+            if os.path.exists(output_res_path):
+                with open(output_res_path, "r") as fi:
+                    res = json.load(fi)
+                for each in res:
+                    cat = each["category"]
+                    category_record.setdefault(cat, {"corr": 0.0, "wrong": 0.0})
+                    if not each.get("pred"):
+                        category_record[cat]["wrong"] += 1
+                    elif each["pred"] == each["answer"]:
+                        category_record[cat]["corr"] += 1
+                    else:
+                        category_record[cat]["wrong"] += 1
+            success = True
+        except Exception:
+            time.sleep(2)
+    return res, category_record
+
+
+def merge_result(res, curr):
+    for i, entry in enumerate(res):
+        if (
+            entry["question_id"] == curr["question_id"]
+            and entry["question"] == curr["question"]
+        ):
+            res[i] = curr
+            return res
+    res.append(curr)
+    return res
+
+
+def save_res(res, output_res_path):
+    uniq = []
+    seen = set()
+    for each in res:
+        qid = each["question_id"]
+        if qid not in seen:
+            seen.add(qid)
+            uniq.append(each)
+    with open(output_res_path, "w") as fo:
+        fo.write(json.dumps(uniq))
+
+
+def save_summary(category_record, output_summary_path):
+    total_corr = total_wrong = 0.0
+    for cat, stats in category_record.items():
+        if cat == "total":
+            continue
+        acc = (
+            (stats["corr"] / (stats["corr"] + stats["wrong"]))
+            if (stats["corr"] + stats["wrong"]) > 0
+            else 0
+        )
+        category_record[cat]["acc"] = acc
+        total_corr += stats["corr"]
+        total_wrong += stats["wrong"]
+    overall = {
+        "corr": total_corr,
+        "wrong": total_wrong,
+        "acc": total_corr / (total_corr + total_wrong)
+        if (total_corr + total_wrong) > 0
+        else 0,
+    }
+    category_record["total"] = overall
+    with open(output_summary_path, "w") as fo:
+        fo.write(json.dumps(category_record))
+
+
+# -------------------------------------------------------------------------
+# Evaluation Worker
+# -------------------------------------------------------------------------
+async def evaluate_subject_async(
+    subject, test_data, dev_df, output_res_path, total_q, num_workers
+):
+    global RENDERING_ACTIVE
+    buffer_clear()
+    RENDERING_ACTIVE = True

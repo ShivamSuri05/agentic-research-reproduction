@@ -1,0 +1,72 @@
+eval_deepseek_chat.sh
+eval_deepseek_coder.sh
+eval_gemini_3-1_pro.sh
+eval_gemini_3-1_pro_0shot.sh
+eval_gemini_flash.sh
+eval_gemini_flash_8b.sh
+eval_gemini_pro.sh
+eval_gpt_4.sh
+eval_gpt_4o.sh
+eval_llama_2_7b.sh
+eval_mixtral_7b.sh
+===
+#!/usr/bin/env python3
+import os
+import json
+import re
+import time
+import threading
+import argparse
+import sys
+import select
+import asyncio
+
+try:
+    import termios
+    import tty
+
+    UNIX_TERMINAL = True
+except ImportError:
+    UNIX_TERMINAL = False
+    termios = None
+    tty = None
+from collections import deque
+from openai import AsyncOpenAI
+from datasets import load_dataset
+import tiktoken
+
+from rich.console import Console, Group
+from rich.live import Live
+from rich.text import Text
+from rich.rule import Rule
+from rich.panel import Panel
+from rich.table import Table
+from rich.layout import Layout
+from rich.style import Style
+from rich import box
+
+# -------------------------------------------------------------------------
+# Global Configuration & Patterns
+# -------------------------------------------------------------------------
+_PATTERNS = (r"answer is \(?([A-J])\)?", r"[aA]nswer:\s*([A-J])", r"\b[A-J]\b")
+API_KEY = ""
+args = None
+GLOBAL_TOKENIZER = None
+
+console = Console()
+
+# -------------------------------------------------------------------------
+# Global Data Buffers (decoupled architecture)
+# QUESTION_RUNNERS write to these, RENDERER reads from them
+# -------------------------------------------------------------------------
+QUESTION_STATE_BUFFER = {}
+LOG_MESSAGES = []
+LOG_LOCK = threading.Lock()
+STATE_LOCK = threading.Lock()
+RENDERING_ACTIVE = True
+
+
+# -------------------------------------------------------------------------
+# Buffer Access Functions (for question runners)
+# -------------------------------------------------------------------------
+def buffer_log(message):

@@ -1,0 +1,75 @@
+1317:        async def enforce_start_delay():
+1318-            nonlocal last_start_time
+1319-            async with start_lock:
+1320-                now = time.time()
+1321-                if last_start_time > 0:
+1322-                    delay = max(0.0, 2.0 - (now - last_start_time))
+1323-                    if delay > 0:
+1324-                        await asyncio.sleep(delay)
+1325-                last_start_time = time.time()
+1326-
+1327-        async def process_one(question_num, each):
+1328-            nonlocal client, tracker
+1329-            stop_event = threading.Event()
+1330-            stop_events[question_num] = stop_event
+1331-            max_token_retries = args.retry
+1332-            max_wrong_retries = args.retry_wrong
+--
+1417:                        await enforce_start_delay()
+1418-                        response, token_count = await streaming_request(
+1419-                            client,
+1420-                            prompt,
+1421-                            input_text,
+1422-                            tracker,
+1423-                            question_num,
+1424-                            stop_event,
+1425-                        )
+1426-                        request_success = True
+1427-                        break
+1428-
+1429-                    except asyncio.CancelledError:
+1430-                        if GLOBAL_QUIT_REQUESTED:
+1431-                            raise
+1432-                        restart_flag, kill_flag = tracker.get_flags(question_num)
+----
+807:def keyboard_listener(tracker, event_loop):
+808-    global \
+809-        GLOBAL_QUIT_REQUESTED, \
+810-        SCROLL_OFFSET, \
+811-        INPUT_PROMPT_ACTIVE, \
+812-        AUTO_SCROLL, \
+813-        RENDERING_ACTIVE
+814-
+815-    if not UNIX_TERMINAL:
+816-        console.print(
+817-            "\n[yellow]Terminal input not available on this platform - running in non-interactive mode[/yellow]"
+818-        )
+819-        console.print(
+820-            "[dim]Note: Keyboard controls (r, k, q, arrow keys) are disabled.[/dim]"
+821-        )
+822-        while tracker.keyboard_listener_active and not GLOBAL_QUIT_REQUESTED:
+823-            time.sleep(1)
+824-        return
+825-
+826-    fd = sys.stdin.fileno()
+827-    try:
+828-        old_settings = termios.tcgetattr(fd)
+829-    except termios.error:
+830-        console.print(
+831-            "\n[red]Terminal not available - running in non-interactive mode[/red]"
+832-        )
+833-        return
+834-
+835-    input_buffer = []
+836-    input_mode_active = False
+837-
+838-    def read_key_nonblocking():
+839-        """Read a single keypress, handling escape sequences for arrow keys."""
+840-        try:
+841-            if not select.select([fd], [], [], 0.01)[0]:
+842-                return None
+843-            raw = os.read(fd, 1)
+844-            if not raw:
+845-                return None
+846-            key = raw.decode("utf-8", errors="ignore")
+847-

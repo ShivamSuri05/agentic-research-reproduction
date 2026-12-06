@@ -1,0 +1,131 @@
+                        elif q_elapsed < 90:
+                            row_sty = "yellow"
+                        elif q_elapsed < 180:
+                            row_sty = "color(208)"
+                        else:
+                            row_sty = "red"
+
+                        pick_table.add_row(
+                            f"Q{q_num}",
+                            f"{int(q_elapsed)}s",
+                            str(tokens),
+                            f"{rate:.0f}" if rate > 0 else "—",
+                            str(retry_cnt) if retry_cnt > 0 else "—",
+                            state_txt,
+                            style=row_sty,
+                        )
+
+                    console.print(pick_table)
+                    q_input = restore_terminal_and_get_input(
+                        f"  Q number to {action} (Enter to cancel): "
+                    )
+
+                    if live is not None:
+                        live.start()
+                    INPUT_PROMPT_ACTIVE = False
+
+                    if q_input:
+                        try:
+                            q_num = int(q_input.strip())
+                            if key.lower() == "r":
+                                if tracker.restart_question(q_num):
+                                    tracker.log(f"Q{q_num} restart")
+                            else:
+                                if tracker.kill_question(q_num):
+                                    tracker.log(f"Q{q_num} kill")
+                        except ValueError:
+                            tracker.log("Invalid number")
+                    continue
+
+            except Exception as e:
+                tracker.log(f"KB Err: {e}")
+                time.sleep(0.1)
+                break
+
+    except Exception as e:
+        console.print(f"\nKB Setup Error: {e}", style="red")
+    finally:
+        try:
+            termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
+        except Exception:
+            pass
+
+
+# -------------------------------------------------------------------------
+# Streaming Request
+# -------------------------------------------------------------------------
+async def streaming_request(
+    client, prompt, input_text, tracker, question_num, stop_event
+):
+    encoding = get_tokenizer()
+    full_messages = [{"role": "user", "content": prompt + input_text}]
+    prompt_tokens = len(encoding.encode(prompt + input_text))
+    total_tokens = prompt_tokens
+    tracker.update_token(question_num, total_tokens)
+    buffer_update_question(question_num, tokens=total_tokens, status="active")
+
+    full_response_parts = []
+    usage_data = None
+    stream = None
+    try:
+        async with asyncio.timeout(3600):
+            stream = await client.chat.completions.create(
+                model=args.model_name,
+                messages=full_messages,
+                temperature=0.1,
+                max_tokens=args.max_tokens,
+                top_p=0.95,
+                stream=True,
+                # CODER PATCH: pin OpenRouter serving route to Azure only, no fallbacks
+                extra_body={
+                    "provider": {"only": ["azure"], "allow_fallbacks": False}
+                },
+                stream_options={"include_usage": True},
+            )
+            async for chunk in stream:
+                if stop_event.is_set():
+                    raise asyncio.CancelledError("Stop requested")
+                if hasattr(chunk, "usage") and chunk.usage:
+                    usage_data = chunk.usage
+                    continue
+                if chunk.choices:
+                    delta = chunk.choices[0].delta
+                    content = delta.content or ""
+                    thinking = (
+                        getattr(delta, "reasoning_content", None)
+                        or getattr(delta, "reasoning", None)
+                        or ""
+                    )
+                    if content or thinking:
+                        combined_text = thinking + content
+                        delta_tokens = len(encoding.encode(combined_text))
+                        total_tokens += delta_tokens
+                        # Normal streaming update — rate calculation included
+                        tracker.update_token(question_num, total_tokens)
+                        buffer_update_question(
+                            question_num, tokens=total_tokens, status="active"
+                        )
+
+                        if total_tokens > args.max_tokens:
+                            raise MaxTokensExceeded(
+                                f"Token count {total_tokens} exceeds max_tokens {args.max_tokens}"
+                            )
+
+                        if args.save_thinking:
+                            full_response_parts.append(combined_text)
+                        else:
+                            if content:
+                                full_response_parts.append(content)
+
+            if usage_data is None:
+                raise MissingUsageError("Server did not provide usage statistics")
+
+            # FIX 3: Use count_only=True so the authoritative server token count is
+            # stored without triggering a rate recalculation.  The client-side
+            # estimated total_tokens may differ from usage_data.total_tokens, and
+            # applying it as a normal delta update would cause a huge momentary spike
+            # (large count jump / near-zero dt = infinite apparent tok/s).
+            total_tokens = usage_data.total_tokens
+            tracker.update_token(question_num, total_tokens, count_only=True)
+            buffer_update_question(question_num, tokens=total_tokens, status="active")
+

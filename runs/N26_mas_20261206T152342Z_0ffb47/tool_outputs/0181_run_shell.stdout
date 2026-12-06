@@ -1,0 +1,9 @@
+already done: 565 todo: 1
+1st answer extract failed
+First, we need to determine the spring constant \( k \) of the bungee cord. We know that the force \( F \) exerted by the cord is given by Hooke's Law: \( F = kx \).
+430
+40
+---
+sum in tok 748123
+sum out tok 199586
+sum cost 6.7344

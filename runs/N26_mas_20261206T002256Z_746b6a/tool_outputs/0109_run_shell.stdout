@@ -1,0 +1,70 @@
+Level 1 regex========================================
+control_released_gpt4o_0513_subset566/chemistry_result.json 0.7592592592592593
+Level 2 regex========================================
+control_released_gpt4o_0513_subset566/chemistry_result.json 0.7592592592592593
+
+Level 1 regex========================================
+control_released_gpt4o_0513_subset566/psychology_result.json 0.8666666666666667
+Level 2 regex========================================
+control_released_gpt4o_0513_subset566/psychology_result.json 0.8888888888888888
+
+Level 1 regex========================================
+control_released_gpt4o_0513_subset566/other_result.json 0.6875
+Level 2 regex========================================
+control_released_gpt4o_0513_subset566/other_result.json 0.75
+
+Level 1 regex========================================
+control_released_gpt4o_0513_subset566/philosophy_result.json 0.75
+Level 2 regex========================================
+control_released_gpt4o_0513_subset566/philosophy_result.json 0.75
+
+Level 1 regex========================================
+control_released_gpt4o_0513_subset566/economics_result.json 0.7777777777777778
+Level 2 regex========================================
+control_released_gpt4o_0513_subset566/economics_result.json 0.8333333333333334
+
+Level 1 regex========================================
+control_released_gpt4o_0513_subset566/physics_result.json 0.864406779661017
+Level 2 regex========================================
+control_released_gpt4o_0513_subset566/physics_result.json 0.864406779661017
+
+Level 1 regex========================================
+control_released_gpt4o_0513_subset566/business_result.json 0.775
+Level 2 regex========================================
+control_released_gpt4o_0513_subset566/business_result.json 0.775
+
+Level 1 regex========================================
+control_released_gpt4o_0513_subset566/engineering_result.json 0.5531914893617021
+Level 2 regex========================================
+control_released_gpt4o_0513_subset566/engineering_result.json 0.5531914893617021
+
+Level 1 regex========================================
+control_released_gpt4o_0513_subset566/math_result.json 0.847457627118644
+Level 2 regex========================================
+control_released_gpt4o_0513_subset566/math_result.json 0.847457627118644
+
+Level 1 regex========================================
+control_released_gpt4o_0513_subset566/health_result.json 0.6904761904761905
+Level 2 regex========================================
+control_released_gpt4o_0513_subset566/health_result.json 0.7142857142857143
+
+Level 1 regex========================================
+control_released_gpt4o_0513_subset566/law_result.json 0.46
+Level 2 regex========================================
+control_released_gpt4o_0513_subset566/law_result.json 0.52
+
+Level 1 regex========================================
+control_released_gpt4o_0513_subset566/biology_result.json 0.9333333333333333
+Level 2 regex========================================
+control_released_gpt4o_0513_subset566/biology_result.json 0.9333333333333333
+
+Level 1 regex========================================
+control_released_gpt4o_0513_subset566/computer science_result.json 0.6470588235294118
+Level 2 regex========================================
+control_released_gpt4o_0513_subset566/computer science_result.json 0.6470588235294118
+
+Level 1 regex========================================
+control_released_gpt4o_0513_subset566/history_result.json 0.85
+Level 2 regex========================================
+control_released_gpt4o_0513_subset566/history_result.json 0.9
+

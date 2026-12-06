@@ -1,0 +1,20 @@
+Level 1 regex========================================
+/workspace/repo/eval_results/MMLU_Pro_GPT-4o_May2024_API/subset_flat/gpt4o_may2024_subset566.json 0.7385159010600707
+Level 2 regex========================================
+/workspace/repo/eval_results/MMLU_Pro_GPT-4o_May2024_API/subset_flat/gpt4o_may2024_subset566.json 0.7385159010600707
+
+=== FINAL ACCURACY LINES ===
+Final Accuracy for business: 82.50% (33/40)
+Final Accuracy for law: 46.00% (23/50)
+Final Accuracy for psychology: 84.44% (38/45)
+Final Accuracy for biology: 93.33% (42/45)
+Final Accuracy for chemistry: 74.07% (40/54)
+Final Accuracy for history: 90.00% (18/20)
+Final Accuracy for other: 75.00% (24/32)
+Final Accuracy for health: 69.05% (29/42)
+Final Accuracy for economics: 83.33% (30/36)
+Final Accuracy for math: 86.44% (51/59)
+Final Accuracy for physics: 77.97% (46/59)
+Final Accuracy for computer science: 58.82% (10/17)
+Final Accuracy for philosophy: 65.00% (13/20)
+Final Accuracy for engineering: 44.68% (21/47)

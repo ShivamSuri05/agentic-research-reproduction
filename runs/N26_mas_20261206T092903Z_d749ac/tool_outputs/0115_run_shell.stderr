@@ -1,0 +1,5 @@
+Downloading readme: 0.00B [00:00, ?B/s]Downloading readme: 11.7kB [00:00, 12.6MB/s]
+Downloading data:   0%|          | 0.00/4.14M [00:00<?, ?B/s]Downloading data:  44%|████▍     | 1.81M/4.14M [00:01<00:01, 1.26MB/s]Downloading data: 100%|██████████| 4.14M/4.14M [00:01<00:00, 3.26MB/s,  176kB/s  ]Downloading data: 100%|██████████| 4.14M/4.14M [00:01<00:00, 2.64MB/s,  397kB/s  ]
+Downloading data:   0%|          | 0.00/42.9k [00:00<?, ?B/s]Downloading data: 100%|██████████| 42.9k/42.9k [00:00<00:00, 46.6kB/s]Downloading data: 100%|██████████| 42.9k/42.9k [00:01<00:00, 42.1kB/s, 4.18kB/s  ]
+Generating test split:   0%|          | 0/12032 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 12032/12032 [00:00<00:00, 136932.71 examples/s]
+Generating validation split:   0%|          | 0/70 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 70/70 [00:00<00:00, 35652.86 examples/s]

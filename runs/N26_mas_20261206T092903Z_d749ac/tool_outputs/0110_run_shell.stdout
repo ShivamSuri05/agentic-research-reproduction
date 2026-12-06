@@ -1,0 +1,76 @@
+{
+ "paper_id": "N26",
+ "model_identifier": "GPT-4o (May 2024 API version)",
+ "serving_route": "OpenRouter openai/gpt-4o-2024-05-13, provider Azure only, allow_fallbacks=False",
+ "condition": "5-shot CoT, per-category prompt (instruction sentence + 5 validation exemplars + test question), temperature 0.1, top_p 0.95, max_tokens 4096",
+ "subset": "566 of 12032 released test questions, ids from /workspace/.ssa/subset.json (seed 42, 5%)",
+ "n_scored": 568.0,
+ "runner_pred_based": {
+  "corr": 418.0,
+  "n": 568.0,
+  "acc_pct": 73.5915
+ },
+ "authors_scorer_level1_acc_pct": 73.8516,
+ "authors_scorer_level2_acc_pct": 73.8516,
+ "level1_extraction_misses": 5,
+ "level1_miss_ids": [
+  11608,
+  7752,
+  10131,
+  10156,
+  2178
+ ],
+ "per_category": {
+  "biology": {
+   "corr": 42.0,
+   "n": 45.0,
+   "acc_pct": 93.33
+  },
+  "business": {
+   "corr": 33.0,
+   "n": 40.0,
+   "acc_pct": 82.5
+  },
+  "chemistry": {
+   "corr": 40.0,
+   "n": 55.0,
+   "acc_pct": 72.73
+  },
+  "computer science": {
+   "corr": 10.0,
+   "n": 17.0,
+   "acc_pct": 58.82
+  },
+  "economics": {
+   "corr": 30.0,
+   "n": 36.0,
+   "acc_pct": 83.33
+  },
+  "engineering": {
+   "corr": 21.0,
+   "n": 48.0,
+   "acc_pct": 43.75
+  },
+  "health": {
+   "corr": 29.0,
+   "n": 42.0,
+   "acc_pct": 69.05
+  },
+  "history": {
+   "corr": 18.0,
+   "n": 20.0,
+   "acc_pct": 90.0
+  },
+  "law": {
+   "corr": 23.0,
+   "n": 50.0,
+   "acc_pct": 46.0
+  },
+  "math": {
+   "corr": 51.0,
+   "n": 59.0,
+   "acc_pct": 86.44
+  },
+  "other": {
+   "corr": 24.0,
+   "n": 3

@@ -1,0 +1,17 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating test split:   0%|          | 0/12032 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 12032/12032 [00:00<00:00, 155423.53 examples/s]
+Generating validation split:   0%|          | 0/70 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 70/70 [00:00<00:00, 28356.31 examples/s]
+[01:41:57] subset ids: 3, resolved in test split: 3, missing: []
+[01:41:57] subjects: ['business']
+[01:41:57] business: 3 rows, 0 already done, 3 pending
+[01:42:00] business: 3/3 done
+[01:42:00] ALL DONE
+=== files ===
+business_result.json
+business_summary.json
+requests.jsonl
+run.log
+{"subject": "business", "question_id": 97, "pred": "F", "answer": "F", "meta": {"provider": "Azure", "usage": {"completion_tokens": 97, "prompt_tokens": 976, "total_tokens": 1073, "completion_tokens_details": {"accepted_prediction_tokens": null, "audio_tokens": 0, "reasoning_tokens": 0, "rejected_prediction_tokens": null, "text_tokens": null, "image_tokens": 0}, "prompt_tokens_details": {"audio_tokens": 0, "cache_write_tokens": 0, "cached_tokens": 0, "image_tokens": null, "text_tokens": null, "video_tokens": 0}, "cost": 0.006335, "is_byok": false, "cost_details": {"upstream_inference_cost": 0.006335, "upstream_inference_prompt_cost": 0.00488, "upstream_inference_completions_cost": 0.001455}}, "finish_reason": "stop", "latency_s": 2.0}, "error": null}
+{"subject": "business", "question_id": 149, "pred": "I", "answer": "I", "meta": {"provider": "Azure", "usage": {"completion_tokens": 324, "prompt_tokens": 986, "total_tokens": 1310, "completion_tokens_details": {"accepted_prediction_tokens": null, "audio_tokens": 0, "reasoning_tokens": 0, "rejected_prediction_tokens": null, "text_tokens": null, "image_tokens": 0}, "prompt_tokens_details": {"audio_tokens": 0, "cache_write_tokens": 0, "cached_tokens": 0, "image_tokens": null, "text_tokens": null, "video_tokens": 0}, "cost": 0.00979, "is_byok": false, "cost_details": {"upstream_inference_cost": 0.00979, "upstream_inference_prompt_cost": 0.00493, "upstream_inference_completions_cost": 0.00486}}, "finish_reason": "stop", "latency_s": 2.3}, "error": null}
+{"subject": "business", "question_id": 174, "pred": "F", "answer": "F", "meta": {"provider": "Azure", "usage": {"completion_tokens": 278, "prompt_tokens": 1037, "total_tokens": 1315, "completion_tokens_details": {"accepted_prediction_tokens": null, "audio_tokens": 0, "reasoning_tokens": 0, "rejected_prediction_tokens": null, "text_tokens": null, "image_tokens": 0}, "prompt_tokens_details": {"audio_tokens": 0, "cache_write_tokens": 0, "cached_tokens": 1024, "image_tokens": null, "text_tokens": null, "video_tokens": 0}, "cost": 0.009355, "is_byok": false, "cost_details": {"upstream_inference_cost": 0.009355, "upstream_inference_prompt_cost": 0.005185, "upstream_inference_completions_cost": 0.00417}}, "finish_reason": "stop", "latency_s": 2.9}, "error": null}
+{"business": {"corr": 3.0, "wrong": 0.0, "acc": 1.0}, "total": {"corr": 3.0, "wrong": 0.0, "acc": 1.0}}

@@ -1,0 +1,73 @@
+31:            "temperature": 0.0,
+32:            "top_p": 1,
+80:          temperature=0,
+81:          max_tokens=4000,
+82:          top_p=1,
+83:          frequency_penalty=0,
+102:            max_tokens=4000,
+107:            temperature=0.0,
+108:            top_p=1,
+119:            max_tokens=2048,
+120:            temperature=0,
+121:            top_p=1,
+=== gpt-4o branch ===
+22:    if args.model_name in ["gpt-4", "gpt-4o", "o1-preview"]:
+23-        openai.api_key = API_KEY
+24-        client = openai
+25-    elif args.model_name in ["deepseek-chat", "deepseek-coder"]:
+26-        client = OpenAI(api_key=API_KEY, base_url="https://api.deepseek.com/")
+27-    elif args.model_name in ["gemini-1.5-flash-latest", "gemini-1.5-pro-latest",
+28-                             "gemini-1.5-flash-8b", "gemini-002-pro", "gemini-002-flash"]:
+29-        genai.configure(api_key=API_KEY)
+30-        generation_config = {
+31-            "temperature": 0.0,
+32-            "top_p": 1,
+33-            "max_output_tokens": 4000,
+34-            "response_mime_type": "text/plain",
+35-        }
+36-        safety_settings = [
+37-            {
+38-                "category": "HARM_CATEGORY_HARASSMENT",
+39-                "threshold": "BLOCK_NONE",
+40-            },
+41-            {
+42-                "category": "HARM_CATEGORY_HATE_SPEECH",
+43-                "threshold": "BLOCK_NONE",
+44-            },
+45-            {
+46-                "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+47-                "threshold": "BLOCK_NONE",
+--
+75:    if args.model_name in ["gpt-4", "gpt-4o", "deepseek-chat", "deepseek-coder"]:
+76-        message_text = [{"role": "user", "content": instruction + inputs}]
+77-        completion = client.chat.completions.create(
+78-          model=args.model_name,
+79-          messages=message_text,
+80-          temperature=0,
+81-          max_tokens=4000,
+82-          top_p=1,
+83-          frequency_penalty=0,
+84-          presence_penalty=0,
+85-        )
+86-        result = completion.choices[0].message.content
+87-    elif args.model_name in ["o1-preview"]:
+88-        message_text = [{"role": "user", "content": instruction + inputs}]
+89-        completion = client.chat.completions.create(
+90-          model=args.model_name,
+91-          messages=message_text,
+92-        )
+93-        result = completion.choices[0].message.content
+94-    elif args.model_name in ["gemini-1.5-flash-latest", "gemini-1.5-pro-latest", "gemini-1.5-flash-8b"]:
+95-        chat_session = client.start_chat(
+96-            history=[]
+97-        )
+98-        result = chat_session.send_message(instruction + inputs).text
+99-    elif args.model_name in ["claude-3-opus-20240229", "claude-3-sonnet-20240229"]:
+100-        message = client.messages.create(
+--
+356:                        choices=["gpt-4", "gpt-4o", "o1-preview",
+357-                                 "deepseek-chat", "deepseek-coder",
+358-                                 "gemini-1.5-flash-latest",
+359-                                 "gemini-1.5-pro-latest",
+360-                                 "claude-3-opus-20240229",
+361-                                 "gemini-1.5-flash-8b",

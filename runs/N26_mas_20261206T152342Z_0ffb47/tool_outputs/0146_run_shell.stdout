@@ -1,0 +1,68 @@
+datasets
+hub
+xet
+8.5M	hf/datasets
+4.1M	hf/hub
+68K	hf/xet
+prompts.jsonl
+"""Build the 566-question subset prompts exactly as evaluate_from_api.py single_request() does."""
+import os, sys, json
+
+sys.path.insert(0, "/workspace/scratch/stubs")
+sys.path.insert(0, "/workspace/repo")
+os.environ.setdefault("HF_HOME", "/workspace/scratch/hf")
+
+import evaluate_from_api as E  # authors' module (prompt/format/extract code reused verbatim)
+
+OUT = "/workspace/scratch/prompts"
+os.makedirs(OUT, exist_ok=True)
+
+test_df, dev_df = E.load_mmlu_pro()   # authors' own loader + preprocess (drops 'N/A' options)
+sub = json.load(open("/workspace/.ssa/subset.json"))
+ids = sub["ids"]
+idset = set(ids)
+
+rows = []
+for category, questions in test_df.items():
+    for q in questions:
+        if q["question_id"] not in idset:
+            continue
+        # ---- exactly single_request()'s prompt construction ----
+        cot_examples = dev_df[category]
+        prompt = "The following are multiple choice questions (with answers) about {}. Think step by" \
+                 " step and then output the answer in the format of \"The answer is (X)\" at the end.\n\n" \
+            .format(category)
+        for each in cot_examples:
+            prompt += E.format_example(each["question"], each["options"], each["cot_content"])
+        input_text = E.format_example(q["question"], q["options"])
+        rows.append({
+            "question_id": q["question_id"],
+            "category": category,
+            "answer": q["answer"],
+            "answer_index": q["answer_index"],
+            "options": q["options"],
+            "question": q["question"],
+            "cot_content": q["cot_content"],
+            "src": q["src"],
+            "instruction": prompt,
+            "inputs": input_text,
+            "n_demos": len(cot_examples),
+        })
+
+print("rows:", len(rows), "unique ids:", len({r['question_id'] for r in rows}))
+assert len(rows) == len(ids) == 566
+assert {r["question_id"] for r in rows} == idset
+from collections import Counter
+print(Counter(r["category"] for r in rows))
+
+with open(os.path.join(OUT, "prompts.jsonl"), "w") as f:
+    for r in rows:
+        f.write(json.dumps(r) + "\n")
+
+import tiktoken
+enc = tiktoken.get_encoding("o200k_base")
+lens = [len(enc.encode(r["instruction"] + r["inputs"])) for r in rows]
+lens.sort()
+print("prompt tokens: mean %.0f median %d p95 %d max %d" % (sum(lens)/len(lens), lens[len(lens)//2], lens[int(.95*len(lens))], max(lens)))
+print("est input cost $%.2f" % (sum(lens)*5e-6))
+print("est total cost (in + ~370 out tok) $%.2f" % (sum(lens)*5e-6 + 566*370*15e-6))

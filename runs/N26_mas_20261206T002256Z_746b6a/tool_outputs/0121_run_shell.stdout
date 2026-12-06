@@ -1,0 +1,11 @@
+subset keys: ['n_total', 'n_selected', 'percent', 'seed', 'ids']
+n ids: 566 unique: 566 sample: [97, 149, 174, 176, 187]
+combined type: <class 'list'> len: 566
+first entry keys: ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'pred', 'model_outputs']
+n cids 566 unique 566
+id set equal: True
+order equal: True
+missing: set() extra: set()
+empty model_outputs: 0
+placeholders: 1
+entry0 sample: {"question_id": 97, "question": "What is the net cost of a tape recorder whose list price is $32 and on which the discount rate is 30%?", "options": ["$20.00", "$30.00", "$18.40", "$24.00", "$32.00", "$22.40", "$9.60", "$10.00", "$26.40", "$28.00"], "answer": "F", "answer_index": 5, "cot_content": "", "category": "business", "src": "stemez-Business", "pred": "F", "model_outputs": "First, we need to calculate the discount amount. The discount rate is 30%, and the list price is $32.\n\nDiscount amount = List price * Discount rate\nDiscount amount = $32 * 0.30\nDiscount amount = $9.60\n\nNext, we

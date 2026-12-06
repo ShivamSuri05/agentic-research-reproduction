@@ -1,0 +1,7 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+n_total field 11329 n_selected 566 pct 5.0 seed 42
+test size 12032 unique ids 12032
+missing 0 []
+id range 70 12256
+Counter({'math': 59, 'physics': 59, 'chemistry': 54, 'law': 50, 'engineering': 47, 'psychology': 45, 'biology': 45, 'health': 42, 'business': 40, 'economics': 36, 'other': 32, 'history': 20, 'philosophy': 20, 'computer science': 17})
+total prompt tokens est 749676 mean 1324.5159010600707

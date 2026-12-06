@@ -1,0 +1,20 @@
+566 ['question_id', 'category', 'answer', 'answer_index', 'options', 'question', 'cot_content', 'src', 'instruction', 'inputs', 'n_demos']
+n_demos counter {5}
+INSTRUCTION HEAD: The following are multiple choice questions (with answers) about business. Think step by step and then output the answer in the format of "The answer is (X)" at the end.
+
+Question: In contrast to _______, _______ aim to reward favourable behaviour by
+...
+INPUTS: Question: What is the net cost of a tape recorder whose list price is $32 and on which the discount rate is 30%?
+Options: A. $20.00
+B. $30.00
+C. $18.40
+D. $24.00
+E. $32.00
+F. $22.40
+G. $9.60
+H. $10.00
+I. $26.40
+J. $28.00
+Answer: Let's think step by step.
+
+

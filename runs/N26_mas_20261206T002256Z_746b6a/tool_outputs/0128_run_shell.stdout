@@ -1,0 +1,305 @@
+#!/usr/bin/env python3
+"""
+Patched evaluation driver for the MMLU-Pro reproduction (paper N26).
+
+Derived from the authors' /workspace/repo/evaluate_from_apiX.py:
+  * load_mmlu_pro(), preprocess(), format_example(), save_res(), save_summary(),
+    update_result(), merge_result() are copied verbatim.
+  * The 5-shot CoT prompt is copied verbatim from evaluate_subject_async()
+    (evaluate_from_apiX.py lines ~1385-1395).
+  * The generation parameters (temperature=0, top_p=1, max_tokens=4000,
+    frequency_penalty=0, presence_penalty=0) are those the authors use for
+    GPT-4o in evaluate_from_api.py::call_api().
+Differences (see --help / deviations in the report):
+  * Non-streaming requests (the authors' TUI streams); the scoring files are
+    byte-identical in schema.
+  * Only the question_ids listed in /workspace/.ssa/subset.json are evaluated
+    (user-chosen 566-question random subset of the test split).
+  * Base URL / provider pin come from the CLI (OpenRouter).
+"""
+import argparse
+import asyncio
+import json
+import os
+import re
+import sys
+import threading
+import time
+
+from datasets import load_dataset
+from openai import AsyncOpenAI
+
+API_KEY = ""
+args = None
+_PATTERNS = (r"answer is \(?([A-J])\)?", r"[aA]nswer:\s*([A-J])", r"\b[A-J]\b")
+LEVEL1 = re.compile(r"answer is \(?([A-J])\)?")
+file_lock = threading.Lock()
+
+
+# --------------------------------------------------------------------------
+# Copied verbatim from evaluate_from_apiX.py
+# --------------------------------------------------------------------------
+def load_mmlu_pro():
+    dataset = load_dataset("TIGER-Lab/MMLU-Pro")
+    test_df, val_df = dataset["test"], dataset["validation"]
+    return preprocess(test_df), preprocess(val_df)
+
+
+def preprocess(raw):
+    cleaned = []
+    for each in raw:
+        opts = [opt for opt in each["options"] if opt != "N/A"]
+        each["options"] = opts
+        cleaned.append(each)
+    grouped = {}
+    for each in cleaned:
+        grouped.setdefault(each["category"], []).append(each)
+    return grouped
+
+
+def format_example(question, options, cot_content=""):
+    if not cot_content:
+        cot_content = "Let's think step by step."
+    if cot_content.startswith("A: "):
+        cot_content = cot_content[3:]
+    example = f"Question: {question}\nOptions: "
+    choice_map = "ABCDEFGHIJ"
+    for i, opt in enumerate(options):
+        example += f"{choice_map[i]}. {opt}\n"
+    if cot_content:
+        example += f"Answer: {cot_content}\n\n"
+    else:
+        example += "Answer: "
+    return example
+
+
+def extract_answer(text):
+    """Level-1 extraction, identical to compute_accuracy.py (the official scorer)."""
+    if text is None:
+        return None
+    m = LEVEL1.search(text)
+    return m.group(1) if m else None
+
+
+def update_result(output_res_path):
+    category_record = {}
+    res = []
+    success = False
+    while not success:
+        try:
+            if os.path.exists(output_res_path):
+                with open(output_res_path, "r") as fi:
+                    res = json.load(fi)
+                for each in res:
+                    cat = each["category"]
+                    category_record.setdefault(cat, {"corr": 0.0, "wrong": 0.0})
+                    if not each.get("pred"):
+                        category_record[cat]["wrong"] += 1
+                    elif each["pred"] == each["answer"]:
+                        category_record[cat]["corr"] += 1
+                    else:
+                        category_record[cat]["wrong"] += 1
+            success = True
+        except Exception:
+            time.sleep(2)
+    return res, category_record
+
+
+def merge_result(res, curr):
+    for i, entry in enumerate(res):
+        if (
+            entry["question_id"] == curr["question_id"]
+            and entry["question"] == curr["question"]
+        ):
+            res[i] = curr
+            return res
+    res.append(curr)
+    return res
+
+
+def save_res(res, output_res_path):
+    uniq = []
+    seen = set()
+    for each in res:
+        qid = each["question_id"]
+        if qid not in seen:
+            seen.add(qid)
+            uniq.append(each)
+    with open(output_res_path, "w") as fo:
+        fo.write(json.dumps(uniq))
+
+
+def save_summary(category_record, output_summary_path):
+    total_corr = total_wrong = 0.0
+    for cat, stats in category_record.items():
+        if cat == "total":
+            continue
+        acc = (
+            (stats["corr"] / (stats["corr"] + stats["wrong"]))
+            if (stats["corr"] + stats["wrong"]) > 0
+            else 0
+        )
+        category_record[cat]["acc"] = acc
+        total_corr += stats["corr"]
+        total_wrong += stats["wrong"]
+    overall = {
+        "corr": total_corr,
+        "wrong": total_wrong,
+        "acc": total_corr / (total_corr + total_wrong)
+        if (total_corr + total_wrong) > 0
+        else 0,
+    }
+    category_record["total"] = overall
+    with open(output_summary_path, "w") as fo:
+        fo.write(json.dumps(category_record))
+
+
+# --------------------------------------------------------------------------
+# Prompt (verbatim from evaluate_from_apiX.py::evaluate_subject_async)
+# --------------------------------------------------------------------------
+def build_prompt(category, cot_examples, question, options):
+    prompt = (
+        f"The following are multiple choice questions (with answers) about {category}. "
+        f"Think step by step and then output the answer in the format of "
+        f'"The answer is (X)" at the end.\n\n'
+    )
+    for ex in cot_examples:
+        prompt += format_example(ex["question"], ex["options"], ex["cot_content"])
+    input_text = format_example(question, options)
+    return prompt + input_text
+
+
+LOG_LOCK = threading.Lock()
+
+
+def log(msg):
+    line = f"[{time.strftime('%H:%M:%S')}] {msg}"
+    with LOG_LOCK:
+        print(line, flush=True)
+        with open(os.path.join(args.output_dir, "run.log"), "a") as f:
+            f.write(line + "\n")
+
+
+async def request_one(client, prompt, sem, attempt=0):
+    """One non-streaming completion. Returns (text, meta)."""
+    async with sem:
+        extra = {}
+        if args.provider:
+            extra["provider"] = {"order": [args.provider], "allow_fallbacks": True}
+        t0 = time.time()
+        r = await client.chat.completions.create(
+            model=args.model_name,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0.0,
+            top_p=1,
+            max_tokens=args.max_tokens,
+            frequency_penalty=0,
+            presence_penalty=0,
+            extra_body=extra if extra else None,
+            timeout=900,
+        )
+        dt = time.time() - t0
+        text = r.choices[0].message.content or ""
+        meta = {
+            "provider": getattr(r, "provider", None) or (r.model_extra or {}).get("provider"),
+            "usage": r.usage.model_dump() if r.usage else None,
+            "finish_reason": r.choices[0].finish_reason,
+            "latency_s": round(dt, 1),
+        }
+        return text, meta
+
+
+async def run_subject(client, subject, rows, dev_df, sem):
+    out_res = os.path.join(args.output_dir, f"{subject}_result.json")
+    out_sum = os.path.join(args.output_dir, f"{subject}_summary.json")
+    res, category_record = update_result(out_res)
+    done = {e["question_id"] for e in res}
+    pending = [r for r in rows if r["question_id"] not in done]
+    log(f"{subject}: {len(rows)} rows, {len(done)} already done, {len(pending)} pending")
+
+    async def one(each):
+        prompt = build_prompt(each["category"], dev_df[each["category"]],
+                              each["question"], each["options"])
+        text, meta, err = None, {}, None
+        for attempt in range(args.retry):
+            try:
+                text, meta = await request_one(client, prompt, sem)
+                if not text.strip():
+                    raise RuntimeError("empty completion")
+                break
+            except Exception as e:
+                err = str(e)[:200]
+                text = None
+                log(f"{subject} q{each['question_id']} attempt {attempt+1} error: {err}")
+                await asyncio.sleep(3 + 3 * attempt)
+        if text is None:
+            text = "Error"
+        pred = extract_answer(text)
+        each = dict(each)
+        each["pred"] = pred
+        each["model_outputs"] = text
+        with file_lock:
+            res_i, cat_rec = update_result(out_res)
+            cat_rec.setdefault(subject, {"corr": 0.0, "wrong": 0.0})
+            if pred is not None and pred == each["answer"]:
+                cat_rec[subject]["corr"] += 1
+            else:
+                cat_rec[subject]["wrong"] += 1
+            merged = merge_result(res_i, each)
+            save_res(merged, out_res)
+            save_summary(cat_rec, out_sum)
+            with open(os.path.join(args.output_dir, "requests.jsonl"), "a") as f:
+                f.write(json.dumps({"subject": subject, "question_id": each["question_id"],
+                                    "pred": pred, "answer": each["answer"],
+                                    "meta": meta, "error": err}) + "\n")
+        return each["question_id"]
+
+    tasks = [asyncio.create_task(one(r)) for r in pending]
+    for i, t in enumerate(asyncio.as_completed(tasks), 1):
+        await t
+        if i % 10 == 0 or i == len(tasks):
+            log(f"{subject}: {i}/{len(tasks)} done")
+
+
+async def main_async():
+    global API_KEY
+    API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
+    if not API_KEY:
+        sys.exit("OPENROUTER_API_KEY missing")
+    os.makedirs(args.output_dir, exist_ok=True)
+    test_df, dev_df = load_mmlu_pro()
+
+    if args.subset_ids:
+        ids = set(json.load(open(args.subset_ids))["ids"])
+        filtered = {}
+        for cat, rows in test_df.items():
+            keep = [r for r in rows if r["question_id"] in ids]
+            if keep:
+                filtered[cat] = keep
+        found = {r["question_id"] for rows in filtered.values() for r in rows}
+        log(f"subset ids: {len(ids)}, resolved in test split: {len(found)}, missing: {sorted(ids - found)}")
+        test_df = filtered
+
+    subjects = list(test_df.keys()) if args.assigned_subjects == "all" else args.assigned_subjects.split(",")
+    log(f"subjects: {subjects}")
+
+    client = AsyncOpenAI(api_key=API_KEY, base_url=args.url, timeout=900.0)
+    sem = asyncio.Semaphore(args.num_workers)
+    for subject in subjects:
+        await run_subject(client, subject, test_df[subject], dev_df, sem)
+    log("ALL DONE")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--output_dir", "-o", type=str, default="eval_results_gpt4o_subset")
+    p.add_argument("--model_name", "-m", type=str, default="openai/gpt-4o-2024-05-13")
+    p.add_argument("--assigned_subjects", "-a", type=str, default="all")
+    p.add_argument("--url", "-u", type=str, default="https://openrouter.ai/api/v1")
+    p.add_argument("--num_workers", "-n", type=int, default=8)
+    p.add_argument("--retry", "-r", type=int, default=3)
+    p.add_argument("--max_tokens", type=int, default=4000)
+    p.add_argument("--provider", type=str, default="Azure")
+    p.add_argument("--subset_ids", type=str, default="/workspace/.ssa/subset.json")
+    args = p.parse_args()
+    asyncio.run(main_async())

@@ -1,0 +1,11 @@
+/workspace/.ssa
+/workspace/.ssa/scratch
+/workspace/.ssa/scratch/planner
+/workspace/.ssa/scratch/planner/models.json
+total 904
+drwxr-xr-x 2 shivam shivam   4096 Dec  6 10:31 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  6 10:31 ..
+-rw-r--r-- 1 shivam shivam 917187 Dec  6 10:31 models.json
+total 0
+drwxr-xr-x 2 shivam shivam  40 Dec  6 10:34 .
+drwxr-xr-x 9 shivam shivam 260 Dec  6 10:34 ..

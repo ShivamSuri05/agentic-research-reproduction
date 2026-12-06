@@ -1,0 +1,44 @@
+79-  File "/usr/lib/python3.12/asyncio/base_events.py", line 541, in _check_closed
+80-    raise RuntimeError('Event loop is closed')
+81:RuntimeError: Event loop is closed
+82-Task exception was never retrieved
+83-future: <Task finished name='Task-518' coro=<AsyncClient.aclose() done, defined at /workspace/.venv/lib/python3.12/site-packages/httpx/_client.py:2024> exception=RuntimeError('Event loop is closed')>
+--
+109-  File "/usr/lib/python3.12/asyncio/base_events.py", line 541, in _check_closed
+110-    raise RuntimeError('Event loop is closed')
+111:RuntimeError: Event loop is closed
+112-Task exception was never retrieved
+113-future: <Task finished name='Task-519' coro=<AsyncClient.aclose() done, defined at /workspace/.venv/lib/python3.12/site-packages/httpx/_client.py:2024> exception=RuntimeError('Event loop is closed')>
+--
+139-  File "/usr/lib/python3.12/asyncio/base_events.py", line 541, in _check_closed
+140-    raise RuntimeError('Event loop is closed')
+141:RuntimeError: Event loop is closed
+142-Task exception was never retrieved
+143-future: <Task finished name='Task-520' coro=<AsyncClient.aclose() done, defined at /workspace/.venv/lib/python3.12/site-packages/httpx/_client.py:2024> exception=RuntimeError('Event loop is closed')>
+--
+169-  File "/usr/lib/python3.12/asyncio/base_events.py", line 541, in _check_closed
+170-    raise RuntimeError('Event loop is closed')
+171:RuntimeError: Event loop is closed
+172-Task exception was never retrieved
+173-future: <Task finished name='Task-521' coro=<AsyncClient.aclose() done, defined at /workspace/.venv/lib/python3.12/site-packages/httpx/_client.py:2024> exception=RuntimeError('Event loop is closed')>
+--
+199-  File "/usr/lib/python3.12/asyncio/base_events.py", line 541, in _check_closed
+200-    raise RuntimeError('Event loop is closed')
+201:RuntimeError: Event loop is closed
+202-Task exception was never retrieved
+203-future: <Task finished name='Task-522' coro=<AsyncClient.aclose() done, defined at /workspace/.venv/lib/python3.12/site-packages/httpx/_client.py:2024> exception=RuntimeError('Event loop is closed')>
+--
+229-  File "/usr/lib/python3.12/asyncio/base_events.py", line 541, in _check_closed
+230-    raise RuntimeError('Event loop is closed')
+231:RuntimeError: Event loop is closed
+232-Task exception was never retrieved
+233-future: <Task finished name='Task-523' coro=<AsyncClient.aclose() done, defined at /workspace/.venv/lib/python3.12/site-packages/httpx/_client.py:2024> exception=RuntimeError('Event loop is closed')>
+--
+259-  File "/usr/lib/python3.12/asyncio/base_events.py", line 541, in _check_closed
+260-    raise RuntimeError('Event loop is closed')
+261:RuntimeError: Event loop is closed
+262-Task exception was never retrieved
+=== count of that msg ===
+10
+=== any other exception types ===
+     10 RuntimeError: Event loop is closed

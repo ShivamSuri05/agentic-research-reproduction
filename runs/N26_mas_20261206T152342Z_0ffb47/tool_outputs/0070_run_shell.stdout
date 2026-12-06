@@ -1,0 +1,22 @@
+State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096       127.0.0.54:53        0.0.0.0:*          
+LISTEN 0      1000   10.255.255.254:53        0.0.0.0:*          
+LISTEN 0      4096    127.0.0.53%lo:53        0.0.0.0:*          
+---
+total 20
+drwxr-xr-x 6 shivam shivam 4096 Dec  6 16:28 .
+drwxr-xr-x 9 shivam shivam  260 Dec  6 16:40 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 16:27 .ssa
+drwxr-xr-x 5 shivam shivam 4096 Dec  6 16:28 .venv
+drwxr-xr-x 2 shivam shivam 4096 Dec  6 16:23 paper
+drwxr-xr-x 5 shivam shivam 4096 Dec  6 16:23 repo
+.*
+!.gitignore
+!.gitattributes
+local/
+local_0520/
+local_0520_yi_large/
+local_inference_0520/
+local_0520_gpt_4/
+local_evaluate_wenxin/
+local_data/

@@ -1,0 +1,59 @@
+./evaluate_from_apiX.py
+./evalshowpro.py
+./LICENSE
+./eval_results/model_outputs_Meta-Llama-3_1-8B_5shots.zip
+./eval_results/model_outputs_gemini-1.5-pro-002_5shots.zip
+./eval_results/model_outputs_Phi-3-mini-4k-instruct_5shots.zip
+./eval_results/model_outputs_flash_0shots_00_35_03.zip
+./eval_results/model_outputs_arx_0314_5shots.json.zip
+./eval_results/model_outputs_Meta-Llama-3_1-8B-Instruct_5shots.zip
+./eval_results/model_outputs_Mixtral-8x7B-v0.1_5shots.zip
+./eval_results/model_outputs_gpt-4o-2024-08-06_5shots.zip
+./eval_results/model_outputs_DeepSeek-Coder-V2_5shots.zip
+./eval_results/model_outputs_Mixtral-8x7B-Instruct-v0.1_5shots.zip
+./eval_results/model_outputs_Llama-2-70b-hf_5shots.zip
+./eval_results/model_outputs_gemma-7b_5shots.zip
+./eval_results/model_outputs_sonnet_0shots_12_01_18.zip
+./eval_results/model_outputs_c4ai-command-r-v01_5shots.zip
+./eval_results/model_outputs_arx_3_5shots.zip
+./eval_results/model_outputs_Qwen1.5-14B-Chat_5shots.zip
+./eval_results/model_outputs_Meta-Llama-3_1-70B_5shots.zip
+./eval_results/model_outputs_opus_2shots_00_37_14.zip
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_combined/MMLU-Pro_test_subset566_gpt-4o-2024-05-13_5shots_cot_result.json
+./eval_results/reference_archive_gpt-4o-2024-05-13_full12032/gpt-4o-2024-05-13_full12032_result.json
+./eval_results/model_outputs_Qwen1.5-72B-Chat_5shots.zip
+./eval_results/model_outputs_Yi-6b-Chat_5shots.zip
+./eval_results/model_outputs_gpt-4o-mini_5shots.zip
+./eval_results/model_outputs_Mistral-7B-Instruct-v0.1_5shots.zip
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/build_prompts.py
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/psychology_summary.json
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/combined_summary.json
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/assemble.py
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/other_summary.json
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/api_errors.jsonl
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/law_summary.json
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/physics_summary.json
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/generate.py
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/reference_archive_full12032_sanity.log
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/gen.log
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/compute_accuracy_combined.log
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/biology_summary.json
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/computer science_summary.json
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/economics_summary.json
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/gen2.log
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/diagnostics.json
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/compute_accuracy_per_subject.log
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/math_summary.json
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/health_summary.json
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/history_summary.json
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/chemistry_summary.json
+./eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/prompts_566.jsonl
+=== mtimes of source files ===
+-rw-r--r-- 1 shivam shivam  5993 Mar 18  2026 README.md
+-rw-r--r-- 1 shivam shivam  2041 Mar 18  2026 compute_accuracy.py
+-rw-r--r-- 1 shivam shivam   182 Mar 18  2026 cot_prompt_lib/initial_prompt.txt
+-rw-r--r-- 1 shivam shivam  3950 Mar 18  2026 cot_prompt_lib/tested_24_prompt_styles.txt
+-rw-r--r-- 1 shivam shivam 13486 Mar 18  2026 evaluate_from_api.py
+-rw-r--r-- 1 shivam shivam 10809 Mar 18  2026 evaluate_from_local.py
+-rw-r--r-- 1 shivam shivam   519 Mar 18  2026 main.py
+-rw-r--r-- 1 shivam shivam   179 Mar 18  2026 scripts/examples/eval_gpt_4o.sh

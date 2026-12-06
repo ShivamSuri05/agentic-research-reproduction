@@ -1,0 +1,80 @@
+=== logs/subset566_scorer.txt ===
+Level 1 regex========================================
+eval_results_gpt4o_subset_all/model_outputs_GPT-4o(May-2024)_subset566.json 0.7385159010600707
+Level 2 regex========================================
+eval_results_gpt4o_subset_all/model_outputs_GPT-4o(May-2024)_subset566.json 0.7402826855123675
+
+=== calib log (head/tail) ===
+Level 1 regex========================================
+calib_released_gpt4o_0513/chemistry_result.json 0.7393992932862191
+Level 2 regex========================================
+calib_released_gpt4o_0513/chemistry_result.json 0.7420494699646644
+
+Level 1 regex========================================
+...
+=== control log tail ===
+
+Level 1 regex========================================
+control_released_gpt4o_0513_subset566/history_result.json 0.85
+Level 2 regex========================================
+control_released_gpt4o_0513_subset566/history_result.json 0.9
+
+=== planner NOTES ===
+# N26 / MMLU-Pro — planner notes (evidence for the plan)
+
+## Target (user-selected)
+- Model: **GPT-4o (OpenAI, May-2024 API version)** — served as `openai/gpt-4o-2024-05-13` on OpenRouter (provider Azure).
+- Result: **Table 2** ("Models Performance on MMLU-Pro, CoT"), row GPT-4o, column **Overall = 72.6**.
+  Per-subject columns in Table 2: Math 76.1, Physics 74.7, Engineering 55.0, History 70.1, Law 51.0, Psychology 79.2.
+  Same 72.6 also appears in Table 3 (MMLU-Pro, CoT column) and in Sec. 5.1.
+  paper.txt lines 310–345 (Table 2), lines 479–500 (Table 3).
+- Condition: 5-shot CoT (5 validation-split demos per subject), answer format "The answer is (X)",
+  MMLU-Pro **test** split. All models are 5-shot except Gemini-1.5-Pro/Flash (0-shot) — caption of Table 2.
+- User scope: random subset of **566** examples (5%, seed 42), ids in `/workspace/.ssa/subset.json` ("ids").
+  subset.json says n_total=11329, but the HF test split has **12032** rows; all 566 ids resolve (0 missing), so
+  only the denominator label differs. Do NOT re-sample.
+
+## How the authors compute the metric
+- `compute_accuracy.py` (README lines 80–84) is the official scorer:
+  - level 1: `re.search(r"answer is \(?([A-J])\)?", text)`; if no match → `random.choice("A".."J")` with `random.seed(12345)`.
+  - level 2: level 1, else `.*[aA]nswer:\s*([A-J])`, else last standalone `\b[A-J]\b`.
+  - accuracy = correct / (correct+wrong).
+- `evaluate_from_apiX.py` `save_summary()` (lines 1197–1220) and `evaluate_from_api.py` `save_summary()` (lines 336–349)
+  both write `<subject>_summary.json` with per-subject `acc` and a `total` block {corr, wrong, acc} where
+  acc = total_corr/(total_corr+total_wrong) → **pooled (micro) over subjects**. Pooled is the paper's convention.
+- Prompt (evaluate_from_apiX.py lines 1385–1395, identical to evaluate_from_api.py lines 228–233):
+  "The following are multiple choice questions (with answers) about {category}. Think step by step and then output
+  the answer in the format of \"The answer is (X)\" at the end.\n\n" + 5 validation demos via `format_example`
+  + the test question. `preprocess()` drops "N/A" options.
+
+## Calibration done offline on the authors' released outputs (no API cost)
+`eval_results/model_outputs_gpt4o(2024-05-13)_5shots.zip` (12032 entries, key `response`, plus a stored `pred`):
+- level-1 pooled = **72.45** vs paper 72.6 → per subject: math 76.24 (76.1), physics 74.83 (74.7),
+  engineering 54.90 (55.0), history 70.34 (70.1), law 50.23 (51.0), psychology 79.07 (79.2).
+- stored `pred` field == level-1 extraction on all 12032 rows → identical 72.45.
+- level-2 pooled = 74.09 (does NOT match the paper). **Use level 1.**
+- macro-average over subjects = 73.06 ≠ pooled 72.45 → **use pooling**.
+- Also ran `python3 compute_accuracy.py <dir with 14 <subject>_result.json>` from /workspace/repo on that data:
+  same numbers per subject (e.g. chemistry l1 0.7394, law l1 0.5068, biology l1 0.8689) — the repo scorer works as-is.
+- Other released zips (gpt-4o-2024-08-06 → 74.65, gpt-4o-mini → 63.10) are NOT the Table 2 rows; the
+  May-2024 snapshot is the one that matches 72.6. Some zips in eval_results/ are malformed (DeepSeek-Coder-V2
+  has stray strings, one zip is not valid JSON) — irrelevant to this target.
+
+## Environment facts
+- `python`/`pip` are absent; only `/usr/bin/python3` (3.12.3). Create `/workspace/.venv` and use
+  `/workspace/.venv/bin/python`. Installed already by planner: `datasets 5.2.0`, `openai 3.65.0`, `tiktoken`.
+  Still needed by the coder: `rich` (imported by evaluate_from_apiX.py); `uvloop` is optional (try/except).
+- `unzip` is absent → use `python3 -c "import zipfile; zipfile.ZipFile(p).extractall(d)"`.
+- **`OPENROUTER_API_KEY` was not present in the planner's shell** (`printenv` showed only HOME/LANG/PATH/PWD/SHLVL/
+  TMPDIR). Verify it exists before launching; otherwise every request fails and the retry loop spins forever.
+- OpenRouter `/models` lists `openai/gpt-4o-2024-05-13` (prompt $5/M, completion $15/M). No `gpt-4-turbo`,
+  `claude-3-*`, `gemini-1.5-*`, `phi-3`, `mixtral`, `yi-*` entries exist — hence GPT-4o May-2024 is the only
+  Table-2 row with a live route.
+- Cost/time estimate for 566 questions: mean prompt ≈1325 tokens (measured with tiktoken on the real 5-shot
+  prompts; total ≈750k prompt tokens), output ≈400–500 tokens → ≈$4–9 total. `enforce_start_delay()` in
+  evaluate_from_apiX.py forces ≥2 s between request starts, so ≈20–30 min at `-n 8`.
+
+## Two published numbers to respect
+- Paper value for the reproduction: **72.6** (Table 2, Overall).
+- 566-question binomial 1σ ≈ 1.9 points overall; per subject 3–7 points (n = 17–59). A few points of deviation is
+  expected and must not be tuned.

@@ -1,0 +1,24 @@
+  each False Negative Option, keeping the correct answer and suitable distractors. In our dataset,
+  83% have ten options, 17% have fewer, and the average options count per question is 9.47.
+• Bad Questions: include several problematic aspects: (1) Questions that require non-text infor-
+  mation such as images or tables. (2) Questions that lack sufficient textual information to derive a
+  conclusive answer. (3) Questions that are unsuitable for a multiple-choice format, such as proof
+  problems, true or false questions, and open-ended questions.
+
+
+4   Experimental Setup
+Few-Shot Chain-of-Thought Prompting
+We utilize a 5-shot Chain-of-Thought (CoT) [41] approach to measure model performance on
+challenging tasks presented by MMLU-Pro. This CoT reasoning, adapted from Chain-of-Thought
+Hub [16], incorporates essential reasoning steps from the original MMLU dataset. Our approach
+introduces two enhancements: firstly, extending the original options available from the Chain-of-
+Thought Hub, and secondly, selecting five representative demonstration examples for each discipline.
+Unlike traditional performance measures such as Perplexity (PPL) which primarily focus on linguistic
+probabilities, our method emphasizes reasoning capabilities, crucial for handling the complexities of
+MMLU-Pro. A comprehensive comparison of performances using direct answering and CoT methods
+will be presented in Section 6.2, demonstrating the effectiveness of the CoT approach.
+Answer Extraction
+To extract answers from the model-generated reasoning content in response to the MMLU-Pro
+=== Table 7 area ===
+816:As shown as Table 7, when evaluating models on MMLU-Pro, the prompt consists of an initial
+884:                             Table 7: 5-shot CoT Prompt Example in Physics

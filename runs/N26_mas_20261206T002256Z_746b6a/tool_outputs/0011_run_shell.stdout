@@ -1,0 +1,81 @@
+eval_deepseek_chat.sh
+eval_deepseek_coder.sh
+eval_gemini_3-1_pro.sh
+eval_gemini_3-1_pro_0shot.sh
+eval_gemini_flash.sh
+eval_gemini_flash_8b.sh
+eval_gemini_pro.sh
+eval_gpt_4.sh
+eval_gpt_4o.sh
+eval_llama_2_7b.sh
+eval_mixtral_7b.sh
+---
+#!/bin/bash
+
+cd ../../
+
+python evaluate_from_api.py \
+                 --model_name gpt-4 \
+                 --output_dir eval_results \
+                 --assigned_subjects all
+---
+#!/bin/bash
+
+cd ../../
+
+python evaluate_from_api.py \
+                 --model_name deepseek-chat \
+                 --output_dir eval_results \
+                 --assigned_subjects all
+#!/bin/bash
+
+cd ../../
+
+python evaluate_from_api.py \
+                 --model_name deepseek-coder \
+                 --output_dir eval_results \
+                 --assigned_subjects all
+#!/usr/bin/env bash
+# run_eval.sh — Launch 20 shards for MMLU-Pro evaluation, then merge.
+#
+# Usage:
+#   chmod +x run_eval.sh
+#   export GOOGLE_API_KEY="your-api-key-here"
+#   ./run_eval.sh
+
+set -euo pipefail
+
+NUM_SHARDS=50
+OUTPUT_DIR="eval_results"
+SCRIPT="evaluate_gemini_3-1_pro.py"
+LOG_DIR="${OUTPUT_DIR}/logs_gemini_3-1_pro"
+
+mkdir -p "$LOG_DIR"
+
+echo "============================================"
+echo "  MMLU-Pro Evaluation — ${NUM_SHARDS} shards"
+echo "  Output: ${OUTPUT_DIR}"
+echo "============================================"
+
+# Check API key
+if [ -z "${GOOGLE_API_KEY:-}" ]; then
+    echo "❌ ERROR: GOOGLE_API_KEY is not set."
+    exit 1
+fi
+
+# ── Fix: use a user-writable HF cache directory ──
+export HF_HOME="${HOME}/.cache/huggingface"
+export HF_DATASETS_CACHE="${HF_HOME}/datasets"
+mkdir -p "$HF_DATASETS_CACHE"
+echo "📁 HF cache: ${HF_HOME}"
+
+# ── Fix: pre-download dataset before parallel launch ──
+echo "📥 Pre-downloading MMLU-Pro dataset (single process)..."
+python -c "
+from datasets import load_dataset
+ds = load_dataset('TIGER-Lab/MMLU-Pro')
+print(f'  Test: {len(ds[\"test\"])} examples')
+print(f'  Validation: {len(ds[\"validation\"])} examples')
+print('  ✅ Dataset cached.')
+"
+

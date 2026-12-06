@@ -1,0 +1,2 @@
+-rw-r--r-- 1 shivam shivam 917190 Dec  6 01:26 /workspace/.ssa/scratch/planner/models.json
+{"data":[{"id":"stealth/tinsel-alpha","canonical_slug":"stealth/tinsel-alpha","hugging_face_id":null,"is_open_weight":false,"name":"Tinsel Alpha","created":1796352012,"description":"Tinsel Alpha is a small model for high-volume coding and tool-use tasks. Use it for focused code edits, tool calls, an

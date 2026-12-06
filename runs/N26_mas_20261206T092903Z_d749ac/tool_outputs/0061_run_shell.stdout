@@ -1,0 +1,9 @@
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 10:31 .
+drwxr-xr-x 6 shivam shivam 4096 Dec  6 10:33 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 10:31 scratch
+PATH=/usr/local/bin:/usr/bin:/bin
+HOME=/tmp
+TMPDIR=/tmp
+LANG=C.UTF-8
+PWD=/workspace

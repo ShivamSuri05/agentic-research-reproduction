@@ -1,0 +1,4 @@
+n rows 12032 unique 12032
+subset ids 566 present in test 566
+Counter({'math': 59, 'physics': 59, 'chemistry': 54, 'law': 50, 'engineering': 47, 'psychology': 45, 'biology': 45, 'health': 42, 'business': 40, 'economics': 36, 'other': 32, 'philosophy': 20, 'history': 20, 'computer science': 17})
+dup ids in test: 0

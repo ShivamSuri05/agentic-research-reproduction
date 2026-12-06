@@ -1,0 +1,8 @@
+(qid, tiktoken_prompt, api_prompt_tokens) first/last 20:
+[(97, 982, 976), (149, 992, 986), (174, 1044, 1037), (176, 978, 972), (187, 1327, 1321)] [(12224, 1182, 1181), (12229, 1188, 1185), (12242, 1196, 1194), (12251, 1290, 1286), (12253, 1401, 1399)]
+n demos in prompt for math: 5
+num 'Question:' blocks: 6 num 'Answer:' : 6
+header: The following are multiple choice questions (with answers) about math. Think step by step and then output the answer in the format of "The answer is (X)" at the end.||Question: The
+pred mismatch between combined and requests.jsonl: 0
+distinct outputs: 566 of 566
+min/median len: 151 997.0

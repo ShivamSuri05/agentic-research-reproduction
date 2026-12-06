@@ -1,0 +1,19 @@
+-rw-r--r-- 1 shivam shivam  65478 2026-12-06 10:59:01.548350919 +0100 business_result.json
+-rw-r--r-- 1 shivam shivam 134388 2026-12-06 11:00:43.662904145 +0100 law_result.json
+-rw-r--r-- 1 shivam shivam  99542 2026-12-06 11:02:17.824289380 +0100 psychology_result.json
+-rw-r--r-- 1 shivam shivam 112412 2026-12-06 11:03:52.119603621 +0100 biology_result.json
+-rw-r--r-- 1 shivam shivam  54095 2026-12-06 11:06:34.211879775 +0100 history_result.json
+-rw-r--r-- 1 shivam shivam  50739 2026-12-06 11:07:39.362188323 +0100 other_result.json
+-rw-r--r-- 1 shivam shivam  70979 2026-12-06 11:09:06.590612547 +0100 health_result.json
+-rw-r--r-- 1 shivam shivam  82831 2026-12-06 11:10:19.531638321 +0100 economics_result.json
+-rw-r--r-- 1 shivam shivam  94631 2026-12-06 11:12:21.403443898 +0100 math_result.json
+-rw-r--r-- 1 shivam shivam 105293 2026-12-06 11:14:22.161542441 +0100 physics_result.json
+-rw-r--r-- 1 shivam shivam  28831 2026-12-06 11:14:57.407874925 +0100 computer science_result.json
+-rw-r--r-- 1 shivam shivam  33001 2026-12-06 11:15:39.725126174 +0100 philosophy_result.json
+-rw-r--r-- 1 shivam shivam  23269 2026-12-06 11:17:25.361940734 +0100 run.log
+-rw-r--r-- 1 shivam shivam 110781 2026-12-06 11:17:57.687164312 +0100 chemistry_result.json
+-rw-r--r-- 1 shivam shivam 125477 2026-12-06 11:18:07.315026049 +0100 engineering_result.json
+-rw-r--r-- 1 shivam shivam   2954 2026-12-06 11:18:07.315374788 +0100 rerun_maxtoken.log
+-rw-r--r-- 1 shivam shivam    540 2026-12-06 11:18:09.460136440 +0100 flatten.log
+-rw-r--r-- 1 shivam shivam 723753 2026-12-06 11:18:09.460136440 +0100 subset_flat/gpt4o_may2024_subset566.json
+-rw-r--r-- 1 shivam shivam    343 2026-12-06 11:18:11.075148110 +0100 score.log

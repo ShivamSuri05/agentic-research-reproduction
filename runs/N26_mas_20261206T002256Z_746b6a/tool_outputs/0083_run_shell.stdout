@@ -1,0 +1,13 @@
+exit=1
+Level 1 regex========================================
+calib_released_gpt4o_0513/chemistry_result.json 0.7393992932862191
+Level 2 regex========================================
+calib_released_gpt4o_0513/chemistry_result.json 0.7420494699646644
+
+Level 1 regex========================================
+calib_released_gpt4o_0513/psychology_result.json 0.7919799498746867
+Level 2 regex========================================
+calib_released_gpt4o_0513/psychology_result.json 0.8245614035087719
+
+Level 1 regex========================================
+calib_released_gpt4o_0513/other_result.json 0.7727272727272727

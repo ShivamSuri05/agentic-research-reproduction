@@ -1,0 +1,28 @@
+{
+ "paper_id": "N26",
+ "model_identifier": "GPT-4o (May 2024 API version)",
+ "serving_route": "OpenRouter openai/gpt-4o-2024-05-13, provider only=['azure'], allow_fallbacks=False",
+ "condition": "5-shot CoT, per-category prompt (instruction sentence + 5 validation exemplars + test question), temperature 0.1, top_p 0.95, max_tokens 4096",
+ "subset": "566 of the 12032-row released test split; ids from /workspace/.ssa/subset.json (seed 42, 5%)",
+ "n_scored": 566,
+ "runner_pred_based": {
+  "corr": 418,
+  "n": 566,
+  "acc_pct": 73.5915
+ },
+ "authors_scorer_level1_acc_pct": 73.8516,
+ "authors_scorer_level1_corr": 418,
+ "authors_scorer_level2_acc_pct": 73.8516,
+ "level1_extraction_misses": 5,
+ "level1_miss_ids": [
+  11608,
+  7752,
+  10131,
+  10156,
+  2178
+ ],
+ "level2_rescued_but_wrong": 5,
+ "paper_value_pct": 72.6,
+ "paper_table": "Table 2, 'Models Performance on MMLU-Pro, CoT', GPT-4o, Overall column",
+ "note": "<category>_summary.json for chemistry/engineering are stale intermediate snapshots (55/48 counts) written during the --rerun-maxtoken pass; the *_result.json files and the flattened scorer input are deduplicated and contain 54/47 records respectively, matching subset.json exactly."
+}

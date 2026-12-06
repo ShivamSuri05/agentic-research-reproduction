@@ -1,0 +1,6 @@
+---
+35:                                                     With 24 different prompt styles tested, the sensitivity of model scores to prompt
+47:                                        distributions affected by 24 prompts, with taller and thinner profiles indicating more stability and
+475:  Figure 4: Performance Comparison: MMLU vs.                                                                                   Figure 5: Performance Variability under Differ-
+526:To assess this, we evaluated models using 24 different but reasonable prompts. Figure 5 showcases
+548:Pro also enhances its robustness by reducing dependency on prompt styles, making it a valuable tool

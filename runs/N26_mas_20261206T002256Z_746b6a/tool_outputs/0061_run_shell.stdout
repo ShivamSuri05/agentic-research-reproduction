@@ -1,0 +1,61 @@
+{'engineering': 969, 'health': 818, 'physics': 1299, 'business': 789, 'chemistry': 1132, 'math': 1351, 'computer science': 410, 'law': 1101, 'philosophy': 499, 'other': 924, 'psychology': 798, 'history': 381, 'economics': 844, 'biology': 717} 12032
+Level 1 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/chemistry_result.json 0.7393992932862191
+Level 2 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/chemistry_result.json 0.7420494699646644
+
+Level 1 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/psychology_result.json 0.7919799498746867
+Level 2 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/psychology_result.json 0.8245614035087719
+
+Level 1 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/other_result.json 0.7727272727272727
+Level 2 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/other_result.json 0.7748917748917749
+
+Level 1 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/philosophy_result.json 0.7014028056112225
+Level 2 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/philosophy_result.json 0.7034068136272545
+
+Level 1 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/economics_result.json 0.806872037914692
+Level 2 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/economics_result.json 0.8175355450236966
+
+Level 1 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/physics_result.json 0.7490377213240954
+Level 2 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/physics_result.json 0.7559661277906081
+
+Level 1 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/business_result.json 0.7934093789607097
+Level 2 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/business_result.json 0.8111533586818758
+
+Level 1 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/engineering_result.json 0.5500515995872033
+Level 2 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/engineering_result.json 0.5510835913312694
+
+Level 1 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/math_result.json 0.7616580310880829
+Level 2 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/math_result.json 0.7772020725388601
+
+Level 1 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/health_result.json 0.7237163814180929
+Level 2 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/health_result.json 0.7579462102689487
+
+Level 1 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/law_result.json 0.5068119891008175
+Level 2 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/law_result.json 0.5467756584922797
+
+Level 1 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/biology_result.json 0.8688981868898187
+Level 2 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/biology_result.json 0.8800557880055788
+

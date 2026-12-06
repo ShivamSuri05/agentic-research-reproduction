@@ -1,0 +1,111 @@
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot_combined/MMLU-Pro_test_subset566_gpt-4o-2024-05-13_5shots_cot_result.json 0.7455830388692579
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot_combined/MMLU-Pro_test_subset566_gpt-4o-2024-05-13_5shots_cot_result.json 0.7455830388692579
+
+===PERSUBJ===
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/chemistry_result.json 0.6481481481481481
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/chemistry_result.json 0.6481481481481481
+
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/psychology_result.json 0.8444444444444444
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/psychology_result.json 0.8444444444444444
+
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/other_result.json 0.78125
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/other_result.json 0.78125
+
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/philosophy_result.json 0.7
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/philosophy_result.json 0.7
+
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/economics_result.json 0.8611111111111112
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/economics_result.json 0.8611111111111112
+
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/physics_result.json 0.7966101694915254
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/physics_result.json 0.7966101694915254
+
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/business_result.json 0.825
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/business_result.json 0.825
+
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/engineering_result.json 0.48936170212765956
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/engineering_result.json 0.48936170212765956
+
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/math_result.json 0.847457627118644
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/math_result.json 0.847457627118644
+
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/health_result.json 0.7142857142857143
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/health_result.json 0.7142857142857143
+
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/law_result.json 0.54
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/law_result.json 0.54
+
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/biology_result.json 0.9111111111111111
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/biology_result.json 0.9111111111111111
+
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/computer science_result.json 0.6470588235294118
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/computer science_result.json 0.6470588235294118
+
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/history_result.json 0.85
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/history_result.json 0.85
+
+===SUMMARY===
+{"business": {"corr": 33.0, "wrong": 7.0, "acc": 0.825}, "law": {"corr": 27.0, "wrong": 23.0, "acc": 0.54}, "psychology": {"corr": 38.0, "wrong": 7.0, "acc": 0.8444444444444444}, "biology": {"corr": 41.0, "wrong": 4.0, "acc": 0.9111111111111111}, "chemistry": {"corr": 35.0, "wrong": 19.0, "acc": 0.6481481481481481}, "history": {"corr": 17.0, "wrong": 3.0, "acc": 0.85}, "other": {"corr": 25.0, "wrong": 7.0, "acc": 0.78125}, "health": {"corr": 30.0, "wrong": 12.0, "acc": 0.7142857142857143}, "economics": {"corr": 31.0, "wrong": 5.0, "acc": 0.8611111111111112}, "math": {"corr": 50.0, "wrong": 9.0, "acc": 0.847457627118644}, "physics": {"corr": 47.0, "wrong": 12.0, "acc": 0.7966101694915254}, "computer science": {"corr": 11.0, "wrong": 6.0, "acc": 0.6470588235294118}, "philosophy": {"corr": 14.0, "wrong": 6.0, "acc": 0.7}, "engineering": {"corr": 23.0, "wrong": 24.0, "acc": 0.48936170212765956}, "total": {"corr": 422.0, "wrong": 144.0, "acc": 0.7455830388692579}}
+===DIAG===
+{
+  "n_scored": 566,
+  "n_missing": 0,
+  "unresolved_ids": [
+    3781,
+    3862,
+    8949
+  ],
+  "truncated_ids": [
+    3862,
+    3781,
+    11690,
+    12064,
+    12180,
+    9741
+  ],
+  "providers": [
+    "Azure"
+  ],
+  "models_returned": [
+    "openai/gpt-4o-2024-05-13"
+  ],
+  "tokens_in": 748123,
+  "tokens_out": 199586,
+  "cost_usd": 6.7344,
+  "stored_pred_accuracy_pct": 74.5583038869258,
+  "summary_total": {
+    "corr": 422.0,
+    "wrong": 144.0,
+    "acc": 0.7455830388692579
+  }
+}

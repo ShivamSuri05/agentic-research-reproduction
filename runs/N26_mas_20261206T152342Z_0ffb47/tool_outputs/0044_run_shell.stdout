@@ -1,0 +1,12 @@
+model_outputs_opus_2shots_00_37_14.zip        paper=68.5 pred= 68.46 l1= 67.88 l2= 68.49
+model_outputs_flash_0shots_00_35_03.zip       paper=59.1 pred= 59.13 l1= 58.53 l2= 59.17
+model_outputs_gemma-7b_5shots.zip             paper=33.7 pred= 32.36 l1= 33.62 l2= 33.80
+model_outputs_Yi-34B_5shots.zip               paper=43.0 pred= 42.08 l1= 42.95 l2= 43.03
+model_outputs_Mistral-7B-v0.1_5shots.zip      paper=30.9 pred= 29.77 l1= 30.94 l2= 30.95
+model_outputs_Mixtral-8x7B-Instruct-v0.1_5sho paper=43.3 pred= 41.89 l1= 43.11 l2= 43.09
+model_outputs_Qwen1.5-110B_5shots.zip         paper=49.9 pred= 49.20 l1= 49.78 l2= 49.91
+model_outputs_Meta-Llama-3-8B_5shots.zip      paper=35.4 pred= 34.18 l1= 35.21 l2= 35.26
+model_outputs_Meta-Llama-3-70B-Instruct_5shot paper=56.2 pred= 55.58 l1= 56.05 l2= 56.21
+model_outputs_Phi-3-mini-4k-instruct_5shots.z paper=45.7 pred= 41.48 l1= 43.18 l2= 43.30
+model_outputs_c4ai-command-r-v01_5shots.zip   paper=37.9 pred= 36.59 l1= 38.02 l2= 38.63
+model_outputs_gpt4o(2024-05-13)_5shots.zip    paper=72.6 pred= 72.07 l1= 72.45 l2= 74.09

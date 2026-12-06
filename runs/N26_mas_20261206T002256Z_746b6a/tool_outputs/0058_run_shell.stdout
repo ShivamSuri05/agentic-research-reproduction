@@ -1,0 +1,17 @@
+Generating test split:   0%|          | 0/12032 [00:00<?, ? examples/s]Generating test split:  83%|████████▎ | 10000/12032 [00:00<00:00, 88381.33 examples/s]Generating test split: 100%|██████████| 12032/12032 [00:00<00:00, 101999.26 examples/s]
+Generating validation split:   0%|          | 0/70 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 70/70 [00:00<00:00, 23331.32 examples/s]
+business demo_prefix_tokens 873 n_test 789
+law demo_prefix_tokens 1132 n_test 1101
+psychology demo_prefix_tokens 901 n_test 798
+biology demo_prefix_tokens 1176 n_test 717
+chemistry demo_prefix_tokens 1354 n_test 1132
+history demo_prefix_tokens 1856 n_test 381
+other demo_prefix_tokens 788 n_test 924
+health demo_prefix_tokens 960 n_test 818
+economics demo_prefix_tokens 1067 n_test 844
+math demo_prefix_tokens 1571 n_test 1351
+physics demo_prefix_tokens 978 n_test 1299
+computer science demo_prefix_tokens 1324 n_test 410
+philosophy demo_prefix_tokens 836 n_test 499
+engineering demo_prefix_tokens 1017 n_test 969
+mean total prompt tokens 1314.4380952380952 max 2423

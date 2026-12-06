@@ -1,0 +1,11 @@
+per-category counts: {'biology': 45, 'business': 40, 'chemistry': 54, 'computer science': 17, 'economics': 36, 'engineering': 47, 'health': 42, 'history': 20, 'law': 50, 'math': 59, 'other': 32, 'philosophy': 20, 'physics': 59, 'psychology': 45}
+total records: 566 unique ids: 566
+duplicates: []
+missing vs subset.json: []
+extra vs subset.json: []
+failed/empty outputs: [4221, 11978]
+Traceback (most recent call last):
+  File "/workspace/.ssa/scratch/coder/flatten.py", line 52, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: [4221, 11978]

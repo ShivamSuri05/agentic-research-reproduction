@@ -1,0 +1,11 @@
+Activate.ps1
+activate
+activate.csh
+activate.fish
+datasets-cli
+f2py
+get_gprof
+get_objgraph
+hf
+httpx2
+Python 3.12.3

@@ -1,0 +1,20 @@
+total 24
+drwxr-xr-x 2 shivam shivam  4096 Dec  6 17:26 .
+drwxr-xr-x 6 shivam shivam  4096 Dec  6 17:26 ..
+-rw-r--r-- 1 shivam shivam 15513 Dec  6 17:26 evaluate_from_api.cpython-312.pyc
+33c31789e5b4aadc44a3c7a05a8d490b  compute_accuracy.py
+6fa9aa7bb213a732256ce858edd807c1  evaluate_from_api.py
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot_combined/MMLU-Pro_test_subset566_gpt-4o-2024-05-13_5shots_cot_result.json 0.7455830388692579
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot_combined/MMLU-Pro_test_subset566_gpt-4o-2024-05-13_5shots_cot_result.json 0.7455830388692579
+
+EXIT=1
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/computer science_result.json 0.6470588235294118
+
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/history_result.json 0.85
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot/history_result.json 0.85
+

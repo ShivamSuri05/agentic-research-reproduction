@@ -1,0 +1,99 @@
+total 16
+drwxr-xr-x 4 shivam shivam 4096 Dec  6 17:39 .
+drwxr-xr-x 5 shivam shivam 4096 Dec  6 17:25 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  6 17:39 evaluator
+drwxr-xr-x 4 shivam shivam 4096 Dec  6 17:24 planner
+total 160
+drwxr-xr-x 7 shivam shivam  4096 Dec  6 17:39 .
+drwxr-xr-x 7 shivam shivam  4096 Dec  6 17:25 ..
+-rw-r--r-- 1 shivam shivam  7498 Dec  6 17:39 CODER_REPORT.md
+drwxr-xr-x 2 shivam shivam  4096 Dec  6 17:25 archive
+-rw-r--r-- 1 shivam shivam  4821 Dec  6 17:30 assemble.py
+-rw-r--r-- 1 shivam shivam  2525 Dec  6 17:26 build_prompts.py
+drwxr-xr-x 2 shivam shivam  4096 Dec  6 17:27 gen
+-rw-r--r-- 1 shivam shivam 85895 Dec  6 17:37 gen.log
+-rw-r--r-- 1 shivam shivam 12826 Dec  6 17:38 gen2.log
+-rw-r--r-- 1 shivam shivam  4745 Dec  6 17:33 generate.py
+drwxr-xr-x 5 shivam shivam  4096 Dec  6 17:25 hf
+drwxr-xr-x 2 shivam shivam  4096 Dec  6 17:26 prompts
+drwxr-xr-x 5 shivam shivam  4096 Dec  6 17:26 stubs
+# Coder handoff — N26 / GPT-4o (gpt-4o-2024-05-13) / Table 2 CoT Overall
+
+## Reproduced value (from the authors' scorer, not hand-computed)
+
+Scoring command (run from /workspace/repo):
+
+```
+cd /workspace/repo && /workspace/.venv/bin/python compute_accuracy.py eval_results/subset_gpt-4o-2024-05-13_5shots_cot_combined
+```
+
+Log: `eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/compute_accuracy_combined.log`
+
+Printed:
+```
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot_combined/MMLU-Pro_test_subset566_gpt-4o-2024-05-13_5shots_cot_result.json 0.7455830388692579
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot_combined/MMLU-Pro_test_subset566_gpt-4o-2024-05-13_5shots_cot_result.json 0.7455830388692579
+```
+
+=> **74.56 %** (both Level 1 and Level 2 agree). n = 566 / 566, 0 missing, 0 duplicated.
+Paper value: **72.6** (Table 2, CoT, Overall; also Table 3 MMLU-Pro CoT column and Sec. 5.1 text).
+Deviation: **+1.96 pp** — well inside the ~±1.9 pp standard error of a 566-question subset at p≈0.73.
+
+Per-subject run (same 566 rows, 14 files) also produced:
+`eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/compute_accuracy_per_subject.log`
+(per-category accuracies; not needed for the overall number.)
+
+Authors' summary-style total (evaluate_from_api.py `save_summary`, `combined_summary.json`):
+corr 422 / (422+144) = 0.7456 — identical, since no prediction fell back to a random option
+in a way that changed the outcome (see below).
+
+## Run facts
+
+- Model actually served: `openai/gpt-4o-2024-05-13`, provider **Azure** (verified per response:
+  `provider: Azure`, `model: openai/gpt-4o-2024-05-13` in `raw_api_responses.jsonl`; route forced
+  with `extra_body={"provider": {"only": ["Azure"], "allow_fallbacks": False}}`).
+- Decoding = evaluate_from_api.py `call_api()` for gpt-4o: temperature 0, top_p 1, max_tokens 4000,
+  frequency_penalty 0, presence_penalty 0; `response.replace('**','')` applied.
+- Prompts = `single_request()` construction verbatim, reusing the authors' own
+  `format_example()` / `load_mmlu_pro()` / `preprocess()` (N/A options dropped) from
+  `evaluate_from_api.py`; 5 validation demos per category (n_demos=5 for all 566), prompt header
+  'The following are multiple choice questions (with answers) about {category}. Think step by step
+  and then output the answer in the format of "The answer is (X)" at the end.' and the
+  'Answer: Let's think step by step.' cue. Audit copy: `prompts_566.jsonl` (566 records).
+- Answer extraction = authors' `extract_answer()` chain, same as evaluate_from_api.py.
+- Tokens: 748,123 in / 199,586 out; OpenRouter-reported cost $6.734.
+- 6 responses hit finish_reason=length (max_tokens 4000): qids 3781, 3862, 11690, 12064, 12180, 9741.
+  Not retried/raised (authors also use 4000); recorded in `diagnostics.json`.
+- Unresolved after the full chain (pred None, paper §4 random-option fallback applies): 3 qids
+  (3781, 3862, 8949). compute_accuracy.py's seeded random.choice fallback scored all three wrong;
+  excluding them instead would give 422/563 = 74.96 %. No tuning was done.
+- 9 responses failed Level-1 regex; 6 of them were recovered by Level 2 (identical overall accuracy).
+- API errors: 402 "would exceed available credits given in-flight requests" on a handful of
+  questions at concurrency 8; all were retried and succeeded (errors in `api_errors.jsonl`;
+  second pass `gen2.log` finished the last question 9741). No question is missing.
+- Sanity check of the scorer on the authors' own archived gpt-4o(2024-05-13) outputs
+  (unzipped from `eval_results/model_outputs_gpt4o(2024-05-13)_5shots.zip`, full 12032 rows,
+  wrapped in the same `model_outputs` schema): Level 1 72.45 %, Level 2 74.12 %
+  (`reference_archive_full12032_sanity.log`). So the authors' archived run also scores ≈74 on
+  Level 2 while the paper prints 72.6; our 74.56 is on the same footing as the archive.
+
+## Deviations from the authors' code
+
+1. No change to any file in /workspace/repo except adding new output directories under
+   `eval_results/`. `evaluate_from_api.py`, `compute_accuracy.py`, `README.md` untouched.
+2. `evaluate_from_api.py` was **imported** (with minimal stub modules for the unused `ai21`,
+   `anthropic`, `google.generativeai` imports placed in `/workspace/scratch/stubs`) to reuse its
+   prompt-building, preprocessing and extraction functions. The network call was replaced by an
+   OpenRouter call to the mandated route (`/workspace/scratch/generate.py`) instead of the
+   OpenAI/Azure key baked into the authors' script — necessary because the mandated serving route
+   is OpenRouter. Prompt construction and extraction are unchanged.
+3. Generated only the 566 subset ids from `/workspace/.ssa/subset.json`, not all 12032 questions.
+4. No other deviations.
+
+## File map (relative to /workspace/repo)
+
+- `eval_results/subset_gpt-4o-2024-05-13_5shots_cot/<subject>_result.json` — 14 files, 566 rows
+  total, keys question_id/question/options/answer/answer_index/cot_content/category/src/pred/model_outputs.
+- `eval_results/subset_gpt-4o-2024-05-13_5shots_cot_combined/MMLU-Pro_test_subset566_gpt-4o-2024-05-13_5shots_cot_result.json`

@@ -1,0 +1,10 @@
+DatasetDict({
+    test: Dataset({
+        features: ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src'],
+        num_rows: 12032
+    })
+    validation: Dataset({
+        features: ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src'],
+        num_rows: 70
+    })
+})

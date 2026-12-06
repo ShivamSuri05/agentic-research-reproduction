@@ -1,0 +1,51 @@
+calib_released_gpt4o_0513:
+total 28660
+drwxr-xr-x  2 shivam shivam    4096 Dec  6 01:40 .
+drwxr-xr-x 11 shivam shivam    4096 Dec  6 01:46 ..
+-rw-r--r--  1 shivam shivam 2001967 Dec  6 01:40 biology_result.json
+-rw-r--r--  1 shivam shivam 1436091 Dec  6 01:40 business_result.json
+-rw-r--r--  1 shivam shivam 2649409 Dec  6 01:40 chemistry_result.json
+-rw-r--r--  1 shivam shivam  879669 Dec  6 01:40 computer science_result.json
+-rw-r--r--  1 shivam shivam 2033782 Dec  6 01:40 economics_result.json
+-rw-r--r--  1 shivam shivam 2811637 Dec  6 01:40 engineering_result.json
+-rw-r--r--  1 shivam shivam 1849095 Dec  6 01:40 health_result.json
+-rw-r--r--  1 shivam shivam 1154442 Dec  6 01:40 history_result.json
+-rw-r--r--  1 shivam shivam 4142453 Dec  6 01:40 law_result.json
+-rw-r--r--  1 shivam shivam 2621239 Dec  6 01:40 math_result.json
+-rw-r--r--  1 shivam shivam 1790704 Dec  6 01:40 other_result.json
+-rw-r--r--  1 shivam shivam 1067648 Dec  6 01:40 philosophy_result.json
+-rw-r--r--  1 shivam shivam 2875946 Dec  6 01:40 physics_result.json
+-rw-r--r--  1 shivam shivam 1999052 Dec  6 01:40 psychology_result.json
+
+control_released_gpt4o_0513_subset566:
+total 1360
+drwxr-xr-x  2 shivam shivam   4096 Dec  6 01:46 .
+drwxr-xr-x 11 shivam shivam   4096 Dec  6 01:46 ..
+-rw-r--r--  1 shivam shivam 128572 Dec  6 01:46 biology_result.json
+-rw-r--r--  1 shivam shivam  72502 Dec  6 01:46 business_result.json
+-rw-r--r--  1 shivam shivam 119142 Dec  6 01:46 chemistry_result.json
+-rw-r--r--  1 shivam shivam  34650 Dec  6 01:46 computer science_result.json
+-rw-r--r--  1 shivam shivam  83182 Dec  6 01:46 economics_result.json
+-rw-r--r--  1 shivam shivam 147448 Dec  6 01:46 engineering_result.json
+-rw-r--r--  1 shivam shivam  96667 Dec  6 01:46 health_result.json
+-rw-r--r--  1 shivam shivam  63586 Dec  6 01:46 history_result.json
+-rw-r--r--  1 shivam shivam 191653 Dec  6 01:46 law_result.json
+-rw-r--r--  1 shivam shivam 101808 Dec  6 01:46 math_result.json
+-rw-r--r--  1 shivam shivam  56901 Dec  6 01:46 other_result.json
+-rw-r--r--  1 shivam shivam  40224 Dec  6 01:46 philosophy_result.json
+-rw-r--r--  1 shivam shivam 112350 Dec  6 01:46 physics_result.json
+-rw-r--r--  1 shivam shivam 113876 Dec  6 01:46 psychology_result.json
+=== zip source ===
+total 940
+drwxr-xr-x 5 shivam shivam   4096 Dec  6 01:39 .
+drwxr-xr-x 5 shivam shivam   4096 Dec  6 01:47 ..
+-rw-r--r-- 1 shivam shivam   4781 Dec  6 01:39 NOTES.md
+-rw-r--r-- 1 shivam shivam   1772 Dec  6 01:32 cmp_variants.py
+drwxr-xr-x 2 shivam shivam   4096 Dec  6 01:26 g4
+-rw-r--r-- 1 shivam shivam   1235 Dec  6 01:33 macro.py
+-rw-r--r-- 1 shivam shivam 917190 Dec  6 01:26 models.json
+-rw-r--r-- 1 shivam shivam   2260 Dec  6 01:29 scan.py
+drwxr-xr-x 2 shivam shivam   4096 Dec  6 01:31 scoretest
+-rw-r--r-- 1 shivam shivam   1816 Dec  6 01:30 tokcount.py
+drwxr-xr-x 2 shivam shivam   4096 Dec  6 01:26 z1
+model_outputs_gpt4o(2024-05-13)_5shots.json

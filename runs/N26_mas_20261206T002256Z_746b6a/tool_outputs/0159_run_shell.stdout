@@ -1,0 +1,4 @@
+DETERMINISTIC
+MATCHES CODER LOG
+=== glob order in python ===
+['chemistry_result.json', 'psychology_result.json', 'other_result.json', 'philosophy_result.json', 'economics_result.json', 'physics_result.json', 'business_result.json', 'engineering_result.json', 'math_result.json', 'health_result.json', 'law_result.json', 'biology_result.json', 'computer science_result.json', 'history_result.json']

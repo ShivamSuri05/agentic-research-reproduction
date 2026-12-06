@@ -1,0 +1,63 @@
+"""Flatten per-category <category>_result.json files into one scorer input file.
+
+Keeps only the keys compute_accuracy.py needs: model_outputs, answer
+(plus question_id/category for traceability). Asserts the scored id set
+equals /workspace/.ssa/subset.json exactly.
+"""
+import glob
+import json
+import os
+import sys
+
+outdir = sys.argv[1]
+outpath = sys.argv[2]
+subset = json.load(open("/workspace/.ssa/subset.json"))["ids"]
+want = set(subset)
+
+records = []
+per_cat = {}
+for path in sorted(glob.glob(os.path.join(outdir, "*_result.json"))):
+    data = json.load(open(path))
+    cat = os.path.basename(path)[: -len("_result.json")]
+    per_cat[cat] = len(data)
+    for e in data:
+        records.append(
+            {
+                "question_id": e["question_id"],
+                "category": e["category"],
+                "answer": e["answer"],
+                "model_outputs": e["model_outputs"],
+            }
+        )
+
+ids = [r["question_id"] for r in records]
+dupes = {i for i in ids if ids.count(i) > 1} if len(ids) != len(set(ids)) else set()
+missing = want - set(ids)
+extra = set(ids) - want
+bad = [
+    r["question_id"]
+    for r in records
+    if r["model_outputs"] in ("MaxTokensExceeded", "Killed by user", "Error")
+    or not isinstance(r["model_outputs"], str)
+    or not r["model_outputs"].strip()
+]
+print("per-category counts:", dict(sorted(per_cat.items())))
+print("total records:", len(records), "unique ids:", len(set(ids)))
+print("duplicates:", sorted(dupes))
+print("missing vs subset.json:", sorted(missing))
+print("extra vs subset.json:", sorted(extra))
+print("failed/empty outputs:", bad)
+assert len(records) == len(want) == 566, (len(records), len(want))
+assert not dupes and not missing and not extra, (dupes, missing, extra)
+assert not bad, bad
+
+# Level-1 extraction-miss count (authors' primary regex)
+import re
+
+l1 = re.compile(r"answer is \(?([A-J])\)?")
+misses = [r["question_id"] for r in records if not l1.search(r["model_outputs"])]
+print("Level-1 extraction misses:", len(misses), misses[:20])
+
+os.makedirs(os.path.dirname(outpath), exist_ok=True)
+json.dump(records, open(outpath, "w"), indent=1)
+print("wrote", outpath)

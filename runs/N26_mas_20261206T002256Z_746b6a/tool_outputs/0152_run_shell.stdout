@@ -1,0 +1,38 @@
+1074:                temperature=0.1,
+1075:                max_tokens=args.max_tokens,
+1076:                top_p=0.95,
+1105:                        if total_tokens > args.max_tokens:
+1107:                                f"Token count {total_tokens} exceeds max_tokens {args.max_tokens}"
+1576:    parser.add_argument("--max_tokens", type=int, default=32768)
+=== streaming_request def ===
+1056:async def streaming_request(
+1057-    client, prompt, input_text, tracker, question_num, stop_event
+1058-):
+1059-    encoding = get_tokenizer()
+1060-    full_messages = [{"role": "user", "content": prompt + input_text}]
+1061-    prompt_tokens = len(encoding.encode(prompt + input_text))
+1062-    total_tokens = prompt_tokens
+1063-    tracker.update_token(question_num, total_tokens)
+1064-    buffer_update_question(question_num, tokens=total_tokens, status="active")
+1065-
+1066-    full_response_parts = []
+1067-    usage_data = None
+1068-    stream = None
+1069-    try:
+1070-        async with asyncio.timeout(3600):
+1071-            stream = await client.chat.completions.create(
+1072-                model=args.model_name,
+1073-                messages=full_messages,
+1074-                temperature=0.1,
+1075-                max_tokens=args.max_tokens,
+1076-                top_p=0.95,
+1077-                stream=True,
+1078-                #                extra_body={"repetition_penalty": 1.05},
+1079-                stream_options={"include_usage": True},
+1080-            )
+1081-            async for chunk in stream:
+1082-                if stop_event.is_set():
+1083-                    raise asyncio.CancelledError("Stop requested")
+1084-                if hasattr(chunk, "usage") and chunk.usage:
+1085-                    usage_data = chunk.usage
+1086-                    continue

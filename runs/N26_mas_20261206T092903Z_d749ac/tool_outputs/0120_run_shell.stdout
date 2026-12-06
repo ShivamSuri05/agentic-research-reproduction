@@ -1,0 +1,57 @@
+total 180
+drwxr-xr-x 5 shivam shivam  4096 Dec  6 10:29 .
+drwxr-xr-x 6 shivam shivam  4096 Dec  6 10:33 ..
+-rw-r--r-- 1 shivam shivam   146 Mar 18  2026 .gitignore
+-rw-r--r-- 1 shivam shivam 11357 Mar 18  2026 LICENSE
+-rw-r--r-- 1 shivam shivam  5993 Mar 18  2026 README.md
+-rw-r--r-- 1 shivam shivam  2041 Mar 18  2026 compute_accuracy.py
+drwxr-xr-x 2 shivam shivam  4096 Mar 18  2026 cot_prompt_lib
+drwxr-xr-x 3 shivam shivam  4096 Dec  6 10:48 eval_results
+-rw-r--r-- 1 shivam shivam 29866 Mar 18  2026 evalshowpro.py
+-rw-r--r-- 1 shivam shivam 13486 Mar 18  2026 evaluate_from_api.py
+-rw-r--r-- 1 shivam shivam 64805 Mar 18  2026 evaluate_from_apiX.py
+-rw-r--r-- 1 shivam shivam 10809 Mar 18  2026 evaluate_from_local.py
+-rw-r--r-- 1 shivam shivam   519 Mar 18  2026 main.py
+-rw-r--r-- 1 shivam shivam   174 Mar 18  2026 requirements.txt
+drwxr-xr-x 3 shivam shivam  4096 Mar 18  2026 scripts
+----
+total 1304
+drwxr-xr-x 4 shivam shivam   4096 Dec  6 11:19 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  6 10:48 ..
+-rw-r--r-- 1 shivam shivam   9133 Dec  6 11:19 CODER_HANDOVER.md
+-rw-r--r-- 1 shivam shivam 112412 Dec  6 11:03 biology_result.json
+-rw-r--r-- 1 shivam shivam    134 Dec  6 11:03 biology_summary.json
+-rw-r--r-- 1 shivam shivam  65478 Dec  6 10:59 business_result.json
+-rw-r--r-- 1 shivam shivam    109 Dec  6 10:59 business_summary.json
+-rw-r--r-- 1 shivam shivam 110781 Dec  6 11:17 chemistry_result.json
+-rw-r--r-- 1 shivam shivam    138 Dec  6 11:17 chemistry_summary.json
+drwxr-xr-x 2 shivam shivam   4096 Dec  6 11:18 code
+-rw-r--r-- 1 shivam shivam  28831 Dec  6 11:14 computer science_result.json
+-rw-r--r-- 1 shivam shivam    143 Dec  6 11:14 computer science_summary.json
+-rw-r--r-- 1 shivam shivam  82831 Dec  6 11:10 economics_result.json
+-rw-r--r-- 1 shivam shivam    136 Dec  6 11:10 economics_summary.json
+-rw-r--r-- 1 shivam shivam 125477 Dec  6 11:18 engineering_result.json
+-rw-r--r-- 1 shivam shivam    116 Dec  6 11:18 engineering_summary.json
+-rw-r--r-- 1 shivam shivam    540 Dec  6 11:18 flatten.log
+-rw-r--r-- 1 shivam shivam  70979 Dec  6 11:09 health_result.json
+-rw-r--r-- 1 shivam shivam    135 Dec  6 11:09 health_summary.json
+-rw-r--r-- 1 shivam shivam  54095 Dec  6 11:06 history_result.json
+-rw-r--r-- 1 shivam shivam    104 Dec  6 11:06 history_summary.json
+-rw-r--r-- 1 shivam shivam 134388 Dec  6 11:00 law_result.json
+-rw-r--r-- 1 shivam shivam    104 Dec  6 11:00 law_summary.json
+-rw-r--r-- 1 shivam shivam  94631 Dec  6 11:12 math_result.json
+-rw-r--r-- 1 shivam shivam    129 Dec  6 11:12 math_summary.json
+-rw-r--r-- 1 shivam shivam  50739 Dec  6 11:07 other_result.json
+-rw-r--r-- 1 shivam shivam    104 Dec  6 11:07 other_summary.json
+-rw-r--r-- 1 shivam shivam   1043 Dec  6 11:18 per_category_level1.json
+-rw-r--r-- 1 shivam shivam  33001 Dec  6 11:15 philosophy_result.json
+-rw-r--r-- 1 shivam shivam    109 Dec  6 11:15 philosophy_summary.json
+-rw-r--r-- 1 shivam shivam 105293 Dec  6 11:14 physics_result.json
+-rw-r--r-- 1 shivam shivam    136 Dec  6 11:14 physics_summary.json
+-rw-r--r-- 1 shivam shivam  99542 Dec  6 11:02 psychology_result.json
+-rw-r--r-- 1 shivam shivam    137 Dec  6 11:02 psychology_summary.json
+-rw-r--r-- 1 shivam shivam   2181 Dec  6 11:18 reproduction_summary.json
+-rw-r--r-- 1 shivam shivam   2954 Dec  6 11:18 rerun_maxtoken.log
+-rw-r--r-- 1 shivam shivam  23269 Dec  6 11:17 run.log
+-rw-r--r-- 1 shivam shivam    343 Dec  6 11:18 score.log
+drwxr-xr-x 2 shivam shivam   4096 Dec  6 11:18 subset_flat

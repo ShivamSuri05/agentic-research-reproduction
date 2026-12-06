@@ -1,0 +1,26 @@
+Level 1 regex========================================
+eval_results_gpt4o_subset_all/model_outputs_GPT-4o(May-2024)_subset566.json 0.7385159010600707
+Level 2 regex========================================
+eval_results_gpt4o_subset_all/model_outputs_GPT-4o(May-2024)_subset566.json 0.7402826855123675
+
+=== result.json ===
+{
+  "schema_version": "1",
+  "paper_id": "N26",
+  "target": {
+    "metric": "Overall accuracy (%) on MMLU-Pro test, pooled (micro) over all 14 subjects, 5-shot CoT, level-1 answer extraction",
+    "paper_value": 72.6,
+    "condition": "GPT-4o (OpenAI, May-2024 API version) = openai/gpt-4o-2024-05-13 via OpenRouter (provider Azure), 5-shot CoT (5 validation demos per subject, 'The answer is (X)'), temperature 0, max_tokens 4000, evaluated on a random 566-example subset (5%, seed 42) of the 12032-row MMLU-Pro test split (/workspace/.ssa/subset.json)",
+    "table_ref": "Table 2 (Models Performance on MMLU-Pro, CoT), row GPT-4o, column Overall"
+  },
+  "reproduced": {
+    "metric": "Overall accuracy (%) on the 566-example subset, pooled over all 14 subjects, level-1 extraction, printed by compute_accuracy.py",
+    "value": 73.8516,
+    "command": "cd /workspace/repo && /workspace/.venv/bin/python compute_accuracy.py eval_results_gpt4o_subset_all",
+    "output_file": "eval_results_gpt4o_subset_all/model_outputs_GPT-4o(May-2024)_subset566.json"
+  },
+  "raw_outputs": [
+    "eval_results_gpt4o_subset/math_result.json",
+    "eval_results_gpt4o_subset/physics_result.json",
+    "eval_results_gpt4o_subset/chemistry_result.json",
+    "eval_results_gpt4o_subset/law_result.json",

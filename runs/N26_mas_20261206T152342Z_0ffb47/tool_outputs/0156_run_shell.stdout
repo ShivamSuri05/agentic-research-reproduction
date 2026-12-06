@@ -1,0 +1,23 @@
+Sun Dec  6 17:40:05 CET 2026
+---
+-rw-r--r-- 1 shivam shivam 1225485 2026-12-06 17:38:04.232403419 +0100 subset_gpt-4o-2024-05-13_5shots_cot_combined/MMLU-Pro_test_subset566_gpt-4o-2024-05-13_5shots_cot_result.json
+-rw-r--r-- 1 shivam shivam 3340298 2026-12-06 17:38:33.002020580 +0100 subset_gpt-4o-2024-05-13_5shots_cot_logs/prompts_566.jsonl
+-rw-r--r-- 1 shivam shivam 2374469 2026-12-06 17:38:33.004305697 +0100 subset_gpt-4o-2024-05-13_5shots_cot_logs/raw_api_responses.jsonl
+--- shipped zip ---
+-rw-r--r-- 1 shivam shivam 6741877 2026-03-18 04:57:33.000000000 +0100 model_outputs_gpt4o(2024-05-13)_5shots.zip
+--- gen log head/tail ---
+already done: 135 todo: 431
+[1] qid=2919 biology pred=J gold=J fin=stop prov=Azure 2.01s
+[2] qid=2963 biology pred=I gold=I fin=stop prov=Azure 2.07s
+[3] qid=2899 biology pred=G gold=G fin=stop prov=Azure 2.48s
+[4] qid=2907 biology pred=E gold=E fin=stop prov=Azure 3.66s
+\[ 1.2 \cdot 
+[429] qid=12180 engineering pred=I gold=H fin=length prov=Azure 14.14s
+[430] qid=12224 engineering pred=A gold=A fin=stop prov=Azure 4.79s
+elapsed 238.7 {'ok': 430, 'fail': 1, 'trunc': 5, 'in_tok': 584434, 'out_tok': 163474}
+FINAL {'ok': 430, 'fail': 1, 'trunc': 5, 'in_tok': 584434, 'out_tok': 163474}
+- Force \( F = 380.0 \, \text{N} \)
+- Distance stretched \( x
+[1] qid=9741 physics pred=F gold=B fin=length prov=Azure 16.19s
+elapsed 16.2 {'ok': 1, 'fail': 0, 'trunc': 1, 'in_tok': 1233, 'out_tok': 4000}
+FINAL {'ok': 1, 'fail': 0, 'trunc': 1, 'in_tok': 1233, 'out_tok': 4000}

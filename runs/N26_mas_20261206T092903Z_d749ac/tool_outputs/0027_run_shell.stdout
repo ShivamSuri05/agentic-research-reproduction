@@ -1,0 +1,172 @@
+import os
+import openai
+from openai import OpenAI
+import anthropic
+import google.generativeai as genai
+import json
+import re
+import random
+from tqdm import tqdm
+import time
+from datasets import load_dataset
+import argparse
+import requests
+from ai21 import AI21Client
+from ai21.models.chat import ChatMessage, ResponseFormat, DocumentSchema, FunctionToolDefinition
+from ai21.models.chat import ToolDefinition, ToolParameters
+
+API_KEY = ""
+random.seed(12345)
+
+def get_client():
+    if args.model_name in ["gpt-4", "gpt-4o", "o1-preview"]:
+        openai.api_key = API_KEY
+        client = openai
+    elif args.model_name in ["deepseek-chat", "deepseek-coder"]:
+        client = OpenAI(api_key=API_KEY, base_url="https://api.deepseek.com/")
+    elif args.model_name in ["gemini-1.5-flash-latest", "gemini-1.5-pro-latest",
+                             "gemini-1.5-flash-8b", "gemini-002-pro", "gemini-002-flash"]:
+        genai.configure(api_key=API_KEY)
+        generation_config = {
+            "temperature": 0.0,
+            "top_p": 1,
+            "max_output_tokens": 4000,
+            "response_mime_type": "text/plain",
+        }
+        safety_settings = [
+            {
+                "category": "HARM_CATEGORY_HARASSMENT",
+                "threshold": "BLOCK_NONE",
+            },
+            {
+                "category": "HARM_CATEGORY_HATE_SPEECH",
+                "threshold": "BLOCK_NONE",
+            },
+            {
+                "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+                "threshold": "BLOCK_NONE",
+            },
+            {
+                "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+                "threshold": "BLOCK_NONE",
+            },
+        ]
+        client = genai.GenerativeModel(
+            model_name=args.model_name,
+            safety_settings=safety_settings,
+            generation_config=generation_config,
+        )
+    elif args.model_name in ["claude-3-opus-20240229", "claude-3-sonnet-20240229"]:
+        client = anthropic.Anthropic(
+            api_key=API_KEY,
+        )
+    elif args.model_name in ["jamba-1.5-large"]:
+        client = AI21Client(api_key=API_KEY)
+    elif args.model_name in ["iask"]:
+        client = {"Authorization": f"Bearer {API_KEY}"}
+    else:
+        client = None
+        print("For other model API calls, please implement the client definition method yourself.")
+    return client
+
+
+def call_api(client, instruction, inputs):
+    start = time.time()
+    if args.model_name in ["gpt-4", "gpt-4o", "deepseek-chat", "deepseek-coder"]:
+        message_text = [{"role": "user", "content": instruction + inputs}]
+        completion = client.chat.completions.create(
+          model=args.model_name,
+          messages=message_text,
+          temperature=0,
+===
+        message = client.messages.create(
+            model=args.model_name,
+            max_tokens=4000,
+            system="",
+            messages=[
+                {"role": "user", "content": instruction + inputs}
+            ],
+            temperature=0.0,
+            top_p=1,
+        )
+        result = message.content[0].text
+    elif args.model_name in ["jamba-1.5-large"]:
+        message_text = [ChatMessage(content=instruction + inputs, role="user")]
+        completion = client.chat.completions.create(
+            model=args.model_name,
+            messages=message_text,
+            documents=[],
+            tools=[],
+            n=1,
+            max_tokens=2048,
+            temperature=0,
+            top_p=1,
+            stop=[],
+            response_format=ResponseFormat(type="text"),
+        )
+        result = completion.choices[0].message.content
+    elif args.model_name in ["iask"]:
+        payload = {
+            "prompt": instruction + inputs,
+            "mode": "truth",
+            "detail_level": "detailed",
+            "stream": False
+        }
+        response = requests.post("https://api.iask.ai/v1/query", headers=client, json=payload, timeout=300)
+        if response.status_code != 200:
+            print("API call failed with status code", response.status_code, response.json())
+            return response.json()["response"]["message"]
+        else:
+            result = response.json()["response"]["message"]
+        return result
+    else:
+        print("For other model API calls, please implement the request method yourself.")
+        result = None
+    print("cost time", time.time() - start)
+    return result
+
+
+def load_mmlu_pro():
+    dataset = load_dataset("TIGER-Lab/MMLU-Pro")
+    test_df, val_df = dataset["test"], dataset["validation"]
+    test_df = preprocess(test_df)
+    val_df = preprocess(val_df)
+    return test_df, val_df
+
+
+def preprocess(test_df):
+    res_df = []
+    for each in test_df:
+        options = []
+        for opt in each["options"]:
+            if opt == "N/A":
+                continue
+            options.append(opt)
+        each["options"] = options
+        res_df.append(each)
+    res = {}
+    for each in res_df:
+        if each["category"] not in res:
+            res[each["category"]] = []
+        res[each["category"]].append(each)
+    return res
+
+
+def format_example(question, options, cot_content=""):
+    if cot_content == "":
+        cot_content = "Let's think step by step."
+    if cot_content.startswith("A: "):
+        cot_content = cot_content[3:]
+    example = "Question: {}\nOptions: ".format(question)
+    choice_map = "ABCDEFGHIJ"
+    for i, opt in enumerate(options):
+        example += "{}. {}\n".format(choice_map[i], opt)
+    if cot_content == "":
+        example += "Answer: "
+    else:
+        example += "Answer: " + cot_content + "\n\n"
+    return example
+
+
+def extract_answer(text):
+    pattern = r"answer is \(?([A-J])\)?"

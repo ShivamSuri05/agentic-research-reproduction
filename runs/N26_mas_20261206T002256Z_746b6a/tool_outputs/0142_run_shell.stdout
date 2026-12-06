@@ -1,0 +1,3 @@
+14
+pooled from scorer per-subject l1: 8737 / 12032 = 72.6147
+individual correct: {'chemistry_result.json': 837, 'psychology_result.json': 632, 'other_result.json': 714, 'philosophy_result.json': 350, 'economics_result.json': 681, 'physics_result.json': 973, 'business_result.json': 626, 'engineering_result.json': 533, 'math_result.json': 1029, 'health_result.json': 592, 'law_result.json': 558, 'biology_result.json': 623, 'computer science_result.json': 322, 'history_result.json': 267}

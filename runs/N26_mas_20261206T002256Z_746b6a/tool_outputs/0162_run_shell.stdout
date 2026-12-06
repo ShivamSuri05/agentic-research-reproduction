@@ -1,0 +1,5 @@
+qids contiguous 0..n-1: False n 12032
+default_rng(42).choice match: False
+RandomState(42).choice match: False
+random.Random(42).sample(qids): False
+random.Random(42).sample(range(11329)): False 566

@@ -1,0 +1,17 @@
+n 566
+l1 unresolved: 9 [3781, 3862, 11608, 11690, 12064, 12180, 7752, 8949, 9741]
+ qid 3781 chemistry gold J l2 None stored pred None
+ qid 3862 chemistry gold J l2 None stored pred None
+ qid 11608 engineering gold H l2 B stored pred B
+ qid 11690 engineering gold H l2 C stored pred C
+ qid 12064 engineering gold B l2 H stored pred H
+ qid 12180 engineering gold H l2 I stored pred I
+ qid 7752 math gold D l2 E stored pred E
+ qid 8949 math gold C l2 None stored pred None
+ qid 9741 physics gold B l2 F stored pred F
+l2 unresolved: 3
+raw l1 exact-match (no random): 422 0.7455830388692579
+raw l2 exact-match (no random): 422 0.7455830388692579
+stored pred match: 422
+l1 with seeded random fallback: 422 0.7455830388692579
+l2 with seeded random fallback: 422 0.7455830388692579

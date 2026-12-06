@@ -1,0 +1,20 @@
+40:API_KEY = ""
+137:    return AsyncOpenAI(api_key=API_KEY, base_url=args.url, timeout=3600.0)
+1056:async def streaming_request(
+1068:    stream = None
+1071:            stream = await client.chat.completions.create(
+1074:                temperature=0.1,
+1075:                max_tokens=args.max_tokens,
+1076:                top_p=0.95,
+1077:                stream=True,
+1079:                stream_options={"include_usage": True},
+1081:            async for chunk in stream:
+1099:                        # Normal streaming update — rate calculation included
+1105:                        if total_tokens > args.max_tokens:
+1107:                                f"Token count {total_tokens} exceeds max_tokens {args.max_tokens}"
+1139:        if stream is not None:
+1141:                await stream.close()
+1225:async def evaluate_subject_async(
+1327:        async def process_one(question_num, each):
+1418:                        response, token_count = await streaming_request(
+1576:    parser.add_argument("--max_tokens", type=int, default=32768)

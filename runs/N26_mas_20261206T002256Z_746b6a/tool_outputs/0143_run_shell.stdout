@@ -1,0 +1,7 @@
+test rows 12032 val rows 70
+val per category: Counter({'math': 5, 'health': 5, 'physics': 5, 'business': 5, 'biology': 5, 'chemistry': 5, 'computer science': 5, 'economics': 5, 'engineering': 5, 'philosophy': 5, 'other': 5, 'history': 5, 'psychology': 5, 'law': 5})
+unique test ids: 12032
+missing from test: []
+mismatch question: 0 answer: 0 options: 0 category: 0
+category distribution in subset: Counter({'math': 59, 'physics': 59, 'chemistry': 54, 'law': 50, 'engineering': 47, 'psychology': 45, 'biology': 45, 'health': 42, 'business': 40, 'economics': 36, 'other': 32, 'history': 20, 'philosophy': 20, 'computer science': 17})
+answer letters: Counter({'B': 71, 'D': 66, 'C': 65, 'A': 59, 'H': 59, 'E': 56, 'J': 54, 'F': 52, 'G': 45, 'I': 39})

@@ -1,0 +1,7 @@
+total 56
+drwxr-xr-x 2 shivam shivam  4096 Dec  6 10:48 .
+drwxr-xr-x 3 shivam shivam  4096 Dec  6 10:48 ..
+-rw-r--r-- 1 shivam shivam 39142 Dec  6 10:49 business_result.json
+-rw-r--r-- 1 shivam shivam   107 Dec  6 10:49 business_summary.json
+-rw-r--r-- 1 shivam shivam  1252 Dec  6 10:48 run.log
+business_summary.json {"business": {"corr": 21.0, "wrong": 4.0, "acc": 0.84}, "total": {"corr": 21.0, "wrong": 4.0, "acc": 0.84}}

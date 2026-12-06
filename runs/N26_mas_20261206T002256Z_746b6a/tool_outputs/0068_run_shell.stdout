@@ -1,0 +1,45 @@
+l1         pooled=72.45 macro=73.06
+    biology             86.75  n=717
+    business            78.45  n=789
+    chemistry           73.85  n=1132
+    computer science    78.29  n=410
+    economics           80.81  n=844
+    engineering         54.90  n=969
+    health              71.88  n=818
+    history             70.34  n=381
+    law                 50.23  n=1101
+    math                76.24  n=1351
+    other               77.27  n=924
+    philosophy          69.94  n=499
+    physics             74.83  n=1299
+    psychology          79.07  n=798
+l2         pooled=74.09 macro=74.79
+    biology             88.01  n=717
+    business            80.99  n=789
+    chemistry           74.12  n=1132
+    computer science    79.02  n=410
+    economics           81.75  n=844
+    engineering         55.11  n=969
+    health              75.79  n=818
+    history             74.28  n=381
+    law                 54.59  n=1101
+    math                77.42  n=1351
+    other               77.60  n=924
+    philosophy          70.34  n=499
+    physics             75.60  n=1299
+    psychology          82.46  n=798
+pred       pooled=72.45 macro=73.06
+    biology             86.75  n=717
+    business            78.45  n=789
+    chemistry           73.85  n=1132
+    computer science    78.29  n=410
+    economics           80.81  n=844
+    engineering         54.90  n=969
+    health              71.88  n=818
+    history             70.34  n=381
+    law                 50.23  n=1101
+    math                76.24  n=1351
+    other               77.27  n=924
+    philosophy          69.94  n=499
+    physics             74.83  n=1299
+    psychology          79.07  n=798

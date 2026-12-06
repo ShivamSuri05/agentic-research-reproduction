@@ -1,0 +1,2 @@
+provider ['Azure'] status 200 -> The answer is (B) | provider field: Azure
+provider None status 200 -> The answer is (B) | provider field: Azure

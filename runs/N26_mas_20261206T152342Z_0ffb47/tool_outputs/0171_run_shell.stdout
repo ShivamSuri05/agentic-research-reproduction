@@ -1,0 +1,7 @@
+3781 fin= length pred= None gold= J len= 8516 attempt= 1 provider= Azure openai/gpt-4o-2024-05-13
+3862 fin= length pred= None gold= J len= 6999 attempt= 1 provider= Azure openai/gpt-4o-2024-05-13
+8949 fin= stop pred= None gold= C len= 2529 attempt= 1 provider= Azure openai/gpt-4o-2024-05-13
+9741 fin= length pred= F gold= B len= 12558 attempt= 1 provider= Azure openai/gpt-4o-2024-05-13
+11690 fin= length pred= C gold= H len= 9091 attempt= 1 provider= Azure openai/gpt-4o-2024-05-13
+12064 fin= length pred= H gold= B len= 9587 attempt= 1 provider= Azure openai/gpt-4o-2024-05-13
+12180 fin= length pred= I gold= H len= 9282 attempt= 1 provider= Azure openai/gpt-4o-2024-05-13

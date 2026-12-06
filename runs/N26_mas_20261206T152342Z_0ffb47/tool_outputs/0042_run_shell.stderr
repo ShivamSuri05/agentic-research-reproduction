@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+  File "<stdin>", line 10, in <genexpr>
+AttributeError: 'str' object has no attribute 'get'

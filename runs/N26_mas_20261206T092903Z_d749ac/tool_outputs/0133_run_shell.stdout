@@ -1,0 +1,142 @@
+1075:                max_tokens=args.max_tokens,
+1108:                        if total_tokens > args.max_tokens:
+1110:                                f"Token count {total_tokens} exceeds max_tokens {args.max_tokens}"
+1261:        rerun_maxtoken = getattr(args, "rerun_maxtoken", False)
+1265:        if rerun_maxtoken:
+1293:                if (rerun_maxtoken or rerun_unknown) and each[
+1337:            rerun_mode_maxtoken = getattr(args, "rerun_maxtoken", False)
+1579:    parser.add_argument("--max_tokens", type=int, default=32768)
+1583:        "--rerun-maxtoken",
+1594:    args = parser.parse_args()
+1624:    if args.rerun_maxtoken:
+1626:            "[yellow]--rerun-maxtoken enabled: will retry questions that previously failed with MaxTokensExceeded[/yellow]"
+====
+        else:
+            if running_tasks:
+                await asyncio.wait(running_tasks)
+
+        tracker.render_screen()
+    # Live context exits here — screen restored
+
+
+# -------------------------------------------------------------------------
+# Main Entry Point
+# -------------------------------------------------------------------------
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output_dir", "-o", type=str, default="eval_results/")
+    parser.add_argument("--model_name", "-m", type=str, default="local")
+    parser.add_argument("--assigned_subjects", "-a", type=str, default="all")
+    parser.add_argument("--url", "-u", type=str, default="http://127.0.0.1:8080/")
+    parser.add_argument("--num_workers", "-n", type=int, default=4)
+    parser.add_argument("--retry", "-r", type=int, default=3)
+    parser.add_argument("--max_tokens", type=int, default=32768)
+    parser.add_argument("--retry_wrong", type=int, default=0)
+    parser.add_argument("--save-thinking", action="store_true", default=False)
+    parser.add_argument(
+        "--rerun-maxtoken",
+        action="store_true",
+        default=False,
+        help="Rerun questions that previously failed with MaxTokensExceeded",
+    )
+    parser.add_argument(
+        "--rerun-unknown",
+        action="store_true",
+        default=False,
+        help="Rerun questions where prediction was Unknown (no answer extracted)",
+    )
+    args = parser.parse_args()
+
+    assigned_subjects = (
+        [] if args.assigned_subjects == "all" else args.assigned_subjects.split(",")
+    )
+    os.makedirs(args.output_dir, exist_ok=True)
+
+    test_df, dev_df = load_mmlu_pro()
+    # CODER PATCH: restrict the test split to the user-mandated subset ids
+    _subset_path = os.environ.get(
+        "MMLUPRO_SUBSET_JSON", "/workspace/.ssa/subset.json"
+    )
+    with open(_subset_path) as _f:
+        _subset_ids = set(json.load(_f)["ids"])
+    _before = sum(len(v) for v in test_df.values())
+    _found = set()
+    for _cat in list(test_df.keys()):
+        _kept = [e for e in test_df[_cat] if e["question_id"] in _subset_ids]
+        _found.update(e["question_id"] for e in _kept)
+        test_df[_cat] = _kept
+    _after = sum(len(v) for v in test_df.values())
+    console.print(
+        f"Subset filter: {_before} -> {_after} test questions "
+        f"({len(_found)}/{len(_subset_ids)} subset ids found)"
+    )
+    assert _found == _subset_ids, sorted(_subset_ids - _found)[:20]
+    if not assigned_subjects:
+        assigned_subjects = list(test_df.keys())
+
+    console.print(f"Assigned subjects: {', '.join(assigned_subjects)}")
+    if args.rerun_maxtoken:
+        console.print(
+            "[yellow]--rerun-maxtoken enabled: will retry questions that previously failed with MaxTokensExceeded[/yellow]"
+        )
+    if args.rerun_unknown:
+        console.print(
+            "[yellow]--rerun-unknown enabled: will retry questions where prediction was Unknown[/yellow]"
+        )
+
+    try:
+        import uvloop
+
+        uvloop.install()
+        console.print("Using uvloop")
+    except ImportError:
+        pass
+
+    for subject in assigned_subjects:
+        if GLOBAL_QUIT_REQUESTED:
+            console.print("\n[red]Evaluation terminated by user[/red]")
+            break
+
+        test_data = test_df[subject]
+        output_res_path = os.path.join(args.output_dir, f"{subject}_result.json")
+        total_q = len(test_data)
+        SCROLL_OFFSET = 0
+        AUTO_SCROLL = True
+
+        try:
+            asyncio.run(
+                evaluate_subject_async(
+                    subject,
+                    test_data,
+                    dev_df,
+                    output_res_path,
+                    total_q,
+                    args.num_workers,
+                )
+            )
+        except KeyboardInterrupt:
+            console.print("\n[red]Interrupted by user[/red]")
+            GLOBAL_QUIT_REQUESTED = True
+            break
+        except Exception as e:
+            console.print(f"\nError processing {subject}: {e}", style="red")
+            import traceback
+
+            traceback.print_exc()
+            continue
+
+        summary_path = os.path.join(args.output_dir, f"{subject}_summary.json")
+        if os.path.exists(summary_path):
+            try:
+                with open(summary_path, "r") as f:
+                    summary = json.load(f)
+                    if "total" in summary:
+                        acc = summary["total"]["acc"] * 100
+                        corr = int(summary["total"]["corr"])
+                        wrong = int(summary["total"]["wrong"])
+                        console.print(
+                            f"\n  [bold]Final Accuracy for {subject}: "
+                            f"{acc:.2f}% ({corr}/{corr + wrong})[/bold]"
+                        )
+            except Exception:
+                pass

@@ -1,0 +1,6 @@
+{"question_id": 11696, "attempt": 1, "error": "APIStatusError('Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.')"}
+{"question_id": 12224, "attempt": 1, "error": "APIStatusError('Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.')"}
+{"question_id": 9741, "attempt": 6, "error": "APIStatusError('Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.')"}
+{"question_id": 12251, "attempt": 1, "error": "APIStatusError('Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.')"}
+{"question_id": 12224, "attempt": 2, "error": "APIStatusError('Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.')"}
+missing: {9741}

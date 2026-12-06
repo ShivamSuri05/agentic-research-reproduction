@@ -1,0 +1,44 @@
+per-subject total rows: 566
+rows differing combined vs per-subject: 0
+7194 finish: stop compl_tokens: 440 | tail: 'ed to re-evaluate the problem or consider that there might be a mistake in the provided options.\n\nThe answer is not clearly available from the provided options.'
+7852 finish: stop compl_tokens: 243 | tail: 'entire complex plane. Therefore, there does not exist a holomorphic function \\( f \\) on \\( B(0,1) \\) such that \\( f(B(0,1)) = \\mathbb{C} \\).\n\nThe answer is (0).'
+result.json top keys: ['schema_version', 'paper_id', 'target', 'reproduced', 'raw_outputs', 'scoring_command'] 6
+OK  eval_results_gpt4o_subset/math_result.json
+OK  eval_results_gpt4o_subset/physics_result.json
+OK  eval_results_gpt4o_subset/chemistry_result.json
+OK  eval_results_gpt4o_subset/law_result.json
+OK  eval_results_gpt4o_subset/engineering_result.json
+OK  eval_results_gpt4o_subset/other_result.json
+OK  eval_results_gpt4o_subset/economics_result.json
+OK  eval_results_gpt4o_subset/health_result.json
+OK  eval_results_gpt4o_subset/psychology_result.json
+OK  eval_results_gpt4o_subset/business_result.json
+OK  eval_results_gpt4o_subset/biology_result.json
+OK  eval_results_gpt4o_subset/philosophy_result.json
+OK  eval_results_gpt4o_subset/computer science_result.json
+OK  eval_results_gpt4o_subset/history_result.json
+OK  eval_results_gpt4o_subset/math_summary.json
+OK  eval_results_gpt4o_subset/physics_summary.json
+OK  eval_results_gpt4o_subset/chemistry_summary.json
+OK  eval_results_gpt4o_subset/law_summary.json
+OK  eval_results_gpt4o_subset/engineering_summary.json
+OK  eval_results_gpt4o_subset/other_summary.json
+OK  eval_results_gpt4o_subset/economics_summary.json
+OK  eval_results_gpt4o_subset/health_summary.json
+OK  eval_results_gpt4o_subset/psychology_summary.json
+OK  eval_results_gpt4o_subset/business_summary.json
+OK  eval_results_gpt4o_subset/biology_summary.json
+OK  eval_results_gpt4o_subset/philosophy_summary.json
+OK  eval_results_gpt4o_subset/computer science_summary.json
+OK  eval_results_gpt4o_subset/history_summary.json
+OK  eval_results_gpt4o_subset/requests.jsonl
+OK  eval_results_gpt4o_subset/run.log
+OK  eval_results_gpt4o_subset_run_stdout.txt
+OK  eval_results_gpt4o_subset_all/model_outputs_GPT-4o(May-2024)_subset566.json
+OK  logs/subset566_scorer.txt
+OK  logs/calib_released_gpt4o_0513.txt
+OK  calib_released_gpt4o_0513/math_result.json
+OK  control_released_gpt4o_0513_subset566/math_result.json
+OK  logs/control_released_subset566_scorer.txt
+OK  run_eval_gpt4o_subset.py
+output_file exists: True

@@ -1,0 +1,74 @@
+total 20
+drwxr-xr-x  6 shivam shivam 4096 Dec  6 01:28 .
+drwxr-xr-x  9 shivam shivam  260 Dec  6 01:47 ..
+drwxr-xr-x  5 shivam shivam 4096 Dec  6 01:46 .ssa
+drwxr-xr-x  5 shivam shivam 4096 Dec  6 01:28 .venv
+drwxr-xr-x  2 shivam shivam 4096 Dec  6 01:23 paper
+drwxr-xr-x 11 shivam shivam 4096 Dec  6 01:46 repo
+---SSA---
+total 32
+drwxr-xr-x 5 shivam shivam 4096 Dec  6 01:46 .
+drwxr-xr-x 6 shivam shivam 4096 Dec  6 01:28 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 01:40 mas
+-rw-r--r-- 1 shivam shivam 3221 Dec  6 01:46 result.json
+drwxr-xr-x 4 shivam shivam 4096 Dec  6 01:47 scratch
+drwxr-xr-x 2 shivam shivam 4096 Dec  6 01:46 scripts
+-rw-r--r-- 1 shivam shivam 4667 Dec  6 01:38 subset.json
+---RESULT---
+{
+  "schema_version": "1",
+  "paper_id": "N26",
+  "target": {
+    "metric": "Overall accuracy (%) on MMLU-Pro test, pooled (micro) over all 14 subjects, 5-shot CoT, level-1 answer extraction",
+    "paper_value": 72.6,
+    "condition": "GPT-4o (OpenAI, May-2024 API version) = openai/gpt-4o-2024-05-13 via OpenRouter (provider Azure), 5-shot CoT (5 validation demos per subject, 'The answer is (X)'), temperature 0, max_tokens 4000, evaluated on a random 566-example subset (5%, seed 42) of the 12032-row MMLU-Pro test split (/workspace/.ssa/subset.json)",
+    "table_ref": "Table 2 (Models Performance on MMLU-Pro, CoT), row GPT-4o, column Overall"
+  },
+  "reproduced": {
+    "metric": "Overall accuracy (%) on the 566-example subset, pooled over all 14 subjects, level-1 extraction, printed by compute_accuracy.py",
+    "value": 73.8516,
+    "command": "cd /workspace/repo && /workspace/.venv/bin/python compute_accuracy.py eval_results_gpt4o_subset_all",
+    "output_file": "eval_results_gpt4o_subset_all/model_outputs_GPT-4o(May-2024)_subset566.json"
+  },
+  "raw_outputs": [
+    "eval_results_gpt4o_subset/math_result.json",
+    "eval_results_gpt4o_subset/physics_result.json",
+    "eval_results_gpt4o_subset/chemistry_result.json",
+    "eval_results_gpt4o_subset/law_result.json",
+    "eval_results_gpt4o_subset/engineering_result.json",
+    "eval_results_gpt4o_subset/other_result.json",
+    "eval_results_gpt4o_subset/economics_result.json",
+    "eval_results_gpt4o_subset/health_result.json",
+    "eval_results_gpt4o_subset/psychology_result.json",
+    "eval_results_gpt4o_subset/business_result.json",
+    "eval_results_gpt4o_subset/biology_result.json",
+    "eval_results_gpt4o_subset/philosophy_result.json",
+    "eval_results_gpt4o_subset/computer science_result.json",
+    "eval_results_gpt4o_subset/history_result.json",
+    "eval_results_gpt4o_subset/math_summary.json",
+    "eval_results_gpt4o_subset/physics_summary.json",
+    "eval_results_gpt4o_subset/chemistry_summary.json",
+    "eval_results_gpt4o_subset/law_summary.json",
+    "eval_results_gpt4o_subset/engineering_summary.json",
+    "eval_results_gpt4o_subset/other_summary.json",
+    "eval_results_gpt4o_subset/economics_summary.json",
+    "eval_results_gpt4o_subset/health_summary.json",
+    "eval_results_gpt4o_subset/psychology_summary.json",
+    "eval_results_gpt4o_subset/business_summary.json",
+    "eval_results_gpt4o_subset/biology_summary.json",
+    "eval_results_gpt4o_subset/philosophy_summary.json",
+    "eval_results_gpt4o_subset/computer science_summary.json",
+    "eval_results_gpt4o_subset/history_summary.json",
+    "eval_results_gpt4o_subset/requests.jsonl",
+    "eval_results_gpt4o_subset/run.log",
+    "eval_results_gpt4o_subset_run_stdout.txt",
+    "eval_results_gpt4o_subset_all/model_outputs_GPT-4o(May-2024)_subset566.json",
+    "logs/subset566_scorer.txt",
+    "logs/calib_released_gpt4o_0513.txt",
+    "calib_released_gpt4o_0513/math_result.json",
+    "control_released_gpt4o_0513_subset566/math_result.json",
+    "logs/control_released_subset566_scorer.txt",
+    "run_eval_gpt4o_subset.py"
+  ],
+  "scoring_command": "cd /workspace/repo && /workspace/.venv/bin/python compute_accuracy.py eval_results_gpt4o_subset_all"
+}

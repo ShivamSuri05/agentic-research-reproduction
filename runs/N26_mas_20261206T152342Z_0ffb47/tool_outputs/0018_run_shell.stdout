@@ -1,0 +1,108 @@
+
+        tracker.render_screen()
+    # Live context exits here — screen restored
+
+
+# -------------------------------------------------------------------------
+# Main Entry Point
+# -------------------------------------------------------------------------
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output_dir", "-o", type=str, default="eval_results/")
+    parser.add_argument("--model_name", "-m", type=str, default="local")
+    parser.add_argument("--assigned_subjects", "-a", type=str, default="all")
+    parser.add_argument("--url", "-u", type=str, default="http://127.0.0.1:8080/")
+    parser.add_argument("--num_workers", "-n", type=int, default=4)
+    parser.add_argument("--retry", "-r", type=int, default=3)
+    parser.add_argument("--max_tokens", type=int, default=32768)
+    parser.add_argument("--retry_wrong", type=int, default=0)
+    parser.add_argument("--save-thinking", action="store_true", default=False)
+    parser.add_argument(
+        "--rerun-maxtoken",
+        action="store_true",
+        default=False,
+        help="Rerun questions that previously failed with MaxTokensExceeded",
+    )
+    parser.add_argument(
+        "--rerun-unknown",
+        action="store_true",
+        default=False,
+        help="Rerun questions where prediction was Unknown (no answer extracted)",
+    )
+    args = parser.parse_args()
+
+    assigned_subjects = (
+        [] if args.assigned_subjects == "all" else args.assigned_subjects.split(",")
+    )
+    os.makedirs(args.output_dir, exist_ok=True)
+
+    test_df, dev_df = load_mmlu_pro()
+    if not assigned_subjects:
+        assigned_subjects = list(test_df.keys())
+
+    console.print(f"Assigned subjects: {', '.join(assigned_subjects)}")
+    if args.rerun_maxtoken:
+        console.print(
+            "[yellow]--rerun-maxtoken enabled: will retry questions that previously failed with MaxTokensExceeded[/yellow]"
+        )
+    if args.rerun_unknown:
+        console.print(
+            "[yellow]--rerun-unknown enabled: will retry questions where prediction was Unknown[/yellow]"
+        )
+
+    try:
+        import uvloop
+
+        uvloop.install()
+        console.print("Using uvloop")
+    except ImportError:
+        pass
+
+    for subject in assigned_subjects:
+        if GLOBAL_QUIT_REQUESTED:
+            console.print("\n[red]Evaluation terminated by user[/red]")
+            break
+
+        test_data = test_df[subject]
+        output_res_path = os.path.join(args.output_dir, f"{subject}_result.json")
+        total_q = len(test_data)
+        SCROLL_OFFSET = 0
+        AUTO_SCROLL = True
+
+        try:
+            asyncio.run(
+                evaluate_subject_async(
+                    subject,
+                    test_data,
+                    dev_df,
+                    output_res_path,
+                    total_q,
+                    args.num_workers,
+                )
+            )
+        except KeyboardInterrupt:
+            console.print("\n[red]Interrupted by user[/red]")
+            GLOBAL_QUIT_REQUESTED = True
+            break
+        except Exception as e:
+            console.print(f"\nError processing {subject}: {e}", style="red")
+            import traceback
+
+            traceback.print_exc()
+            continue
+
+        summary_path = os.path.join(args.output_dir, f"{subject}_summary.json")
+        if os.path.exists(summary_path):
+            try:
+                with open(summary_path, "r") as f:
+                    summary = json.load(f)
+                    if "total" in summary:
+                        acc = summary["total"]["acc"] * 100
+                        corr = int(summary["total"]["corr"])
+                        wrong = int(summary["total"]["wrong"])
+                        console.print(
+                            f"\n  [bold]Final Accuracy for {subject}: "
+                            f"{acc:.2f}% ({corr}/{corr + wrong})[/bold]"
+                        )
+            except Exception:
+                pass

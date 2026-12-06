@@ -1,0 +1,63 @@
+1
+sk-or-v1
+---
+# CODER handover — N26 / GPT-4o (May 2024 API version), MMLU-Pro 5-shot CoT
+
+## Measured value
+**73.8516 %** (418/566) — printed by the authors' `compute_accuracy.py`, "Level 1 regex" block.
+Level 2 block printed the identical 0.7385159010600707.
+Paper value (Table 2, "Models Performance on MMLU-Pro, CoT", GPT-4o, Overall) = **72.6** → +1.25 pt,
+inside the subset's 95% CI (70.23–77.47, SE 1.85 pt).
+
+Runner-side pred-based accuracy (different extractor, reference only): 73.59 %.
+
+## Scoring command (run from /workspace/repo)
+```
+cd /workspace/repo && /workspace/.venv/bin/python compute_accuracy.py /workspace/repo/eval_results/MMLU_Pro_GPT-4o_May2024_API/subset_flat
+```
+Output (eval_results/MMLU_Pro_GPT-4o_May2024_API/score.log):
+```
+Level 1 regex========================================
+.../subset_flat/gpt4o_may2024_subset566.json 0.7385159010600707
+Level 2 regex========================================
+.../subset_flat/gpt4o_may2024_subset566.json 0.7385159010600707
+```
+Re-running gives a byte-identical log (deterministic).
+
+## Generation command
+```
+cd /workspace/repo && MMLUPRO_SUBSET_JSON=/workspace/.ssa/subset.json \
+  /workspace/.venv/bin/python /workspace/.ssa/scratch/coder/evaluate_openrouter.py \
+  --url https://openrouter.ai/api/v1 -m openai/gpt-4o-2024-05-13 -n 8 \
+  -o /workspace/repo/eval_results/MMLU_Pro_GPT-4o_May2024_API \
+  --retry 2 --max_tokens 4096 --retry_wrong 0 -a all < /dev/null \
+  > /workspace/repo/eval_results/MMLU_Pro_GPT-4o_May2024_API/run.log 2>&1
+```
+Max-token re-run (authors' own flag): same command with `-n 2 --rerun-maxtoken`, logged to `rerun_maxtoken.log`.
+
+## Validation performed
+- Scored id set == /workspace/.ssa/subset.json exactly: 566 unique, 0 dupes, 0 extras, 0 missing.
+- Gold `answer` + `category` re-checked against TIGER-Lab/MMLU-Pro test split for all 566: 0 mismatches.
+- 0 empty model_outputs; 0 MaxTokensExceeded / Killed / Error in the scored file.
+- Level-1 extraction misses: 5 (qids 11608, 7752, 10131, 10156, 2178 — model answered
+  "(None of the provided options match…)" style; random fallback applied, all 5 wrong).
+- run.log contains only 10 benign "RuntimeError: Event loop is closed" teardown warnings; no failed questions.
+
+## Level-1 per category (subset; NOT comparable to Table 2 per-category)
+math 51/59 86.44 | physics 46/59 77.97 | chemistry 40/54 74.07 | law 23/50 46.00 |
+engineering 21/47 44.68 | biology 42/45 93.33 | psychology 38/45 84.44 | health 29/42 69.05 |
+business 33/40 82.50 | economics 30/36 83.33 | other 24/32 75.00 | history 18/20 90.00 |
+philosophy 13/20 65.00 | computer science 10/17 58.82
+
+## result.json the evaluator should write
+I could not write /workspace/.ssa/result.json (tool: "written by the evaluator only"). Exact contents:
+
+```json
+{
+  "schema_version": "1",
+  "paper_id": "N26",
+  "target": {
+    "metric": "Overall accuracy (%) on MMLU-Pro, 5-shot CoT, authors' primary (Level-1) answer-extraction regex",
+    "paper_value": 72.6,
+    "condition": "GPT-4o (May 2024 API version), 5-shot CoT, per-category prompt = instruction sentence + 5 validation exemplars (cot_content) + test question; one user message; temperature 0.1, top_p 0.95, max_tokens 4096; OpenRouter openai/gpt-4o-2024-05-13 pinned to provider Azure (only=['azure'], allow_fallbacks=False); evaluated on the user-mandated 566-id subset from /workspace/.ssa/subset.json (seed 42)",
+    "table_ref": "Table 2 'Models Performance on MMLU-Pro, CoT', row GPT-4o, column Overall (also Table 3 CoT=72.6, Fig. 4, Sec. 5.1)"

@@ -1,0 +1,10 @@
+selected entries found in archived outputs: 566
+archived-output subset acc (pred-based): 74.38
+Level 2 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/subset_archived_gpt4o.json 0.7667844522968198
+
+Level 1 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/history_5shots.json 0.6981627296587927
+Level 2 regex========================================
+/workspace/.ssa/scratch/planner/scoretest/history_5shots.json 0.7427821522309711
+

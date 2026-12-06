@@ -1,0 +1,4 @@
+137:    return AsyncOpenAI(api_key=API_KEY, base_url=args.url, timeout=3600.0)
+1072:                model=args.model_name,
+1574:    parser.add_argument("--model_name", "-m", type=str, default="local")
+1576:    parser.add_argument("--url", "-u", type=str, default="http://127.0.0.1:8080/")

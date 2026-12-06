@@ -1,0 +1,8 @@
+exit=0
+[1] qid=9741 physics pred=F gold=B fin=length prov=Azure 16.19s
+elapsed 16.2 {'ok': 1, 'fail': 0, 'trunc': 1, 'in_tok': 1233, 'out_tok': 4000}
+FINAL {'ok': 1, 'fail': 0, 'trunc': 1, 'in_tok': 1233, 'out_tok': 4000}
+566 gen/raw_responses.jsonl
+{"question_id": 9741, "attempt": 6, "error": "APIStatusError('Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.')"}
+{"question_id": 12251, "attempt": 1, "error": "APIStatusError('Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.')"}
+{"question_id": 12224, "attempt": 2, "error": "APIStatusError('Error code: 402 - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.')"}

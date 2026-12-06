@@ -1,0 +1,54 @@
+allentries = [recs[qid] and {
+    "question_id": recs[qid]["question_id"],
+    "question": recs[qid]["question"],
+    "options": recs[qid]["options"],
+    "answer": recs[qid]["answer"],
+    "answer_index": recs[qid]["answer_index"],
+    "cot_content": recs[qid]["cot_content"],
+    "category": recs[qid]["category"],
+    "src": recs[qid]["src"],
+    "pred": recs[qid]["pred"],
+    "model_outputs": recs[qid]["response"],
+} for qid in ids]
+COMB = "/workspace/repo/eval_results/subset_gpt-4o-2024-05-13_5shots_cot_combined"
+os.makedirs(COMB, exist_ok=True)
+for f in glob.glob(COMB + "/*"):
+    os.remove(f)
+with open(os.path.join(COMB, "MMLU-Pro_test_subset566_gpt-4o-2024-05-13_5shots_cot_result.json"), "w") as fo:
+    json.dump(allentries, fo)
+
+# combined summary via authors' code
+_, tot_rec = E.update_result(os.path.join(COMB, "MMLU-Pro_test_subset566_gpt-4o-2024-05-13_5shots_cot_result.json"))
+E.save_summary(tot_rec, os.path.join(LOG, "combined_summary.json"))
+print("combined summary:", json.dumps(tot_rec.get("total")))
+
+# diagnostics: unresolved predictions, truncations, usage
+unres = [e for e in allentries if e["pred"] is None]
+print("unresolved (pred None):", len(unres), [e["question_id"] for e in unres])
+raw = [json.loads(l) for l in open(RAW)]
+trunc = [r["question_id"] for r in raw if r.get("finish_reason") == "length"]
+print("truncated (finish_reason=length):", len(trunc), trunc)
+provs = set(r.get("provider") for r in raw)
+print("providers:", provs)
+print("models:", set(r.get("model_returned") for r in raw))
+in_tok = sum((r["usage"] or {}).get("prompt_tokens", 0) for r in raw)
+out_tok = sum((r["usage"] or {}).get("completion_tokens", 0) for r in raw)
+cost = sum((r["usage"] or {}).get("cost", 0) or 0 for r in raw)
+print("tokens in/out: %d / %d  cost $%.3f" % (in_tok, out_tok, cost))
+
+# direct accuracy from stored preds (sanity check only)
+correct = sum(1 for e in allentries if e["pred"] == e["answer"])
+print("stored-pred accuracy: %d/%d = %.2f%%" % (correct, len(allentries), 100 * correct / len(allentries)))
+
+json.dump({
+    "n_scored": len(allentries),
+    "n_missing": len(missing),
+    "unresolved_ids": [e["question_id"] for e in unres],
+    "truncated_ids": trunc,
+    "providers": sorted(p for p in provs if p),
+    "models_returned": sorted(m for m in set(r.get("model_returned") for r in raw) if m),
+    "tokens_in": in_tok, "tokens_out": out_tok, "cost_usd": round(cost, 4),
+    "stored_pred_accuracy_pct": 100 * correct / len(allentries),
+    "summary_total": tot_rec.get("total"),
+}, open(os.path.join(LOG, "diagnostics.json"), "w"), indent=2)
+print("done")

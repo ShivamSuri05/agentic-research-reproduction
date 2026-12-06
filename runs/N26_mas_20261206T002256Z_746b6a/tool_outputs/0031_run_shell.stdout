@@ -1,0 +1,13 @@
+HOME=/tmp
+LANG=C.UTF-8
+PATH=/usr/local/bin:/usr/bin:/bin
+PWD=/workspace
+SHLVL=1
+TMPDIR=/tmp
+_=/usr/bin/printenv
+---
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 01:26 .
+drwxr-xr-x 5 shivam shivam 4096 Dec  6 01:26 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 01:26 scratch
+/workspace/.ssa

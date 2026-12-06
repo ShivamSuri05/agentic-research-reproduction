@@ -1,0 +1,5 @@
+records 566
+providers Counter({'Azure': 566})
+models Counter({None: 566})
+unique ids 566
+keys ['question_id', 'category', 'answer', 'answer_index', 'options', 'question', 'cot_content', 'src', 'response', 'raw_response', 'finish_reason', 'provider', 'model_returned', 'usage', 'attempt', 'elapsed_s', 'pred']

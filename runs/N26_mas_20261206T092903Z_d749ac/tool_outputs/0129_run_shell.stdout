@@ -1,0 +1,11 @@
+143:def load_mmlu_pro():
+161:def format_example(question, options, cot_content=""):
+162:    if not cot_content:
+163:        cot_content = "Let's think step by step."
+164:    if cot_content.startswith("A: "):
+165:        cot_content = cot_content[3:]
+170:    if cot_content:
+171:        example += f"Answer: {cot_content}\n\n"
+1407:                        f"Think step by step and then output the answer in the format of "
+1408:                        f'"The answer is (X)" at the end.\n\n'
+1412:                            ex["question"], ex["options"], ex["cot_content"]

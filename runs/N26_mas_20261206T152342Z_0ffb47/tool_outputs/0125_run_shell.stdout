@@ -1,0 +1,6 @@
+exit=0
+Level 1 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot_combined/MMLU-Pro_test_subset566_gpt-4o-2024-05-13_5shots_cot_result.json 0.7455830388692579
+Level 2 regex========================================
+eval_results/subset_gpt-4o-2024-05-13_5shots_cot_combined/MMLU-Pro_test_subset566_gpt-4o-2024-05-13_5shots_cot_result.json 0.7455830388692579
+

@@ -1,0 +1,33 @@
+/workspace/.ssa:
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 16:27 .
+drwxr-xr-x 6 shivam shivam 4096 Dec  6 16:28 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 16:27 scratch
+
+/workspace/.ssa/scratch:
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 16:27 .
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 16:27 ..
+drwxr-xr-x 4 shivam shivam 4096 Dec  6 16:35 planner
+
+/workspace/.ssa/scratch/planner:
+total 932
+drwxr-xr-x 4 shivam shivam   4096 Dec  6 16:35 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  6 16:27 ..
+-rw-r--r-- 1 shivam shivam    996 Dec  6 16:28 check_acc.py
+-rw-r--r-- 1 shivam shivam  11570 Dec  6 16:29 ids.txt
+-rw-r--r-- 1 shivam shivam 917270 Dec  6 16:27 models.json
+drwxr-xr-x 2 shivam shivam   4096 Dec  6 16:35 probe
+-rw-r--r-- 1 shivam shivam   1802 Dec  6 16:31 score_probe.py
+drwxr-xr-x 2 shivam shivam   4096 Dec  6 16:27 z
+
+/workspace/.ssa/scratch/planner/probe:
+total 28788
+drwxr-xr-x 2 shivam shivam     4096 Dec  6 16:35 .
+drwxr-xr-x 4 shivam shivam     4096 Dec  6 16:35 ..
+-rw-r--r-- 1 shivam shivam 29470121 Dec  6 16:35 gpt4o_2024-05-13_cot_result.json
+
+/workspace/.ssa/scratch/planner/z:
+total 8
+drwxr-xr-x 2 shivam shivam 4096 Dec  6 16:27 .
+drwxr-xr-x 4 shivam shivam 4096 Dec  6 16:35 ..

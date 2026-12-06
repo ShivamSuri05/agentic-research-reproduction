@@ -1,0 +1,8 @@
+== openai/gpt-4o
+OpenAI: GPT-4o
+  Azure {'prompt': '0.0000025', 'completion': '0.00001', 'discount': 0}
+  OpenAI {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125', 'discount': 0}
+== openai/gpt-4o-2024-08-06
+OpenAI: GPT-4o (2024-08-06)
+  Azure {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125', 'discount': 0}
+  OpenAI {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125', 'discount': 0}

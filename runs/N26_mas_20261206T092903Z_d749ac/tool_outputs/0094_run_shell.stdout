@@ -1,0 +1,14 @@
+total 56
+drwxr-xr-x 2 shivam shivam  4096 Dec  6 10:48 .
+drwxr-xr-x 3 shivam shivam  4096 Dec  6 10:48 ..
+-rw-r--r-- 1 shivam shivam 39142 Dec  6 10:49 business_result.json
+-rw-r--r-- 1 shivam shivam   107 Dec  6 10:49 business_summary.json
+-rw-r--r-- 1 shivam shivam  1252 Dec  6 10:48 run.log
+:00<?, ? examples/s]Generating test split: 100%|██████████| 12032/12032 [00:00<00:00, 134563.08 examples/s]
+Generating validation split:   0%|          | 0/70 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 70/70 [00:00<00:00, 19964.73 examples/s]
+Subset filter: 12032 -> 566 test questions (566/566 subset ids found)
+Assigned subjects: business, law, psychology, biology, chemistry, history, 
+other, health, economics, math, physics, computer science, philosophy, 
+engineering
+
+Terminal not available - running in non-interactive mode

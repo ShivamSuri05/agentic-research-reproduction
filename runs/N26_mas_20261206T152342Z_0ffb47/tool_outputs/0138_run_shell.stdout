@@ -1,0 +1,187 @@
+import glob
+import sys
+import json
+import re
+import random
+
+assert len(sys.argv) > 1, 'You need to pass the directory'
+path = sys.argv[1]
+random.seed(12345)
+
+
+def extract_answer(text, level):
+    if level == 'l1':
+        pattern = r"answer is \(?([A-J])\)?"
+        match = re.search(pattern, text)
+        if match:
+            return match.group(1)
+        else:
+            return None
+    elif level == 'l2':
+        pattern = r"answer is \(?([A-J])\)?"
+        match = re.search(pattern, text)
+        if match:
+            return match.group(1)
+        else:
+            return extract_again(text)
+
+
+def extract_again(text):
+    match = re.search(r'.*[aA]nswer:\s*([A-J])', text)
+    if match:
+        return match.group(1)
+    else:
+        return extract_final(text)
+    
+
+def extract_final(text):
+    pattern = r"\b[A-J]\b(?!.*\b[A-J]\b)"
+    match = re.search(pattern, text, re.DOTALL)
+    if match:
+        return match.group(0)
+    else:
+        return None
+
+
+for name in glob.glob(path + '/*'):
+    print('Level 1 regex' + '==' * 20)
+    succ, fail = 0, 0
+    with open(name, 'r') as f:
+        entries = json.load(f)
+        for e in entries:
+            pred = extract_answer(e['model_outputs'], 'l1')
+            if pred is None:
+                pred = random.choice(["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"])
+            # Remove the None cases
+            if pred == e['answer']:
+                succ += 1
+            else:
+                fail += 1
+    print(name, succ / (succ + fail))
+
+    print('Level 2 regex' + '==' * 20)
+    succ, fail = 0, 0
+    with open(name, 'r') as f:
+        entries = json.load(f)
+        for e in entries:
+            pred = extract_answer(e['model_outputs'], 'l2')
+            if pred is None:
+                pred = random.choice(["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"])
+            # Remove the None cases
+            if pred == e['answer']:
+                succ += 1
+            else:
+                fail += 1
+    print(name, succ / (succ + fail))
+    
+    print()
+=====EVAL_RESULTS=====
+total 204564
+drwxr-xr-x 6 shivam shivam    4096 Dec  6 17:38 .
+drwxr-xr-x 6 shivam shivam    4096 Dec  6 17:26 ..
+-rw-r--r-- 1 shivam shivam 4011875 Mar 18  2026 model_outputs_DeepSeek-Coder-V2_5shots.zip
+-rw-r--r-- 1 shivam shivam 3175051 Mar 18  2026 model_outputs_Llama-2-13b-hf_5shots.zip
+-rw-r--r-- 1 shivam shivam 3276558 Mar 18  2026 model_outputs_Llama-2-70b-hf_5shots.zip
+-rw-r--r-- 1 shivam shivam 3098504 Mar 18  2026 model_outputs_Llama-2-7b-hf_5shots.zip
+-rw-r--r-- 1 shivam shivam 4372261 Mar 18  2026 model_outputs_Meta-Llama-3-70B-Instruct_5shots.zip
+-rw-r--r-- 1 shivam shivam 4187941 Mar 18  2026 model_outputs_Meta-Llama-3-70B_5shots.zip
+-rw-r--r-- 1 shivam shivam 4422781 Mar 18  2026 model_outputs_Meta-Llama-3-8B-Instruct_5shots.zip
+-rw-r--r-- 1 shivam shivam 4136315 Mar 18  2026 model_outputs_Meta-Llama-3-8B_5shots.zip
+-rw-r--r-- 1 shivam shivam 3745363 Mar 18  2026 model_outputs_Meta-Llama-3_1-70B-Instruct_5shots.zip
+-rw-r--r-- 1 shivam shivam 3500970 Mar 18  2026 model_outputs_Meta-Llama-3_1-70B_5shots.zip
+-rw-r--r-- 1 shivam shivam 3937818 Mar 18  2026 model_outputs_Meta-Llama-3_1-8B-Instruct_5shots.zip
+-rw-r--r-- 1 shivam shivam 3481454 Mar 18  2026 model_outputs_Meta-Llama-3_1-8B_5shots.zip
+-rw-r--r-- 1 shivam shivam 3494303 Mar 18  2026 model_outputs_Mistral-7B-Instruct-v0.1_5shots.zip
+-rw-r--r-- 1 shivam shivam 3798841 Mar 18  2026 model_outputs_Mistral-7B-Instruct-v0.2_5shots.zip
+-rw-r--r-- 1 shivam shivam 3177727 Mar 18  2026 model_outputs_Mistral-7B-v0.1_5shots.zip
+-rw-r--r-- 1 shivam shivam 3176739 Mar 18  2026 model_outputs_Mistral-7B-v0.2-hf_5shots.zip
+-rw-r--r-- 1 shivam shivam 3521102 Mar 18  2026 model_outputs_Mixtral-8x7B-Instruct-v0.1_5shots.zip
+-rw-r--r-- 1 shivam shivam 3289938 Mar 18  2026 model_outputs_Mixtral-8x7B-v0.1_5shots.zip
+-rw-r--r-- 1 shivam shivam 3696740 Mar 18  2026 model_outputs_Phi-3-mini-4k-instruct_5shots.zip
+-rw-r--r-- 1 shivam shivam 3335590 Mar 18  2026 model_outputs_Qwen1.5-110B_5shots.zip
+-rw-r--r-- 1 shivam shivam 4588819 Mar 18  2026 model_outputs_Qwen1.5-14B-Chat_5shots.zip
+-rw-r--r-- 1 shivam shivam 4190708 Mar 18  2026 model_outputs_Qwen1.5-72B-Chat_5shots.zip
+-rw-r--r-- 1 shivam shivam 4054339 Mar 18  2026 model_outputs_Qwen1.5-7B-Chat_5shots.zip
+-rw-r--r-- 1 shivam shivam 3230333 Mar 18  2026 model_outputs_Yi-34B_5shots.zip
+-rw-r--r-- 1 shivam shivam 3206745 Mar 18  2026 model_outputs_Yi-6B_5shots.zip
+-rw-r--r-- 1 shivam shivam 3688068 Mar 18  2026 model_outputs_Yi-6b-Chat_5shots.zip
+-rw-r--r-- 1 shivam shivam 5713722 Mar 18  2026 model_outputs_arx_0314_5shots.json.zip
+-rw-r--r-- 1 shivam shivam 6302277 Mar 18  2026 model_outputs_arx_3_5shots.zip
+-rw-r--r-- 1 shivam shivam 3738583 Mar 18  2026 model_outputs_c4ai-command-r-v01_5shots.zip
+-rw-r--r-- 1 shivam shivam 5437605 Mar 18  2026 model_outputs_claude-3-5-haiku-20241022_5shots.json.zip
+-rw-r--r-- 1 shivam shivam 5593166 Mar 18  2026 model_outputs_claude-3-5-sonnet-20241022_5shots.json.zip
+-rw-r--r-- 1 shivam shivam 5832962 Mar 18  2026 model_outputs_claude-3.5-sonnet_5shots.zip
+-rw-r--r-- 1 shivam shivam 5371421 Mar 18  2026 model_outputs_deepseek-chat-v2_5_5shots.zip
+-rw-r--r-- 1 shivam shivam 5355806 Mar 18  2026 model_outputs_deepseek_5shots.zip
+-rw-r--r-- 1 shivam shivam 4454796 Mar 18  2026 model_outputs_flash_0shots_00_35_03.zip
+-rw-r--r-- 1 shivam shivam 3926017 Mar 18  2026 model_outputs_gemini-1.5-flash-002_5shots.zip
+-rw-r--r-- 1 shivam shivam 3554333 Mar 18  2026 model_outputs_gemini-1.5-pro-002_5shots.zip
+-rw-r--r-- 1 shivam shivam 5834484 Mar 18  2026 model_outputs_gemini-3.1-pro_5-shots.zip
+-rw-r--r-- 1 shivam shivam 3293512 Mar 18  2026 model_outputs_gemma-7b_5shots.zip
+-rw-r--r-- 1 shivam shivam 6896492 Mar 18  2026 model_outputs_gpt-4o-2024-08-06_5shots.zip
+-rw-r--r-- 1 shivam shivam 6676254 Mar 18  2026 model_outputs_gpt-4o-mini_5shots.zip
+-rw-r--r-- 1 shivam shivam 6741877 Mar 18  2026 model_outputs_gpt4o(2024-05-13)_5shots.zip
+-rw-r--r-- 1 shivam shivam 6844634 Mar 18  2026 model_outputs_iask_pro_5shots.json.zip
+-rw-r--r-- 1 shivam shivam 2920361 Mar 18  2026 model_outputs_jamba-1.5-large_5shots.zip
+-rw-r--r-- 1 shivam shivam 3596659 Mar 18  2026 model_outputs_mathstral-7B_5shots.zip
+-rw-r--r-- 1 shivam shivam 5027175 Mar 18  2026 model_outputs_opus_2shots_00_37_14.zip
+-rw-r--r-- 1 shivam shivam 5849089 Mar 18  2026 model_outputs_sonnet-3.5_0shots_09_34_29.zip
+-rw-r--r-- 1 shivam shivam 4598679 Mar 18  2026 model_outputs_sonnet_0shots_12_01_18.zip
+drwxr-xr-x 2 shivam shivam    4096 Dec  6 17:38 reference_archive_gpt-4o-2024-05-13_full12032
+drwxr-xr-x 2 shivam shivam    4096 Dec  6 17:38 subset_gpt-4o-2024-05-13_5shots_cot
+drwxr-xr-x 2 shivam shivam    4096 Dec  6 17:38 subset_gpt-4o-2024-05-13_5shots_cot_combined
+drwxr-xr-x 2 shivam shivam    4096 Dec  6 17:38 subset_gpt-4o-2024-05-13_5shots_cot_logs
+-- eval_results/reference_archive_gpt-4o-2024-05-13_full12032/
+total 28788
+drwxr-xr-x 2 shivam shivam     4096 Dec  6 17:38 .
+drwxr-xr-x 6 shivam shivam     4096 Dec  6 17:38 ..
+-rw-r--r-- 1 shivam shivam 29470121 Dec  6 17:38 gpt-4o-2024-05-13_full12032_result.json
+-- eval_results/subset_gpt-4o-2024-05-13_5shots_cot/
+total 1232
+drwxr-xr-x 2 shivam shivam   4096 Dec  6 17:38 .
+drwxr-xr-x 6 shivam shivam   4096 Dec  6 17:38 ..
+-rw-r--r-- 1 shivam shivam 103907 Dec  6 17:38 biology_result.json
+-rw-r--r-- 1 shivam shivam  69437 Dec  6 17:38 business_result.json
+-rw-r--r-- 1 shivam shivam 122616 Dec  6 17:38 chemistry_result.json
+-rw-r--r-- 1 shivam shivam  30820 Dec  6 17:38 computer science_result.json
+-rw-r--r-- 1 shivam shivam  76565 Dec  6 17:38 economics_result.json
+-rw-r--r-- 1 shivam shivam 151727 Dec  6 17:38 engineering_result.json
+-rw-r--r-- 1 shivam shivam  74879 Dec  6 17:38 health_result.json
+-rw-r--r-- 1 shivam shivam  57139 Dec  6 17:38 history_result.json
+-rw-r--r-- 1 shivam shivam 136651 Dec  6 17:38 law_result.json
+-rw-r--r-- 1 shivam shivam 101549 Dec  6 17:38 math_result.json
+-rw-r--r-- 1 shivam shivam  50825 Dec  6 17:38 other_result.json
+-rw-r--r-- 1 shivam shivam  33400 Dec  6 17:38 philosophy_result.json
+-rw-r--r-- 1 shivam shivam 117206 Dec  6 17:38 physics_result.json
+-rw-r--r-- 1 shivam shivam  98764 Dec  6 17:38 psychology_result.json
+-- eval_results/subset_gpt-4o-2024-05-13_5shots_cot_combined/
+total 1208
+drwxr-xr-x 2 shivam shivam    4096 Dec  6 17:38 .
+drwxr-xr-x 6 shivam shivam    4096 Dec  6 17:38 ..
+-rw-r--r-- 1 shivam shivam 1225485 Dec  6 17:38 MMLU-Pro_test_subset566_gpt-4o-2024-05-13_5shots_cot_result.json
+-- eval_results/subset_gpt-4o-2024-05-13_5shots_cot_logs/
+total 5800
+drwxr-xr-x 2 shivam shivam    4096 Dec  6 17:38 .
+drwxr-xr-x 6 shivam shivam    4096 Dec  6 17:38 ..
+-rw-r--r-- 1 shivam shivam    9112 Dec  6 17:38 api_errors.jsonl
+-rw-r--r-- 1 shivam shivam    4821 Dec  6 17:38 assemble.py
+-rw-r--r-- 1 shivam shivam     134 Dec  6 17:38 biology_summary.json
+-rw-r--r-- 1 shivam shivam    2525 Dec  6 17:38 build_prompts.py
+-rw-r--r-- 1 shivam shivam     109 Dec  6 17:38 business_summary.json
+-rw-r--r-- 1 shivam shivam     138 Dec  6 17:38 chemistry_summary.json
+-rw-r--r-- 1 shivam shivam     973 Dec  6 17:38 combined_summary.json
+-rw-r--r-- 1 shivam shivam     393 Dec  6 17:39 compute_accuracy_combined.log
+-rw-r--r-- 1 shivam shivam    3884 Dec  6 17:38 compute_accuracy_per_subject.log
+-rw-r--r-- 1 shivam shivam     143 Dec  6 17:38 computer science_summary.json
+-rw-r--r-- 1 shivam shivam     488 Dec  6 17:38 diagnostics.json
+-rw-r--r-- 1 shivam shivam     136 Dec  6 17:38 economics_summary.json
+-rw-r--r-- 1 shivam shivam     142 Dec  6 17:38 engineering_summary.json
+-rw-r--r-- 1 shivam shivam   85895 Dec  6 17:38 gen.log
+-rw-r--r-- 1 shivam shivam   12826 Dec  6 17:38 gen2.log
+-rw-r--r-- 1 shivam shivam    4745 Dec  6 17:38 generate.py
+-rw-r--r-- 1 shivam shivam     135 Dec  6 17:38 health_summary.json
+-rw-r--r-- 1 shivam shivam     106 Dec  6 17:38 history_summary.json
+-rw-r--r-- 1 shivam shivam     104 Dec  6 17:38 law_summary.json
+-rw-r--r-- 1 shivam shivam     129 Dec  6 17:38 math_summary.json
+-rw-r--r-- 1 shivam shivam     110 Dec  6 17:38 other_summary.json
+-rw-r--r-- 1 shivam shivam     107 Dec  6 17:38 philosophy_summary.json

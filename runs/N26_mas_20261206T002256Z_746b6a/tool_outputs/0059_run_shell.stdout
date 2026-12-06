@@ -1,0 +1,19 @@
+-rw-r--r-- 1 shivam shivam  146 Mar 18  2026 /workspace/repo/.gitignore
+
+/workspace/paper:
+total 1060
+drwxr-xr-x 2 shivam shivam   4096 Dec  6 01:23 .
+drwxr-xr-x 6 shivam shivam   4096 Dec  6 01:28 ..
+-rwxrwxrwx 1 shivam shivam 959520 Nov 22 22:36 MMLU-Pro_arXiv2406.01574v6.pdf
+-rw-r--r-- 1 shivam shivam 113726 Dec  6 01:23 paper.txt
+.*
+!.gitignore
+!.gitattributes
+local/
+local_0520/
+local_0520_yi_large/
+local_inference_0520/
+local_0520_gpt_4/
+local_evaluate_wenxin/
+local_data/
+200

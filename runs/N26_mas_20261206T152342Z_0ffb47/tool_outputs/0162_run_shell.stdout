@@ -1,0 +1,24 @@
+## Benchmarking Answer Extraction
+We provide different alternatives to do answer extraction. We found that different answer extraction mechanisms have minor impact on the results.
+```
+python compute_accuracy.py results/llama-3-8b-quantized/CoT/all/
+```
+
+Thanks to @chibop1 for evaluating the robustness of MMLU-Pro across all the different answer extraction strategies and temperature. A detailed discussion is posted at [Reddit](https://www.reddit.com/r/LocalLLaMA/comments/1e4eyoi/mmlu_pro_how_different_parameters_and_regex/).
+
+## Contact
+- Yubo Wang: y726wang@uwaterloo.ca
+- Xueguang Ma: x93ma@uwaterloo.ca
+- Wenhu Chen: wenhuchen@uwaterloo.ca
+
+## Citation
+
+**BibTeX:**
+```bibtex
+@article{wang2024mmlu,
+  title={Mmlu-pro: A more robust and challenging multi-task language understanding benchmark},
+  author={Wang, Yubo and Ma, Xueguang and Zhang, Ge and Ni, Yuansheng and Chandra, Abhranil and Guo, Shiguang and Ren, Weiming and Arulraj, Aaran and He, Xuan and Jiang, Ziyan and others},
+  journal={arXiv preprint arXiv:2406.01574},
+  year={2024}
+}
+```

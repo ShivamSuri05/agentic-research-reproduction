@@ -1,0 +1,4 @@
+output tokens mean 417.1860039893617 median 352.0 p90 710
+total out tokens (M) 5.019582
+est cost $ at 5/15 per M: 147.48573
+est cost $ at 2.5/10 per M: 86.29182

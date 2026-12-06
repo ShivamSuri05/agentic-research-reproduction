@@ -1,0 +1,41 @@
+
+
+                                                                                                                           8
+models’ lack of robustness [47], a characteristic tied to the underlying principles of language models
+that fall outside the scope of this study. However, a high-quality benchmark should aim to minimize
+the impact of prompt variability on scores, ensuring more consistent and reliable evaluations.
+To assess this, we evaluated models using 24 different but reasonable prompts. Figure 5 showcases
+the score range for different models under varying prompts. On the MMLU benchmark, the influence
+of these prompts generally ranges between 4-5%, with peaks up to 10.98%. In contrast, on the
+MMLU-Pro benchmark, the impact of prompt changes is generally around 2%, with a maximum of
+3.74%. This reduced variability highlights an improvement in consistency and reliability over the
+original MMLU benchmark, ensuring more reliable assessments of language models’ capabilities.
+
+7   Limitations
+The MMLU-Pro dataset, while enhancing the complexity of MMLU by incorporating more chal-
+lenging, reasoning-focused questions, remains constrained by the limitations of the multiple-choice
+format. This format may not capture the depth of comprehension and creative response generation as
+effectively as open-ended answers, which better reflect real-world scenarios. Additionally, MMLU-
+Pro exclusively focuses on language models and does not include assessments for multi-modal
+models, limiting its applicability in scenarios requiring synthesis of visual, auditory, and textual data.
+
+8   Conclusion
+In this paper, we introduce MMLU-Pro, a more challenging benchmark designed to elevate the
+assessment of multi-task language understanding capabilities in language models. By incorporating
+more complex, reasoning-intensive tasks, MMLU-Pro addresses the performance saturation observed
+in previous benchmarks, effectively differentiating models’ capabilities. Our evaluations show that
+even leading models like GPT-4o encounter significant challenges, indicating a successful increase in
+difficulty and an improvement in the benchmark’s ability to test deeper cognitive processes. MMLU-
+Pro also enhances its robustness by reducing dependency on prompt styles, making it a valuable tool
+for advancing our understanding of AI language capabilities. As AI technology evolves, we hope
+MMLU-Pro plays a crucial role in pushing the boundaries of what language models can achieve.
+
+Acknowledgments and Disclosure of Funding
+We would like to thank Reddit user Dorrin Verrakai, who provided invaluable feedback for this
+work. We also express our gratitude to Ankesh Anand from Google DeepMind and Ning Shang
+from Microsoft for their insightful comments and suggestions. Additionally, we appreciate the
+contributions of all open-source language model providers, whose efforts have significantly propelled
+the advancement of research in this field.
+
+References
+ [1] Marah Abdin, Sam Ade Jacobs, Ammar Ahmad Awan, Jyoti Aneja, Ahmed Awadallah, Hany

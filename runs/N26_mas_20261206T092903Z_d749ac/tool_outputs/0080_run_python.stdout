@@ -1,0 +1,2 @@
+patched, len 63078 -> 64059
+CompletedProcess(args=['/workspace/.venv/bin/python', '-c', "import ast;ast.parse(open('/workspace/.ssa/scratch/coder/evaluate_openrouter.py').read());print('syntax ok')"], returncode=0, stdout='syntax ok\n', stderr='')

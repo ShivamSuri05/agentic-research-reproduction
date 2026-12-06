@@ -1,0 +1,5 @@
+14
+MMLU-Pro_test_subset566_gpt-4o-2024-05-13_5shots_cot_result.json
+--- git-like diff of repo source vs upstream already done ---
+entries 566
+sample entries categories: ['business', 'business', 'business', 'business', 'business']

@@ -1,0 +1,15 @@
+biology            n= 45 corr= 42 acc= 93.33  paper=-
+business           n= 40 corr= 31 acc= 77.50  paper=-
+chemistry          n= 54 corr= 37 acc= 68.52  paper=-
+computer science   n= 17 corr= 10 acc= 58.82  paper=-
+economics          n= 36 corr= 30 acc= 83.33  paper=-
+engineering        n= 47 corr= 21 acc= 44.68  paper=55.0
+health             n= 42 corr= 30 acc= 71.43  paper=-
+history            n= 20 corr= 18 acc= 90.00  paper=70.1
+law                n= 50 corr= 25 acc= 50.00  paper=51.0
+math               n= 59 corr= 50 acc= 84.75  paper=76.1
+other              n= 32 corr= 24 acc= 75.00  paper=-
+philosophy         n= 20 corr= 14 acc= 70.00  paper=-
+physics            n= 59 corr= 47 acc= 79.66  paper=74.7
+psychology         n= 45 corr= 39 acc= 86.67  paper=79.2
+POOLED 418 / 566 = 73.8516

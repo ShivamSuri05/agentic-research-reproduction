@@ -1,0 +1,66 @@
+total 224
+drwxr-xr-x 11 shivam shivam  4096 Dec  6 01:46 .
+drwxr-xr-x  6 shivam shivam  4096 Dec  6 01:28 ..
+-rw-r--r--  1 shivam shivam   146 Mar 18  2026 .gitignore
+-rw-r--r--  1 shivam shivam 11357 Mar 18  2026 LICENSE
+-rw-r--r--  1 shivam shivam  5993 Mar 18  2026 README.md
+drwxr-xr-x  2 shivam shivam  4096 Dec  6 01:40 calib_released_gpt4o_0513
+-rw-r--r--  1 shivam shivam  2041 Mar 18  2026 compute_accuracy.py
+drwxr-xr-x  2 shivam shivam  4096 Dec  6 01:46 control_released_gpt4o_0513_subset566
+drwxr-xr-x  2 shivam shivam  4096 Mar 18  2026 cot_prompt_lib
+drwxr-xr-x  2 shivam shivam  4096 Mar 18  2026 eval_results
+drwxr-xr-x  2 shivam shivam  4096 Dec  6 01:45 eval_results_gpt4o_subset
+drwxr-xr-x  2 shivam shivam  4096 Dec  6 01:46 eval_results_gpt4o_subset_all
+-rw-r--r--  1 shivam shivam  3502 Dec  6 01:46 eval_results_gpt4o_subset_run_stdout.txt
+-rw-r--r--  1 shivam shivam 29866 Mar 18  2026 evalshowpro.py
+-rw-r--r--  1 shivam shivam 13486 Mar 18  2026 evaluate_from_api.py
+-rw-r--r--  1 shivam shivam 64805 Mar 18  2026 evaluate_from_apiX.py
+-rw-r--r--  1 shivam shivam 10809 Mar 18  2026 evaluate_from_local.py
+drwxr-xr-x  2 shivam shivam  4096 Dec  6 01:46 logs
+-rw-r--r--  1 shivam shivam   519 Mar 18  2026 main.py
+-rw-r--r--  1 shivam shivam   174 Mar 18  2026 requirements.txt
+-rw-r--r--  1 shivam shivam 11235 Dec  6 01:41 run_eval_gpt4o_subset.py
+drwxr-xr-x  3 shivam shivam  4096 Mar 18  2026 scripts
+-rw-r--r--  1 shivam shivam    23 Dec  6 01:41 smoke_ids.json
+drwxr-xr-x  2 shivam shivam  4096 Dec  6 01:41 smoke_out
+---
+eval_results_gpt4o_subset:
+total 1732
+drwxr-xr-x  2 shivam shivam   4096 Dec  6 01:45 .
+drwxr-xr-x 11 shivam shivam   4096 Dec  6 01:46 ..
+-rw-r--r--  1 shivam shivam 106643 Dec  6 01:43 biology_result.json
+-rw-r--r--  1 shivam shivam    134 Dec  6 01:43 biology_summary.json
+-rw-r--r--  1 shivam shivam  70159 Dec  6 01:42 business_result.json
+-rw-r--r--  1 shivam shivam    109 Dec  6 01:42 business_summary.json
+-rw-r--r--  1 shivam shivam 138148 Dec  6 01:43 chemistry_result.json
+-rw-r--r--  1 shivam shivam    138 Dec  6 01:43 chemistry_summary.json
+-rw-r--r--  1 shivam shivam  29788 Dec  6 01:45 computer science_result.json
+-rw-r--r--  1 shivam shivam    143 Dec  6 01:45 computer science_summary.json
+-rw-r--r--  1 shivam shivam  76431 Dec  6 01:44 economics_result.json
+-rw-r--r--  1 shivam shivam    136 Dec  6 01:44 economics_summary.json
+-rw-r--r--  1 shivam shivam 162769 Dec  6 01:46 engineering_result.json
+-rw-r--r--  1 shivam shivam    142 Dec  6 01:46 engineering_summary.json
+-rw-r--r--  1 shivam shivam  72859 Dec  6 01:44 health_result.json
+-rw-r--r--  1 shivam shivam    135 Dec  6 01:44 health_summary.json
+-rw-r--r--  1 shivam shivam  54506 Dec  6 01:43 history_result.json
+-rw-r--r--  1 shivam shivam    104 Dec  6 01:43 history_summary.json
+-rw-r--r--  1 shivam shivam 134570 Dec  6 01:42 law_result.json
+-rw-r--r--  1 shivam shivam    102 Dec  6 01:42 law_summary.json
+-rw-r--r--  1 shivam shivam  95864 Dec  6 01:45 math_result.json
+-rw-r--r--  1 shivam shivam    129 Dec  6 01:45 math_summary.json
+-rw-r--r--  1 shivam shivam  50797 Dec  6 01:44 other_result.json
+-rw-r--r--  1 shivam shivam    104 Dec  6 01:44 other_summary.json
+-rw-r--r--  1 shivam shivam  35770 Dec  6 01:45 philosophy_result.json
+-rw-r--r--  1 shivam shivam    107 Dec  6 01:45 philosophy_summary.json
+-rw-r--r--  1 shivam shivam 106808 Dec  6 01:45 physics_result.json
+-rw-r--r--  1 shivam shivam    136 Dec  6 01:45 physics_summary.json
+-rw-r--r--  1 shivam shivam  99820 Dec  6 01:43 psychology_result.json
+-rw-r--r--  1 shivam shivam    137 Dec  6 01:43 psychology_summary.json
+-rw-r--r--  1 shivam shivam 432904 Dec  6 01:46 requests.jsonl
+-rw-r--r--  1 shivam shivam   3000 Dec  6 01:46 run.log
+
+eval_results_gpt4o_subset_all:
+total 1216
+drwxr-xr-x  2 shivam shivam    4096 Dec  6 01:46 .
+drwxr-xr-x 11 shivam shivam    4096 Dec  6 01:46 ..
+-rw-r--r--  1 shivam shivam 1234932 Dec  6 01:46 model_outputs_GPT-4o(May-2024)_subset566.json

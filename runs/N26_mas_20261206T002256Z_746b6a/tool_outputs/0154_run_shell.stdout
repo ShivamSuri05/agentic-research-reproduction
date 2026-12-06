@@ -1,0 +1,3 @@
+keys: ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src', 'model_outputs']
+control stored-pred accuracy: 0 / 566 = 0.0 None preds: 566
+calib stored-pred accuracy: 0 / 12032 = 0.0

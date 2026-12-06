@@ -1,0 +1,9 @@
+calib_released_gpt4o_0513 rows 12032 no level-1 match 571
+control_released_gpt4o_0513_subset566 rows 566 no level-1 match 29
+eval_results_gpt4o_subset_all rows 566 no level-1 match 9
+=== paper value check ===
+112:   accuracy of 72.6% and GPT-4-Turbo reaches 63.7%, indicating substantial room for improvement.
+314:    GPT-4o [17]                        72.6      76.1     74.7         55.0      70.1     51.0      79.2
+361:GPT-4o [17] emerges as the strongest model with an overall accuracy of 72.6%, showing superior
+482:                              GPT-4o                                                 88.7                       87.2                    1.5                              72.6                 53.5                       19.1
+496:  model, GPT-4o, scores 72.6% on MMLU-Pro, leaving a substantial margin of 27.4% for potential

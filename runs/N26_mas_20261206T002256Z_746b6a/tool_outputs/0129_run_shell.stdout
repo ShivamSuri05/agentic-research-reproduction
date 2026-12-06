@@ -1,0 +1,61 @@
+
+            task = asyncio.current_task()
+            tracker.start_question(question_num, task, stop_event)
+
+            wrong_attempts = 0
+            final_pred = None
+            final_response = None
+            final_token_count = 0
+
+            while wrong_attempts <= max_wrong_retries and not GLOBAL_QUIT_REQUESTED:
+                tracker.update_token(question_num, 0)
+                tracker.set_stalled(question_num, False)
+                token_exceed_attempts = 0
+                request_success = False
+                response = None
+                token_count = None
+
+                while True:
+                    restart_flag, kill_flag = tracker.get_flags(question_num)
+
+                    if kill_flag:
+                        tracker.log(f"Q{question_num} killed")
+                        with file_lock:
+                            each["pred"] = None
+                            each["model_outputs"] = "Killed by user"
+                            res, _ = update_result(output_res_path)
+                            res = merge_result(res, each)
+                            save_res(res, output_res_path)
+                        tracker.complete_question(
+                            question_num, token_count=0, success=False
+                        )
+                        return
+
+                    if restart_flag:
+                        tracker.log(f"Q{question_num} restarting")
+                        tracker.increment_retry_count(question_num)
+                        token_exceed_attempts = 0
+                        tracker.clear_flags(question_num)
+                        stop_event.clear()
+                        tracker.update_token(question_num, 0)
+                        await asyncio.sleep(1)
+                        continue
+
+                    category = each["category"]
+                    cot_examples = dev_df[category]
+                    prompt = (
+                        f"The following are multiple choice questions (with answers) about {category}. "
+                        f"Think step by step and then output the answer in the format of "
+                        f'"The answer is (X)" at the end.\n\n'
+                    )
+                    for ex in cot_examples:
+                        prompt += format_example(
+                            ex["question"], ex["options"], ex["cot_content"]
+                        )
+                    input_text = format_example(each["question"], each["options"])
+
+                    try:
+                        await enforce_start_delay()
+                        response, token_count = await streaming_request(
+                            client,
+                            prompt,

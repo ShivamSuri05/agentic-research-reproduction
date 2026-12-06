@@ -1,0 +1,53 @@
+33:                                                     only raises the challenge, causing a significant drop in accuracy by 16% to 33%
+35:                                                     With 24 different prompt styles tested, the sensitivity of model scores to prompt
+46:                                        Figure 1: Comparing between MMLU and MMLU-Pro: (Left) Performance gap; (Center) Accuracy
+65:evaluate these models on a broad range of tasks. There are multiple popular benchmarks used to
+70:as the de facto standard for evaluating LLMs due to its broad coverage and high quality. However,
+74:published in early-mid 2024) all settle at an accuracy between 86% - 87%. The recent published
+107:We evaluated more than 50 LLMs including open-source and closed-source models, such as GPT-
+112:   accuracy of 72.6% and GPT-4-Turbo reaches 63.7%, indicating substantial room for improvement.
+143:2.2   LLMs Evaluation Benchmarks
+145:In recent years, the development of various benchmarks has significantly enhanced the evaluation of
+148:evaluations. Other recent benchmarks, including MMLU [18], HELM [22], BigBench [32], Hel-
+153:capabilities have rapidly advanced, leaderboard scores have become increasingly concentrated at the
+154:top, with models like GPT-4 achieving near-perfect scores on multiple benchmarks. This trend high-
+158:phrasing of prompts can lead to significant shifts in model scores. Beyond the inherent non-robustness
+223:into 14 broader categories. This restructuring aims to better focus the evaluation on key areas of
+227:model is evaluated on the MMLU, and questions answered correctly by more than four models are
+265:involves experts verifying the accuracy of each answer, removing questions unsuitable for a multiple-
+268:model re-evaluating all answer options to identify potential false negatives. In this context, a ‘false
+306:answer choices is selected. This ensures consistent answer provision across all evaluations.
+310:Table 2: Models Performance on MMLU-Pro, CoT. Values are accuracies in percentages. (All the
+361:GPT-4o [17] emerges as the strongest model with an overall accuracy of 72.6%, showing superior
+367:achieving an accuracy of 56.2%, close to that of Yi-Large and Claude-3-Sonnet. However, it still
+378:observe significant performance disparities among models. The gap stretches from over 70% accuracy
+385:Engineering and Law: Among the 14 subjects evaluated, Engineering and Law consistently scored
+386:lower. Upon reviewing model outputs, we found that the lower scores in Engineering are largely due
+389:future, more advanced models. Law scores suffer as questions become more intricate and detailed
+419:text interpretation challenges, limitations in response generation, inaccuracies in data annotation, and
+428:In Figure 4, we present scores of different models on both MMLU and MMLU-Pro benchmarks. It is
+429:evident that as language model capabilities enhance, the scores on MMLU are not only increasing
+450:Accuracy (%)
+479:                              Table 3: Accuracy Differences of Models Between CoT and Direct Answering (%)
+491:  all score between 78% and 82%, a narrow 4% range that encompasses four models, challenging the
+493:  the score difference between models like GPT-4o, Claude-3-Opus, and GPT-4-Turbo has widened
+496:  model, GPT-4o, scores 72.6% on MMLU-Pro, leaving a substantial margin of 27.4% for potential
+518:  leading to substantial fluctuations when evaluating models. This poses challenges for accurately
+525:the impact of prompt variability on scores, ensuring more consistent and reliable evaluations.
+526:To assess this, we evaluated models using 24 different but reasonable prompts. Figure 5 showcases
+527:the score range for different models under varying prompts. On the MMLU benchmark, the influence
+545:in previous benchmarks, effectively differentiating models’ capabilities. Our evaluations show that
+594:     Xiaoyuan Yi, Cunxiang Wang, Yidong Wang, et al. A survey on evaluation of large language
+601:     An open platform for evaluating llms by human preference. arXiv preprint arXiv:2403.04132,
+608:[14] OpenCompass Contributors. Opencompass: A universal evaluation platform for foundation
+634:     Yian Zhang, Deepak Narayanan, Yuhuai Wu, Ananya Kumar, et al. Holistic evaluation of
+706:     Loomba, Shichang Zhang, Yizhou Sun, and Wei Wang. Scibench: Evaluating college-level
+736:     Weizhu Chen, and Nan Duan. Agieval: A human-centric benchmark for evaluating foundation
+816:As shown as Table 7, when evaluating models on MMLU-Pro, the prompt consists of an initial
+968:• 01.AI Yi including Yi-Large. A capable closed-source model that achieves a high score on the
+994:evaluating a language model with 7 billion parameters on the MMLU-Pro dataset takes approximately
+995:20-30 minutes. Additionally, for closed models that necessitate API calls, our evaluations on our
+1199:However, this value does not match any of the given options. Let’s re-evaluate the options and the calculations. The closest option to our
+1290:            • Given that the calculated force does not match any of the provided options, we re-evaluate:
+1474:- However, this seems incorrect. Let’s re-evaluate: - The correct calculation should be: - Aa = 3.75, Bb = 3.75, Dd = 3.75 - Total
+1551:Given this understanding, let’s evaluate the options:

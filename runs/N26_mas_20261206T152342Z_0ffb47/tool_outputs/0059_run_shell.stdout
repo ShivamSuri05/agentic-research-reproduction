@@ -1,0 +1,16 @@
+['engineering', 'health', 'physics', 'business', 'chemistry', 'math', 'computer science', 'law', 'philosophy', 'other', 'psychology', 'history', 'economics', 'biology']
+engineering         55.01
+health              72.00
+physics             74.83
+business            78.71
+chemistry           74.03
+math                76.39
+computer science    78.29
+law                 49.95
+philosophy          70.74
+other               77.27
+psychology          79.45
+history             70.08
+economics           80.81
+biology             87.17
+OVERALL 72.56 8731 12032

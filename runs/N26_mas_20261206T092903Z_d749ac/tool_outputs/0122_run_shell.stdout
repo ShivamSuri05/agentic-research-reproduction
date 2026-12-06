@@ -1,0 +1,101 @@
+Downloading readme: 0.00B [00:00, ?B/s]Downloading readme: 11.7kB [00:00, 30.8MB/s]
+Downloading data:   0%|          | 0.00/4.14M [00:00<?, ?B/s]Downloading data:  54%|█████▍    | 2.24M/4.14M [00:01<00:01, 1.36MB/s]Downloading data: 100%|██████████| 4.14M/4.14M [00:01<00:00, 2.78MB/s,  217kB/s  ]Downloading data: 100%|██████████| 4.14M/4.14M [00:01<00:00, 2.22MB/s,  398kB/s  ]
+Downloading data:   0%|          | 0.00/42.9k [00:00<?, ?B/s]Downloading data: 100%|██████████| 42.9k/42.9k [00:01<00:00, 42.2kB/s]Downloading data: 100%|██████████| 42.9k/42.9k [00:01<00:00, 41.6kB/s, 4.15kB/s  ]
+Generating test split:   0%|          | 0/12032 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 12032/12032 [00:00<00:00, 196899.24 examples/s]
+Generating validation split:   0%|          | 0/70 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 70/70 [00:00<00:00, 43445.00 examples/s]
+Subset filter: 12032 -> 566 test questions (566/566 subset ids found)
+Assigned subjects: business, law, psychology, biology, chemistry, history, 
+other, health, economics, math, physics, computer science, philosophy, 
+engineering
+
+Terminal not available - running in non-interactive mode
+
+  Final Accuracy for business: 82.50% (33/40)
+
+Terminal not available - running in non-interactive mode
+
+  Final Accuracy for law: 46.00% (23/50)
+
+Terminal not available - running in non-interactive mode
+
+  Final Accuracy for psychology: 84.44% (38/45)
+
+Terminal not available - running in non-interactive mode
+
+  Final Accuracy for biology: 93.33% (42/45)
+
+Terminal not available - running in non-interactive mode
+
+  Final Accuracy for chemistry: 74.07% (40/54)
+
+Terminal not available - running in non-interactive mode
+
+  Final Accuracy for history: 90.00% (18/20)
+
+Terminal not available - running in non-interactive mode
+
+  Final Accuracy for other: 75.00% (24/32)
+
+Terminal not available - running in non-interactive mode
+
+  Final Accuracy for health: 69.05% (29/42)
+
+Terminal not available - running in non-interactive mode
+
+  Final Accuracy for economics: 83.33% (30/36)
+
+Terminal not available - running in non-interactive mode
+
+  Final Accuracy for math: 86.44% (51/59)
+
+Terminal not available - running in non-interactive mode
+Task exception was never retrieved
+future: <Task finished name='Task-517' coro=<AsyncClient.aclose() done, defined at /workspace/.venv/lib/python3.12/site-packages/httpx/_client.py:2024> exception=RuntimeError('Event loop is closed')>
+Traceback (most recent call last):
+  File "/workspace/.venv/lib/python3.12/site-packages/httpx/_client.py", line 2031, in aclose
+    await self._transport.aclose()
+  File "/workspace/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 389, in aclose
+    await self._pool.aclose()
+  File "/workspace/.venv/lib/python3.12/site-packages/httpcore/_async/connection_pool.py", line 353, in aclose
+    await self._close_connections(closing_connections)
+....
+    await self._transport.aclose()
+  File "/workspace/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 389, in aclose
+    await self._pool.aclose()
+  File "/workspace/.venv/lib/python3.12/site-packages/httpcore/_async/connection_pool.py", line 353, in aclose
+    await self._close_connections(closing_connections)
+  File "/workspace/.venv/lib/python3.12/site-packages/httpcore/_async/connection_pool.py", line 345, in _close_connections
+    await connection.aclose()
+  File "/workspace/.venv/lib/python3.12/site-packages/httpcore/_async/connection.py", line 173, in aclose
+    await self._connection.aclose()
+  File "/workspace/.venv/lib/python3.12/site-packages/httpcore/_async/http11.py", line 258, in aclose
+    await self._network_stream.aclose()
+  File "/workspace/.venv/lib/python3.12/site-packages/httpcore/_backends/anyio.py", line 53, in aclose
+    await self._stream.aclose()
+  File "/workspace/.venv/lib/python3.12/site-packages/anyio/streams/tls.py", line 262, in aclose
+    await self.transport_stream.aclose()
+  File "/workspace/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1499, in aclose
+    self._transport.abort()
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 836, in abort
+    self._force_close(None)
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 906, in _force_close
+    self._loop.call_soon(self._call_connection_lost, exc)
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 795, in call_soon
+    self._check_closed()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 541, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+
+  Final Accuracy for physics: 77.97% (46/59)
+
+Terminal not available - running in non-interactive mode
+
+  Final Accuracy for computer science: 58.82% (10/17)
+
+Terminal not available - running in non-interactive mode
+
+  Final Accuracy for philosophy: 65.00% (13/20)
+
+Terminal not available - running in non-interactive mode
+
+  Final Accuracy for engineering: 44.68% (21/47)

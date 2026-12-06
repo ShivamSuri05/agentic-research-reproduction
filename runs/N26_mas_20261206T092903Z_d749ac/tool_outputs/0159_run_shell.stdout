@@ -1,0 +1,26 @@
+1176:def merge_result(res, curr):
+1177-    for i, entry in enumerate(res):
+1178-        if (
+1179-            entry["question_id"] == curr["question_id"]
+1180-            and entry["question"] == curr["question"]
+1181-        ):
+1182-            res[i] = curr
+1183-            return res
+1184-    res.append(curr)
+1185-    return res
+1186-
+1187-
+1188-def save_res(res, output_res_path):
+1189-    uniq = []
+1190-    seen = set()
+1191-    for each in res:
+1192-        qid = each["question_id"]
+1193-        if qid not in seen:
+1194-            seen.add(qid)
+1195-            uniq.append(each)
+1196-    with open(output_res_path, "w") as fo:
+1197-        fo.write(json.dumps(uniq))
+1198-
+1199-
+1200-def save_summary(category_record, output_summary_path):
+1201-    total_corr = total_wrong = 0.0

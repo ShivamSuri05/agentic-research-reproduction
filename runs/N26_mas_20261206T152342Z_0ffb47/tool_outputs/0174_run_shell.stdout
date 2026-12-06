@@ -1,0 +1,4 @@
+outputs containing **: 0
+n rows 566 sum corr if pred==answer: 422
+unique question texts: 566
+rows with pred None: [3781, 3862, 8949]

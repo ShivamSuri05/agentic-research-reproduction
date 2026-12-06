@@ -1,0 +1,8 @@
+entries: 566 | unique ids: 566
+id set == subset ids: True | missing: [] | extra: []
+duplicate entries: 0
+all have model_outputs/answer/category: True
+placeholder values: {'Error': 0, 'MaxTokensExceeded': 0, 'Killed by user': 0}
+raw_outputs listed: 38 | missing: []
+output_file exists: True | matches combined path: True
+reproduced.value vs level-1 printed: 73.8516 == 73.8516 -> True

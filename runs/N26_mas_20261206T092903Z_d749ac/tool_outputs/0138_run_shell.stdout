@@ -1,0 +1,31 @@
+/workspace/.ssa/scratch:
+total 16
+drwxr-xr-x 4 shivam shivam 4096 Dec  6 10:46 .
+drwxr-xr-x 5 shivam shivam 4096 Dec  6 10:46 ..
+drwxr-xr-x 4 shivam shivam 4096 Dec  6 11:18 coder
+drwxr-xr-x 4 shivam shivam 4096 Dec  6 10:46 planner
+
+/workspace/.ssa/scratch/coder:
+total 92
+drwxr-xr-x 4 shivam shivam  4096 Dec  6 11:18 .
+drwxr-xr-x 4 shivam shivam  4096 Dec  6 10:46 ..
+drwxr-xr-x 2 shivam shivam  4096 Dec  6 10:47 __pycache__
+-rw-r--r-- 1 shivam shivam 64119 Dec  6 10:46 evaluate_openrouter.py
+-rw-r--r-- 1 shivam shivam  2156 Dec  6 10:53 flatten.py
+-rw-r--r-- 1 shivam shivam   343 Dec  6 11:18 rescore_check.log
+drwxr-xr-x 2 shivam shivam  4096 Dec  6 10:47 smoke_out
+-rw-r--r-- 1 shivam shivam    28 Dec  6 10:47 subset_smoke.json
+
+/workspace/.ssa/scratch/planner:
+total 920
+drwxr-xr-x 4 shivam shivam   4096 Dec  6 10:46 .
+drwxr-xr-x 4 shivam shivam   4096 Dec  6 10:46 ..
+-rw-r--r-- 1 shivam shivam 917187 Dec  6 10:31 models.json
+-rw-r--r-- 1 shivam shivam   7760 Dec  6 10:46 plan_notes.md
+drwxr-xr-x 2 shivam shivam   4096 Dec  6 10:45 scoretest
+drwxr-xr-x 2 shivam shivam   4096 Dec  6 10:36 val
+====
+total 0
+drwxr-xr-x 2 shivam shivam  40 Dec  6 11:20 .
+drwxr-xr-x 9 shivam shivam 260 Dec  6 11:20 ..
+====

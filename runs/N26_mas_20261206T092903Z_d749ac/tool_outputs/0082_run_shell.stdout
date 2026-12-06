@@ -1,0 +1,18 @@
+test 12032 val 70
+unique 566
+566
+math 59
+physics 59
+chemistry 54
+law 50
+engineering 47
+psychology 45
+biology 45
+health 42
+business 40
+economics 36
+other 32
+history 20
+philosophy 20
+computer science 17
+val cats Counter({'math': 5, 'health': 5, 'physics': 5, 'business': 5, 'biology': 5, 'chemistry': 5, 'computer science': 5, 'economics': 5, 'engineering': 5, 'philosophy': 5, 'other': 5, 'history': 5, 'psychology': 5, 'law': 5})
