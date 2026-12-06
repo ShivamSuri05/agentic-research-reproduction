@@ -142,3 +142,27 @@ def test_subset_without_a_subset_capable_key_is_refused_not_misscored(setup, fix
     v = s["evaluation"]["verdict"]
     assert v["status"] == "not_scorable" and "command" not in fixed_path_setup   # scorer never ran
     assert any("can only grade full runs" in n for n in v["notes"])
+
+
+def test_file_unit_keeps_or_drops_whole_files_by_problem_id(tmp_path):
+    from ssa.evaluator import EvaluationError, _filter_fixed_outputs, validate_answer_key
+
+    repo = tmp_path / "repo"
+    d = repo / "eval_results" / "generated_code" / "m" / "without_background"
+    d.mkdir(parents=True)
+    picked = []
+    for name in ("12.1.py", "12.2.py", "9.1.py", "77.1.py"):
+        (d / name).write_text(f"# {name}\n")
+        picked.append(d / name)
+    sf = {"unit": "file", "id_format": "{stem_parts[0]}"}
+    out = _filter_fixed_outputs(picked, repo, sf, ["12", "9", "5"])
+    assert sorted(out["files"]) == [f"eval_results/generated_code/m/without_background/{n}"
+                                    for n in ("12.1.py", "12.2.py", "9.1.py")]
+    assert out["files"]["eval_results/generated_code/m/without_background/9.1.py"] == b"# 9.1.py\n"
+    assert (out["n_found"], out["n_expected"], out["dropped"], out["duplicates"]) == (2, 3, 1, 0)
+    key = {"paper_id": "X", "paper_value": 1.0, "metric": "m",
+           "target": {"accepted_condition_keywords": ["t"]}, "required_outputs": ["x/*.py"],
+           "scope_filter": {**sf, "unit": "line"},
+           "scoring": {"command": "c", "subset_command": "s", "parse": {"mode": "regex", "pattern": "x"}}}
+    with pytest.raises(EvaluationError, match="scope_filter.unit"):
+        validate_answer_key(key)

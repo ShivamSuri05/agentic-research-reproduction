@@ -26,6 +26,9 @@ answer_keys:
       stage2_identity_sample: {passed: 8, n: 77, pct: 10.4}
     required_outputs:
       - eval_results/generated_code/*/without_background/*.py
+    scope_filter:               # one code file per step, <problem>.<step>.py; the unit is the problem
+      unit: file
+      id_format: "{stem_parts[0]}"
     scoring:
       # pinned numeric stack (Stage 2 fix: scipy.integrate.simps removed in SciPy 1.14); the
       # authors' runner calls a bare `python` per step, so the scorer venv must be first on PATH
@@ -35,6 +38,13 @@ answer_keys:
         datasets==5.2.0 pyarrow==25.0.1 pandas==2.3.3 &&
         PATH=/tmp/scorer/bin:$PATH PYTHONPATH=src HF_HOME=/tmp/hf HF_DATASETS_OFFLINE=1
         MPLCONFIGDIR=/tmp/mpl python .ssa_eval/n17_score.py 2>&1
+      # proper subsets only: same scorer, denominator = the selected problems' scored steps
+      subset_command: >-
+        python3 -m venv /tmp/scorer && /tmp/scorer/bin/pip install -q --disable-pip-version-check
+        numpy==1.26.4 scipy==1.13.1 h5py==3.16.0 sympy==1.14.0 mpmath==1.3.0 matplotlib==3.10.9
+        datasets==5.2.0 pyarrow==25.0.1 pandas==2.3.3 &&
+        PATH=/tmp/scorer/bin:$PATH PYTHONPATH=src HF_HOME=/tmp/hf HF_DATASETS_OFFLINE=1
+        MPLCONFIGDIR=/tmp/mpl python .ssa_eval/n17_score.py --subset {subset} 2>&1
       parse: {mode: regex, pattern: '^SUBPROBLEM_PASS_AT_1_PCT: ([0-9.]+)$', group: 1}
       timeout_s: 3600
       extra_files:

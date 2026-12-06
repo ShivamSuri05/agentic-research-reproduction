@@ -161,6 +161,8 @@ def validate_answer_key(key: Any) -> dict[str, Any]:
             raise EvaluationError("scope_filter needs required_outputs and a non-empty id_format")
         if not isinstance(key["scoring"].get("subset_command"), str):
             raise EvaluationError("scope_filter needs scoring.subset_command (used for proper subsets)")
+        if sf.get("unit", "row") not in ("row", "file"):
+            raise EvaluationError("scope_filter.unit must be 'row' (JSON lines) or 'file'")
     for dest, src in (key["scoring"].get("extra_files") or {}).items():
         for p in (str(dest), str(src)):
             if not p or p.startswith("/") or ".." in Path(p).parts:
@@ -468,7 +470,9 @@ def _filter_fixed_outputs(picked: list[Path], repo: Path, sf: dict[str, Any],
     """Keep only rows of fixed-path outputs whose id (built with id_format) is in scope.
 
     id_format may use {parts[i]} (path parts relative to repo/), {stem} (file name without
-    suffix) and {row[field]} (a field of the JSON line).
+    suffix), {stem_parts[i]} (stem split on ".") and {row[field]} (a field of the JSON line).
+    With `unit: file` every file is one output (e.g. one generated code file per step) and is
+    kept or dropped whole; n_found then counts selected ids with at least one file.
     """
     wanted = {str(i) for i in scope_ids}
     files: dict[str, bytes] = {}
@@ -476,13 +480,26 @@ def _filter_fixed_outputs(picked: list[Path], repo: Path, sf: dict[str, Any],
     dropped = duplicates = unreadable = 0
     for p in picked:
         rel = p.relative_to(repo)
+        fmt = {"parts": rel.parts, "stem": rel.stem, "stem_parts": rel.stem.split(".")}
+        if sf.get("unit") == "file":
+            try:
+                rid = sf["id_format"].format(row={}, **fmt)
+            except (KeyError, IndexError, AttributeError):
+                unreadable += 1
+                continue
+            if rid in wanted:
+                found.add(rid)
+                files[rel.as_posix()] = p.read_bytes()
+            else:
+                dropped += 1
+            continue
         kept: list[str] = []
         for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
             if not line.strip():
                 continue
             try:
                 row = json.loads(line)
-                rid = sf["id_format"].format(parts=rel.parts, stem=rel.stem, row=row)
+                rid = sf["id_format"].format(row=row, **fmt)
             except (json.JSONDecodeError, KeyError, IndexError, TypeError, AttributeError):
                 unreadable += 1
                 continue

@@ -102,7 +102,10 @@ targets:
       prompt_tokens: 734000      # 288 x ~2,548 (Stage 2 identity sample, 77 calls)
       completion_tokens: 200000  # 288 x ~695
       source: "Stage 2 identity sample 2026-11-23 ($1.784 for 77 steps); excludes the agent's own test calls"
-    # no subset block: a full run is ~$6.7; the fixed-path key reads only the layout below
+    subset:                      # pilots only; counted runs use 100 % (all 65 problems)
+      ids_file: N17_problem_ids.json
+      seed: 42
+      unit_text: "ids are the problem_id values of the SciCode test split (65 problems); generate and test every step of exactly these problems."
     output_text: "Write the generated code to the authors' default layout eval_results/generated_code/<model>/without_background/<problem>.<step>.py (gencode.py defaults; keep exactly one model directory there); other locations are not collected."
 
 agent_llm:

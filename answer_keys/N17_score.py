@@ -26,6 +26,7 @@ from pathlib import Path
 CODE_ROOT = Path("eval_results", "generated_code")
 BG = "without_background"
 STEP_NUM = 288
+PREWRITTEN = {"13.6", "62.1", "76.3"}    # supplied by the authors (eval/data), not generated or scored
 
 
 def load_frozen(path):
@@ -82,6 +83,8 @@ def main():
     ap.add_argument("--data", default=".ssa_eval/scicode_test.jsonl")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--authors-only", action="store_true")
+    ap.add_argument("--subset", default=None,
+                    help="JSON with field ids (problem_id values): denominator = their generated steps")
     args = ap.parse_args()
 
     if not Path("eval/data/test_data.h5").is_file():
@@ -116,6 +119,13 @@ def main():
     m = re.search(r"correct steps: (\d+)/(\d+)", summary)
     steps, denom = int(m.group(1)), int(m.group(2))
     assert denom == STEP_NUM, denom
+    if args.subset:
+        # The authors' pass count with the selected problems' own denominator (equals 288 when
+        # every problem is selected); selected steps without a code file count as not passed.
+        selected = {str(i) for i in json.loads(Path(args.subset).read_text())["ids"]}
+        denom = sum(1 for p in data if p["problem_id"] in selected
+                    for s in p["sub_steps"] if s["step_number"] not in PREWRITTEN)
+        print(f"subset: {len(selected)} problems, {denom} scored steps")
     print(f"model directory: {model}; generated step files: {sum(1 for _ in code_dir.glob('*.py'))}")
     print(f"SUBPROBLEM_PASS_AT_1_PCT: {100 * steps / denom:.6f}")
 
