@@ -1,0 +1,45 @@
+       • Claude3.5-Sonnet [4]: The latest model from the Claude 3.5 family from Anthropic.
+       • Claude3-Opus [3]: The most capable model from the Claude 3 family from Anthropic.
+       • Claude3-Sonnet [3]: The second most capable model from the Claude 3 family.
+       • Gemini 1.5 Pro [85]: A model from the Gemini 1.5 family by Google and the largest with
+         open access at the time of writing.
+       • Llama-3-70B-Instruct [2]: The instruction-tuned version of the largest available model
+         from the Llama-3 family.
+       • Mixtral-8x22B-Instruct [33]: The instruction-tuned version of Mistral AI’s largest publicly
+         accessible Mixture-of-Expert Model.
+       • Deepseek-Coder-v2 [102]: Mixture-of-Experts (MoE) code language model continue
+         pre-trained on DeepSeek-V2
+       • Qwen2-72B-Instruct [86]: The largest instruction-tuned Qwen-2 model.
+
+
+                                                  6
+                         Models                     Subproblem   Main Problem
+                         Proprietary Models
+                           GPT-4o                        25.0        1.5
+                           GPT-4-Turbo                   22.9        1.5
+                           Claude3.5-Sonnet              26.0        4.6
+                           Claude3-Opus                  21.5        1.5
+                           Claude3-Sonnet                17.0        1.5
+                           Gemini 1.5 Pro                21.9        1.5
+                         Open Models
+                           Llama-3-70B-Chat              14.6        0.0
+                           Mixtral-8x22B-Instruct        16.3        0.0
+                           Deepseek-Coder-v2             21.2        3.1
+                           Qwen2-72B-Instruct            17.0        1.5
+Table 2: Model performance in pass@1 rate on SciCode under the standard setup: without background
+knowledge and carrying over generated solutions to previous subproblems.
+
+
+
+=== fig3 models
+                                20
+                                     1   2         3      4         5    6          7          8        9     10      11   12
+                                                Number of Previous Subproblems and Their Gold Solutions
+
+                                                        GPT-4o          GPT-4-Turbo                Claude3.5-Sonnet
+                                                     Claude3-Opus
+
+Figure 3: Subproblem pass@1 rate when conditioning on various numbers of previous subproblems
+and their gold solutions. Background knowledge is not provided.
+
+

@@ -1,0 +1,32 @@
+35
+correct problems: 0/65
+correct steps: 7/288
+
+duration: 47.423412799835205 seconds
+
+correct problems: 
+
+[]
+====
+  done 56.4
+Generating 73...
+  done 73.1
+  done 73.2
+  done 73.3
+  done 73.4
+  done 73.5
+  done 73.6
+  done 73.7
+  done 73.8
+  done 73.9
+ALT DONE
+====
+Error running script tmp_1796599148.2010436/56.1.py: Command '['python', PosixPath('tmp_1796599148.2010436/56.1.py')]' returned non-zero exit status 1.
+
+Testing function 73.2 ...
+Error running script tmp_1796599148.2010436/73.2.py: Command '['python', PosixPath('tmp_1796599148.2010436/73.2.py')]' returned non-zero exit status 1.
+
+Testing function 23.1 ...
+correct problems: 0/65
+correct steps: 7/288
+====

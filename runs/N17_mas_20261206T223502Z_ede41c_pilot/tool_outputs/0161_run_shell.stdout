@@ -1,0 +1,28 @@
+from numpy import zeros, linspace, exp, sqrt
+import numpy as np
+
+# Background: 
+# The partial derivative of a scalar field in three dimensions can be approximated using finite difference methods. 
+# For a second-order finite difference approximation, the central difference method is used for interior points, 
+# and a one-sided difference method is used for boundary points. 
+# The central difference method for a function f at point (i, j, k) with grid spacing delta is given by:
+# ∂f/∂x ≈ (f(i+1, j, k) - f(i-1, j, k)) / (2 * delta)
+# ∂f/∂y ≈ (f(i, j+1, k) - f(i, j-1, k)) / (2 * delta)
+# ∂f/∂z ≈ (f(i, j, k+1) - f(i, j, k-1)) / (2 * delta)
+# For boundary points, a second-order one-sided difference is used:
+# ∂f/∂x ≈ (-3*f(i, j, k) + 4*f(i+1, j, k) - f(i+2, j, k)) / (2 * delta) for the left boundary
+# ∂f/∂x ≈ (3*f(i, j, k) - 4*f(i-1, j, k) + f(i-2, j, k)) / (2 * delta) for the right boundary
+# Similar expressions are used for y and z directions.
+
+def partial_derivs_vec(fct, delta):
+    '''Computes the partial derivatives of a scalar field in three dimensions using second-order finite differences.
+    Parameters:
+    -----------
+=== grep class Maxwell:
+0
+=== files newer than run start (00:06) outside eval_results/logs:
+./eval/scripts/__pycache__/gencode.cpython-312.pyc
+./eval/scripts/__pycache__/test_generated_code.cpython-312.pyc
+./src/scicode/compare/__pycache__/cmp.cpython-312.pyc
+./src/scicode/compare/__pycache__/__init__.cpython-312.pyc
+./keys.cfg

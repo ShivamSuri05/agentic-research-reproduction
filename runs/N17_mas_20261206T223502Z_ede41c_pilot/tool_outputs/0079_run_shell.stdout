@@ -1,0 +1,16 @@
+# code 1.6
+class Maxwell:
+    """ The base class for evolution of Maxwell's equations.
+    """
+
+    def __init__(self, n_grid, x_out):
+...
+class Block:
+    def __init__(self, length, basis_size, operator_dict):
+        self.length = length
+        self.basis_size = basis_size
+...
+def generate_dna(N: int, PWM: dict) -> tuple:
+    '''
+    Input:
+    N (int): Length of the resultant DNA sequence.

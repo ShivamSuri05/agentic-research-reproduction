@@ -1,0 +1,5 @@
+prev code missing in prompt 13 2 return (deriv_x, deriv_y, deriv_z)
+prev code missing in prompt 13 4 return (grad_x, grad_y, grad_z)
+prev code missing in prompt 13 12 return (maxwell.t, fields)
+prev code missing in prompt 73 4 return (t_c, t_g)
+all prompts carry previous generated code: False

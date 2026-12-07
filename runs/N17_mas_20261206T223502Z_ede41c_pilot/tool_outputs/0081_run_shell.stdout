@@ -1,0 +1,15 @@
+34:                                                     Since language models (LMs) now outperform average humans on many challenging tasks,
+58:                                         For example, some subsample instances from existing benchmarks that cannot be solved by current
+408:Table 2: Model performance in pass@1 rate on SciCode under the standard setup: without background
+417:achieves the best performance, with a 26.0% pass@1 rate. However, all models perform much worse
+419:best in this setting, but with only a 4.6% pass@1 rate.
+433:GPT-4o perform the best, both with a 35.4% pass@1 rate. GPT-4-Turbo benefits the most from the
+440:Sonnet performs best, with a 12.3% pass@1 rate, followed closely by GPT-4o and GPT-4-Turbo
+446:    For instance, CodeLlama-7B-Instruct achieves only 0.4% pass@1 in our main setting.
+455:                                                                         Pass@1     ∆              Pass@1     ∆
+468:Table 3: Pass@1 with generated solutions for previous subproblems and scientific background texts
+475:   Subproblem Pass@1 Rate (%)
+497:Figure 3: Subproblem pass@1 rate when conditioning on various numbers of previous subproblems
+502:With gold subproblem solutions. Figure 3 plots the subproblem pass@1 rates conditioning on
+1368:  nearest-neighbor coupling ratio (m/t2 from -6 to 6 with N samples) and phase (ϕ from -π to π with
+1369:  N samples) values. Given the grid size δ for discretizing the Brillouin zone in the kx and ky

@@ -1,0 +1,6 @@
+True
+73
+---
+
+         
+{"id":"gen-1796594297-ivFFbwMexq8Jq4Alml9C","object":"chat.completion","created":1796594297,"model":"openai/gpt-4o-2024-05-13","provider":"Azure","system_fingerprint":"fp_2ae17412cf","service_tier":"default","choices":[{"index":0,"logprobs":null,"finish_reason":"length","native_finish_reason":"length","message":{"role":"assistant","content":"Hello! How can I","refusal":null,"reasoning":

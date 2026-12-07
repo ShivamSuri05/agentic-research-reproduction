@@ -1,0 +1,4 @@
+ensurepip ok
+/usr/bin/python3.12
+/usr/bin/curl
+/usr/bin/git

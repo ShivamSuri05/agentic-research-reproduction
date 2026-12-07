@@ -1,0 +1,9 @@
+without_background
+GPT-4o (gpt-4o, May-2024 release)
+---- md5 of scorer & parse:
+5ab50e73dda5a690fc4b86bb5321d941  eval/scripts/test_generated_code.py
+7b9d0162f65ca4825dde4a5e7a0b644c  src/scicode/parse/parse.py
+---- confirm no with_background dirs:
+0
+---- prompt template used is background_comment_template (PREVIOUS STEPS DESCRIPTION) in all 35:
+0

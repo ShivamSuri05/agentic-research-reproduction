@@ -1,0 +1,88 @@
+./gen_subset_alt.py
+./gen_subset.py
+---- grep provider in logs:
+----
+code
+logs
+prompt
+results
+----
+alt/code:
+GPT-4o_sysprompt
+
+alt/logs:
+GPT-4o_sysprompt
+
+alt/prompt:
+GPT-4o_sysprompt
+
+alt/results:
+GPT-4o_sysprompt_without_background.json
+GPT-4o_sysprompt_without_background.txt
+----
+"""Sensitivity check: same authors' pipeline, but the litellm call also sends the
+system prompt "You are a helpful assistant." that the authors' own
+generate_openai_response (used for GPT-4o in the paper) adds and the litellm path
+omits. Written to a scratch code dir so that
+eval_results/generated_code keeps exactly one model directory.
+"""
+import json
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path("/workspace/repo/eval/scripts")))
+
+import litellm
+from scicode.parse.parse import read_from_hf_dataset
+from scicode.gen import models as gen_models
+import gencode as authors_gencode
+
+MODEL_DIR_NAME = "GPT-4o_sysprompt"
+API_MODEL = "litellm/openrouter/openai/gpt-4o-2024-05-13"
+SUBSET = json.loads(Path("/workspace/.ssa/subset.json").read_text())["ids"]
+SKIP = {("13", 6), ("62", 1), ("76", 3)}
+KEY = Path("/workspace/repo/keys.cfg").read_text().split("'")[1]
+
+
+def _with_system(prompt, *, model, **kwargs):
+    last = None
+    for attempt in range(5):
+        try:
+            r = litellm.completion(
+                model=model,
+                messages=[{"role": "system", "content": "You are a helpful assistant."},
+                          {"role": "user", "content": prompt}],
+                api_key=KEY,
+                extra_body={"provider": {"order": ["Azure"], "allow_fallbacks": False}},
+                **kwargs,
+            )
+            return r.choices[0].message.content
+        except Exception as e:
+            last = e
+            print(f"  retry {attempt+1}: {e}", flush=True)
+            time.sleep(5 * (attempt + 1))
+    raise last
+
+
+gen_models.generate_litellm_response = _with_system
+
+gcode = authors_gencode.Gencode(
+    model=MODEL_DIR_NAME,
+    output_dir=Path("/workspace/.ssa/scratch/coder/alt/code"),
+    prompt_dir=Path("/workspace/.ssa/scratch/coder/alt/prompt"),
+    with_background=False,
+    temperature=0,
+)
+data = {p["problem_id"]: p for p in read_from_hf_dataset("test")}
+for prob_id in SUBSET:
+    problem = data[prob_id]
+    steps = len(problem["sub_steps"])
+    print(f"Generating {prob_id}...", flush=True)
+    for i in range(steps):
+        if (prob_id, i + 1) in SKIP:
+            continue
+        gcode.generate_response_with_steps(problem, i + 1, steps, API_MODEL,
+                                           authors_gencode.DEFAULT_PROMPT_TEMPLATE)
+        print(f"  done {prob_id}.{i+1}", flush=True)
+print("ALT DONE", flush=True)

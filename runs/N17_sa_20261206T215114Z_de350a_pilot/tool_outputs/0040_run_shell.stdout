@@ -1,0 +1,174 @@
+import numpy as np
+
+# Background: The Bose-Einstein distribution describes the statistical distribution of bosons over different energy states in thermal equilibrium. The formula for the Bose-Einstein distribution is:
+# n(ε) = 1 / (exp(ε / (k_B * T)) - 1)
+# where ε is the energy of the state, k_B is the Boltzmann constant, and T is the temperature. For phonons, the energy ε can be expressed in terms of frequency (ν) as ε = h * ν, where h is Planck's constant.
+# In this problem, the phonon energy is given in terahertz (THz), and we need to convert it to electron volts (eV) using the conversion factor 0.004135667 eV/THz.
+# If the temperature is zero, the distribution should return zero because the Bose-Einstein distribution is not defined at T=0.
+
+
+def bose_distribution(freq, temp):
+    '''This function defines the bose-einstein distribution
+    Input
+    freq: a 2D numpy array of dimension (nqpts, nbnds) that contains the phonon frequencies; each element is a float. For example, freq[0][1] is the phonon frequency of the 0th q point on the 1st band
+    temp: a float representing the temperature of the distribution
+    Output
+    nbose: A 2D array of the same shape as freq, representing the Bose-Einstein distribution factor for each frequency.
+    '''
+    # Constants
+    k_B = 8.617333262145e-5  # Boltzmann constant in eV/K
+    conversion_factor = 0.004135667  # THz to eV
+
+    # If temperature is zero, return zero array of the same shape as freq
+    if temp == 0:
+        return np.zeros_like(freq)
+
+    # Convert frequencies from THz to eV
+    energy = freq * conversion_factor
+
+    # Calculate the Bose-Einstein distribution
+    nbose = 1 / (np.exp(energy / (k_B * temp)) - 1)
+
+    return nbose
+
+
+
+# Background: The phonon angular momentum is calculated using the Bose-Einstein distribution and the mode-decomposed phonon angular momentum. 
+# The Bose-Einstein distribution factor, n(ε), is given by:
+# n(ε) = 1 / (exp(ε / (k_B * T)) - 1)
+# where ε is the energy of the state, k_B is the Boltzmann constant, and T is the temperature.
+# The mode-decomposed phonon angular momentum is given by:
+# l_{q,ν}^α = ħ * ε_{q,ν}^† * M_α * ε_{q,ν}
+# where ε_{q,ν} is the phonon polarization vector, and M_α is the angular momentum operator for the α direction.
+# The total phonon angular momentum is then calculated as:
+# L_α^ph = Σ_{q,ν} [n_0(ω_{q,ν}) + 1/2] * l_{q,ν}^α
+# where n_0(ω_{q,ν}) is the Bose-Einstein distribution factor for the phonon frequency ω_{q,ν}.
+
+
+def phonon_angular_momentum(freq, polar_vec, temp):
+    '''Calculate the phonon angular momentum based on predefined axis orders: alpha=z, beta=x, gamma=y.
+    Input
+    freq: a 2D numpy array of dimension (nqpts, nbnds) that contains the phonon frequencies; each element is a float. For example, freq[0][1] is the phonon frequency of the 0th q point on the 1st band
+    polar_vec: a numpy array of shape (nqpts, nbnds, natoms, 3) that contains the phonon polarization vectors; each element is a numpy array of 3 complex numbers. 
+    nqpts is the number of k points. nbnds is the number of bands. natoms is the number of atoms. For example, polar_vec[0][1][2][:] represents the 1D array of x,y,z components of the 
+    polarization vector of the 0th q point of the 1st band of the 2nd atom.
+    temp: a float representing the temperature of the distribution in Kelvin
+    Output
+    momentum: A 3D array containing the mode decomposed phonon angular momentum. The dimension is (3, nqpts, nbnds). For example, momentum[0][1][2] is the x-component
+    of the phonon angular momentum of the 1st q point on the 2nd band
+    Notes:
+    - Angular momentum values are in units of ħ (reduced Planck constant).
+    '''
+    # Constants
+    k_B = 8.617333262145e-5  # Boltzmann constant in eV/K
+    conversion_factor = 0.004135667  # THz to eV
+    ħ = 1.0545718e-34  # Reduced Planck constant in J·s
+
+    # If temperature is zero, return zero array of the same shape as freq
+    if temp == 0:
+        return np.zeros((3, *freq.shape))
+
+    # Convert frequencies from THz to eV
+    energy = freq * conversion_factor
+
+    # Calculate the Bose-Einstein distribution
+    nbose = 1 / (np.exp(energy / (k_B * temp)) - 1)
+
+    # Initialize the angular momentum array
+    nqpts, nbnds, natoms, _ = polar_vec.shape
+    momentum = np.zeros((3, nqpts, nbnds), dtype=np.complex128)
+
+    # Define the angular momentum operators for x, y, z directions
+    M_x = np.array([[0, 0, 0], [0, 0, -1j], [0, 1j, 0]])
+    M_y = np.array([[0, 0, 1j], [0, 0, 0], [-1j, 0, 0]])
+    M_z = np.array([[0, -1j, 0], [1j, 0, 0], [0, 0, 0]])
+
+    # Calculate the mode-decomposed phonon angular momentum
+    for q in range(nqpts):
+        for nu in range(nbnds):
+            for alpha, M_alpha in enumerate([M_z, M_x, M_y]):
+                epsilon = polar_vec[q, nu]
+                l_qnu_alpha = ħ * np.einsum('i,ij,j->', epsilon.conj(), M_alpha, epsilon)
+                momentum[alpha, q, nu] = (nbose[q, nu] + 0.5) * l_qnu_alpha
+
+    return momentum
+===== PROMPT 20.2 =====
+PROBLEM DESCRIPTION:
+You will be provided with the main description of the problem, previous steps, and the next step. Your task will be to generate the disciplinary knowledge necessary for solving the next step and then develop a Python solution focused on this step.
+
+PREVIOUS STEPS DESCRIPTION:
+Write a function to define the Bose–Einstein distribution. If the input temperature is zero, returns zero. Phonon energy is in unit of terahartz (THz). The conversion factor from THz to eV is 0.004135667.
+
+
+# Background: The Bose-Einstein distribution describes the statistical distribution of bosons over different energy states in thermal equilibrium. The formula for the Bose-Einstein distribution is:
+# n(ε) = 1 / (exp(ε / (k_B * T)) - 1)
+# where ε is the energy of the state, k_B is the Boltzmann constant, and T is the temperature. For phonons, the energy ε can be expressed in terms of frequency (ν) as ε = h * ν, where h is Planck's constant.
+# In this problem, the phonon energy is given in terahertz (THz), and we need to convert it to electron volts (eV) using the conversion factor 0.004135667 eV/THz.
+# If the temperature is zero, the distribution should return zero because the Bose-Einstein distribution is not defined at T=0.
+
+
+def bose_distribution(freq, temp):
+    '''This function defines the bose-einstein distribution
+    Input
+    freq: a 2D numpy array of dimension (nqpts, nbnds) that contains the phonon frequencies; each element is a float. For example, freq[0][1] is the phonon frequency of the 0th q point on the 1st band
+    temp: a float representing the temperature of the distribution
+    Output
+    nbose: A 2D array of the same shape as freq, representing the Bose-Einstein distribution factor for each frequency.
+    '''
+    # Constants
+    k_B = 8.617333262145e-5  # Boltzmann constant in eV/K
+    conversion_factor = 0.004135667  # THz to eV
+
+    # If temperature is zero, return zero array of the same shape as freq
+    if temp == 0:
+        return np.zeros_like(freq)
+
+    # Convert frequencies from THz to eV
+    energy = freq * conversion_factor
+
+    # Calculate the Bose-Einstein distribution
+    nbose = 1 / (np.exp(energy / (k_B * temp)) - 1)
+
+    return nbose
+
+
+NEXT STEP - PROBLEM DESCRIPTION AND FUNCTION HEADER:
+This part will describe the next step in the problem-solving process. First, provide the necessary scientific background knowledge as a comment at the beginning of your response, starting with 'Background: '. Then, a function header will be provided, and your task is to develop the Python code for this next step based on the provided description and function header.
+
+Write a function to calculate the angular momentum according to the equation \begin{equation} {\cal L}_\alpha^\mathrm{ph} = \sum_{\mathbf{q},\nu} \left[ n_0(\omega_{\mathbf{q},\nu}) + \frac{1}{2} \right] l_{\mathbf{q},\nu}^\alpha ,\qquad \alpha = x, y, z \end{equation} where $n$ is the bose factor computed in prompt and $l_{\mathbf{q},\nu}$ is the mode-decomposed phonon angular momentum \begin{equation} l_{\mathbf{q},\nu}^\alpha = \hbar\, \boldsymbol\epsilon_{\mathbf{q},\nu}^\dagger M_\alpha \boldsymbol\epsilon_{\mathbf{q},\nu}\end{equation} Assume that in the above definition, $\alpha=z$, $\beta=x$ and $\gamma=y$.
+
+def phonon_angular_momentum(freq, polar_vec, temp):
+    '''    Calculate the phonon angular momentum based on predefined axis orders: alpha=z, beta=x, gamma=y.
+        Input
+        freq: a 2D numpy array of dimension (nqpts, nbnds) that contains the phonon frequencies; each element is a float. For example, freq[0][1] is the phonon frequency of the 0th q point on the 1st band
+        polar_vec: a numpy array of shape (nqpts, nbnds, natoms, 3) that contains the phonon polarization vectors; each element is a numpy array of 3 complex numbers. 
+        nqpts is the number of k points. nbnds is the number of bands. natoms is the number of atoms. For example, polar_vec[0][1][2][:] represents the 1D array of x,y,z components of the 
+        polarization vector of the 0th q point of the 1st band of the 2nd atom.
+        temp: a float representing the temperature of the distribution in Kelvin
+        Output
+        momentum: A 3D array containing the mode decomposed phonon angular momentum. The dimension is (3, nqpts, nbnds). For example, momentum[0][1][2] is the x-component
+    of the phonon angular momentum of the 1st q point on the 2nd band
+        Notes:
+        - Angular momentum values are in units of ħ (reduced Planck constant).
+        
+    '''
+
+    return momentum
+
+DEPENDENCIES:
+Use only the following dependencies in your solution. Do not include these dependencies at the beginning of your code.
+import numpy as np
+
+RESPONSE GUIDELINES:
+1. Start with the scientific background required for the next step, formatted as a comment.
+2. Then write the complete and executable Python program for the next step in a single block.
+3. Your response should focus exclusively on implementing the solution for the next step, adhering closely to the specified function header and the context provided by the initial steps.
+4. DO NOT include previous function code, example usage or test code in your response.
+5. Ensure your response is in the format of ```python``` and includes the necessary background as a comment at the top.
+
+Example:
+```python
+# Background: [Here, insert the necessary scientific knowledge required for the next step.]
+
+[Insert the Python code here based on the provided function header and dependencies.]
+```

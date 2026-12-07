@@ -1,0 +1,12 @@
+│scicode (15 samples): mockllm/model                                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+split: validation, output_dir: /workspace/.ssa/scratch/planner/gold_run2, mode: 
+gold, dataset: SciCode1/SciCode                                                 
+                                                                                
+total time:                                   0:00:06                           
+                                                                                
+scicode_scorer                  Problem Correctness                             
+sub_problem_correctness  0.000  mean                 0.000                      
+                                                                                
+Log: logs/2026-12-06T23-01-37-00-00_scicode_8ZtPvSbCwt43PKPxw5NYWx.eval         
+                                                                                

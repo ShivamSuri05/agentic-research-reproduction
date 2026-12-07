@@ -1,0 +1,24 @@
+301:def __init__(self, n_grid, x_out):
+===
+PROBLEM DESCRIPTION:
+You will be provided with the main description of the problem, previous steps, and the next step. Your task will be to generate the disciplinary knowledge necessary for solving the next step and then develop a Python solution focused on this step.
+
+PREVIOUS STEPS DESCRIPTION:
+Write a function to define the Bose–Einstein distribution. If the input temperature is zero, returns zero. Phonon energy is in unit of terahartz (THz). The conversion factor from THz to eV is 0.004135667.
+
+
+# Background: The Bose-Einstein distribution describes the statistical distribution of bosons over various energy states in thermal equilibrium. The formula for the Bose-Einstein distribution is:
+# n(ε) = 1 / (exp(ε / (k_B * T)) - 1)
+# where ε is the energy of the state, k_B is the Boltzmann constant, and T is the temperature. For phonons, the energy ε can be expressed in terms of frequency (ν) as ε = h * ν, where h is Planck's constant. 
+# In this problem, the phonon energy is given in terahertz (THz), and we need to convert it to electron volts (eV) using the conversion factor 0.004135667 eV/THz. 
+# If the temperature is zero, the distribution should return zero because the denominator becomes infinite.
+
+
+def bose_distribution(freq, temp):
+    '''This function defines the bose-einstein distribution
+    Input
+    freq: a 2D numpy array of dimension (nqpts, nbnds) that contains the phonon frequencies; each element is a float. For example, freq[0][1] is the phonon frequency of the 0th q point on the 1st band
+    temp: a float representing the temperature of the distribution
+    Output
+===
+2

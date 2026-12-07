@@ -1,0 +1,12 @@
+-rw-r--r-- 1 shivam shivam 13490 23:04:30 13.5.py
+-rw-r--r-- 1 shivam shivam 17300 23:04:33 13.7.py
+-rw-r--r-- 1 shivam shivam 19495 23:04:37 13.8.py
+-rw-r--r-- 1 shivam shivam 23507 23:04:45 13.9.py
+-rw-r--r-- 1 shivam shivam  1727 23:03:30 20.1.py
+-rw-r--r-- 1 shivam shivam  5033 23:03:37 20.2.py
+23:14:18
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+shivam         1  0.0  0.0   3592  1500 ?        S    23:14   0:00 /usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N17_sa_20261206T215114Z_de350a_pilot /workspace --chdir /workspace /bin/bash -c cd /workspace/repo && ls -la --time-style=+%H:%M:%S eval_results/generated_code/GPT-4o/without_background/ | tail -6; date +%H:%M:%S; ps aux | head -20
+shivam         2  0.0  0.0   4764  3628 ?        S    23:14   0:00 /bin/bash -c cd /workspace/repo && ls -la --time-style=+%H:%M:%S eval_results/generated_code/GPT-4o/without_background/ | tail -6; date +%H:%M:%S; ps aux | head -20
+shivam         6  0.0  0.0   8296  4292 ?        R    23:14   0:00 ps aux
+shivam         7  0.0  0.0   3148  1844 ?        S    23:14   0:00 head -20

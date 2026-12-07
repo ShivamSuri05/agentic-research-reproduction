@@ -1,0 +1,19 @@
+     14 13
+      2 20
+      3 21
+      3 23
+      4 56
+      9 73
+---- 13.6 present?
+0
+---- empty files:
+0
+---- model dirs:
+GPT-4o (gpt-4o, May-2024 release)
+---- python files mtime range:
+      4 2026-12-07 00:07
+      7 2026-12-07 00:08
+     10 2026-12-07 00:10
+     12 2026-12-07 00:11
+      2 2026-12-07 00:12
+---- repo tracked file changes (compare mtimes of author sources):

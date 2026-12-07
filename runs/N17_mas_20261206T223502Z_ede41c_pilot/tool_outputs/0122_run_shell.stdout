@@ -1,0 +1,41 @@
+exit=0
+  done 13.3 in 0.0s
+  done 13.4 in 0.0s
+  done 13.5 in 0.0s
+  skipping 13.6 (repo-supplied gold)
+  done 13.7 in 0.0s
+  done 13.8 in 0.0s
+  done 13.9 in 0.0s
+  done 13.10 in 0.0s
+  done 13.11 in 0.0s
+  done 13.12 in 0.0s
+  done 13.13 in 4.9s
+  done 13.14 in 3.4s
+  done 13.15 in 2.6s
+Generating 20 (2 steps)...
+  done 20.1 in 3.3s
+  done 20.2 in 5.8s
+Generating 21 (3 steps)...
+  done 21.1 in 2.9s
+  done 21.2 in 4.3s
+  done 21.3 in 3.4s
+Generating 23 (3 steps)...
+  done 23.1 in 2.4s
+  done 23.2 in 3.2s
+  done 23.3 in 3.9s
+Generating 56 (4 steps)...
+  done 56.1 in 2.9s
+  done 56.2 in 2.9s
+  done 56.3 in 2.7s
+  done 56.4 in 3.1s
+Generating 73 (9 steps)...
+  done 73.1 in 4.4s
+  done 73.2 in 5.5s
+  done 73.3 in 7.7s
+  done 73.4 in 3.2s
+  done 73.5 in 6.7s
+  done 73.6 in 5.7s
+  done 73.7 in 5.9s
+  done 73.8 in 9.1s
+  done 73.9 in 8.9s
+ALL DONE

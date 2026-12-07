@@ -1,0 +1,3 @@
+"openai/gpt-4o-2024-05-13"
+dict_keys(['id', 'choices', 'created', 'model', 'object', 'metadata', 'moderation', 'service_tier', 'system_fingerprint', 'usage', 'provider'])
+Azure openai/gpt-4o-2024-05-13

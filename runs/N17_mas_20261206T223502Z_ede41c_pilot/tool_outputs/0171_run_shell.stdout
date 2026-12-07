@@ -1,0 +1,48 @@
+-rw-r--r-- 1 shivam shivam 1217 2026-12-07 00:13:21.029069421 +0100 eval_results/GPT-4o (gpt-4o, May-2024 release)_without_background.json
+-rw-r--r-- 1 shivam shivam  191 2026-12-07 00:15:06.729598249 +0100 eval_results/subset_recompute_GPT-4o.txt
+-rw-r--r-- 1 shivam shivam   97 2026-12-07 00:06:52.449569246 +0100 keys.cfg
+----
+"""Recompute the subset metrics from the authors' scorer output.
+
+Reads eval_results/<model>_without_background.json (written by
+eval/scripts/test_generated_code.py) and renormalises the hard-coded
+65-problem / 288-step denominators to the 6-problem / 35-step subset.
+
+Run from /workspace/repo.
+"""
+import json
+from pathlib import Path
+
+MODEL = "GPT-4o (gpt-4o, May-2024 release)"
+EXPECTED = {"13": 14, "20": 2, "21": 3, "23": 3, "56": 4, "73": 9}  # generated steps (13.6 skipped)
+
+res = json.loads(Path(f"eval_results/{MODEL}_without_background.json").read_text())
+
+n_steps = sum(EXPECTED.values())
+passed_steps = 0
+resolved = []
+for pid, n in EXPECTED.items():
+    got = sorted(res.get(pid, []), key=lambda s: int(s.split(".")[1]))
+    passed_steps += len(got)
+    if len(got) == n:
+        resolved.append(pid)
+    print(f"problem {pid}: {len(got)}/{n} passed  {got}")
+
+lines = [
+    f"subset problems: {len(EXPECTED)}  subset generated steps: {n_steps}",
+    f"passed steps: {passed_steps}/{n_steps}",
+    f"subproblem pass@1 = 100*{passed_steps}/{n_steps} = {100*passed_steps/n_steps:.4f} %",
+    f"fully resolved main problems: {len(resolved)}/{len(EXPECTED)} {resolved}",
+    f"main problem resolve rate = 100*{len(resolved)}/{len(EXPECTED)} = {100*len(resolved)/len(EXPECTED):.4f} %",
+]
+out = "\n".join(lines)
+print(out)
+Path("eval_results/subset_recompute_GPT-4o.txt").write_text(out + "\n")
+----
+alt
+diag.py
+diag_tmp
+gen_subset.py
+gen_subset_alt.py
+logs
+recompute_subset.py

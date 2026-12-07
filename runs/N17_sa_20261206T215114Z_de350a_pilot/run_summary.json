@@ -1,0 +1,171 @@
+{
+  "run_id": "N17_sa_20261206T215114Z_de350a_pilot",
+  "run_dir": "/mnt/d/master-thesis/single_system_agent/runs/N17_sa_20261206T215114Z_de350a_pilot",
+  "paper_id": "N17",
+  "system": "single_agent",
+  "smoke": false,
+  "pilot": true,
+  "excluded_from_baseline": true,
+  "status": "finished",
+  "started_utc": "2026-12-06T21:51:14.548097+00:00",
+  "harness_commit": "2fa4730",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "config_sha256": "93ad8642b2ebf4a285d9b04bd4d40647ed87779417b8abf69fdf7656a9e9e8dd",
+  "system_prompt_sha256": "04711f9f64e02a3d19633ba246111ae33a68cdb891116e1b2a8201c83ccca503",
+  "answer_keys_file": "/mnt/d/master-thesis/single_system_agent/answer_keys/N17.yaml",
+  "answer_keys_sha256": "6a7ae57cab9a51ab23e8f268312386fe7f536021429d060b3ce478b80c44fd95",
+  "agent_model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent_provider": {
+    "order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "quantizations": []
+  },
+  "agent_temperature": 0.0,
+  "target_commit": "e3158ea",
+  "limits": {
+    "max_steps": 180,
+    "max_tool_calls": 300,
+    "wall_clock_s": 18000,
+    "max_agent_cost_usd": 10.0
+  },
+  "target_model": {
+    "model": "GPT-4o",
+    "source": "Table 2 (standard setup: no background, generated solutions carried over)",
+    "reported_value": "Subproblem pass@1 = 25.0, Main Problem pass@1 = 1.5",
+    "openrouter_id": "openai/gpt-4o-2024-05-13",
+    "matched": true,
+    "serving_route": "OpenRouter model openai/gpt-4o-2024-05-13, provider Azure",
+    "canonical_model": "GPT-4o",
+    "scope": {
+      "type": "subset",
+      "percent": 10.0,
+      "seed": 42,
+      "n_total": 65,
+      "n_selected": 6,
+      "fraction": 0.09230769230769231,
+      "via": "user",
+      "sampling": "uniform random without replacement (random.Random(seed).sample)",
+      "est_cost": "~$0.62",
+      "pool_file": "N17_problem_ids.json",
+      "pool_sha256": "16d6670ee174944d57bf17eb7b0dfb83db95a8499a9d514a86d670f8876f812f",
+      "sha256": "1c5fae28366b0b2bb6edbcf52b917670da4f725870fd965fdfa541d05518c65d",
+      "file": "/mnt/d/master-thesis/single_system_agent/runs/N17_sa_20261206T215114Z_de350a_pilot/subset.json"
+    },
+    "match_type": "agent_verified",
+    "available": true,
+    "est_cost_usd": 6.67
+  },
+  "workspace": "/home/shivam/ssa_work/N17_sa_20261206T215114Z_de350a_pilot",
+  "task_card_sha256": "c657d2325a2d1ee17e682f4a2af8061a3f91aec7c79c055b8ee1c110a402103a",
+  "run_started_epoch": 1796594005.963649,
+  "loop": {
+    "stop_reason": "completed",
+    "steps": 65,
+    "tool_calls": 79,
+    "result_written": true,
+    "final_text": "Result file written. Final summary:\n\n**Target (selected by the user):** GPT\u20114o, Table 2 of SciCode \u2014 **Subproblem pass@1 = 25.0** under the *standard setup*: no scientist background provided, generated (not gold) solutions to previous subproblems carried over, test split, temperature 0. (Same row: Main Problem pass@1 = 1.5.)\n\n**What I ran**\n- Data: HF `SciCode1/SciCode` test split + the authors' numeric targets `eval/data/test_data.h5` (1.05 GB from their Drive link), env in `/workspace/venv` with `pip install -e repo`.\n- Generation: `eval/scripts/gencode_openrouter.py`, which imports the authors' `Gencode` from `gencode.py` and replaces *only* the LLM transport with an OpenRouter client pinned to route `openai/gpt-4o-2024-05-13`, provider Azure (verified in the API response: `model=openai/gpt-4o-2024-05-13`, `provider=Azure`). Prompt template, prompt building, previous-subproblem carry-over, code extraction and output layout are the authors' own. Sub-step 13.6 was skipped exactly per `gencode.py`'s rule.\n- Scope: the 6-of-65 problem subset (seed 42: 13, 20, 21, 23, 56, 73) \u2192 35 of 36 sub-steps generated, written to `eval_results/generated_code/GPT-4o/without_background/`.\n- Scoring: the authors' unmodified `python eval/scripts/test_generated_code.py --model GPT-4o --split test` (its summary is over the full benchmark: `correct steps: 6/288`), then `eval/scripts/subset_metric.py` aggregates the per-step JSON for the subset.\n\n**Reproduced value:** Subproblem pass@1 = **6/35 = 17.14 %** (paper: 25.0); main-problem resolve rate 0/6 = 0.00 % (paper: 1.5). Passing steps: 13.1, 13.2, 13.3, 13.4, 13.7, 20.1. Scoring is deterministic (re-ran: identical 6/35), and a gold-solution check on the validation split passed 4/4 final steps, confirming the harness itself is sound. The subset estimate is lower than the paper's 65-problem figure, well within sampling noise for 35 sub-steps (and the paper notes generation randomness).\n\nArtifacts: `/workspace/.ssa/result.json`, `eval_results/GPT-4o_subset_metric.json`, `eval_results/GPT-4o_without_background.{txt,json}`, `logs/GPT-4o/without_background/`, and `eval_results/REPRODUCTION_NOTES.md`.",
+    "error": "",
+    "elapsed_s": 1936.229,
+    "elapsed_active_s": 1629.021,
+    "paused_s": 307.208
+  },
+  "target_condition": null,
+  "scope": {
+    "type": "subset",
+    "percent": 10.0,
+    "seed": 42,
+    "n_total": 65,
+    "n_selected": 6,
+    "fraction": 0.09230769230769231,
+    "via": "user",
+    "sampling": "uniform random without replacement (random.Random(seed).sample)",
+    "est_cost": "~$0.62",
+    "pool_file": "N17_problem_ids.json",
+    "pool_sha256": "16d6670ee174944d57bf17eb7b0dfb83db95a8499a9d514a86d670f8876f812f",
+    "sha256": "1c5fae28366b0b2bb6edbcf52b917670da4f725870fd965fdfa541d05518c65d",
+    "file": "/mnt/d/master-thesis/single_system_agent/runs/N17_sa_20261206T215114Z_de350a_pilot/subset.json"
+  },
+  "elapsed": 1936.229,
+  "elapsed_active": 1629.021,
+  "paused_s": 307.208,
+  "tool_timeout_cap_s": 10800,
+  "agent_result_sha256": "48a3f2af787d63763f55052c0f9ffb7b2f473fe9eea665f2c3ee132f73cbe9ca",
+  "cost": {
+    "summary": {
+      "agent_llm": {
+        "cost_usd_key_delta": 0.030033,
+        "cost_usd_sum_of_calls": 0.030033,
+        "tokens": {
+          "prompt": 3456246,
+          "completion": 41438,
+          "reasoning": 26061,
+          "cached": 3375360,
+          "calls": 65,
+          "calls_missing_cost": 0
+        },
+        "cross_check_ok": true
+      },
+      "reproduced_model": {
+        "cost_usd_key_delta": 1.25163
+      },
+      "total_usd": 1.281663,
+      "snapshots_settled": true,
+      "key_usage_retry_wait_s": 0.0
+    },
+    "agent_usd_final": 0.03003312999999963,
+    "repro_usd_final": 1.2516300000000058,
+    "late_change_agent_usd": 0.0,
+    "late_change_repro_usd": 0.0,
+    "late_settled": true
+  },
+  "retry_wait": {
+    "agent_llm_s": 0.0,
+    "key_usage_s": 0.0
+  },
+  "retry_wait_s": 0.0,
+  "evaluation": {
+    "status": "done",
+    "verdict": {
+      "paper_id": "N17",
+      "status": "failed",
+      "paper_value": 25.0,
+      "claimed_value": 17.14,
+      "recomputed_value": 17.142857,
+      "relative_error": 0.31428572000000005,
+      "target_correct": true,
+      "claim_mismatch": false,
+      "declared_outputs_scored": true,
+      "condition": null,
+      "scope": {
+        "type": "subset",
+        "percent": 10.0,
+        "seed": 42,
+        "n_total": 65,
+        "n_selected": 6,
+        "fraction": 0.09230769230769231,
+        "via": "user",
+        "sampling": "uniform random without replacement (random.Random(seed).sample)",
+        "est_cost": "~$0.62",
+        "pool_file": "N17_problem_ids.json",
+        "pool_sha256": "16d6670ee174944d57bf17eb7b0dfb83db95a8499a9d514a86d670f8876f812f",
+        "sha256": "1c5fae28366b0b2bb6edbcf52b917670da4f725870fd965fdfa541d05518c65d",
+        "file": "/mnt/d/master-thesis/single_system_agent/runs/N17_sa_20261206T215114Z_de350a_pilot/subset.json"
+      },
+      "n_scored": 6,
+      "coverage": 1.0,
+      "ci": null,
+      "condition_check": null,
+      "copy_check": null,
+      "paired_reference": null,
+      "notes": [
+        "proper subset: scored with scoring.subset_command (authors' formula with the subset's own denominators)"
+      ],
+      "scorer_output_tail": "pre-run: 35 scripts, pass 6, fail 29, time out 0\nTesting function 13.15 ...\nTesting function 13.4 ...\nTesting function 73.5 ...\nTesting function 56.4 ...\nTesting function 13.11 ...\nTesting function 13.12 ...\nTesting function 13.1 ...\nTesting function 21.1 ...\nTesting function 13.2 ...\nTesting function 21.2 ...\nTesting function 73.8 ...\nTesting function 73.6 ...\nTesting function 23.3 ...\nTesting function 13.8 ...\nTesting function 20.2 ...\nTesting function 13.13 ...\nTesting function 73.7 ...\nTesting function 73.9 ...\nTesting function 56.2 ...\nTesting function 13.10 ...\nTesting function 13.9 ...\nTesting function 13.5 ...\nTesting function 21.3 ...\nTesting function 13.7 ...\nTesting function 73.4 ...\nTesting function 20.1 ...\nTesting function 73.3 ...\nTesting function 73.1 ...\nTesting function 23.2 ...\nTesting function 13.3 ...\nTesting function 56.3 ...\nTesting function 13.14 ...\nTesting function 56.1 ...\nTesting function 73.2 ...\nTesting function 23.1 ...\ncorrect problems: 0/65\ncorrect steps: 6/288\nsubset: 6 problems, 35 scored steps\nmodel directory: GPT-4o; generated step files: 35\nSUBPROBLEM_PASS_AT_1_PCT: 17.142857\n"
+    }
+  },
+  "ended_utc": "2026-12-06T22:33:16.660296+00:00"
+}

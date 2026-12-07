@@ -1,0 +1,44 @@
+Generating validation split:   0%|          | 0/15 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 15/15 [00:00<00:00, 1139.55 examples/s]
+Generating test split:   0%|          | 0/65 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 65/65 [00:00<00:00, 3432.41 examples/s]
+== problem 13
+  step 13.1 in h5: True ntests 3
+  step 13.2 in h5: True ntests 3
+  step 13.3 in h5: True ntests 3
+  step 13.4 in h5: True ntests 3
+  step 13.5 in h5: True ntests 3
+  step 13.6 in h5: False ntests 0
+  step 13.7 in h5: True ntests 3
+  step 13.8 in h5: True ntests 3
+  step 13.9 in h5: True ntests 3
+  step 13.10 in h5: True ntests 3
+  step 13.11 in h5: True ntests 3
+  step 13.12 in h5: True ntests 3
+  step 13.13 in h5: True ntests 3
+  step 13.14 in h5: True ntests 3
+  step 13.15 in h5: True ntests 4
+== problem 20
+  step 20.1 in h5: True ntests 3
+  step 20.2 in h5: True ntests 3
+== problem 21
+  step 21.1 in h5: True ntests 3
+  step 21.2 in h5: True ntests 3
+  step 21.3 in h5: True ntests 4
+== problem 23
+  step 23.1 in h5: True ntests 3
+  step 23.2 in h5: True ntests 3
+  step 23.3 in h5: True ntests 7
+== problem 56
+  step 56.1 in h5: True ntests 3
+  step 56.2 in h5: True ntests 3
+  step 56.3 in h5: True ntests 3
+  step 56.4 in h5: True ntests 3
+== problem 73
+  step 73.1 in h5: True ntests 3
+  step 73.2 in h5: True ntests 3
+  step 73.3 in h5: True ntests 3
+  step 73.4 in h5: True ntests 3
+  step 73.5 in h5: True ntests 3
+  step 73.6 in h5: True ntests 3
+  step 73.7 in h5: True ntests 3
+  step 73.8 in h5: True ntests 3
+  step 73.9 in h5: True ntests 4

@@ -1,0 +1,9 @@
+304:def __init__(self, n_grid, x_out):
+=== 13.7 head 5 lines:
+from numpy import zeros, linspace, exp, sqrt
+import numpy as np
+
+# Background: 
+# The partial derivative of a function measures how the function changes as its input variables change. 
+=== does prompt 13.7 contain Maxwell class?
+0

@@ -1,0 +1,5 @@
+/workspace/.venv/lib/python3.12/site-packages/config/__init__.py
+
+  import google.generativeai as genai
+{'OPENROUTER_API_KEY': 'sk-or-v1-placeholder'}
+removed

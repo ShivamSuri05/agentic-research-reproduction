@@ -1,0 +1,5 @@
+exit=1
+  File "/workspace/.venv/lib/python3.12/site-packages/config/__init__.py", line 200, in __getitem__
+    raise KeyNotFoundError('not found in configuration: %s' % key)
+config.KeyNotFoundError: not found in configuration: OPENAI_KEY
+0

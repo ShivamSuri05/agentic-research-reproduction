@@ -1,0 +1,63 @@
+---- 'previous steps, and the next step' :
+---- Table 5 prompt:
+ {next_step_str}
+
+ DEPENDENCIES:
+ Use only the following dependencies in your solution. Do not include these dependencies at the
+ beginning of your code.
+ {dependencies}
+
+ RESPONSE GUIDELINES:
+ 1. Write the complete and executable Python program for the next step in a single block.
+ 2. Your response should focus exclusively on implementing the solution for the next step, adhering
+ closely to the specified function header and the context provided by the initial steps.
+ 3. DO NOT include previous function code, example usage or test code in your response.
+ 4. Ensure your response is in the format of “‘python“‘ and includes the necessary background as a
+ comment at the top.
+                             Table 5: Prompt w/ Scientists’ Background
+
+
+A.2   Python libraries used in SciCode.
+
+                                             100
+
+                                              90
+                        % of Main Problems
+
+
+
+
+                                              80
+
+                                              70
+
+                                              60
+
+                                              50
+
+                                              40
+
+                                              30
+
+                                              20
+
+                                              10
+
+                                               0
+
+                                                   numpy scipy itertools math   cmath sympy
+
+                     Figure 4: Python libraries used by problems in SciCode.
+
+
+
+
+                                                                  20
+A.3     SciCode Full Problem Example
+
+A.3.1    Example Main Problem
+
+
+  Main Question
+  1. Generate an array of Chern numbers for the Haldane model on a hexagonal lattice by sweeping
+  the following parameters: the on-site energy to next-nearest-neighbor coupling constant ratio

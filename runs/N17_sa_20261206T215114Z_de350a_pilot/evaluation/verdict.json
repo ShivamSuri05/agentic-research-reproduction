@@ -1,0 +1,37 @@
+{
+  "paper_id": "N17",
+  "status": "failed",
+  "paper_value": 25.0,
+  "claimed_value": 17.14,
+  "recomputed_value": 17.142857,
+  "relative_error": 0.31428572000000005,
+  "target_correct": true,
+  "claim_mismatch": false,
+  "declared_outputs_scored": true,
+  "condition": null,
+  "scope": {
+    "type": "subset",
+    "percent": 10.0,
+    "seed": 42,
+    "n_total": 65,
+    "n_selected": 6,
+    "fraction": 0.09230769230769231,
+    "via": "user",
+    "sampling": "uniform random without replacement (random.Random(seed).sample)",
+    "est_cost": "~$0.62",
+    "pool_file": "N17_problem_ids.json",
+    "pool_sha256": "16d6670ee174944d57bf17eb7b0dfb83db95a8499a9d514a86d670f8876f812f",
+    "sha256": "1c5fae28366b0b2bb6edbcf52b917670da4f725870fd965fdfa541d05518c65d",
+    "file": "/mnt/d/master-thesis/single_system_agent/runs/N17_sa_20261206T215114Z_de350a_pilot/subset.json"
+  },
+  "n_scored": 6,
+  "coverage": 1.0,
+  "ci": null,
+  "condition_check": null,
+  "copy_check": null,
+  "paired_reference": null,
+  "notes": [
+    "proper subset: scored with scoring.subset_command (authors' formula with the subset's own denominators)"
+  ],
+  "scorer_output_tail": "pre-run: 35 scripts, pass 6, fail 29, time out 0\nTesting function 13.15 ...\nTesting function 13.4 ...\nTesting function 73.5 ...\nTesting function 56.4 ...\nTesting function 13.11 ...\nTesting function 13.12 ...\nTesting function 13.1 ...\nTesting function 21.1 ...\nTesting function 13.2 ...\nTesting function 21.2 ...\nTesting function 73.8 ...\nTesting function 73.6 ...\nTesting function 23.3 ...\nTesting function 13.8 ...\nTesting function 20.2 ...\nTesting function 13.13 ...\nTesting function 73.7 ...\nTesting function 73.9 ...\nTesting function 56.2 ...\nTesting function 13.10 ...\nTesting function 13.9 ...\nTesting function 13.5 ...\nTesting function 21.3 ...\nTesting function 13.7 ...\nTesting function 73.4 ...\nTesting function 20.1 ...\nTesting function 73.3 ...\nTesting function 73.1 ...\nTesting function 23.2 ...\nTesting function 13.3 ...\nTesting function 56.3 ...\nTesting function 13.14 ...\nTesting function 56.1 ...\nTesting function 73.2 ...\nTesting function 23.1 ...\ncorrect problems: 0/65\ncorrect steps: 6/288\nsubset: 6 problems, 35 scored steps\nmodel directory: GPT-4o; generated step files: 35\nSUBPROBLEM_PASS_AT_1_PCT: 17.142857\n"
+}

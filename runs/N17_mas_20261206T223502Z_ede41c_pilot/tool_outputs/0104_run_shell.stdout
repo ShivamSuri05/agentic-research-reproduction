@@ -1,0 +1,39 @@
+Activate.ps1
+__pycache__
+activate
+activate.csh
+activate.fish
+cffi-gen-src
+coverage
+coverage-3.12
+coverage3
+datasets-cli
+debugpy
+debugpy-adapter
+dotenv
+f2py
+fastapi
+fonttools
+get_gprof
+get_objgraph
+hf
+httpx
+httpx2
+idna
+inspect
+isympy
+jp.py
+jsondiff
+jsonpatch
+jsonpath_ng
+jsonpointer
+jsonschema
+total 1024784
+drwxr-xr-x 2 shivam shivam       4096 Dec  6 23:53 .
+drwxr-xr-x 5 shivam shivam       4096 Oct  7  2025 ..
+-rw-r--r-- 1 shivam shivam       2098 Oct  7  2025 13.6.txt
+-rw-r--r-- 1 shivam shivam        978 Oct  7  2025 62.1.txt
+-rw-r--r-- 1 shivam shivam       1020 Oct  7  2025 76.3.txt
+-rw-r--r-- 1 shivam shivam       1712 Oct  7  2025 background_comment_template.txt
+-rw-r--r-- 1 shivam shivam       1565 Oct  7  2025 multistep_template.txt
+-rw-r--r-- 1 shivam shivam 1049345865 Dec  6 23:53 test_data.h5

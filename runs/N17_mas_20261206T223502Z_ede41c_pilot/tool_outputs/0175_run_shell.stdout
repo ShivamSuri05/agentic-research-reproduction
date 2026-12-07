@@ -1,0 +1,16 @@
+81:4. Run `eval/scripts/gencode.py` to generate new model outputs (see the [`eval/scripts` readme](eval/scripts/)) for more information
+82-5. Run `eval/scripts/test_generated_code.py` to evaluate the unittests
+83-
+84-## More information and FAQ
+85-
+86-More information, including a [FAQ section](https://scicode-bench.github.io/faq/), is provided on our [website](https://scicode-bench.github.io/).
+87-If you have trouble reaching the website, please find the markdown source in its [github repository](https://github.com/scicode-bench/scicode-bench.github.io/tree/main/docs).
+88-
+89-## Contact
+90-- Minyang Tian: mtian8@illinois.edu
+91-- Eliu Huerta: elihu@anl.gov
+92-- Hao Peng: haopeng@illinois.edu
+93-
+94-## Citation
+95-```bibtex
+96-@misc{tian2024scicode,

@@ -1,0 +1,52 @@
+77 'import math\nimport numpy as np\nimport scipy as sp\nfrom scipy.constants import  Avogadro'
+nsteps 12
+---prompt sample---
+PROBLEM DESCRIPTION:
+You will be provided with the main description of the problem, previous steps, and the next step. Your task will be to generate the disciplinary knowledge necessary for solving the next step and then develop a Python solution focused on this step.
+
+PREVIOUS STEPS DESCRIPTION:
+Wrap to periodic boundaries
+Implementing a Python function named `wrap`. This function should apply periodic boundary conditions to the coordinates of a particle inside a cubic simulation box.
+
+
+print('Hello, World!')
+
+
+NEXT STEP - PROBLEM DESCRIPTION AND FUNCTION HEADER:
+This part will describe the next step in the problem-solving process. First, provide the necessary scientific background knowledge as a comment at the beginning of your response, starting with 'Background: '. Then, a function header will be provided, and your task is to develop the Python code for this next step based on the provided description and function header.
+
+Minimum Image Distance Function
+
+Implementing Python function named `dist` that calculates the minimum image distance between two atoms in a periodic cubic system.
+
+def dist(r1, r2, L):
+    '''Calculate the minimum image distance between two atoms in a periodic cubic system.
+    Parameters:
+    r1 : The (x, y, z) coordinates of the first atom.
+    r2 : The (x, y, z) coordinates of the second atom.
+    L (float): The length of the side of the cubic box.
+    Returns:
+    float: The minimum image distance between the two atoms.
+    '''
+
+    return distance
+
+DEPENDENCIES:
+Use only the following dependencies in your solution. Do not include these dependencies at the beginning of your code.
+import math
+import numpy as np
+import scipy as sp
+from scipy.constants import  Avogadro
+
+RESPONSE GUIDELINES:
+1. Start with the scientific background required for the next step, formatted as a comment.
+2. Then write the complete and executable Python program for the next step in a single block.
+3. Your response should focus exclusively on implementing the solution for the next step, adhering closely to the specified function header and the context provided by the initial steps.
+4. DO NOT include previous function code, example usage or test code in your response.
+5. Ensure your response is in the format of ```python``` and includes the necessary background as a comment at the top.
+
+Example:
+```python
+# Background: [Here, insert the necessary scientific knowledge required for the next step.]
+
+[Insert the Python code here based on the provided function he

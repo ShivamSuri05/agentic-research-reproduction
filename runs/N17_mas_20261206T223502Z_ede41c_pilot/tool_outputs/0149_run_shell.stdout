@@ -1,0 +1,14 @@
+valid json, keys: ['schema_version', 'paper_id', 'target', 'reproduced', 'raw_outputs', 'scoring_command']
+GPT-4o (gpt-4o, May-2024 release)
+OK eval_results/generated_code/GPT-4o (gpt-4o, May-2024 release)/without_background
+OK eval_results/prompt/GPT-4o (gpt-4o, May-2024 release)/without_background
+OK eval_results/GPT-4o (gpt-4o, May-2024 release)_without_background.txt
+OK eval_results/GPT-4o (gpt-4o, May-2024 release)_without_background.json
+OK logs/GPT-4o (gpt-4o, May-2024 release)/without_background
+OK eval_results/subset_recompute_GPT-4o.txt
+35
+subset problems: 6  subset generated steps: 35
+passed steps: 6/35
+subproblem pass@1 = 100*6/35 = 17.1429 %
+fully resolved main problems: 0/6 []
+main problem resolve rate = 100*0/6 = 0.0000 %

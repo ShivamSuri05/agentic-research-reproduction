@@ -1,0 +1,11 @@
+'import numpy as np\nfrom scipy.special import erfc\n\n\n\ndef get_alpha(recvec, alpha_scaling=5):\n    """\n    Calculate the alpha value for the Ewald summation, scaled by a specified factor.\n    Parameters:\n        recvec (np.ndarray): A 3x3 array representing the reciprocal lattice vectors.\n        alpha_scaling (float): A scaling factor applied to the alpha value. Default is 5.\n    Returns:\n        f'
+Traceback (most recent call last):
+  File "<stdin>", line 14, in <module>
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'python'

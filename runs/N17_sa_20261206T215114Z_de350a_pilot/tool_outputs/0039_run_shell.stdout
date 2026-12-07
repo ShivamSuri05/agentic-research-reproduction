@@ -1,0 +1,18 @@
+/workspace/repo/src/scicode/gen/models.py:4: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating validation split:   0%|          | 0/15 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 15/15 [00:00<00:00, 766.34 examples/s]
+Generating test split:   0%|          | 0/65 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 65/65 [00:00<00:00, 2464.56 examples/s]
+Generating 20 (2 steps)...
+done
+eval_results/prompt/GPT-4o/without_background/20.2.txt
+eval_results/prompt/GPT-4o/without_background/20.1.txt
+eval_results/generated_code/GPT-4o/without_background/20.2.py
+eval_results/generated_code/GPT-4o/without_background/20.1.py

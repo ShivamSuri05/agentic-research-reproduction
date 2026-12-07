@@ -1,0 +1,25 @@
+│                                                                              │
+│   1023 │   │   │   │   │   self.stderr = io.TextIOWrapper(self.stderr,       │
+│   1024 │   │   │   │   │   │   │   encoding=encoding, errors=errors)         │
+│   1025 │   │   │                                                             │
+│ ❱ 1026 │   │   │   self._execute_child(args, executable, preexec_fn, close_f │
+│   1027 │   │   │   │   │   │   │   │   pass_fds, cwd, env,                   │
+│   1028 │   │   │   │   │   │   │   │   startupinfo, creationflags, shell,    │
+│   1029 │   │   │   │   │   │   │   │   p2cread, p2cwrite,                    │
+│                                                                              │
+│ /usr/lib/python3.12/subprocess.py:1955 in _execute_child                     │
+│                                                                              │
+│   1952 │   │   │   │   │   if errno_num != 0:                                │
+│   1953 │   │   │   │   │   │   err_msg = os.strerror(errno_num)              │
+│   1954 │   │   │   │   │   if err_filename is not None:                      │
+│ ❱ 1955 │   │   │   │   │   │   raise child_exception_type(errno_num, err_msg │
+│   1956 │   │   │   │   │   else:                                             │
+│   1957 │   │   │   │   │   │   raise child_exception_type(errno_num, err_msg │
+│   1958 │   │   │   │   raise child_exception_type(err_msg)                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+FileNotFoundError: [Errno 2] No such file or directory: 'python'                
+                                                                                
+Task interrupted (no samples completed before interruption)                     
+                                                                                
+Log: logs/2026-12-06T22-53-30-00-00_scicode_GisvwttzbBs573ciq3orWm.eval         
+                                                                                

@@ -1,0 +1,15 @@
+13.1 differs
+20.1 differs
+21.1 differs
+23.1 differs
+56.1 differs
+73.1 differs
+13.2 differs
+identical=0 differing=7
+---- alt 23.1 (the extra pass) header:
+import numpy as np
+
+
+
+# Background: 
+# Kullback-Leibler (KL) divergence is a measure of how one probability distribution diverges from a second, expected probability distribution. 

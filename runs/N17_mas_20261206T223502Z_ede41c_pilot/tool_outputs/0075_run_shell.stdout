@@ -1,0 +1,15 @@
+/workspace/.ssa/:
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 23:38 .
+drwxr-xr-x 7 shivam shivam 4096 Dec  6 23:53 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 23:38 scratch
+/workspace/.ssa
+/workspace/.ssa/scratch
+/workspace/.ssa/scratch/planner
+/workspace/.ssa/scratch/planner/h5
+/workspace/.ssa/scratch/planner/goldtest
+/workspace/.ssa/scratch/planner/dry
+/workspace/.ssa/scratch/planner/gold_run
+/workspace/.ssa/scratch/planner/dbg
+/workspace/.ssa/scratch/planner/problems_test.jsonl
+PWD=/workspace

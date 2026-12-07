@@ -1,0 +1,17 @@
+Testing function 77.5 ...
+Error running script tmp_1796597691.2895398/77.5.py: Command '['python', PosixPath('tmp_1796597691.2895398/77.5.py')]' returned non-zero exit status 1.
+
+Testing function 40.2 ...
+Error running script tmp_1796597691.2895398/40.2.py: Command '['python', PosixPath('tmp_1796597691.2895398/40.2.py')]' returned non-zero exit status 1.
+
+correct problems: 0/65
+correct steps: 0/288
+=== output file
+correct problems: 0/65
+correct steps: 0/288
+
+duration: 37.23693251609802 seconds
+
+correct problems: 
+
+[]

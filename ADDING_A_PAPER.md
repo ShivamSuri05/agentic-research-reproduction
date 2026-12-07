@@ -75,8 +75,10 @@ Notes:
     extra_files: {".ssa_eval/<helper>.py": "<helper file next to the answer keys>"}
   ```
   The evaluator keeps only rows whose id is selected (it reports dropped and duplicate rows, and coverage against `min_coverage`), writes the selected ids to `{subset}`, and copies the helper into the scoring sandbox. The helper must reproduce the authors' scorer output exactly when all examples are selected; check this offline (`scripts/check_n27_key.py --percent 10`).
+- **One output file per example** (e.g. generated code, N17 `<problem>.<step>.py`): use `scope_filter: {unit: file, id_format: "{stem_parts[0]}"}`; whole files are kept or dropped, `{stem_parts[i]}` is the file stem split on ".", and coverage counts selected ids with at least one file (check: `scripts/check_n17_key.py`).
 - `unit_text` is shown to the agent: describe only what an index/id *means*, never *why* the set was chosen or any hint about the reproduction.
 - **Fixed-path keys (mode A) need an output-location sentence in `unit_text`.** The evaluator scores only the key's `required_outputs` (e.g. N27: `logs/<suite>/<model>/*.jsonl`), and the agent never sees the key. If nothing tells the agent where the authors' runner output must go, a planner may choose its own directory (N27 MAS pilot M6: `logs_subset/` → `missing_outputs`, no score). State the repo's *default* layout (a fact about the authors' runner, not a hint about the reproduction), e.g. N27: "Write the authors' runner outputs to its default layout logs/<suite>/<model_name>/<scenario>.jsonl …; other output directories are not collected." Predictions-mode keys (B) read `raw_outputs` and do not need this.
+- **Targets without a `subset` block** have no `unit_text`; put the same sentence in the target's `output_text` (appended to the agent's checkpoint text for every run, e.g. N17: "Write the generated code to the authors' default layout eval_results/generated_code/<model>/without_background/<problem>.<step>.py …").
 - Never put inference hints (templates, endpoints, stop strings, known pitfalls) anywhere the agent sees.
 
 ---
@@ -134,6 +136,8 @@ Rules (enforced by `ssa/evaluator.py:validate_answer_key`):
 - No `TBD` anywhere; `paper_value` non-zero; paths relative and inside the repo.
 - In mode (B) the command must contain `{predictions}` (replaced by `.ssa_eval/predictions.jsonl`; use `$(dirname {predictions})` for scorers that take a folder).
 - The scoring sandbox sees only the pinned repo plus system Python (`/usr`, no project packages). If the scorer needs packages, install pinned versions in a throwaway venv inside the command (see N32).
+- Optional `scoring.timeout_s` (seconds, ≤ 4 h) overrides `evaluation.scoring_timeout_s` (900 s) for one key, for scorers that execute generated code (N17: 3,600 s; a full SciCode scoring takes ~3 to 5 min, but the authors allow 1,800 s per step).
+- Gold data that is not in the pinned repo (N17: the frozen HF test split and the Google-Drive `test_data.h5`) goes next to the answer keys and into the sandbox via `scoring.extra_files`; record its checksum in the key's header. Large files belong in `.gitignore`.
 
 ---
 

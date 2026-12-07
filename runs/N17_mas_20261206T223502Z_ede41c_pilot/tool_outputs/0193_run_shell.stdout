@@ -1,0 +1,8 @@
+46
+0
+---- keys.cfg key var name:
+OPENROUTER_API_KEY = <redacted>
+---- gencode temperature/no-background in driver:
+35:    kwargs["extra_body"] = {"provider": {"order": ["Azure"], "allow_fallbacks": False}}
+58:        with_background=False,      # standard setup of Table 2
+59:        temperature=0,

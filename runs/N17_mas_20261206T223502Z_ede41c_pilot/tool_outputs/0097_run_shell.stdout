@@ -1,0 +1,9 @@
+YES openai/gpt-4o-2024-05-13
+YES openai/gpt-4o
+no  anthropic/claude-3-5-sonnet
+no  google/gemini-1.5-pro
+no  meta-llama/llama-3-70b-instruct
+no  mistralai/mixtral-8x22b-instruct
+no  deepseek/deepseek-coder-v2
+no  qwen/qwen-2-72b-instruct
+no  openai/gpt-4-turbo

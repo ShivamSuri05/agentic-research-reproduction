@@ -1,0 +1,20 @@
+Testing function 23.1 ...
+correct problems: 0/65
+correct steps: 6/288
+problem 13: 5/14 passed  ['13.1', '13.2', '13.3', '13.4', '13.7']
+problem 20: 1/2 passed  ['20.1']
+problem 21: 0/3 passed  []
+problem 23: 0/3 passed  []
+problem 56: 0/4 passed  []
+problem 73: 0/9 passed  []
+subset problems: 6  subset generated steps: 35
+passed steps: 6/35
+subproblem pass@1 = 100*6/35 = 17.1429 %
+fully resolved main problems: 0/6 []
+main problem resolve rate = 100*0/6 = 0.0000 %
+--- file:
+subset problems: 6  subset generated steps: 35
+passed steps: 6/35
+subproblem pass@1 = 100*6/35 = 17.1429 %
+fully resolved main problems: 0/6 []
+main problem resolve rate = 100*0/6 = 0.0000 %

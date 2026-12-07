@@ -1,0 +1,9 @@
+total 920
+drwxr-xr-x 2 shivam shivam   4096 Dec  6 23:38 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  6 23:38 ..
+-rw-r--r-- 1 shivam shivam 933500 Dec  6 23:38 problems_test.jsonl
+n problems 65
+n substeps 291
+keys ['problem_name', 'problem_id', 'problem_description_main', 'problem_io', 'required_dependencies', 'sub_steps', 'general_tests', 'problem_background_main']
+substep keys ['step_number', 'step_description_prompt', 'function_header', 'test_cases', 'return_line', 'step_background']
+ids ['77', '11', '12', '13', '2', '74', '5', '8', '9', '14', '15', '16', '17', '18', '20', '21', '22', '23', '24', '25', '26', '27', '28', '75', '30', '31', '32', '33', '34', '35', '36', '37', '39', '40', '41', '42', '43', '45', '46', '48', '79', '76', '50', '52', '53', '54', '55', '56', '57', '58', '59', '60', '61', '62', '63', '64', '65', '66', '67', '80', '68', '69', '71', '72', '73']

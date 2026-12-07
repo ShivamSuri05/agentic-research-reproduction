@@ -1,0 +1,5 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating validation split:   0%|          | 0/15 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 15/15 [00:00<00:00, 887.50 examples/s]
+Generating test split:   0%|          | 0/65 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 65/65 [00:00<00:00, 3437.09 examples/s]
+65 77
+['77', '11', '12', '13', '2', '74', '5', '8', '9', '14', '15', '16', '17', '18', '20', '21', '22', '23', '24', '25', '26', '27', '28', '75', '30', '31', '32', '33', '34', '35', '36', '37', '39', '40', '41', '42', '43', '45', '46', '48', '79', '76', '50', '52', '53', '54', '55', '56', '57', '58', '59', '60', '61', '62', '63', '64', '65', '66', '67', '80', '68', '69', '71', '72', '73']

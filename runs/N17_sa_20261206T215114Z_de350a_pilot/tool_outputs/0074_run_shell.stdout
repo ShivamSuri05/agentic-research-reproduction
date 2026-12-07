@@ -1,0 +1,28 @@
+"""Run the authors' generation pipeline (eval/scripts/gencode.py: Gencode) for SciCode,
+swapping only the LLM transport so that calls go to OpenRouter
+(openai/gpt-4o-2024-05-13, provider Azure).
+
+Everything else (prompt template, prompt construction, previous-subproblem carry-over,
+code extraction, output layout) comes from the repository code.
+"""
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+
+import openai  # noqa: E402
+
+import gencode  # noqa: E402
+from scicode.parse.parse import read_from_hf_dataset  # noqa: E402
+
+OPENROUTER_BASE = "https://openrouter.ai/api/v1"
+OPENROUTER_MODEL = "openai/gpt-4o-2024-05-13"
+PROVIDER_ORDER = ["Azure"]
+}
+Subproblem pass@1 = 6/35 = 17.14%
+Main problem resolve rate = 0/6 = 0.00%

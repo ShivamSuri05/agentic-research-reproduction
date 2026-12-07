@@ -1,0 +1,25 @@
+                             downloads.                                         
+Generating validation split:   0%|          | 0/15 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 15/15 [00:00<00:00, 905.75 examples/s]
+Generating test split:   0%|          | 0/65 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 65/65 [00:00<00:00, 2051.19 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/15 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 15/15 [00:00<00:00, 1919.47 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 15/15 [00:00<00:00, 1812.21 examples/s]
+Monitor from another shell: inspect ctl task list   (inspect ctl --help)
+[12/06/26 23:53:48] WARNING  Metric sub_problem_correctness should logger.py:279
+                             be updated to take list[SampleScore].              
+                             Metrics with list[Score] are                       
+                             deprecated.                                        
+                    WARNING  Metric sub_problem_correctness raised logger.py:279
+                             on an empty sample set; reporting NaN              
+                             instead. (ZeroDivisionError)                       
+╭──────────────────────────────────────────────────────────────────────────────╮
+│scicode (15 samples): mockllm/model                                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+split: validation, output_dir: /workspace/.ssa/scratch/planner/gold_run, mode:  
+gold, dataset: SciCode1/SciCode                                                 
+                                                                                
+total time:                                   0:00:07                           
+                                                                                
+scicode_scorer                  Problem Correctness                             
+sub_problem_correctness  0.000  mean                 0.000                      
+                                                                                
+Log: logs/2026-12-06T22-53-48-00-00_scicode_TCQSuu53QrQBKC87b5Nbj8.eval         
+                                                                                

@@ -1,0 +1,45 @@
+13.1.txt 13.2.txt 13.3.txt 13.4.txt 13.7.txt 20.1.txt 
+total:
+35
+---- diag summary:
+<class 'dict'>
+{
+ "13.1": {
+  "returncode": 0,
+  "stderr_tail": ""
+ },
+ "13.2": {
+  "returncode": 0,
+  "stderr_tail": ""
+ },
+ "13.3": {
+  "returncode": 0,
+  "stderr_tail": ""
+ },
+ "13.4": {
+  "returncode": 0,
+  "stderr_tail": ""
+ },
+ "13.5": {
+  "returncode": 1,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/workspace/.ssa/scratch/coder/diag_tmp/13.5.py\", line 321, in <module>\n    assert np.allclose(grad_div(fx, fy, fz, delta), target)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+ },
+ "13.7": {
+  "returncode": 0,
+  "stderr_tail": ""
+ },
+ "13.8": {
+  "returncode": 1,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/workspace/.ssa/scratch/coder/diag_tmp/13.8.py\", line 437, in <module>\n    maxwell = Maxwell(50,2)\n              ^^^^^^^\nNameError: name 'Maxwell' is not defined\n"
+ },
+ "13.9": {
+  "returncode": 1,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/workspace/.ssa/scratch/coder/diag_tmp/13.9.py\", line 518, in <module>\n    maxwell = Maxwell(50,2)\n              ^^^^^^^\nNameError: name 'Maxwell' is not defined\n"
+ },
+ "13.10": {
+  "returncode": 1,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/workspace/.ssa/scratch/coder/diag_tmp/13.10.py\", line 558, in <module>\n    maxwell = Maxwell(50,2)\n              ^^^^^^^\nNameError: name 'Maxwell' is not defined\n"
+ },
+ "13.11": {
+  "returncode": 1,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/workspace/.ssa/scratch/

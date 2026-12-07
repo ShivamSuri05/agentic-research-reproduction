@@ -1,0 +1,239 @@
+from functools import partial
+from openai import OpenAI
+import anthropic
+import google.generativeai as genai
+import config
+import re
+import os
+import litellm
+from litellm.utils import validate_environment as litellm_validate_environment
+
+from scicode import keys_cfg_path
+from scicode.utils.log import get_logger
+
+logger = get_logger("models")
+
+
+def get_config():
+    if not keys_cfg_path.exists():
+        raise FileNotFoundError(f"Config file not found: {keys_cfg_path}")
+    return config.Config(str(keys_cfg_path))
+
+def generate_litellm_response(prompt: str, *, model: str, **kwargs) -> str:
+    """Call the litellm api to generate a response"""
+    # litellm expects all keys as env variables
+    config = get_config()
+    for key, value in config.as_dict().items():
+        if key in os.environ and os.environ[key] != value:
+            logger.warning(f"Overwriting {key} from config with environment variable")
+        else:
+            os.environ[key] = value
+    # Let's validate that we have everythong for this model
+    env_validation = litellm_validate_environment(model)
+    if not env_validation.get("keys_in_environment") or env_validation.get("missing_keys", []):
+        msg = f"Environment validation for litellm failed for model {model}: {env_validation}"
+        raise ValueError(msg)
+    response = litellm.completion(
+        model=model,
+        messages = [
+            {"role": "user", "content": prompt},
+        ],
+        **kwargs,
+    )
+    return response.choices[0].message.content
+
+def generate_openai_response(prompt: str, *, model="gpt-4-turbo-2024-04-09",
+                             temperature: float = 0) -> str:
+    """call the openai api to generate a response"""
+    key: str = get_config()["OPENAI_KEY"]  # type: ignore
+    client = OpenAI(api_key=key)
+    completion = client.chat.completions.create(
+        model=model,
+        temperature=temperature,
+        messages=[
+            {"role": "system", "content": "You are a helpful assistant."},
+            {"role": "user", "content": prompt},
+        ],
+    )
+    return completion.choices[0].message.content
+
+
+def generate_anthropic_response(prompt, *, model="claude-3-opus-20240229",
+                                max_tokens: int = 4096, temperature: float = 0) -> str:
+    """call the anthropic api to generate a response"""
+    key: str = get_config()["ANTHROPIC_KEY"]  # type: ignore
+    client = anthropic.Anthropic(api_key=key)
+    message = client.messages.create(
+        model=model,
+        temperature=temperature,
+        max_tokens=max_tokens,
+        messages=[
+            {"role": "user", "content": prompt},
+        ],
+    )
+    return message.content[0].text
+
+
+def generate_google_response(prompt: str, *, model: str = "gemini-pro",
+                             temperature: float = 0) -> str:
+    """call the api to generate a response"""
+    key: str = get_config()["GOOGLE_KEY"]  # type: ignore
+    genai.configure(api_key=key)
+    model = genai.GenerativeModel(model_name=model)
+    response = model.generate_content(prompt,
+                                      generation_config=genai.GenerationConfig(temperature=temperature),
+                                      # safety_settings=[
+                                      #     {
+                                      #         "category": "HARM_CATEGORY_HARASSMENT",
+                                      #         "threshold": "BLOCK_NONE",
+                                      #     },
+                                      #     {
+                                      #         "category": "HARM_CATEGORY_HATE_SPEECH",
+                                      #         "threshold": "BLOCK_NONE",
+                                      #     },
+                                      #     {
+                                      #         "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+                                      #         "threshold": "BLOCK_NONE",
+                                      #     },
+                                      #     {
+                                      #         "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+                                      #         "threshold": "BLOCK_NONE"
+                                      #     }
+                                      # ]
+                                      )
+    try:
+        return response.text
+    except ValueError:
+        print(f'prompt:\n{prompt}')
+        # If the response doesn't contain text, check if the prompt was blocked.
+        print(f'prompt feedback:\n{response.prompt_feedback}')
+        # Also check the finish reason to see if the response was blocked.
+        print(f'finish reason:\n{response.candidates[0].finish_reason.name}')
+        # If the finish reason was SAFETY, the safety ratings have more details.
+        print(f'safety rating:\n{response.candidates[0].safety_ratings}')
+        raise ValueError("Generate response failed.")
+
+
+def get_model_function(model: str, **kwargs):
+    """Return the appropriate function to generate a response based on the model"""
+    if model.startswith("litellm/"):
+        model = model.removeprefix("litellm/")
+        fct = generate_litellm_response
+    elif "gpt" in model:
+        fct = generate_openai_response
+    elif "claude" in model:
+        fct = generate_anthropic_response
+    elif "gemini" in model:
+        fct = generate_google_response
+    elif model == "dummy":
+        fct = generate_dummy_response
+    else:
+        raise ValueError(f"Model {model} not supported")
+    return partial(fct, model=model, **kwargs)
+
+
+def generate_dummy_response(prompt: str, **kwargs) -> str:
+    """Used for testing as a substitute for actual models"""
+    return "Blah blah\n```python\nprint('Hello, World!')\n```\n"
+
+
+def extract_python_script(response: str):
+    # We will extract the python script from the response
+    if '```' in response:
+        python_script = response.split("```python")[1].split("```")[0] if '```python' in response else response.split('```')[1].split('```')[0]
+    else:
+        print("Fail to extract python code from specific format.")
+        python_script = response
+    python_script = re.sub(r'^\s*(import .*|from .*\s+import\s+.*)', '', python_script, flags=re.MULTILINE)
+    return python_script
+
+---
+from __future__ import annotations
+
+import ast
+import json
+import re
+
+import h5py
+import scipy
+import numpy as np
+from sympy import Symbol
+from datasets import load_dataset
+
+OrderedContent = list[tuple[str, str]]
+
+H5PY_FILE = "eval/data/test_data.h5"
+
+def extract_function_name(function_header):
+    pattern = r'\bdef\s+(\w+)\s*\('
+    match = re.search(pattern, function_header)
+    if match:
+        return match.group(1)
+    else:
+        pattern = r'\bclass\s+(\w+)\s*\('
+        match = re.search(pattern, function_header)
+        if match:
+            return match.group(1)
+        else:
+            raise ValueError('Function name or class name not found.')
+
+def get_function_from_code(code_string, function_name):
+    """
+    Extracts and returns the source code of the specified function from a given source code string.
+
+    :param code_string: String containing Python source code
+    :param function_name: Name of the function to extract
+    :return: String containing the source code of the function, or None if the function is not found
+    """
+    if code_string is None:
+        return None
+    try:
+        # Parse the code into an AST
+        tree = ast.parse(code_string)
+        # Iterate through all nodes in the AST
+        for node in ast.walk(tree):
+            # Check if the node is a function definition
+            if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and node.name == function_name:
+                # Convert the AST back to a string containing the Python code for the function
+                return ast.unparse(node)
+    except Exception as e:
+        print(f'{function_name} not found with error: {e}')
+        return code_string
+
+def read_from_jsonl(file_path):
+    data = []
+    with open(file_path, 'r', encoding='utf-8') as file:
+        for line in file:
+            data.append(json.loads(line.strip()))
+    return data
+
+def read_from_hf_dataset(split='validation'):
+---
+PROBLEM DESCRIPTION:
+You will be provided with the main description of the problem, previous steps, and the next step. Your task will be to generate the disciplinary knowledge necessary for solving the next step and then develop a Python solution focused on this step.
+
+PREVIOUS STEPS DESCRIPTION:
+{problem_steps_str}
+
+NEXT STEP - PROBLEM DESCRIPTION AND FUNCTION HEADER:
+This part will describe the next step in the problem-solving process. First, provide the necessary scientific background knowledge as a comment at the beginning of your response, starting with 'Background: '. Then, a function header will be provided, and your task is to develop the Python code for this next step based on the provided description and function header.
+
+{next_step_str}
+
+DEPENDENCIES:
+Use only the following dependencies in your solution. Do not include these dependencies at the beginning of your code.
+{dependencies}
+
+RESPONSE GUIDELINES:
+1. Start with the scientific background required for the next step, formatted as a comment.
+2. Then write the complete and executable Python program for the next step in a single block.
+3. Your response should focus exclusively on implementing the solution for the next step, adhering closely to the specified function header and the context provided by the initial steps.
+4. DO NOT include previous function code, example usage or test code in your response.
+5. Ensure your response is in the format of ```python``` and includes the necessary background as a comment at the top.
+
+Example:
+```python
+# Background: [Here, insert the necessary scientific knowledge required for the next step.]
+
+[Insert the Python code here based on the provided function header and dependencies.]
+```

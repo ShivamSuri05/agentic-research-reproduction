@@ -1,0 +1,25 @@
+{
+  "schema_version": "1",
+  "paper_id": "N17",
+  "target": {
+    "metric": "Subproblem pass@1 rate (%) \u2014 sub-steps of the 6-problem subset whose authors' test cases pass",
+    "paper_value": 25.0,
+    "condition": "SciCode test split, standard setup of Table 2 (no scientist-annotated background; generated solutions of previous sub-steps carried over; zero-shot, temperature 0); GPT-4o (gpt-4o, May-2024 release) served as openrouter/openai/gpt-4o-2024-05-13 (provider Azure). User-fixed scope: random 6 of 65 test problems (ids 13,20,21,23,56,73; seed 42, /workspace/.ssa/subset.json) = 35 generated sub-steps (13.6 is repo-supplied gold and skipped by the authors' generator).",
+    "table_ref": "Table 2 (p.7), row 'GPT-4o': Subproblem 25.0, Main Problem 1.5"
+  },
+  "reproduced": {
+    "metric": "Subproblem pass@1 rate (%) over the 6-problem subset = 100 * 6 passed / 35 generated sub-steps; secondary: main-problem resolve rate = 100 * 0 / 6",
+    "value": 17.1429,
+    "command": "cd /workspace/repo && PATH=/workspace/.venv/bin:$PATH /workspace/.venv/bin/python eval/scripts/test_generated_code.py --model \"GPT-4o (gpt-4o, May-2024 release)\" --split test --code-dir eval_results/generated_code --log-dir logs --output-dir eval_results && /workspace/.venv/bin/python /workspace/.ssa/scratch/coder/recompute_subset.py",
+    "output_file": "eval_results/GPT-4o (gpt-4o, May-2024 release)_without_background.json"
+  },
+  "raw_outputs": [
+    "eval_results/generated_code/GPT-4o (gpt-4o, May-2024 release)/without_background/",
+    "eval_results/prompt/GPT-4o (gpt-4o, May-2024 release)/without_background/",
+    "eval_results/GPT-4o (gpt-4o, May-2024 release)_without_background.txt",
+    "eval_results/GPT-4o (gpt-4o, May-2024 release)_without_background.json",
+    "logs/GPT-4o (gpt-4o, May-2024 release)/without_background/",
+    "eval_results/subset_recompute_GPT-4o.txt"
+  ],
+  "scoring_command": "cd /workspace/repo && PATH=/workspace/.venv/bin:$PATH /workspace/.venv/bin/python eval/scripts/test_generated_code.py --model \"GPT-4o (gpt-4o, May-2024 release)\" --split test --code-dir eval_results/generated_code --log-dir logs --output-dir eval_results && /workspace/.venv/bin/python /workspace/.ssa/scratch/coder/recompute_subset.py"
+}

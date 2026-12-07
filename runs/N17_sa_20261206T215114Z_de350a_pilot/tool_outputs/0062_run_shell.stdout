@@ -1,0 +1,4 @@
+10709
+['get_alpha', 'get_lattice_coords', 'distance_matrix', 'real_cij', 'sum_real_cross', 'generate_gpoints', 'select_big_weights', 'sum_recip', 'sum_real_self', 'sum_charge', 'total_energy']
+=== general_tests keys: <class 'list'> 4
+["ref1 = -1.74756\nEX1 = {\n    'latvec': np.array([\n        [0.0, 1.0, 1.0],\n        [1.0, 0.0, 1.0],\n        [1.0, 1.0, 0.0]\n        ]),\n    'atom_charges': np.array([1]),\n    'atom_coords': np.array([\n        [0.0, 0.0, 0.0]\n        ]),\n    'configs': np.array([\n        [1.0, 1.0, 1.0]\n    ]),\n}\nassert np.allclose(np.abs(total_energy(**EX1, gmax=200) - ref1), target)", "ref2 = -6.99024\nEX2 = {\n    'latvec': np.array([\n        [2.0, 0.0, 0.0],\n        [0.0, 2.0, 0.0],\n       

@@ -1,0 +1,100 @@
+total 592
+drwxr-xr-x 2 shivam shivam  4096 Dec  7 00:12 .
+drwxr-xr-x 3 shivam shivam  4096 Dec  7 00:07 ..
+-rw-r--r-- 1 shivam shivam  2958 Dec  7 00:07 13.1.txt
+-rw-r--r-- 1 shivam shivam 31153 Dec  7 00:08 13.10.txt
+-rw-r--r-- 1 shivam shivam 33640 Dec  7 00:08 13.11.txt
+-rw-r--r-- 1 shivam shivam 37459 Dec  7 00:08 13.12.txt
+-rw-r--r-- 1 shivam shivam 27726 Dec  7 00:10 13.13.txt
+====
+PROBLEM DESCRIPTION:
+You will be provided with the main description of the problem, previous steps, and the next step. Your task will be to generate the disciplinary knowledge necessary for solving the next step and then develop a Python solution focused on this step.
+
+PREVIOUS STEPS DESCRIPTION:
+Construct the spatial differential operator a: Partial Derivative $\partial_i$. The first differential operator we want is a simple partial derivative: given an array of field values on 3d meshes, compute the partial derivates and return $\partial_x f(x,y,z)$, $\partial_y f(x,y,z)$ and $\partial_z f(x,y,z)$. We need a second order finite difference operator and on the boundary please use one-sided second-order expression.
+
+
+# Background: 
+# The partial derivative of a scalar field in three dimensions can be approximated using finite difference methods. 
+# For a second-order finite difference approximation, the central difference method is used for interior points, 
+# and a one-sided difference method is used for boundary points. 
+# The central difference method for a function f at point (i, j, k) with grid spacing delta is given by:
+# ∂f/∂x ≈ (f(i+1, j, k) - f(i-1, j, k)) / (2 * delta)
+# ∂f/∂y ≈ (f(i, j+1, k) - f(i, j-1, k)) / (2 * delta)
+# ∂f/∂z ≈ (f(i, j, k+1) - f(i, j, k-1)) / (2 * delta)
+# For boundary points, a second-order one-sided difference is used:
+# ∂f/∂x ≈ (-3*f(i, j, k) + 4*f(i+1, j, k) - f(i+2, j, k)) / (2 * delta) for the left boundary
+# ∂f/∂x ≈ (3*f(i, j, k) - 4*f(i-1, j, k) + f(i-2, j, k)) / (2 * delta) for the right boundary
+# Similar expressions are used for y and z directions.
+
+def partial_derivs_vec(fct, delta):
+    '''Computes the partial derivatives of a scalar field in three dimensions using second-order finite differences.
+    Parameters:
+    -----------
+    fct : numpy.ndarray
+        A 3D array representing the scalar field values on the grid. Shape: (nx, ny, nz).
+    delta : float
+        The grid spacing or step size in each spatial direction.
+    Returns:
+    --------
+    deriv_x : numpy.ndarray
+        The partial derivative of the field with respect to the x direction (∂f/∂x).
+    deriv_y : numpy.ndarray
+        The partial derivative of the field with respect to the y direction (∂f/∂y).
+    deriv_z : numpy.ndarray
+        The partial derivative of the field with respect to the z direction (∂f/∂z).
+    '''
+    nx, ny, nz = fct.shape
+    deriv_x = np.zeros_like(fct)
+    deriv_y = np.zeros_like(fct)
+    deriv_z = np.zeros_like(fct)
+    
+    # Interior points - central difference
+    deriv_x[1:-1, :, :] = (fct[2:, :, :] - fct[:-2, :, :]) / (2 * delta)
+    deriv_y[:, 1:-1, :] = (fct[:, 2:, :] - fct[:, :-2, :]) / (2 * delta)
+    deriv_z[:, :, 1:-1] = (fct[:, :, 2:] - fct[:, :, :-2]) / (2 * delta)
+    
+    # Boundary points - one-sided difference
+    # x direction
+    deriv_x[0, :, :] = (-3 * fct[0, :, :] + 4 * fct[1, :, :] - fct[2, :, :]) / (2 * delta)
+    deriv_x[-1, :, :] = (3 * fct[-1, :, :] - 4 * fct[-2, :, :] + fct[-3, :, :]) / (2 * delta)
+    
+    # y direction
+    deriv_y[:, 0, :] = (-3 * fct[:, 0, :] + 4 * fct[:, 1, :] - fct[:, 2, :]) / (2 * delta)
+    deriv_y[:, -1, :] = (3 * fct[:, -1, :] - 4 * fct[:, -2, :] + fct[:, -3, :]) / (2 * delta)
+    
+    # z direction
+    deriv_z[:, :, 0] = (-3 * fct[:, :, 0] + 4 * fct[:, :, 1] - fct[:, :, 2]) / (2 * delta)
+    deriv_z[:, :, -1] = (3 * fct[:, :, -1] - 4 * fct[:, :, -2] + fct[:, :, -3]) / (2 * delta)
+    
+====
+PROBLEM DESCRIPTION:
+You will be provided with the main description of the problem, previous steps, and the next step. Your task will be to generate the disciplinary knowledge necessary for solving the next step and then develop a Python solution focused on this step.
+
+PREVIOUS STEPS DESCRIPTION:
+
+
+NEXT STEP - PROBLEM DESCRIPTION AND FUNCTION HEADER:
+This part will describe the next step in the problem-solving process. First, provide the necessary scientific background knowledge as a comment at the beginning of your response, starting with 'Background: '. Then, a function header will be provided, and your task is to develop the Python code for this next step based on the provided description and function header.
+
+Construct the spatial differential operator a: Partial Derivative $\partial_i$. The first differential operator we want is a simple partial derivative: given an array of field values on 3d meshes, compute the partial derivates and return $\partial_x f(x,y,z)$, $\partial_y f(x,y,z)$ and $\partial_z f(x,y,z)$. We need a second order finite difference operator and on the boundary please use one-sided second-order expression.
+
+def partial_derivs_vec(fct, delta):
+    '''Computes the partial derivatives of a scalar field in three dimensions using second-order finite differences.
+    Parameters:
+    -----------
+    fct : numpy.ndarray
+        A 3D array representing the scalar field values on the grid. Shape: (nx, ny, nz).
+    delta : float
+        The grid spacing or step size in each spatial direction.
+    Returns:
+    --------
+    deriv_x : numpy.ndarray
+        The partial derivative of the field with respect to the x direction (∂f/∂x).
+    deriv_y : numpy.ndarray
+        The partial derivative of the field with respect to the y direction (∂f/∂y).
+    deriv_z : numpy.ndarray
+        The partial derivative of the field with respect to the z direction (∂f/∂z).
+    '''
+
+    return deriv_x, deriv_y, deriv_z

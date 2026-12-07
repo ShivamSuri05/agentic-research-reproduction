@@ -1,0 +1,66 @@
+
+                                              60
+
+                                              50
+
+                                              40
+
+                                              30
+
+                                              20
+
+                                              10
+
+                                               0
+
+                                                   numpy scipy itertools math   cmath sympy
+
+                     Figure 4: Python libraries used by problems in SciCode.
+
+
+
+
+                                                                  20
+A.3     SciCode Full Problem Example
+
+A.3.1    Example Main Problem
+
+
+  Main Question
+  1. Generate an array of Chern numbers for the Haldane model on a hexagonal lattice by sweeping
+  the following parameters: the on-site energy to next-nearest-neighbor coupling constant ratio
+  (m/t2) and the phase (ϕ) values. Given the lattice spacing a, the nearest-neighbor coupling
+  constant t1, the next-nearest-neighbor coupling constant t2, the grid size δ for discretizing the
+  Brillouin zone in the kx and ky directions (assuming the grid sizes are the same in both directions),
+  and the number of sweeping grid points N for m/t2 and ϕ.
+
+  Main Signature
+  Args:
+  delta (float): The grid size in kx and ky axis for discretizing the Brillouin zone.
+  a (float): The lattice spacing, i.e., the length of one side of the hexagon.
+  t1 (float): The nearest-neighbor coupling constant.
+  t2 (float): The next-nearest-neighbor coupling constant.
+  N (int): The number of sweeping grid points for both the on-site energy to next-nearest-neighbor coupling constant ratio
+  and phase.
+
+  Returns:
+  results (ndarray): 2D array of shape(N, N), the Chern numbers by sweeping the on-site energy to next-nearest-neighbor
+  coupling constant ratio (m/t2) and phase (phi).
+  m_values(ndarray): 1D array of length N, the swept on-site energy to next-nearest-neighbor coupling constant ratios.
+  phi_values (ndarray): 1D array of length N, the swept phase values.
+
+
+ Dependencies
+ import numpy as np
+ import cmath
+ from math import pi, sin, cos, sqrt
+
+                     Figure 5: SciCode Example General Problem and Dependencies
+
+
+A.3.2    Example Subproblems
+
+ Sub-Function 1 Question
+  1.1 Write a Haldane model Hamiltonian on a hexagonal lattice, given the following parameters:
+  wavevector components kx and ky (momentum) in the x and y directions, lattice spacing a,
+  nearest-neighbor coupling constant t1, next-nearest-neighbor coupling constant t2, phase ϕ for

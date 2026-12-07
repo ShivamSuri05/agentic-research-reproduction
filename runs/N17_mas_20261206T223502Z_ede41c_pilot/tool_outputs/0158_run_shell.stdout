@@ -1,0 +1,79 @@
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  7 00:12 .
+drwxr-xr-x 8 shivam shivam 4096 Dec  7 00:19 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  7 00:12 GPT-4o (gpt-4o, May-2024 release)
+----
+total 148
+drwxr-xr-x 2 shivam shivam 4096 Dec  7 00:13 .
+drwxr-xr-x 3 shivam shivam 4096 Dec  7 00:12 ..
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 13.1.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 13.10.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 13.11.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 13.12.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 13.13.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:13 13.14.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 13.15.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 13.2.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:13 13.3.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 13.4.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:13 13.5.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:13 13.7.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 13.8.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 13.9.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:13 20.1.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 20.2.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 21.1.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 21.2.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:13 21.3.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:13 23.1.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:13 23.2.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 23.3.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:13 56.1.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 56.2.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:13 56.3.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 56.4.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:13 73.1.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:13 73.2.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:13 73.3.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:13 73.4.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 73.5.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 73.6.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 73.7.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 73.8.txt
+-rw-r--r-- 1 shivam shivam    4 Dec  7 00:12 73.9.txt
+----
+: pass
+: fail
+: fail
+: fail
+: fail
+: fail
+: fail
+: pass
+: pass
+: pass
+: fail
+: pass
+: fail
+: fail
+: pass
+: fail
+: fail
+: fail
+: fail
+: fail
+: fail
+: fail
+: fail
+: fail
+: fail
+: fail
+: fail
+: fail
+: fail
+: fail
+: fail
+: fail
+: fail
+: fail
+: fail

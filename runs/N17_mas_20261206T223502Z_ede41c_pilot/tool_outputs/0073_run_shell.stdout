@@ -1,0 +1,91 @@
+Both the k-space and sweeping grid sizes are set to very rough values to make the computation faster,
+feel free to increase them for higher accuracy.
+At zero on-site energy, the Chern number is 1 for ϕ > 0, and the Chern number is -1 for ϕ < 0.
+For complementary plots Figure 9, we can see that these phase diagrams are similar to the one in the
+original paper: Fig.2 in Haldane, F. D. M. (1988). To achieve a better match, decrease all grid sizes.
+Compare the following three test cases. We can find that the phase diagram is independent of the
+value of t1 , and the ratio of t2 /t1 , which is consistent with our expectations.
+
+
+                              Chern number as a function of m/t2 and
+                       6
+                                                                                           0.9
+                       4
+                                                                                           0.6
+                       2
+                                                                                           0.3
+
+                       0                                                                   0.0
+                m/t2
+
+
+
+
+                                                                                            0.3
+                       2
+                                                                                            0.6
+                       4
+                                                                                            0.9
+                       6
+                            150      100      50      0      50      100     150
+                                                   (degrees)
+                                  (a) delta = 2π/30, a = 1.0, t1 = 4.0, t2 = 1.0, N = 40
+
+
+
+
+                                                           24
+              Chern number as a function of m/t2 and
+       6
+                                                                           0.9
+       4
+                                                                           0.6
+       2
+                                                                           0.3
+
+       0                                                                   0.0
+m/t2
+
+
+
+                                                                            0.3
+       2
+                                                                            0.6
+       4
+                                                                            0.9
+       6
+            150       100     50      0      50      100     150
+                                   (degrees)
+                  (b) delta = 2π/30, a = 1.0, t1 = 5.0, t2 = 1.0, N = 40
+
+
+
+              Chern number as a function of m/t2 and
+       6
+                                                                           0.9
+       4
+                                                                           0.6
+       2
+                                                                           0.3
+
+       0                                                                   0.0
+m/t2
+
+
+
+
+                                                                            0.3
+       2
+                                                                            0.6
+       4
+                                                                            0.9
+       6
+            150       100     50      0      50      100     150
+                                   (degrees)
+                  (c) delta = 2π/30, a = 1.0, t1 = 1.0, t2 = 0.2, N = 40
+       Figure 9: Complementary Figures of Domain Specific Test Cases
+
+
+
+
+                                           25

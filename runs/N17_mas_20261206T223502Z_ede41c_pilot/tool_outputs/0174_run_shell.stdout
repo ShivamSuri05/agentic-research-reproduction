@@ -1,0 +1,9 @@
+eval_results/prompt/GPT-4o (gpt-4o, May-2024 release)/without_background/13.7.txt:3
+eval_results/prompt/GPT-4o (gpt-4o, May-2024 release)/without_background/13.8.txt:4
+eval_results/prompt/GPT-4o (gpt-4o, May-2024 release)/without_background/13.9.txt:6
+eval_results/prompt/GPT-4o (gpt-4o, May-2024 release)/without_background/13.15.txt:23
+---- header of 13.6 in dataset:
+"class Maxwell:\n    def __init__(self, n_grid, x_out):\n        '''Constructor sets up coordinates, memory for variables.\n        The variables:\n            mesh points:\n                x: the x coordinate for each mesh grid\n                y: the y coordinate for each mesh grid\n              
+name: __init__
+extracted first 120: 'def __init__(self, n_grid, x_out):\n    """Constructor sets up coordinates, memory for variables.\n        The variables:\n'
+len extracted 1855

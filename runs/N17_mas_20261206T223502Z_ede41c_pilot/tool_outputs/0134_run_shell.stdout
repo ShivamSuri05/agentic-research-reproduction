@@ -1,0 +1,20 @@
+STEP 7 13.7
+HEADER: def symmetry(f_dot, x_sym, y_sym, z_sym):
+    '''Computes time derivatives on inner boundaries from symmetry
+    Parameters:
+    -----------
+    f_dot : numpy.ndarray
+        A 3D array representing the time derivatives of the scalar field. Shape: (nx, ny, nz).
+        This array will be updated in-
+TESTS: ['x,y,z = np.meshgrid(*[np.linspace(-10,10,100)]*3)\nf_dot = np.sin(x)*np.sin(2*y)*np.sin(3*z) \nassert np.allclose(symmetry(f_dot, 1, 1, -1), target)', 'x,y,z = np.meshgrid(*[np.linspace(-10,10,100)]*3)\nf_dot = (x+y)**2+z\nassert np.allclose(symmetry(f_dot, -1, 1, 1), target)', 'x,y,z = np.meshgrid(*[np.linspace(-10,10,100)]*3)\nf_dot = x**4 + y**2 + z**5\nassert np.allclose(symmetry(f_dot, 1, -1, 1), target)']
+---
+STEP 8 13.8
+HEADER: def outgoing_wave(maxwell, f_dot, f):
+    '''Computes time derivatives of fields from outgoing-wave boundary condition
+    Parameters:
+    -----------
+    maxwell : object
+        An object containing properties of the simulation grid, including:
+        - `delta`: Grid spacing (step size) in all sp
+TESTS: ['maxwell = Maxwell(50,2)\nx,y,z = np.meshgrid(*[np.linspace(0,2,50)]*3)\nf_dot = np.sin(x)*np.sin(2*y)*np.sin(3*z) \nf     = 2*f_dot\nassert np.allclose(outgoing_wave(maxwell, f_dot, f), target)', 'maxwell = Maxwell(50,2)\nx,y,z = np.meshgrid(*[np.linspace(0,2,50)]*3)\nf_dot = (x+y)**2+z \nf     = 2*f_dot\nassert np.allclose(outgoing_wave(maxwell, f_dot, f), target)', 'maxwell = Maxwell(50,2)\nx,y,z = np.meshgrid(*[np.linspace(0,2,50)]*3)\nf_dot = x**4 + y**2 + z**5\nf     = 2*f_dot\nassert np.allclose(outgoing_wave(maxwell, f_dot, f), target)']
+---

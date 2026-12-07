@@ -1,0 +1,14 @@
+
+import gencode  # noqa: E402
+from scicode.parse.parse import read_from_hf_dataset  # noqa: E402
+
+OPENROUTER_BASE = "https://openrouter.ai/api/v1"
+OPENROUTER_MODEL = "openai/gpt-4o-2024-05-13"
+PROVIDER_ORDER = ["Azure"]
+
+
+def make_model_function(model: str, **kwargs):
+    client = openai.OpenAI(
+        api_key=os.environ["OPENROUTER_API_KEY"],
+16:SUBSET = json.loads(Path('eval_results/subset_ids.json').read_text())['ids']
+37:    'subset_ids': SUBSET,

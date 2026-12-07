@@ -1,0 +1,90 @@
+0
+---- prompts with PREVIOUS STEPS DESCRIPTION header:
+35
+---- 13.4 prompt contains step-3 generated code snippet?
+1
+---- gen script:
+"""Generate SciCode code for the user-selected subset of 6 test problems.
+
+Thin driver around the authors' eval/scripts/gencode.py (Gencode class), run from
+/workspace/repo.  Only the subset problems are generated; everything else (prompt
+template, file layout, previous-step carry-over, skipping of 13.6/62.1/76.3) is the
+authors' own code path.
+
+Usage (from /workspace/repo):
+  PATH=/workspace/.venv/bin:$PATH /workspace/.venv/bin/python \
+      /workspace/.ssa/scratch/coder/gen_subset.py
+"""
+import json
+import sys
+import time
+import traceback
+from pathlib import Path
+
+sys.path.insert(0, str(Path("/workspace/repo/eval/scripts")))
+
+from scicode.parse.parse import read_from_hf_dataset
+from scicode.gen import models as gen_models
+import gencode as authors_gencode
+
+MODEL_DIR_NAME = "GPT-4o (gpt-4o, May-2024 release)"   # output dir / log identifier
+API_MODEL = "litellm/openrouter/openai/gpt-4o-2024-05-13"
+SUBSET = json.loads(Path("/workspace/.ssa/subset.json").read_text())["ids"]
+SKIP = {("13", 6), ("62", 1), ("76", 3)}   # 1-based step numbers, as in gencode.main()
+
+# --- route strictly to the Azure provider on OpenRouter, with retries ----------
+_orig = gen_models.generate_litellm_response
+
+
+def _pinned(prompt, *, model, **kwargs):
+    kwargs.setdefault("extra_body", {})
+    kwargs["extra_body"] = {"provider": {"order": ["Azure"], "allow_fallbacks": False}}
+    last = None
+    for attempt in range(5):
+        try:
+            return _orig(prompt, model=model, **kwargs)
+        except Exception as e:  # transient OpenRouter/litellm errors
+            last = e
+            print(f"  retry {attempt + 1} after error: {e}", flush=True)
+            time.sleep(5 * (attempt + 1))
+    raise last
+
+
+gen_models.generate_litellm_response = _pinned
+
+OUTPUT_DIR = Path("eval_results", "generated_code")
+PROMPT_DIR = Path("eval_results", "prompt")
+
+
+def main():
+    gcode = authors_gencode.Gencode(
+        model=MODEL_DIR_NAME,
+        output_dir=OUTPUT_DIR,
+        prompt_dir=PROMPT_DIR,
+        with_background=False,      # standard setup of Table 2
+        temperature=0,
+    )
+    template = authors_gencode.DEFAULT_PROMPT_TEMPLATE
+    data = {p["problem_id"]: p for p in read_from_hf_dataset("test")}
+    for prob_id in SUBSET:
+        problem = data[prob_id]
+        steps = len(problem["sub_steps"])
+        print(f"Generating {prob_id} ({steps} steps)...", flush=True)
+        for i in range(steps):
+            if (prob_id, i + 1) in SKIP:
+                print(f"  skipping {prob_id}.{i + 1} (repo-supplied gold)", flush=True)
+                continue
+            t0 = time.time()
+            try:
+                gcode.generate_response_with_steps(
+                    problem, i + 1, steps, API_MODEL, template)
+            except Exception:
+                print(f"  FAILED {prob_id}.{i + 1}", flush=True)
+                traceback.print_exc()
+                continue
+            print(f"  done {prob_id}.{i + 1} in {time.time() - t0:.1f}s", flush=True)
+    print("ALL DONE", flush=True)
+
+
+if __name__ == "__main__":
+    main()

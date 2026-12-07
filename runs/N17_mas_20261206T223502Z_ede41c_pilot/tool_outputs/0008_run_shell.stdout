@@ -1,0 +1,35 @@
+42:                                                     challenging main problems, and it offers optional descriptions specifying useful scientific
+113:Figure 1: A SciCode main problem is decomposed into multiple smaller and easier subproblems.
+121:SciCode contains 80 main problems, each decomposed into multiple subproblems, totaling 338.
+124:then integrate them into a complete solution for the main problem. For every main problem and
+159:performing model in our experiments, can solve only 4.6% of the main problems, while other strong
+186:main problems, decomposed into 338 subproblems.
+187:Table 1 lists the subfields SciCode covers along with the number of main problems in each. Each main
+188:problem has a median of 3 subproblems, with a maximum of 15. We reserve 15 main problems (50
+189:subproblems) for the development split and use the remaining 65 main problems (288 subproblems)
+201:           Table 1: SciCode fields and subfields, with the number of main problems in each.
+208:these parts into a complete solution to the main problem. In developing our dataset, we leverage
+235:                   Figure 2: Distributions of (a) main problems and (b) subproblems.
+241:Main Problem A main problem is a primary task that needs to be addressed. It defines the overall
+242:objective of the research and guides the direction of the study. The main problem encompasses
+244:docstring block. With the main problem defined, scientists have sufficient guidance to solve the task.
+246:Subproblem Decomposition Subproblems focus on questions derived from the main problem.
+247:They decompose the complex main problem into smaller, more manageable parts, enabling a more
+346:       • Gold vs. generated solutions to previous subproblems. Each main problem in SciCode
+355:         subproblem independently of other subproblems or its main problem.
+359:Claude3.5-Sonnet, the best performing one, can solve only 4.6% of the main problems.
+408:Table 2: Model performance in pass@1 rate on SciCode under the standard setup: without background
+417:achieves the best performance, with a 26.0% pass@1 rate. However, all models perform much worse
+418:on the more realistic and challenging main problem evaluation. Claude3.5-Sonnet still performs the
+419:best in this setting, but with only a 4.6% pass@1 rate.
+422:in solving any main problem despite being able to solve a number of sub-problems correctly.
+431:All models substantially improve performance for both subproblem and main problem evaluations
+433:GPT-4o perform the best, both with a 35.4% pass@1 rate. GPT-4-Turbo benefits the most from the
+439:For the main problem evaluation, the trend remains similar to the standard setup. Claude3.5-
+440:Sonnet performs best, with a 12.3% pass@1 rate, followed closely by GPT-4o and GPT-4-Turbo
+446:    For instance, CodeLlama-7B-Instruct achieves only 0.4% pass@1 in our main setting.
+455:                                                                         Pass@1     ∆              Pass@1     ∆
+468:Table 3: Pass@1 with generated solutions for previous subproblems and scientific background texts
+475:   Subproblem Pass@1 Rate (%)
+497:Figure 3: Subproblem pass@1 rate when conditioning on various numbers of previous subproblems
+502:With gold subproblem solutions. Figure 3 plots the subproblem pass@1 rates conditioning on

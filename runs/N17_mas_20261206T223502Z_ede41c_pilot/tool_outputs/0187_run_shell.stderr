@@ -1,0 +1,21 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating validation split:   0%|          | 0/15 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 15/15 [00:00<00:00, 1008.63 examples/s]
+Generating test split:   0%|          | 0/65 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 65/65 [00:00<00:00, 3922.96 examples/s]
+<unknown>:58: SyntaxWarning: invalid escape sequence '\l'
+<unknown>:57: SyntaxWarning: invalid escape sequence '\l'
+<unknown>:138: SyntaxWarning: invalid escape sequence '\p'
+<unknown>:57: SyntaxWarning: invalid escape sequence '\l'
+<unknown>:137: SyntaxWarning: invalid escape sequence '\p'
+<unknown>:57: SyntaxWarning: invalid escape sequence '\l'
+<unknown>:137: SyntaxWarning: invalid escape sequence '\p'
+<unknown>:267: SyntaxWarning: invalid escape sequence '\p'
+<unknown>:57: SyntaxWarning: invalid escape sequence '\l'
+<unknown>:137: SyntaxWarning: invalid escape sequence '\p'
+<unknown>:266: SyntaxWarning: invalid escape sequence '\p'
+<unknown>:57: SyntaxWarning: invalid escape sequence '\l'
+<unknown>:137: SyntaxWarning: invalid escape sequence '\p'
+<unknown>:266: SyntaxWarning: invalid escape sequence '\p'
+<unknown>:57: SyntaxWarning: invalid escape sequence '\l'
+<unknown>:137: SyntaxWarning: invalid escape sequence '\p'
+<unknown>:266: SyntaxWarning: invalid escape sequence '\p'
+<unknown>:553: SyntaxWarning: invalid escape sequence '\p'

@@ -1,0 +1,41 @@
+===== 56.1 ret 1
+e(allowed_orders(pref), target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/numpy/_core/numeric.py", line 2312, in allclose
+    res = all(isclose(a, b, rtol=rtol, atol=atol, equal_nan=equal_nan))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/numpy/_core/numeric.py", line 2443, in isclose
+    result = (less_equal(abs(x - y), atol + rtol * abs(y))
+                             ~~^~~
+ValueError: operands could not be broadcast together with shapes (0,) (6,3) 
+
+===== 73.1 ret 1
+Traceback (most recent call last):
+  File "/tmp/dbg_73.1.py", line 51, in <module>
+    assert np.allclose(Bmat(pa), target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+===== 23.1 ret 1
+  divergence = np.sum(p * np.log2(p / q))
+  divergence = np.sum(p * np.log2(p / q))
+Traceback (most recent call last):
+  File "/tmp/dbg_23.1.py", line 39, in <module>
+    assert np.allclose(KL_divergence(p,q), target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+===== 21.3 ret 1
+Traceback (most recent call last):
+  File "/tmp/dbg_21.3.py", line 85, in <module>
+    assert (alpha(850, 0.2, 850, 9000) == 0) == target
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+===== 13.9 ret 1
+Traceback (most recent call last):
+  File "/tmp/dbg_13.9.py", line 518, in <module>
+    maxwell = Maxwell(50,2)
+              ^^^^^^^
+NameError: name 'Maxwell' is not defined
+

@@ -1,0 +1,19 @@
+correct problems: 0/65
+correct steps: 6/288
+
+duration: 54.0534610748291 seconds
+
+correct problems: 
+
+[]
+===
+N17 25.0 17.14 35
+GPT-4o_subset_metric.json
+GPT-4o_without_background.json
+GPT-4o_without_background.txt
+REPRODUCTION_NOTES.md
+generated_code
+generation_stdout.log
+prompt
+scoring_stdout.log
+subset_ids.json

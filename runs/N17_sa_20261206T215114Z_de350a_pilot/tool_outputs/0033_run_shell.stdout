@@ -1,0 +1,10 @@
+13 Maxwell_Equation_Solver 15
+20 phonon_angular_momentum 2
+21 Absorption_coefficient_for_alloy_GaAlAs 3
+23 Blahut_Arimoto 3
+56 temporal_niches 4
+73 Xray_conversion_II 9
+total steps 36
+13.6
+test_cases sample: ['assert np.allclose(bose_distribution(np.array([[1,2],[3,4]]), 0), target)']
+general_solution present: False

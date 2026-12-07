@@ -1,0 +1,20 @@
+import itertools
+import numpy as np
+from math import *
+
+
+
+# Background: In combinatorial optimization, we often need to generate and filter permutations based on certain constraints.
+# In this problem, we are given preference lists for resource depletion orders. Each species has a preference list indicating
+# the order in which they prefer resources to be depleted. We need to generate all possible depletion orders and filter out
+# those that are logically impossible based on the given preference lists. A depletion order is considered allowed if it
+# respects the preference constraints of all species.
+
+
+
+
+def allowed_orders(pref):
+    '''Check allowed depletion orders for a set of species with given preference orders
+    Input:
+    pref: species' preference order, 2d numpy array with dimensions [N, R] and int elements between 1 and R
+    Output:

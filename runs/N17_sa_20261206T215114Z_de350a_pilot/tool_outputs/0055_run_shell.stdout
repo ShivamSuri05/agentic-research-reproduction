@@ -1,0 +1,10 @@
+13 passed: ['13.4', '13.1', '13.2', '13.7', '13.3']
+20 passed: ['20.1']
+21 passed: []
+23 passed: []
+56 passed: []
+73 passed: []
+subset correct steps: 6
+subset generated steps: 35
+subproblem pass@1 over subset: 0.1714 -> 17.1%
+main problems solved: 0 / 6 -> 0.0%

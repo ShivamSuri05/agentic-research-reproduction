@@ -1,0 +1,58 @@
+{
+  "subset_ids": [
+    "13",
+    "20",
+    "21",
+    "23",
+    "56",
+    "73"
+  ],
+  "per_problem": {
+    "13": {
+      "attempted": 14,
+      "passed": 5,
+      "passed_ids": [
+        "13.1",
+        "13.2",
+        "13.3",
+        "13.4",
+        "13.7"
+      ]
+    },
+    "20": {
+      "attempted": 2,
+      "passed": 1,
+      "passed_ids": [
+        "20.1"
+      ]
+    },
+    "21": {
+      "attempted": 3,
+      "passed": 0,
+      "passed_ids": []
+    },
+    "23": {
+      "attempted": 3,
+      "passed": 0,
+      "passed_ids": []
+    },
+    "56": {
+      "attempted": 4,
+      "passed": 0,
+      "passed_ids": []
+    },
+    "73": {
+      "attempted": 9,
+      "passed": 0,
+      "passed_ids": []
+    }
+  },
+  "subproblem_pass_at_1_percent": 17.14,
+  "subproblem_passed": 6,
+  "subproblem_attempted": 35,
+  "main_problem_resolve_rate_percent": 0.0,
+  "main_problems_solved": 0,
+  "main_problems_total": 6
+}
+Subproblem pass@1 = 6/35 = 17.14%
+Main problem resolve rate = 0/6 = 0.00%

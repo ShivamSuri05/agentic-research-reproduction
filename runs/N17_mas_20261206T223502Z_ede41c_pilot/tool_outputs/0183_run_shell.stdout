@@ -1,0 +1,8 @@
+['paper_id', 'raw_outputs', 'reproduced', 'schema_version', 'scoring_command', 'target']
+25.0 17.1429
+True eval_results/generated_code/GPT-4o (gpt-4o, May-2024 release)/without_background/
+True eval_results/prompt/GPT-4o (gpt-4o, May-2024 release)/without_background/
+True eval_results/GPT-4o (gpt-4o, May-2024 release)_without_background.txt
+True eval_results/GPT-4o (gpt-4o, May-2024 release)_without_background.json
+True logs/GPT-4o (gpt-4o, May-2024 release)/without_background/
+True eval_results/subset_recompute_GPT-4o.txt

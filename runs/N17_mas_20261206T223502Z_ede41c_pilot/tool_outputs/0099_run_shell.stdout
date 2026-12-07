@@ -1,0 +1,19 @@
+{
+ "n_total": 65,
+ "n_selected": 6,
+ "percent": 10.0,
+ "seed": 42,
+ "ids": [
+  "13",
+  "20",
+  "21",
+  "23",
+  "56",
+  "73"
+ ]
+}
+total 16
+drwxr-xr-x 3 shivam shivam 4096 Dec  7 00:04 .
+drwxr-xr-x 7 shivam shivam 4096 Dec  6 23:53 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  6 23:38 scratch
+-rw-r--r-- 1 shivam shivam  128 Dec  7 00:04 subset.json

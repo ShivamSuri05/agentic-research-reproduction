@@ -1,0 +1,98 @@
+[19] and CodeT5 [94], while Codex [12] arguably kick-started the LLM era for code-generation
+models. Since Codex, the field has experienced rapid growth in quantity and quality of large code
+generation models, including specially trained models like Codegen [60], StarCoder models [45, 52],
+and generalist models with code adapation [12] such as CodeLlama [75], CodeQwen [8], and
+DeepSeek-Coder [25]. As code generation gains more attention and becomes increasingly useful,
+contemporary generalist models often include non-trivial coding capabilities [66, 85].
+
+Evaluating code generation. Before the emergence of very capable code synthesis models, when
+most models struggled to produce executable code, datasets like CoNaLa typically included n-gram-
+based metrics [100]. Soon after model capabilities improved, execution-based evaluation gained in
+popularity [28, 7, 11]. While n-gram or general text-based evaluation still exists, we opted to omit
+them from SciCode due to obvious limitations of surface form matching in scientific coding.
+Code generation benchmarks now take various forms. For simple function completion, MBPP [7] and
+HumanEval [11] are two widely used benchmarks that contain basic programming questions, mainly
+evaluating LMs’ ability to turn natural language instructions into Python programs. Other benchmarks
+assess the models’ competence in real-world programming scenarios, such as writing data science
+code [42, 101], repository-level code completion [18], and more complex tasks in real-world software
+engineering [34]. Though our work is similar to MTPB [60] in terms of using a multi-turn setup,
+our subproblem instructions correspond to a high-level task, while theirs correspond to specific code
+actions (e.g., replace X with Y in the string).
+
+Language models for science. Scientific tasks are complex due to their demands for reasoning and
+knowledge. However, Recent advances in general and specialized language models have revolution-
+ized the processing of text and other data modalities, such as molecules and proteins, in scientific
+fields. Galactica [84], a general-purpose scientific model, can perform tasks like citation prediction,
+scientific reasoning, document generation, and molecular property prediction. Many models focus on
+one single domain or task, like math (e.g., Minerva [43] and Deepseek-Math [78] ), protein structure
+prediction (e.g., ESM-2 [48]), medical reasoning (e.g., Med-PaLM [80], BioGPT [53]), and others.
+
+5   Conclusion
+We introduce SciCode, a scientific research benchmark curated by professional natural scientists. We
+designed SciCode for scientific problem evaluation and collected problems representing 16 diverse
+domains. By assessing SciCode with ten contemporary state-of-the-art AI models, we demonstrated
+that our benchmark is within reach but remains very challenging. We believe SciCode will serve as a
+helpful guideline for building future code language models for varied scientific applications.
+
+
+
+
+                                                  9
+References
+=== A.1 prompts ===
+ 1. Start with the scientific background required for the next step, formatted as a comment.
+ 2. Then write the complete and executable Python program for the next step in a single block.
+ 3. Your response should focus exclusively on implementing the solution for the next step, adhering
+ closely to the specified function header and the context provided by the initial steps.
+ 4. DO NOT include previous function code, example usage or test code in your response.
+ 5. Ensure your response is in the format of “‘python“‘ and includes the necessary background as a
+ comment at the top.
+ Example:
+ Background: [Here, insert the necessary scientific knowledge required for the next step.]
+ [Insert the Python code here based on the provided function header and dependencies.]
+                                  Table 4: Prompt w/o Background
+
+
+
+
+                                                19
+ PROBLEM DESCRIPTION:
+ You will be provided with problem steps along with background knowledge necessary for solving
+ the problem. Your task will be to develop a Python solution focused on the next step of the problem-
+ solving process.
+
+ PROBLEM STEPS AND FUNCTION CODE:
+ Here, you’ll find the Python code for the initial steps of the problem-solving process. This code is
+ integral to building the solution.
+ {problem_steps_str}
+
+ NEXT STEP - PROBLEM STEP AND FUNCTION HEADER:
+ This part will describe the next step in the problem-solving process. A function header will be
+ provided, and your task is to develop the Python code for this next step based on the provided
+ description and function header.
+ {next_step_str}
+
+ DEPENDENCIES:
+ Use only the following dependencies in your solution. Do not include these dependencies at the
+ beginning of your code.
+ {dependencies}
+
+ RESPONSE GUIDELINES:
+ 1. Write the complete and executable Python program for the next step in a single block.
+ 2. Your response should focus exclusively on implementing the solution for the next step, adhering
+ closely to the specified function header and the context provided by the initial steps.
+ 3. DO NOT include previous function code, example usage or test code in your response.
+ 4. Ensure your response is in the format of “‘python“‘ and includes the necessary background as a
+ comment at the top.
+                             Table 5: Prompt w/ Scientists’ Background
+
+
+A.2   Python libraries used in SciCode.
+
+                                             100
+
+                                              90
+                        % of Main Problems
+
+
+

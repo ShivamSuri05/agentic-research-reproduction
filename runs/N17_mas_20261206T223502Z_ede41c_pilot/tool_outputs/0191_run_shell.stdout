@@ -1,0 +1,15 @@
+total 568
+drwxr-xr-x 2 shivam shivam  4096 2026-12-07 00:18:59.084665820 +0100 .
+drwxr-xr-x 3 shivam shivam  4096 2026-12-07 00:16:26.001447844 +0100 ..
+-rw-r--r-- 1 shivam shivam  2816 2026-12-07 00:16:26.005473857 +0100 13.1.py
+35
+0
+---- step1 prompts identical to collected (same template, no prev code):
+13.1 identical
+20.1 identical
+21.1 identical
+23.1 identical
+56.1 identical
+73.1 identical
+---- alt prompt template header:
+35

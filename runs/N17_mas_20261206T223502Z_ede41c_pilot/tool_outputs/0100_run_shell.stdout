@@ -1,0 +1,7 @@
+13 Maxwell_Equation_Solver steps 15 ['13.1', '13.2', '13.3']
+20 phonon_angular_momentum steps 2 ['20.1', '20.2']
+21 Absorption_coefficient_for_alloy_GaAlAs steps 3 ['21.1', '21.2', '21.3']
+23 Blahut_Arimoto steps 3 ['23.1', '23.2', '23.3']
+56 temporal_niches steps 4 ['56.1', '56.2', '56.3']
+73 Xray_conversion_II steps 9 ['73.1', '73.2', '73.3']
+total substeps 36

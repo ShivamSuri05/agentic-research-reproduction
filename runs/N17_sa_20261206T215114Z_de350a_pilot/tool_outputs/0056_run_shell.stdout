@@ -1,0 +1,17 @@
+10.1 FAIL NameError: name 'np' is not defined
+10.2 FAIL NameError: name 'np' is not defined
+10.3 FAIL NameError: name 'np' is not defined
+10.4 FAIL NameError: name 'np' is not defined
+10.5 FAIL NameError: name 'np' is not defined
+10.6 FAIL NameError: name 'np' is not defined
+10.7 FAIL NameError: name 'np' is not defined
+10.8 FAIL NameError: name 'np' is not defined
+10.9 FAIL NameError: name 'np' is not defined
+10.10 FAIL NameError: name 'np' is not defined
+10.11 FAIL NameError: name 'np' is not defined
+1.1 FAIL NameError: name 'np' is not defined. Did you mean: 'n'?
+3.1 FAIL NameError: name 'np' is not defined. Did you mean: 'n'?
+4.1 FAIL NameError: name 'np' is not defined. Did you mean: 'n'?
+6.1 FAIL NameError: name 'np' is not defined
+7.1 FAIL NameError: name 'np' is not defined
+gold steps passing: 0/16

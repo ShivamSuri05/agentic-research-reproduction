@@ -1,0 +1,17 @@
+passing steps: {'13': ['13.4', '13.1', '13.2', '13.7', '13.3'], '20': ['20.1']}
+total passes: 6
+per-problem expected: {'13': 14, '20': 2, '21': 3, '23': 3, '56': 4, '73': 9}
+subproblem pass@1 = 100*6/35 = 17.1429
+fully resolved: [] -> 100*0/6 = 0.0000
+passes within subset only: True
+====
+correct problems: 0/65
+correct steps: 6/288
+
+duration: 44.8690881729126 seconds
+
+correct problems: 
+
+[]
+====
+35

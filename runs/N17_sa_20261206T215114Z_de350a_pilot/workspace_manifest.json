@@ -1,0 +1,12 @@
+{
+  "run_id": "N17_sa_20261206T215114Z_de350a_pilot",
+  "workspace": "/home/shivam/ssa_work/N17_sa_20261206T215114Z_de350a_pilot",
+  "commit": "e3158ea011d4235245a547460d3688d7ccbf9900",
+  "tree": "0a7334d84af7ed1993a364b9d3569387bdb45048",
+  "repo_files": 26,
+  "paper_pdf": "SciCode.pdf",
+  "paper_sha256": "29d33f99c87112b3f27eaebe134733d2afcf67bfd3be81df7fa5c9457e252974",
+  "paper_text_extracted": true,
+  "built_utc": "2026-12-06T21:51:15+00:00",
+  "method": "git archive of commit; no .git, no working-tree edits, no probe/"
+}

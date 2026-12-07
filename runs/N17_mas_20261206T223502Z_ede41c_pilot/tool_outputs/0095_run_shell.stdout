@@ -1,0 +1,2 @@
+func generate_litellm_response {'model': 'openrouter/openai/gpt-4o', 'temperature': 0}
+path parts gpt-4o

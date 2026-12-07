@@ -1,0 +1,8 @@
+---
+-rw-r--r-- 1 shivam shivam 23198 Dec  6 23:04 13.8.txt
+-rw-r--r-- 1 shivam shivam 26351 Dec  6 23:04 13.9.txt
+-rw-r--r-- 1 shivam shivam  2419 Dec  6 23:03 20.1.txt
+-rw-r--r-- 1 shivam shivam  5505 Dec  6 23:03 20.2.txt
+30633 /workspace/repo/eval_results/prompt/GPT-4o/without_background/13.10.txt
+32994 /workspace/repo/eval_results/prompt/GPT-4o/without_background/13.11.txt
+63627 total

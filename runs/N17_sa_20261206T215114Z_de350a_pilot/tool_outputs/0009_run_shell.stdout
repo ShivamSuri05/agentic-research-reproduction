@@ -1,0 +1,168 @@
+## **SciCode Evaluation using `inspect_ai`**
+
+### 1. Set Up Your API Keys
+
+Users can follow [`inspect_ai`'s official documentation](https://inspect.ai-safety-institute.org.uk/#getting-started) to setup correpsonding API keys depending on the types of models they would like to evaluate.
+
+### 2. Setup Command Line Arguments if Needed
+
+In most cases, after users setting up the key, they can directly start the SciCode evaluation via the following command.
+
+```bash
+inspect eval scicode.py --model <your_model> --temperature 0
+```
+
+However, there are some additional command line arguments that could be useful as well.
+
+- `--max-connections`: Maximum amount of API connections to the evaluated model.
+- `--limit`: Limit of the number of samples to evaluate in the SciCode dataset.
+- `-T split=validation/test`: Whether the user wants to run on the small `validation` set (15 samples) or the large `test` set (65 samples).
+- `-T output_dir=<your_output_dir>`: This changes the default output directory (`./tmp`).
+- `-T h5py_file=<your_h5py_file>`: This is used if your h5py file is not downloaded in the recommended directory.
+- `-T with_background=True/False`: Whether to include problem background.
+- `-T mode=normal/gold/dummy`: This provides two additional modes for sanity checks.
+    - `normal` mode is the standard mode to evaluate a model
+    - `gold` mode can only be used on the validation set which loads the gold answer
+    - `dummy` mode does not call any real LLMs and generates some dummy outputs
+
+For example, user can run five samples on the validation set with background as
+
+```bash
+inspect eval scicode.py \
+    --model openai/gpt-4o \
+    --temperature 0 \
+    --limit 5 \
+    -T split=validation \
+    -T output_dir=./tmp/val \
+    -T with_background=True \
+    -T mode=normal
+```
+
+User can run the evaluation on `Deepseek-v3` using together ai via the following command:
+
+```bash
+export TOGETHER_API_KEY=<YOUR_API_KEY>
+inspect eval scicode.py \
+    --model together/deepseek-ai/DeepSeek-V3 \
+    --temperature 0 \
+    --max-connections 2 \
+    --max-tokens 32784 \
+    -T output_dir=./tmp/deepseek-v3 \
+    -T with_background=False
+```
+
+For more information regarding `inspect_ai`, we refer users to its [official documentation](https://inspect.ai-safety-institute.org.uk/).
+
+### Extra: How SciCode are Evaluated Under the Hood?
+
+During the evaluation, the sub-steps of each main problem of SciCode are passed in order to the evalauted LLM with necessary prompts and LLM responses for previous sub-steps. The generated Python code from LLM will be parsed and saved to disk, which will be used to run on test cases to determine the pass or fail for the sub-steps. The main problem will be considered as solved if the LLM can pass all sub-steps of the main problem. 
+
+### Extra: Reproducibility of `inspect_ai` Integration 
+We use the SciCode `inspect_ai` integration to evaluate OpenAI's GPT-4o, and we compare it with the original way of evaluation. Below shows the comparison of two ways of the evaluations. 
+
+*[💡It should be noted that it is common to have slightly different results due to the randomness of LLM generations.]*
+
+| Methods                   | Main Problem Resolve Rate           | <span style="color:grey">Subproblem</span>            |
+|---------------------------|-------------------------------------|-------------------------------------------------------|
+| `inspect_ai` Evaluation   | <div align="center">**3.1 (2/65)**</div>   | <div align="center" style="color:grey">25.1</div>     |
+| Original Evaluation       | <div align="center">**1.5 (1/65)**</div>   | <div align="center" style="color:grey">25.0</div>     |
+import copy
+import time
+import shutil
+import subprocess
+from typing import Any
+from pathlib import Path
+from inspect_ai import Task, task
+from inspect_ai.dataset import Sample, hf_dataset
+from inspect_ai.solver import solver, TaskState, Generate
+from inspect_ai.scorer import scorer, mean, metric, Metric, Score, Target
+from scicode.parse.parse import extract_function_name, get_function_from_code
+from scicode.gen.models import generate_dummy_response, extract_python_script
+
+BACKGOUND_PROMPT_TEMPLATE = Path("../data", "multistep_template.txt").read_text()
+DEFAULT_PROMPT_TEMPLATE = Path("../data", "background_comment_template.txt").read_text()
+
+class ScicodePromptingAssistant:
+    def __init__(
+        self,
+        output_dir: Path,
+        prompt_dir: Path,
+        with_background: bool,
+    ):
+        self.output_dir = output_dir
+        self.prompt_dir = prompt_dir
+        self.with_background = with_background
+        self.previous_llm_code = []
+        
+    def _get_background_dir(self):
+        return "with_background" if self.with_background else "without_background"
+    
+    def register_previous_response(
+        self,
+        prob_data: dict,
+        response: str,
+        previous_code: str,
+        num_steps: int,
+    ):
+        self.previous_llm_code[num_steps - 1] = extract_python_script(response)
+        self.save_response_with_steps(
+            prob_data,
+            response,
+            previous_code,
+            num_steps,
+        )
+    
+    def save_response_with_steps(
+        self, 
+        prob_data: dict, 
+        response: str,
+        previous_code: str, 
+        num_steps: int
+    ) -> None:
+        output_dir = Path(
+            self.output_dir,
+            self._get_background_dir()
+        )
+        output_dir.mkdir(parents=True, exist_ok=True)
+        prob_id = prob_data["problem_id"]
+        output_file_path = output_dir / f"{prob_id}.{num_steps}.py"
+        python_code = extract_python_script(response)
+        output_file_path.write_text(f'{previous_code}\n{python_code}', encoding="utf-8")    
+    
+    @staticmethod
+    def process_problem_code(
+        prob_data: dict, 
+        num_steps: int
+    ) -> str:
+        header_docstring = prob_data['sub_steps'][num_steps - 1]['function_header']
+        return_str = prob_data['sub_steps'][num_steps - 1]['return_line']
+        string = f"{header_docstring}\n\n{return_str}"
+        return string
+    
+    def process_problem_steps(
+        self, 
+        problem_data: dict, 
+        num_steps: int
+    ):
+        """Process problem data and return previous steps and next steps"""
+        output_lines = []
+        next_step = []
+        previous_code = []
+        for i in range(num_steps - 1):
+            output_lines.append(problem_data["sub_steps"][i]["step_description_prompt"] + '\n' +
+                                problem_data["sub_steps"][i]["step_background"] if self.with_background
+                                else problem_data["sub_steps"][i]["step_description_prompt"])
+            output_lines.append(self.previous_llm_code[i])
+            previous_code.append(self.previous_llm_code[i])
+            output_lines.append("------")
+
+        next_step.append(problem_data["sub_steps"][num_steps - 1]["step_description_prompt"] + '\n' +
+                         problem_data["sub_steps"][num_steps - 1]["step_background"] if self.with_background
+                         else problem_data["sub_steps"][num_steps - 1]["step_description_prompt"])
+        next_step.append(self.process_problem_code(problem_data, num_steps))
+        output_str = "\n\n".join(output_lines[:-1])  # Remove the last "------"
+        next_step_str = "\n\n".join(next_step)
+        previous_code_str = "\n".join(previous_code)
+        return output_str, next_step_str, previous_code_str
+    
+    def generate_prompt_with_steps(

@@ -1,0 +1,87 @@
+== 13.7.py Maxwell count: 0  lines: 379
+== 13.8.py Maxwell count: 0  lines: 429
+== 13.9.py Maxwell count: 0  lines: 510
+---- prompt 13.7 / 13.8 Maxwell:
+== 13.7 prompt Maxwell: 0
+== 13.8 prompt Maxwell: 0
+---- parse.get_function_from_code:
+from __future__ import annotations
+
+import ast
+import json
+import re
+
+import h5py
+import scipy
+import numpy as np
+from sympy import Symbol
+from datasets import load_dataset
+
+OrderedContent = list[tuple[str, str]]
+
+H5PY_FILE = "eval/data/test_data.h5"
+
+def extract_function_name(function_header):
+    pattern = r'\bdef\s+(\w+)\s*\('
+    match = re.search(pattern, function_header)
+    if match:
+        return match.group(1)
+    else:
+        pattern = r'\bclass\s+(\w+)\s*\('
+        match = re.search(pattern, function_header)
+        if match:
+            return match.group(1)
+        else:
+            raise ValueError('Function name or class name not found.')
+
+def get_function_from_code(code_string, function_name):
+    """
+    Extracts and returns the source code of the specified function from a given source code string.
+
+    :param code_string: String containing Python source code
+    :param function_name: Name of the function to extract
+    :return: String containing the source code of the function, or None if the function is not found
+    """
+    if code_string is None:
+        return None
+    try:
+        # Parse the code into an AST
+        tree = ast.parse(code_string)
+        # Iterate through all nodes in the AST
+        for node in ast.walk(tree):
+            # Check if the node is a function definition
+            if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and node.name == function_name:
+                # Convert the AST back to a string containing the Python code for the function
+                return ast.unparse(node)
+    except Exception as e:
+        print(f'{function_name} not found with error: {e}')
+        return code_string
+
+def read_from_jsonl(file_path):
+    data = []
+    with open(file_path, 'r', encoding='utf-8') as file:
+        for line in file:
+            data.append(json.loads(line.strip()))
+    return data
+
+def read_from_hf_dataset(split='validation'):
+    dataset = load_dataset('SciCode1/SciCode', split=split)
+    return dataset
+
+def rm_comments(string: str) -> str:
+    ret_lines = []
+    lines = string.split('\n')
+    for line in lines:
+        if 'matplotlib' in line:
+            continue
+        if not line.startswith('#'):
+            ret_lines.append(line)
+    return '\n'.join(ret_lines)
+
+
+def process_hdf5_list(group):
+    lst = []
+    for key in group.keys():
+        lst.append(group[key][()])
+    return lst
+

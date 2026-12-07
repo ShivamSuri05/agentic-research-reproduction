@@ -1,0 +1,10 @@
+prob 10 11
+step 10.1 ntests 4
+rc 1
+
+Traceback (most recent call last):
+  File "/workspace/.ssa/scratch/planner/goldtest/10.1.py", line 22, in <module>
+    'latvec': np.array([
+              ^^
+NameError: name 'np' is not defined
+
