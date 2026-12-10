@@ -1,0 +1,25 @@
+total 2676
+drwxr-xr-x 2 shivam shivam 12288 2026-12-08 00:13:45.339019226 +0100 .
+drwxr-xr-x 3 shivam shivam  4096 2026-12-08 00:13:45.304103877 +0100 ..
+-rw-r--r-- 1 shivam shivam  1223 2026-12-08 00:00:59.841670703 +0100 11.1.py
+-rw-r--r-- 1 shivam shivam 17669 2026-12-08 00:01:34.300056353 +0100 11.10.py
+---
+total 1168
+drwxr-xr-x 2 shivam shivam 12288 2026-12-08 01:26:10.063794690 +0100 .
+drwxr-xr-x 3 shivam shivam  4096 2026-12-08 00:13:52.491493099 +0100 ..
+-rw-r--r-- 1 shivam shivam     4 2026-12-08 00:22:05.123005261 +0100 11.1.txt
+-rw-r--r-- 1 shivam shivam     4 2026-12-08 00:25:44.168767890 +0100 11.10.txt
+---
+-rw-r--r-- 1 shivam shivam     4 2026-12-08 00:25:00.972775648 +0100 80.4.txt
+-rw-r--r-- 1 shivam shivam     4 2026-12-08 00:17:09.463056027 +0100 80.5.txt
+-rw-r--r-- 1 shivam shivam     4 2026-12-08 00:17:13.285713032 +0100 80.6.txt
+-rw-r--r-- 1 shivam shivam     4 2026-12-08 01:25:02.738007984 +0100 80.7.txt
+-rw-r--r-- 1 shivam shivam     4 2026-12-08 00:48:09.280173259 +0100 9.1.txt
+---
+total 24
+drwxr-xr-x  4 shivam shivam 4096 2026-12-08 01:26:30.570162052 +0100 .
+drwxr-xr-x 10 shivam shivam 4096 2026-12-08 01:26:10.072040619 +0100 ..
+-rw-r--r--  1 shivam shivam 2310 2026-12-08 01:26:10.068496374 +0100 GPT-4o_without_background.json
+-rw-r--r--  1 shivam shivam  109 2026-12-08 01:26:10.068151776 +0100 GPT-4o_without_background.txt
+drwxr-xr-x  3 shivam shivam 4096 2026-12-08 00:13:45.304103877 +0100 generated_code
+drwxr-xr-x  3 shivam shivam 4096 2026-12-08 01:26:30.574130680 +0100 prompt

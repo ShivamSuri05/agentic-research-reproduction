@@ -1,0 +1,20 @@
+    
+    return v
+
+
+from scicode.parse.parse import process_hdf5_to_tuple
+
+targets = process_hdf5_to_tuple('24.1', 3)
+target = targets[0]
+
+n_x = 10
+assert np.allclose(make_IC(n_x), target)
+target = targets[1]
+
+n_x = 100
+assert np.allclose(make_IC(n_x), target)
+target = targets[2]
+
+n_x = 30
+assert np.allclose(make_IC(n_x), target)
+

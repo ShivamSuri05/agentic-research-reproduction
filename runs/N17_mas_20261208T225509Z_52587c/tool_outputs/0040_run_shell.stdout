@@ -1,0 +1,5 @@
+-rw-r--r-- 1 shivam shivam 1652 Dec  8 23:59 test_data.h5
+test_data.h5: HTML document, Unicode text, UTF-8 text, with very long lines (1648), with no line terminators
+00000000: 3c68 746d 6c20 6c61 6e67 3d22 656e 2220  <html lang="en" 
+00000010: 6469 723d 6c74 723e 3c6d 6574 6120 6368  dir=ltr><meta ch
+00000020: 6172 7365 743d 7574 662d 383e 3c6d 6574  arset=utf-8><met

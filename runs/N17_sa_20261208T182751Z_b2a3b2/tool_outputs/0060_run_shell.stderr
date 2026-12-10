@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/dbg/24.1.py", line 61, in <module>
+    assert np.allclose(make_IC(n_x), target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

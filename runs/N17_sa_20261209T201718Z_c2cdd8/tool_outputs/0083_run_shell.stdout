@@ -1,0 +1,2 @@
+-rw-r--r-- 1 shivam shivam 279558 Dec  9 21:43 /workspace/problems_dev.jsonl
+problems_dev 15 dict_keys(['problem_name', 'problem_id', 'problem_description_main', 'problem_background_main', 'problem_io', 'required_dependencies', 'sub_steps', 'general_solution', 'general_tests'])

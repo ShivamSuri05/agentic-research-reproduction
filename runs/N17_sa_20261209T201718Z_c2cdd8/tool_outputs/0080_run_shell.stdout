@@ -1,0 +1,6 @@
+
+This happened while the json dataset builder was generating data using
+
+hf://datasets/SciCode1/SciCode/problems_test.jsonl (at revision 4510f6a6aa27c43fad7b43da2c59602a86e88480)
+
+Please either edit the data files to have matching columns, or separate them into different configurations (see docs at https://hf.co/docs/hub/datasets-manual-configuration#multiple-configurations)

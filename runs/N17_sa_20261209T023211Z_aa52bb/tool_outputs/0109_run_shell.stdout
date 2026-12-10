@@ -1,0 +1,2 @@
+STILL_RO
+/dev/sdd /workspace ext4 rw,nosuid,nodev,relatime,discard,errors=remount-ro,data=ordered,emergency_ro 0 0

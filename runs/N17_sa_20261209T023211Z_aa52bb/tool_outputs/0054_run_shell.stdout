@@ -1,0 +1,12 @@
+total 1024784
+drwxr-xr-x 2 shivam shivam       4096 Dec  9 04:14 .
+drwxr-xr-x 5 shivam shivam       4096 Oct  7  2025 ..
+-rw-r--r-- 1 shivam shivam       2098 Oct  7  2025 13.6.txt
+-rw-r--r-- 1 shivam shivam        978 Oct  7  2025 62.1.txt
+-rw-r--r-- 1 shivam shivam       1020 Oct  7  2025 76.3.txt
+-rw-r--r-- 1 shivam shivam       1712 Oct  7  2025 background_comment_template.txt
+-rw-r--r-- 1 shivam shivam       1565 Oct  7  2025 multistep_template.txt
+-rw-r--r-- 1 shivam shivam 1049345865 Dec  9 04:14 test_data.h5
+65 ['problem_name', 'problem_id', 'problem_description_main', 'problem_background_main', 'problem_io', 'required_dependencies', 'sub_steps', 'general_solution', 'general_tests']
+77 12
+['step_number', 'step_description_prompt', 'step_background', 'ground_truth_code', 'function_header', 'test_cases', 'return_line']

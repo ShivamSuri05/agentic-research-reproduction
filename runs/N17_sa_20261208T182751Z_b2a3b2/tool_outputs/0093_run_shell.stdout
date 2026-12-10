@@ -1,0 +1,15 @@
+                )
+                grad_div_x[i, j, k] = (div - (A_x[i-1, j, k] - A_x[i-2, j, k]) / (2*delta)) / (2*delta)
+                grad_div_y[i, j, k] = (div - (A_y[i, j-1, k] - A_y[i, j-2, k]) / (2*delta)) / (2*delta)
+                grad_div_z[i, j, k] = (div - (A_z[i, j, k-1] - A_z[i, j, k-2]) / (2*delta)) / (2*delta)
+    
+    return grad_div_x, grad_div_y, grad_div_z
+
+def __init__(self, n_grid, x_out):
+    """Constructor sets up coordinates, memory for variables.
+        The variables:
+            mesh points:
+                x: the x coordinate for each mesh grid
+                y: the y coordinate for each mesh grid
+==== 13.7 total lines:
+327 eval_results/generated_code/GPT-4o/without_background/13.7.py

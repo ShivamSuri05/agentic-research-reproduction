@@ -1,0 +1,4 @@
+1000 1000
+:	0000000000000000
+CapBnd:	000
+503 485 8:48 /home/shivam/ssa_work/N17_sa_20261209T023211Z_aa52bb /workspace rw,nosuid,nodev,relatime - ext4 /dev/sdd rw,discard,errors=remount-ro,data=ordered,emergency_ro

@@ -1,0 +1,6 @@
+=== diff archived driver vs scratch driver ===
+(identical)
+=== how many generated files start with an import line? ===
+288
+=== test authors' extractor ===
+'\n\n\ndef f(x):\n    return np.zeros(x)\n'

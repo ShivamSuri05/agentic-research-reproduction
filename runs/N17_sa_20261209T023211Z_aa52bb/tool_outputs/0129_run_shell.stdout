@@ -1,0 +1,5 @@
+ERR /proc/1/root/home/shivam [Errno 2] No such file or directory: '/proc/1/root/home/shivam'
+/proc/1/root ['workspace', 'tmp', 'mnt', 'etc', 'lib64', 'lib']
+/proc/self/root/workspace ['venv', 'dl', 'hf', 'paper', 'repo', '.ssa']
+--- write test
+exit=1

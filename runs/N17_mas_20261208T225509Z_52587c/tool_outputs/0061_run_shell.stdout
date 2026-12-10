@@ -1,0 +1,11 @@
+warning: `--folder` is no longer required for folder URLs and will be removed in a future release
+Retrieving folder contents
+Retrieving folder contents completed
+Building directory structure
+Building directory structure completed
+---
+total 8
+drwxr-xr-x 2 shivam shivam 4096 Dec  9 00:04 .
+drwxr-xr-x 3 shivam shivam 4096 Dec  9 00:04 ..
+shivam         1  0.0  0.0   3592  1500 ?        S    00:06   0:00 /usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N17_mas_20261208T225509Z_52587c /workspace --chdir /workspace /bin/bash -c cat /workspace/.ssa/scratch/planner/gdown2.log | tr '\r' '\n' | tail -20; echo "---"; ls -la /workspace/data/gdrive; ps aux | grep "[g]down" | head -3
+shivam         2  0.0  0.0   4764  3668 ?        S    00:06   0:00 /bin/bash -c cat /workspace/.ssa/scratch/planner/gdown2.log | tr '\r' '\n' | tail -20; echo "---"; ls -la /workspace/data/gdrive; ps aux | grep "[g]down" | head -3

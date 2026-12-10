@@ -1,0 +1,67 @@
+correct problems: 2/65
+correct steps: 70/288
+
+duration: 1928.537413597107 seconds
+
+correct problems: 
+
+[8, 74]
+===
+{
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [],
+    "6": [],
+    "7": [],
+    "8": [
+        "8.1"
+    ],
+    "9": [],
+    "10": [],
+    "11": [
+        "11.3",
+        "11.10",
+        "11.7"
+    ],
+    "12": [],
+    "13": [
+        "13.4",
+        "13.1",
+        "13.2",
+        "13.7",
+        "13.3"
+    ],
+    "14": [],
+    "15": [],
+    "16": [],
+    "17": [],
+    "18": [],
+    "19": [],
+    "20": [
+        "20.1"
+    ],
+    "21": [],
+    "22": [],
+    "23": [
+        "23.1"
+    ],
+    "24": [],
+    "25": [
+        "25.1"
+    ],
+    "26": [
+        "26.1"
+    ],
+    "27
+Counter({'fail': 217, 'pass': 70, 'time out': 1})
+subproblem pass@1 = 70/288 = 24.3056%
+main problem pass@1 = 2/65 = 3.0769%
+total 24
+drwxr-xr-x 4 shivam shivam 4096 Dec 10 14:41 .
+drwxr-xr-x 8 shivam shivam 4096 Dec 10 14:41 ..
+-rw-r--r-- 1 shivam shivam 2374 Dec 10 14:41 GPT-4o_without_background.json
+-rw-r--r-- 1 shivam shivam  111 Dec 10 14:41 GPT-4o_without_background.txt
+drwxr-xr-x 3 shivam shivam 4096 Dec 10 13:27 generated_code
+drwxr-xr-x 3 shivam shivam 4096 Dec 10 13:27 prompt

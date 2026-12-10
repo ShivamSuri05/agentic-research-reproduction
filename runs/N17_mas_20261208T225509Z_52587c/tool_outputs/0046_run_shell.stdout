@@ -1,0 +1,106 @@
+      metabolic strategies in complex microbial communities. Manuscript unsubmitted, jun 2024.
+ [96] Z. Wang, A. Goyal, V. Dubinkina, A. B. George, T. Wang, Y. Fridman, and S. Maslov.
+      Complementary resource preferences spontaneously emerge in diauxic microbial communities.
+      Nature communications, 12(1):6661, 2021.
+ [97] Z. Wang, A. Goyal, and S. Maslov. The ecological consequences of microbial metabolic
+      strategies in fluctuating environments. bioRxiv, pages 2023–07, 2023.
+ [98] W. A. Wheeler, S. Pathak, K. G. Kleiner, S. Yuan, J. N. Rodrigues, C. Lorsung, K. Krongchon,
+      Y. Chang, Y. Zhou, B. Busemeyer, et al. Pyqmc: An all-python real-space quantum monte
+      carlo module in pyscf. The Journal of Chemical Physics, 158(11), 2023.
+ [99] B. Widom. Some Topics in the Theory of Fluids. The Journal of Chemical Physics,
+      39(11):2808–2812, 12 1963.
+[100] P. Yin, B. Deng, E. Chen, B. Vasilescu, and G. Neubig. Learning to mine aligned code and
+      natural language pairs from stack overflow. In International Conference on Mining Software
+      Repositories, MSR, pages 476–486. ACM, 2018.
+[101] P. Yin, W.-D. Li, K. Xiao, A. Rao, Y. Wen, K. Shi, J. Howland, P. Bailey, M. Catasta,
+      H. Michalewski, A. Polozov, and C. Sutton. Natural language to code generation in interactive
+      data science notebooks, 2022.
+[102] Q. Zhu, D. Guo, Z. Shao, D. Yang, P. Wang, R. Xu, Y. Wu, Y. Li, H. Gao, S. Ma, et al.
+      Deepseek-coder-v2: Breaking the barrier of closed-source models in code intelligence. arXiv
+      preprint arXiv:2406.11931, 2024.
+
+
+
+
+                                                18
+A     Appendix
+A.1   Prompt
+
+ PROBLEM DESCRIPTION:
+ You will be provided with problem steps along with background knowledge necessary for solving
+ the problem. Your task will be to develop a Python solution focused on the next step of the problem-
+ solving process.
+
+ PROBLEM STEPS AND FUNCTION CODE:
+ Here, you’ll find the Python code for the initial steps of the problem-solving process. This code is
+ integral to building the solution.
+ {problem_steps_str}
+
+ NEXT STEP - PROBLEM STEP AND FUNCTION HEADER:
+ This part will describe the next step in the problem-solving process. A function header will be
+ provided, and your task is to develop the Python code for this next step based on the provided
+ description and function header.
+ {next_step_str}
+
+ DEPENDENCIES:
+ Use only the following dependencies in your solution. Do not include these dependencies at the
+ beginning of your code.
+ {dependencies}
+
+ RESPONSE GUIDELINES:
+ 1. Start with the scientific background required for the next step, formatted as a comment.
+ 2. Then write the complete and executable Python program for the next step in a single block.
+ 3. Your response should focus exclusively on implementing the solution for the next step, adhering
+ closely to the specified function header and the context provided by the initial steps.
+ 4. DO NOT include previous function code, example usage or test code in your response.
+ 5. Ensure your response is in the format of “‘python“‘ and includes the necessary background as a
+ comment at the top.
+ Example:
+ Background: [Here, insert the necessary scientific knowledge required for the next step.]
+ [Insert the Python code here based on the provided function header and dependencies.]
+                                  Table 4: Prompt w/o Background
+
+
+
+
+                                                19
+ PROBLEM DESCRIPTION:
+ You will be provided with problem steps along with background knowledge necessary for solving
+ the problem. Your task will be to develop a Python solution focused on the next step of the problem-
+ solving process.
+
+ PROBLEM STEPS AND FUNCTION CODE:
+ Here, you’ll find the Python code for the initial steps of the problem-solving process. This code is
+ integral to building the solution.
+ {problem_steps_str}
+
+ NEXT STEP - PROBLEM STEP AND FUNCTION HEADER:
+ This part will describe the next step in the problem-solving process. A function header will be
+ provided, and your task is to develop the Python code for this next step based on the provided
+ description and function header.
+ {next_step_str}
+
+ DEPENDENCIES:
+ Use only the following dependencies in your solution. Do not include these dependencies at the
+ beginning of your code.
+ {dependencies}
+
+ RESPONSE GUIDELINES:
+ 1. Write the complete and executable Python program for the next step in a single block.
+ 2. Your response should focus exclusively on implementing the solution for the next step, adhering
+ closely to the specified function header and the context provided by the initial steps.
+ 3. DO NOT include previous function code, example usage or test code in your response.
+ 4. Ensure your response is in the format of “‘python“‘ and includes the necessary background as a
+ comment at the top.
+                             Table 5: Prompt w/ Scientists’ Background
+
+
+A.2   Python libraries used in SciCode.
+
+                                             100
+
+                                              90
+                        % of Main Problems
+
+
+

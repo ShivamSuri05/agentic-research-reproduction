@@ -1,0 +1,20 @@
+KeyError: 'OPENAI_KEY'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/.ssa/scratch/coder/run_gencode.py", line 118, in work
+    gc.generate_response_with_steps(problem, i + 1, steps, "gpt-4o",
+  File "/workspace/repo/eval/scripts/gencode.py", line 99, in generate_response_with_steps
+    response_from_llm = model_fct(prompt)
+                        ^^^^^^^^^^^^^^^^^
+  File "/workspace/repo/src/scicode/gen/models.py", line 48, in generate_openai_response
+    key: str = get_config()["OPENAI_KEY"]  # type: ignore
+               ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/config/__init__.py", line 771, in __getitem__
+    result = self._data[key]
+             ~~~~~~~~~~^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/config/__init__.py", line 200, in __getitem__
+    raise KeyNotFoundError('not found in configuration: %s' % key)
+config.KeyNotFoundError: not found in configuration: OPENAI_KEY
+

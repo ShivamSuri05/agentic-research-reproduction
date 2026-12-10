@@ -1,0 +1,4 @@
+ls: cannot access '/home/shivam': No such file or directory
+ERR /home/shivam/ssa_work/N17_sa_20261209T023211Z_aa52bb [Errno 2] No such file or directory: '/home/shivam/ssa_work/N17_sa_20261209T023211Z_aa52bb'
+ERR /home/shivam [Errno 2] No such file or directory: '/home/shivam'
+/bin/bash: line 6: /usr/bin/dmesg: Input/output error

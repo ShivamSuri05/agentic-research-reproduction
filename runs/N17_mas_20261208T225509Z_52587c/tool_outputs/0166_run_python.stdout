@@ -1,0 +1,6 @@
+n calls: 288
+distinct prompt_chars: 283
+distinct (prompt_chars) counts dup: [4676, 2383, 3389, 3296, 6076]
+cost total: 5.726
+has cost_details (OpenRouter-specific): True
+first ts: 1796772152.2277184 last ts: 1796772836.3844156

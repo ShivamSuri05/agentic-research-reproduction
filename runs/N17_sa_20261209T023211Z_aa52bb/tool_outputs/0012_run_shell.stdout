@@ -1,0 +1,8 @@
+3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+content-length: 182623
+HTTP/2 302 
+content-type: application/binary
+vary: Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site
+KEY len: 0

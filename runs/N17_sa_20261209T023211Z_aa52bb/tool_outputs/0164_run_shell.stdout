@@ -1,0 +1,11 @@
+RO
+/dev/sdd /workspace ext4 rw,nosuid,nodev,relatime,discard,errors=remount-ro,data=ordered,emergency_ro 0 0
+2
+correct problems: 0/65
+correct steps: 0/288
+
+duration: 1.5792510509490967 seconds
+
+correct problems: 
+
+[]

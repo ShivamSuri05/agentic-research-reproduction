@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/workspace/.venv/lib/python3.12/site-packages/litellm/__init__.py", line 2532, in __getattr__
+    return resolve_lazy_attribute(__name__, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.venv/lib/python3.12/site-packages/litellm/_lazy_imports.py", line 156, in resolve_lazy_attribute
+    raise AttributeError(f"module {module_name!r} has no attribute {name!r}")
+AttributeError: module 'litellm' has no attribute '__version__'

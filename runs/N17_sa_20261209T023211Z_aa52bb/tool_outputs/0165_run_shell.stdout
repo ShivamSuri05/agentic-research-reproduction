@@ -1,0 +1,10 @@
+total 0
+drwxr-xr-x 2 shivam shivam  40 Dec  9 07:20 .
+drwxr-xr-x 9 shivam shivam 260 Dec  9 07:20 ..
+---
+ls: cannot access '/tmp/w': No such file or directory
+---
+total 4
+drwxr-xr-x 2 shivam shivam 60 Dec  9 07:20 .
+drwxr-xr-x 3 shivam shivam 60 Dec  9 07:20 ..
+-rw-r--r-- 1 shivam shivam  2 Dec  9 07:20 a

@@ -1,0 +1,25 @@
+===== 69.4 =====
+               ^^^^^^^^
+  File "/workspace/.venv/lib/python3.12/site-packages/numpy/__init__.py", line 769, in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?
+===== 69.5 =====
+               ^^^^^^^^
+  File "/workspace/.venv/lib/python3.12/site-packages/numpy/__init__.py", line 769, in __getattr__
+    raise AttributeError(f"module {__name__!r} has no attribute {attr!r}")
+AttributeError: module 'numpy' has no attribute 'trapz'. Did you mean: 'trace'?
+===== 73.9 =====
+    _assert_stacked_square(a)
+  File "/workspace/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 255, in _assert_stacked_square
+    raise LinAlgError(f'{a.ndim}-dimensional array given. Array must be '
+numpy.linalg.LinAlgError: 0-dimensional array given. Array must be at least two-dimensional
+===== 75.2 =====
+  File "/workspace/.venv/lib/python3.12/site-packages/numpy/_core/numeric.py", line 2443, in isclose
+    result = (less_equal(abs(x - y), atol + rtol * abs(y))
+                             ~~^~~
+ValueError: operands could not be broadcast together with shapes (14,3) (14,) 
+===== 34.3 =====
+  File "/workspace/.ssa/scratch/evaluator/spot2/34.3.py", line 128, in potential
+    potential = np.zeros(num_points)
+                ^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 3.63 TiB for an array with shape (499220747108,) and data type float64

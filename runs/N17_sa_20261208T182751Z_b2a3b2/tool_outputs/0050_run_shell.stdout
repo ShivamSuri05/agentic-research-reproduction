@@ -1,0 +1,24 @@
+  11 gen_0.log
+  13 gen_1.log
+  11 gen_2.log
+  11 gen_3.log
+  14 gen_4.log
+  15 gen_5.log
+  15 gen_6.log
+  14 gen_7.log
+ 104 total
+===
+/workspace/repo/src/scicode/gen/models.py:4: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating 18...
+Generating 24...
+Generating 32...
+Generating 41...

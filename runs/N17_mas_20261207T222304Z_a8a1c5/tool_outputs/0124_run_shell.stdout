@@ -1,0 +1,27 @@
+
+Testing function 53.4 ...
+Error running script tmp_1796687638.6230156/53.4.py: Command '['python', PosixPath('tmp_1796687638.6230156/53.4.py')]' returned non-zero exit status 1.
+
+Testing function 61.4 ...
+Error running script tmp_1796687638.6230156/61.4.py: Command '['python', PosixPath('tmp_1796687638.6230156/61.4.py')]' returned non-zero exit status 1.
+
+Testing function 23.1 ...
+Error running script tmp_1796687638.6230156/23.1.py: Command '['python', PosixPath('tmp_1796687638.6230156/23.1.py')]' returned non-zero exit status 1.
+
+Testing function 53.1 ...
+Testing function 24.1 ...
+Error running script tmp_1796687638.6230156/24.1.py: Command '['python', PosixPath('tmp_1796687638.6230156/24.1.py')]' returned non-zero exit status 1.
+
+Testing function 60.4 ...
+Error running script tmp_1796687638.6230156/60.4.py: Command '['python', PosixPath('tmp_1796687638.6230156/60.4.py')]' returned non-zero exit status 1.
+
+Testing function 77.5 ...
+Error running script tmp_1796687638.6230156/77.5.py: Command '['python', PosixPath('tmp_1796687638.6230156/77.5.py')]' returned non-zero exit status 1.
+
+Testing function 40.2 ...
+Error running script tmp_1796687638.6230156/40.2.py: Command '['python', PosixPath('tmp_1796687638.6230156/40.2.py')]' returned non-zero exit status 1.
+
+correct problems: 1/65
+correct steps: 66/288
+exit=0
+288

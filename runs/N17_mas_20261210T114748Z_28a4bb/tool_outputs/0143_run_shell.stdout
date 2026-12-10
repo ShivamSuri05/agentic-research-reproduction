@@ -1,0 +1,18 @@
+-rw-r--r-- 1 shivam shivam 2374 2026-12-10 14:41:40.780906228 +0100 eval_results/GPT-4o_without_background.json
+-rw-r--r-- 1 shivam shivam  111 2026-12-10 14:41:40.779615633 +0100 eval_results/GPT-4o_without_background.txt
+--- gen dir ---
+total 2656
+drwxr-xr-x 2 shivam shivam 12288 2026-12-10 13:27:44.933064889 +0100 .
+drwxr-xr-x 3 shivam shivam  4096 2026-12-10 13:12:51.963967679 +0100 ..
+-rw-r--r-- 1 shivam shivam  1310 2026-12-10 13:18:13.506132744 +0100 11.1.py
+-rw-r--r-- 1 shivam shivam 18329 2026-12-10 13:18:49.238890770 +0100 11.10.py
+--- newest/oldest gen file ---
+1796904771.9674866410 2026-12-10 13:12:51.9674866410 eval_results/generated_code/GPT-4o/without_background/77.1.py
+1796904774.4445932830 2026-12-10 13:12:54.4445932830 eval_results/generated_code/GPT-4o/without_background/77.2.py
+1796905663.4296124930 2026-12-10 13:27:43.4296124930 eval_results/generated_code/GPT-4o/without_background/73.9.py
+1796905664.9387224280 2026-12-10 13:27:44.9387224280 eval_results/generated_code/GPT-4o/without_background/69.8.py
+--- logs ts ---
+1796905714.4070511830 2026-12-10 13:28:34.4070511830
+1796905716.1639306570 2026-12-10 13:28:36.1639306570
+1796910099.2747003090 2026-12-10 14:41:39.2747003090
+1796910100.7786670010 2026-12-10 14:41:40.7786670010

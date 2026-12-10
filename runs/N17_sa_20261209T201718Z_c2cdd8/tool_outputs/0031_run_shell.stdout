@@ -1,0 +1,13 @@
+/workspace/:
+total 16
+drwxr-xr-x 5 shivam shivam 4096 Dec  9 21:19 .
+drwxr-xr-x 9 shivam shivam  260 Dec  9 21:21 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  9 21:19 .ssa
+drwxr-xr-x 2 shivam shivam 4096 Dec  9 21:17 paper
+drwxr-xr-x 6 shivam shivam 4096 Dec  9 21:17 repo
+
+/workspace/.ssa/:
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  9 21:19 .
+drwxr-xr-x 5 shivam shivam 4096 Dec  9 21:19 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  9 21:19 scripts

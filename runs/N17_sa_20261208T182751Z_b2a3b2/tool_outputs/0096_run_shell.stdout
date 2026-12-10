@@ -1,0 +1,8 @@
+33.3 TIMEOUT 
+34.3 1 numpy.core._exceptions._ArrayMemoryError: Unable to allocate 3.63 TiB for an array with shape (499532662632,) and data type float64
+50.4 TIMEOUT 
+60.5 TIMEOUT 
+64.6 TIMEOUT 
+65.6 1 numpy.core._exceptions._ArrayMemoryError: Unable to allocate 8.00 GiB for an array with shape (16384, 2, 16384, 2) and data type float64
+69.3 1 AttributeError: 'complex' object has no attribute 'ndim'
+69.8 1 AttributeError: 'complex' object has no attribute 'ndim'

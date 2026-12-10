@@ -1,0 +1,11 @@
+<class 'list'> <class 'dict'>
+65 77
+Traceback (most recent call last):
+  File "<stdin>", line 30, in <module>
+  File "/workspace/repo/eval/scripts/gencode.py", line 135, in generate_prompt_with_steps
+    problem_steps_str, next_step_str, previous_code_str = self.process_problem_steps(prob_data,
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/repo/eval/scripts/gencode.py", line 127, in process_problem_steps
+    output_str = "\n\n".join(output_lines[:-1])  # Remove the last "------"
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 4: expected str instance, NoneType found

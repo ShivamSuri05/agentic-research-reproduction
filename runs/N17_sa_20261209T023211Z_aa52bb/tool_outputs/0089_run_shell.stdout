@@ -1,0 +1,19 @@
+copied eval/scripts/gencode.py
+copied eval/scripts/test_generated_code.py
+copied eval/scripts/gencode_openrouter.py
+copied src/scicode/parse/parse.py
+copied src/scicode/parse/__init__.py
+copied src/scicode/gen/models.py
+copied src/scicode/gen/__init__.py
+copied src/scicode/utils/log.py
+copied src/scicode/__init__.py
+ERR src/scicode/compare/cmp.py [Errno 5] Input/output error
+copied src/scicode/compare/__init__.py
+copied eval/data/background_comment_template.txt
+copied eval/data/multistep_template.txt
+copied eval/data/13.6.txt
+copied eval/data/62.1.txt
+ERR eval/data/76.3.txt [Errno 5] Input/output error
+copied pyproject.toml
+copied README.md
+ERR tests/test_cli.py [Errno 5] Input/output error

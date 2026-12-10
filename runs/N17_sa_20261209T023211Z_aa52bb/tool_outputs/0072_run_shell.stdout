@@ -1,0 +1,5 @@
+FAIL /workspace/test_w [Errno 30] Read-only file system: '/workspace/test_w'
+FAIL /workspace/venv/lib/test_w [Errno 30] Read-only file system: '/workspace/venv/lib/test_w'
+FAIL /workspace/repo/test_w [Errno 30] Read-only file system: '/workspace/repo/test_w'
+FAIL /workspace/dl/test_w [Errno 30] Read-only file system: '/workspace/dl/test_w'
+OK /tmp/test_w

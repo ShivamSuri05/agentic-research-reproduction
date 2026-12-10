@@ -1,0 +1,8 @@
+288
+Counter({'Azure': 288})
+Counter({'openai/gpt-4o-2024-05-13': 288})
+Counter({'openrouter/openai/gpt-4o-2024-05-13': 288})
+cost sum 5.8712
+unique prompt_sha1 287
+response non-empty 288
+ts range 1796684459.8391972 1796685175.3092031

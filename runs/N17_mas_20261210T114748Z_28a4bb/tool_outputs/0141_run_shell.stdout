@@ -1,0 +1,18 @@
+--- model dirs ---
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec 10 13:27 .
+drwxr-xr-x 4 shivam shivam 4096 Dec 10 14:41 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec 10 13:12 GPT-4o
+--- count py ---
+288
+--- non-empty ---
+0
+--- log dirs ---
+GPT-4o
+--- logs count ---
+288
+11.1.txt
+11.10.txt
+11.11.txt
+11.12.txt
+11.2.txt

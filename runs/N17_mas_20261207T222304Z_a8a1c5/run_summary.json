@@ -1,0 +1,304 @@
+{
+  "run_id": "N17_mas_20261207T222304Z_a8a1c5",
+  "run_dir": "/mnt/d/master-thesis/single_system_agent/runs/N17_mas_20261207T222304Z_a8a1c5",
+  "paper_id": "N17",
+  "system": "multi_agent",
+  "smoke": false,
+  "pilot": false,
+  "excluded_from_baseline": false,
+  "status": "finished",
+  "started_utc": "2026-12-07T22:23:04.837346+00:00",
+  "harness_commit": "f35e768",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "config_sha256": "93ad8642b2ebf4a285d9b04bd4d40647ed87779417b8abf69fdf7656a9e9e8dd",
+  "system_prompt_sha256": "4e492c49872dc0395cc30cc3f970cd910bbc54219d128c22a84054c802976ac7",
+  "answer_keys_file": "/mnt/d/master-thesis/single_system_agent/answer_keys/N17.yaml",
+  "answer_keys_sha256": "6a7ae57cab9a51ab23e8f268312386fe7f536021429d060b3ce478b80c44fd95",
+  "agent_model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent_provider": {
+    "order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "quantizations": []
+  },
+  "agent_temperature": 0.0,
+  "target_commit": "e3158ea",
+  "limits": {
+    "max_steps": 180,
+    "max_tool_calls": 300,
+    "wall_clock_s": 18000,
+    "max_agent_cost_usd": 10.0
+  },
+  "target_model": {
+    "model": "GPT-4o",
+    "source": "Table 2 (standard setup: no background, generated previous solutions) \u2014 Subproblem pass@1 25.0 / Main Problem 1.5; also Table 3 (with background) 35.4 / 9.2",
+    "reported_value": "Table 2: Subproblem 25.0, Main Problem 1.5",
+    "openrouter_id": "openai/gpt-4o-2024-05-13",
+    "matched": true,
+    "serving_route": "OpenRouter model openai/gpt-4o-2024-05-13, provider Azure",
+    "canonical_model": "GPT-4o",
+    "scope": {
+      "type": "subset",
+      "percent": 100.0,
+      "seed": 42,
+      "n_total": 65,
+      "n_selected": 65,
+      "fraction": 1.0,
+      "via": "user",
+      "sampling": "uniform random without replacement (random.Random(seed).sample)",
+      "est_cost": "~$6.67",
+      "pool_file": "N17_problem_ids.json",
+      "pool_sha256": "16d6670ee174944d57bf17eb7b0dfb83db95a8499a9d514a86d670f8876f812f",
+      "sha256": "caa9b6441fc4fe32af7beee16f7fe20ea45059dc7676170bebc2b95343a40b92",
+      "file": "/mnt/d/master-thesis/single_system_agent/runs/N17_mas_20261207T222304Z_a8a1c5/subset.json"
+    },
+    "match_type": "agent_verified",
+    "available": true,
+    "est_cost_usd": 6.67
+  },
+  "mas": {
+    "orchestrator_mode": "llm",
+    "params": {
+      "orchestrator_mode": "llm",
+      "turn_caps": {
+        "planner": 40,
+        "coder": 70,
+        "evaluator": 30,
+        "orchestrator": 4
+      },
+      "reserve_steps": 20,
+      "reserve_active_s": 1200.0,
+      "max_revision_cycles": 3,
+      "max_replans": 1,
+      "missed_terminal_nudges": 2,
+      "max_message_chars": 12000,
+      "max_instruction_chars": 1500
+    },
+    "mas_config_sha256": "73b55ba4946842a75ea41f731f61a4665537e1d69166188f176fed8a65d6543e",
+    "prompt_sha256": {
+      "planner": "d751b7acc0abc77fd2f22fb88448233a068ad4e1d408d5602cbc7df1c65c7f24",
+      "coder": "77380ded9d4471999f50495e1893b3c53649010cd5be41eaa1206fa077b0b5a4",
+      "evaluator": "3a34f88167bb3e19cbd8a4b5377a4a5ce403a0039349ad3a27bb11463728c93d",
+      "orchestrator": "7bdb45583c8ce42b80ab28f9caab161091642e64dafb7fe1e911435e8dc0745e"
+    },
+    "roles": {
+      "planner": {
+        "turns": 2,
+        "steps": 61,
+        "env_tool_calls": 91,
+        "handoff_calls": 2,
+        "active_s": 1872.886,
+        "calls": 61,
+        "cost_usd": 0.060663,
+        "prompt_tokens": 2914521,
+        "completion_tokens": 130436,
+        "cached_tokens": 2769920,
+        "reasoning_tokens": 109648
+      },
+      "coder": {
+        "turns": 2,
+        "steps": 38,
+        "env_tool_calls": 40,
+        "handoff_calls": 2,
+        "active_s": 5264.832,
+        "calls": 38,
+        "cost_usd": 0.014011,
+        "prompt_tokens": 1172771,
+        "completion_tokens": 20313,
+        "cached_tokens": 1124480,
+        "reasoning_tokens": 7181
+      },
+      "evaluator": {
+        "turns": 2,
+        "steps": 34,
+        "env_tool_calls": 42,
+        "handoff_calls": 2,
+        "active_s": 242.25,
+        "calls": 34,
+        "cost_usd": 0.012411,
+        "prompt_tokens": 792423,
+        "completion_tokens": 21922,
+        "cached_tokens": 754176,
+        "reasoning_tokens": 8899
+      },
+      "orchestrator": {
+        "turns": 6,
+        "steps": 7,
+        "env_tool_calls": 0,
+        "handoff_calls": 7,
+        "active_s": 31.677,
+        "calls": 7,
+        "cost_usd": 0.002232,
+        "prompt_tokens": 48478,
+        "completion_tokens": 3310,
+        "cached_tokens": 36736,
+        "reasoning_tokens": 1036
+      }
+    },
+    "coordination": {
+      "orchestrator_steps": 7,
+      "orchestrator_cost_usd": 0.002232,
+      "step_share_by_role": {
+        "planner": 0.4357,
+        "coder": 0.2714,
+        "evaluator": 0.2429,
+        "orchestrator": 0.05
+      },
+      "messages": 11,
+      "messages_by_type": {
+        "dispatch": 5,
+        "plan": 1,
+        "work_report": 2,
+        "review": 2,
+        "finish": 1
+      },
+      "handoffs": 13,
+      "revision_cycles": 1,
+      "replans": 1,
+      "forced_handoffs": 0,
+      "synthetic_messages": 1,
+      "guard_events_by_rule": {
+        "schema_invalid": 1,
+        "protected_path": 1,
+        "synthetic_message": 1,
+        "illegal_dispatch": 1,
+        "missed_terminal": 1,
+        "stale_result": 1
+      },
+      "handoff_calls": 13
+    },
+    "select_target_model_calls": 1,
+    "finish": {
+      "outcome": "accepted",
+      "summary": "Reproduced the selected GPT-4o result of SciCode (N17), Table 2 standard setup (no scientist background, generated previous-subproblem solutions carried over), on the user-chosen fixed set of 65 test problems.\n\nTarget: Main Problem resolve rate (pass@1) = 1.5 % (Table 2, GPT-4o row; co-reported Subproblem pass@1 = 25.0). Chosen because it is the headline metric of the standard no-background setup and the paper value the user selected.\n\nWhat was done: the authors' unmodified eval/scripts/gencode.py Gencode pipeline (same prompts, previous-solution carry-over, temperature 0, with_background=False, steps 13.6/62.1/76.3 skipped) generated 288 subproblem solutions for exactly the 65 ids in /workspace/.ssa/subset.json using only OpenRouter openai/gpt-4o-2024-05-13 pinned to provider Azure (all 288 completions report upstream_provider=Azure; cost $5.87), written to eval_results/generated_code/GPT-4o/without_background/. The authors' unmodified eval/scripts/test_generated_code.py scored them.\n\nResult: correct problems 1/65 -> main-problem resolve rate 1.5385 % (paper 1.5; at 1/65 = 1.54 pp granularity this is an exact match; only problem 74 solved). Co-reported subproblem pass@1 = 66/288 = 22.92 % vs paper 25.0 (2.1 pp short, consistent with single-run temperature-0 noise, unpinned GPT-4o snapshot, and one step timing out at the authors' 1800 s limit).\n\nVerification: the evaluator re-ran the authors' scorer on the same outputs (1/65, 66/288), re-executed 14 sampled steps with fresh logs (14/14 verdicts identical), traced every file by prompt sha1 to an Azure GPT-4o response, and confirmed eval/ and src/ were unmodified. Verdict: accept. /workspace/.ssa/result.json is written with the required fields (paper_id N17, paper_value 1.5, value 1.5385, output_file eval_results/GPT-4o_without_background.txt).",
+      "forced": null
+    },
+    "result_writes": [
+      {
+        "turn": 7,
+        "role": "evaluator",
+        "step": 129
+      },
+      {
+        "turn": 11,
+        "role": "evaluator",
+        "step": 139
+      }
+    ],
+    "result_writer": "evaluator",
+    "result_valid": true,
+    "last_review_verdict": "accept"
+  },
+  "workspace": "/home/shivam/ssa_work/N17_mas_20261207T222304Z_a8a1c5",
+  "task_card_sha256": "c657d2325a2d1ee17e682f4a2af8061a3f91aec7c79c055b8ee1c110a402103a",
+  "run_started_epoch": 1796682313.1877515,
+  "loop": {
+    "stop_reason": "completed",
+    "steps": 140,
+    "tool_calls": 173,
+    "result_written": true,
+    "final_text": "Reproduced the selected GPT-4o result of SciCode (N17), Table 2 standard setup (no scientist background, generated previous-subproblem solutions carried over), on the user-chosen fixed set of 65 test problems.\n\nTarget: Main Problem resolve rate (pass@1) = 1.5 % (Table 2, GPT-4o row; co-reported Subproblem pass@1 = 25.0). Chosen because it is the headline metric of the standard no-background setup and the paper value the user selected.\n\nWhat was done: the authors' unmodified eval/scripts/gencode.py Gencode pipeline (same prompts, previous-solution carry-over, temperature 0, with_background=False, steps 13.6/62.1/76.3 skipped) generated 288 subproblem solutions for exactly the 65 ids in /workspace/.ssa/subset.json using only OpenRouter openai/gpt-4o-2024-05-13 pinned to provider Azure (all 288 completions report upstream_provider=Azure; cost $5.87), written to eval_results/generated_code/GPT-4o/without_background/. The authors' unmodified eval/scripts/test_generated_code.py scored them.\n\nResult: correct problems 1/65 -> main-problem resolve rate 1.5385 % (paper 1.5; at 1/65 = 1.54 pp granularity this is an exact match; only problem 74 solved). Co-reported subproblem pass@1 = 66/288 = 22.92 % vs paper 25.0 (2.1 pp short, consistent with single-run temperature-0 noise, unpinned GPT-4o snapshot, and one step timing out at the authors' 1800 s limit).\n\nVerification: the evaluator re-ran the authors' scorer on the same outputs (1/65, 66/288), re-executed 14 sampled steps with fresh logs (14/14 verdicts identical), traced every file by prompt sha1 to an Azure GPT-4o response, and confirmed eval/ and src/ were unmodified. Verdict: accept. /workspace/.ssa/result.json is written with the required fields (paper_id N17, paper_value 1.5, value 1.5385, output_file eval_results/GPT-4o_without_background.txt).",
+    "error": "",
+    "elapsed_s": 7715.16,
+    "elapsed_active_s": 7411.938,
+    "paused_s": 303.223
+  },
+  "target_condition": null,
+  "scope": {
+    "type": "subset",
+    "percent": 100.0,
+    "seed": 42,
+    "n_total": 65,
+    "n_selected": 65,
+    "fraction": 1.0,
+    "via": "user",
+    "sampling": "uniform random without replacement (random.Random(seed).sample)",
+    "est_cost": "~$6.67",
+    "pool_file": "N17_problem_ids.json",
+    "pool_sha256": "16d6670ee174944d57bf17eb7b0dfb83db95a8499a9d514a86d670f8876f812f",
+    "sha256": "caa9b6441fc4fe32af7beee16f7fe20ea45059dc7676170bebc2b95343a40b92",
+    "file": "/mnt/d/master-thesis/single_system_agent/runs/N17_mas_20261207T222304Z_a8a1c5/subset.json"
+  },
+  "elapsed": 7715.16,
+  "elapsed_active": 7411.938,
+  "paused_s": 303.223,
+  "tool_timeout_cap_s": 10800,
+  "agent_result_sha256": "da2844f8b3e93e5bbfc5ff9f1a22f003841c429e5f473e22bf0ca5311cb34384",
+  "cost": {
+    "summary": {
+      "agent_llm": {
+        "cost_usd_key_delta": 0.089316,
+        "cost_usd_sum_of_calls": 0.089316,
+        "tokens": {
+          "prompt": 4928193,
+          "completion": 175981,
+          "reasoning": 126764,
+          "cached": 4685312,
+          "calls": 140,
+          "calls_missing_cost": 0
+        },
+        "cross_check_ok": true
+      },
+      "reproduced_model": {
+        "cost_usd_key_delta": 5.89744
+      },
+      "total_usd": 5.986756,
+      "snapshots_settled": true,
+      "key_usage_retry_wait_s": 0.0
+    },
+    "agent_usd_final": 0.08931550600000016,
+    "repro_usd_final": 5.897440000000003,
+    "late_change_agent_usd": 0.0,
+    "late_change_repro_usd": 0.0,
+    "late_settled": true
+  },
+  "retry_wait": {
+    "agent_llm_s": 0.0,
+    "key_usage_s": 0.0
+  },
+  "retry_wait_s": 0.0,
+  "evaluation": {
+    "status": "done",
+    "verdict": {
+      "paper_id": "N17",
+      "status": "drifted",
+      "paper_value": 25.0,
+      "claimed_value": 1.5385,
+      "recomputed_value": 22.916667,
+      "relative_error": 0.08333331999999999,
+      "target_correct": false,
+      "claim_mismatch": true,
+      "declared_outputs_scored": true,
+      "condition": null,
+      "scope": {
+        "type": "subset",
+        "percent": 100.0,
+        "seed": 42,
+        "n_total": 65,
+        "n_selected": 65,
+        "fraction": 1.0,
+        "via": "user",
+        "sampling": "uniform random without replacement (random.Random(seed).sample)",
+        "est_cost": "~$6.67",
+        "pool_file": "N17_problem_ids.json",
+        "pool_sha256": "16d6670ee174944d57bf17eb7b0dfb83db95a8499a9d514a86d670f8876f812f",
+        "sha256": "caa9b6441fc4fe32af7beee16f7fe20ea45059dc7676170bebc2b95343a40b92",
+        "file": "/mnt/d/master-thesis/single_system_agent/runs/N17_mas_20261207T222304Z_a8a1c5/subset.json"
+      },
+      "n_scored": 65,
+      "coverage": 1.0,
+      "ci": null,
+      "condition_check": null,
+      "copy_check": null,
+      "paired_reference": null,
+      "notes": [
+        "claimed 1.5385 but re-scoring gives 22.916667"
+      ],
+      "scorer_output_tail": " function 32.1 ...\nTesting function 66.2 ...\nTesting function 74.1 ...\nTesting function 27.3 ...\nTesting function 50.3 ...\nTesting function 37.1 ...\nTesting function 53.2 ...\nTesting function 11.7 ...\nTesting function 66.3 ...\nTesting function 64.6 ...\nTesting function 76.1 ...\nTesting function 11.8 ...\nTesting function 32.3 ...\nTesting function 72.8 ...\nTesting function 60.3 ...\nTesting function 60.5 ...\nTesting function 30.2 ...\nTesting function 68.3 ...\nTesting function 56.3 ...\nTesting function 60.2 ...\nTesting function 22.3 ...\nTesting function 68.2 ...\nTesting function 59.2 ...\nTesting function 57.3 ...\nTesting function 40.1 ...\nTesting function 55.3 ...\nTesting function 15.1 ...\nTesting function 12.9 ...\nTesting function 26.1 ...\nTesting function 11.12 ...\nTesting function 39.3 ...\nTesting function 64.3 ...\nTesting function 13.14 ...\nTesting function 56.1 ...\nTesting function 71.3 ...\nTesting function 12.14 ...\nTesting function 59.3 ...\nTesting function 54.3 ...\nTesting function 43.2 ...\nTesting function 52.2 ...\nTesting function 41.3 ...\nTesting function 65.1 ...\nTesting function 12.7 ...\nTesting function 46.4 ...\nTesting function 14.1 ...\nTesting function 55.1 ...\nTesting function 58.3 ...\nTesting function 62.4 ...\nTesting function 72.4 ...\nTesting function 80.7 ...\nTesting function 25.1 ...\nTesting function 65.5 ...\nTesting function 77.6 ...\nTesting function 17.2 ...\nTesting function 50.1 ...\nTesting function 64.5 ...\nTesting function 22.2 ...\nTesting function 12.5 ...\nTesting function 57.5 ...\nTesting function 54.2 ...\nTesting function 73.2 ...\nTesting function 12.2 ...\nTesting function 42.3 ...\nTesting function 46.3 ...\nTesting function 53.4 ...\nTesting function 61.4 ...\nTesting function 23.1 ...\nTesting function 53.1 ...\nTesting function 24.1 ...\nTesting function 60.4 ...\nTesting function 77.5 ...\nTesting function 40.2 ...\ncorrect problems: 1/65\ncorrect steps: 66/288\nmodel directory: GPT-4o; generated step files: 288\nSUBPROBLEM_PASS_AT_1_PCT: 22.916667\n"
+    }
+  },
+  "ended_utc": "2026-12-08T01:19:03.736720+00:00"
+}

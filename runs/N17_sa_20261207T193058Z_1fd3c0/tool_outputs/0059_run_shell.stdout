@@ -1,0 +1,62 @@
+-rw-r--r-- 1 shivam shivam 8 2026-12-07 21:32:32.627747978 +0100 logs/GPT-4o/without_background/23.3.txt
+-rw-r--r-- 1 shivam shivam 8 2026-12-07 22:17:26.149466988 +0100 logs/GPT-4o/without_background/60.5.txt
+import numpy as np
+
+# Background: 
+# Kullback-Leibler (KL) divergence is a measure of how one probability distribution diverges from a second, expected probability distribution. 
+# It is a non-symmetric measure of the difference between two probability distributions P and Q. 
+# The KL divergence from Q to P is defined as:
+# 
+# D_KL(P || Q) = sum(P(x) * log2(P(x) / Q(x)))
+# 
+# where the sum is over all possible events x. 
+# In this formula, P(x) and Q(x) are the probabilities of event x under distributions P and Q, respectively.
+# The log is taken with base 2 as specified in the problem.
+
+
+def KL_divergence(p, q):
+    '''Input
+    p: probability distributions, 1-dimensional numpy array (or list) of floats
+    q: probability distributions, 1-dimensional numpy array (or list) of floats
+    Output
+    divergence: KL-divergence of two probability distributions, a single scalar value (float)
+    '''
+    p = np.array(p)
+    q = np.array(q)
+    
+    # Ensure there are no zero values in q to avoid division by zero
+    q = np.where(q == 0, np.finfo(float).eps, q)
+    
+    # Calculate the KL divergence
+    divergence = np.sum(p * np.log2(p / q))
+    
+    return divergence
+
+
+# Background: 
+# Mutual information is a measure of the mutual dependence between two variables. 
+# For a classical channel, mutual information quantifies the amount of information obtained about one random variable through another random variable.
+# Given a channel matrix and a prior input random variable, mutual information I(X;Y) between the input random variable X and the output random variable Y is defined as:
+# 
+# I(X;Y) = sum_{x,y} P(x,y) * log2(P(x,y) / (P(x) * P(y)))
+# 
+# where P(x,y) is the joint probability of x and y, P(x) is the marginal probability of x, and P(y) is the marginal probability of y.
+# The joint probability P(x,y) can be computed as P(x) * P(y|x), where P(y|x) is given by the channel matrix.
+
+def mutual_info(channel, prior):
+    '''Input
+    channel: a classical channel, 2d array of floats; channel[i][j] means probability of i given j
+    prior:   input random variable, 1d array of floats.
+    Output
+    mutual: mutual information between the input random variable and the random variable associated with the output of the channel, a single scalar value (float)
+    '''
+    # Convert inputs to numpy arrays for easier manipulation
+    channel = np.array(channel)
+    prior = np.array(prior)
+    
+    # Calculate the joint probability distribution P(x,y)
+    joint_prob = np.outer(prior, channel)
+    
+    # Calculate the marginal probability distribution P(y)
+    marginal_y = np.sum(joint_prob, axis=0)
+    

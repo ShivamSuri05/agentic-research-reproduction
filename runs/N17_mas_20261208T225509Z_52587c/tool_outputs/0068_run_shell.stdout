@@ -1,0 +1,6 @@
+total 59540
+drwxr-xr-x 2 shivam shivam     4096 Dec  9 00:06 .
+drwxr-xr-x 7 shivam shivam     4096 Dec  9 00:02 ..
+-rw-r--r-- 1 shivam shivam 60960768 Dec  9 00:06 test_data.h5
+openai/gpt-4o-2024-05-13 OpenAI: GPT-4o (2024-05-13)
+  Azure 0 {'prompt': '0.000005', 'completion': '0.000015', 'discount': 0} 4096

@@ -1,0 +1,6 @@
+steps logged 288
+Counter({'fail': 222, 'pass': 65, 'time out': 1})
+generated 288 log/generated mismatch set()
+solved problems: ['74']
+main pass@1 = 1/65 = 1.538%
+subproblem pass@1 = 65/288 = 22.569%

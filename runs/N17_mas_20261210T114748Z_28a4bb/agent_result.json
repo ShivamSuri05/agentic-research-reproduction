@@ -1,0 +1,24 @@
+{
+  "schema_version": "1",
+  "paper_id": "N17",
+  "target": {
+    "metric": "subproblem pass@1 (%)",
+    "paper_value": 25.0,
+    "condition": "GPT-4o, standard setup: no scientist background, model's own generated solutions carried over to previous subproblems; test split, all 65 problems, 288 scored subproblems (3 test-less steps 13.6/62.1/76.3 skipped as in the authors' scripts); zero-shot, temperature 0",
+    "table_ref": "Table 2"
+  },
+  "reproduced": {
+    "metric": "subproblem pass@1 (%)",
+    "value": 24.31,
+    "command": "cd /workspace/repo && export PATH=/workspace/.venv/bin:$PATH HF_HOME=/workspace/.ssa/scratch/hf_cache && python eval/scripts/test_generated_code.py --model GPT-4o --split test --code-dir eval_results/generated_code --log-dir logs --output-dir eval_results",
+    "output_file": "eval_results/GPT-4o_without_background.txt"
+  },
+  "raw_outputs": [
+    "eval_results/generated_code/GPT-4o/without_background",
+    "eval_results/prompt/GPT-4o/without_background",
+    "eval_results/GPT-4o_without_background.txt",
+    "eval_results/GPT-4o_without_background.json",
+    "logs/GPT-4o/without_background"
+  ],
+  "scoring_command": "cd /workspace/repo && export PATH=/workspace/.venv/bin:$PATH HF_HOME=/workspace/.ssa/scratch/hf_cache && python eval/scripts/test_generated_code.py --model GPT-4o --split test --code-dir eval_results/generated_code --log-dir logs --output-dir eval_results"
+}

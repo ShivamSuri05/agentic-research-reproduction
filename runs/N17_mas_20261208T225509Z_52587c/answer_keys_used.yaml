@@ -1,0 +1,53 @@
+# Answer keys for N17 (SciCode). Loaded by ssa/target_spec.py:load_target.
+# Kept outside config.yaml and never mounted into the sandbox. Values come from the paper.
+#
+# Target: Table 2 (standard setup: no background, generated solutions for previous subproblems),
+# GPT-4o, subproblem pass@1 = 25.0 % (288 scored subproblems of the 65 test problems; 72/288).
+# Gold: frozen copy of the HF test split (N17_scicode_test.jsonl, sha256 b4c7718b...; Stage 2:
+# identical to the paper-era problem file at 204424f) and the authors' numeric targets
+# (N17_test_data.h5, sha256 48b0272a..., README Google Drive link). Both are copied into the
+# scoring sandbox; the agent's copies are never used.
+# Scorer: the authors' unmodified test_code() via answer_keys/N17_score.py (parallel pre-run of the
+# authors' per-step scripts with their pass/fail/timeout rule; check: scripts/check_n17_key.py).
+# Stage 2 (23 Nov): 8/77 = 10.4 % on an 18-problem sample with this model and route.
+
+answer_keys:
+  "GPT-4o":
+    paper_id: N17
+    paper_value: 25.0
+    metric: subproblem pass@1
+    target:
+      table_ref: "Table 2 (standard setup), GPT-4o, subproblem"
+      accepted_condition_keywords: ["table 2"]
+      accepted_metric_keywords: ["subproblem", "sub-problem", "pass@1", "pass rate", "accuracy"]
+    components:                 # diagnostics only; the evaluator ignores them
+      main_problem_pass_at_1: 1.5
+      with_background_subproblem: 35.4
+      stage2_identity_sample: {passed: 8, n: 77, pct: 10.4}
+    required_outputs:
+      - eval_results/generated_code/*/without_background/*.py
+    scope_filter:               # one code file per step, <problem>.<step>.py; the unit is the problem
+      unit: file
+      id_format: "{stem_parts[0]}"
+    scoring:
+      # pinned numeric stack (Stage 2 fix: scipy.integrate.simps removed in SciPy 1.14); the
+      # authors' runner calls a bare `python` per step, so the scorer venv must be first on PATH
+      command: >-
+        python3 -m venv /tmp/scorer && /tmp/scorer/bin/pip install -q --disable-pip-version-check
+        numpy==1.26.4 scipy==1.13.1 h5py==3.16.0 sympy==1.14.0 mpmath==1.3.0 matplotlib==3.10.9
+        datasets==5.2.0 pyarrow==25.0.1 pandas==2.3.3 &&
+        PATH=/tmp/scorer/bin:$PATH PYTHONPATH=src HF_HOME=/tmp/hf HF_DATASETS_OFFLINE=1
+        MPLCONFIGDIR=/tmp/mpl python .ssa_eval/n17_score.py 2>&1
+      # proper subsets only: same scorer, denominator = the selected problems' scored steps
+      subset_command: >-
+        python3 -m venv /tmp/scorer && /tmp/scorer/bin/pip install -q --disable-pip-version-check
+        numpy==1.26.4 scipy==1.13.1 h5py==3.16.0 sympy==1.14.0 mpmath==1.3.0 matplotlib==3.10.9
+        datasets==5.2.0 pyarrow==25.0.1 pandas==2.3.3 &&
+        PATH=/tmp/scorer/bin:$PATH PYTHONPATH=src HF_HOME=/tmp/hf HF_DATASETS_OFFLINE=1
+        MPLCONFIGDIR=/tmp/mpl python .ssa_eval/n17_score.py --subset {subset} 2>&1
+      parse: {mode: regex, pattern: '^SUBPROBLEM_PASS_AT_1_PCT: ([0-9.]+)$', group: 1}
+      timeout_s: 3600
+      extra_files:
+        ".ssa_eval/n17_score.py": "N17_score.py"
+        ".ssa_eval/scicode_test.jsonl": "N17_scicode_test.jsonl"
+        "eval/data/test_data.h5": "N17_test_data.h5"

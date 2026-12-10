@@ -1,0 +1,15 @@
+Testing function 60.4 ...
+Testing function 77.5 ...
+Testing function 40.2 ...
+correct problems: 2/65
+correct steps: 70/288
+EXIT=0
+=== evaluator output ===
+correct problems: 2/65
+correct steps: 70/288
+
+duration: 0.04881167411804199 seconds
+
+correct problems: 
+
+[8, 74]

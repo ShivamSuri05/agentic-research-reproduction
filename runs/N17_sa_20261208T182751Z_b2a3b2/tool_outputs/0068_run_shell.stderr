@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/workspace/venv/lib/python3.12/site-packages/pandas/__init__.py", line 22, in <module>
+    from pandas.compat import (
+  File "/workspace/venv/lib/python3.12/site-packages/pandas/compat/__init__.py", line 28, in <module>
+    from pandas.compat.numpy import is_numpy_dev
+  File "/workspace/venv/lib/python3.12/site-packages/pandas/compat/numpy/__init__.py", line 19, in <module>
+    raise ImportError(
+ImportError: Please upgrade numpy to >= 2.0.2 to use this pandas version.
+Your numpy version is 1.26.4.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+  File "/workspace/venv/lib/python3.12/site-packages/datasets/__init__.py", line 17, in <module>
+    from .arrow_dataset import Column, Dataset
+  File "/workspace/venv/lib/python3.12/site-packages/datasets/arrow_dataset.py", line 58, in <module>
+    import pandas as pd
+  File "/workspace/venv/lib/python3.12/site-packages/pandas/__init__.py", line 27, in <module>
+    raise ImportError(
+ImportError: C extension: None not built. If you want to import pandas from the source directory, you may need to run 'python -m pip install -ve . --no-build-isolation -Ceditable-verbose=true' to build the C extensions first.

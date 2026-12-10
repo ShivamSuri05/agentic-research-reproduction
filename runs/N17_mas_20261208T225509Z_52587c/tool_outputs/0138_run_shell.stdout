@@ -1,0 +1,43 @@
+total 1024784
+drwxr-xr-x 2 shivam shivam       4096 Dec  9 00:21 .
+drwxr-xr-x 5 shivam shivam       4096 Oct  7  2025 ..
+-rw-r--r-- 1 shivam shivam       2098 Oct  7  2025 13.6.txt
+-rw-r--r-- 1 shivam shivam        978 Oct  7  2025 62.1.txt
+-rw-r--r-- 1 shivam shivam       1020 Oct  7  2025 76.3.txt
+-rw-r--r-- 1 shivam shivam       1712 Oct  7  2025 background_comment_template.txt
+-rw-r--r-- 1 shivam shivam       1565 Oct  7  2025 multistep_template.txt
+-rw-r--r-- 1 shivam shivam 1049345865 Dec  9 00:21 test_data.h5
+=== bg template ===
+PROBLEM DESCRIPTION:
+You will be provided with the main description of the problem, previous steps, and the next step. Your task will be to generate the disciplinary knowledge necessary for solving the next step and then develop a Python solution focused on this step.
+
+PREVIOUS STEPS DESCRIPTION:
+{problem_steps_str}
+
+NEXT STEP - PROBLEM DESCRIPTION AND FUNCTION HEADER:
+This part will describe the next step in the problem-solving process. First, provide the necessary scientific background knowledge as a comment at the beginning of your response, starting with 'Background: '. Then, a function header will be provided, and your task is to develop the Python code for this next step based on the provided description and function header.
+
+{next_step_str}
+
+DEPENDENCIES:
+Use only the following dependencies in your solution. Do not include these dependencies at the beginning of your code.
+{dependencies}
+
+RESPONSE GUIDELINES:
+1. Start with the scientific background required for the next step, formatted as a comment.
+2. Then write the complete and executable Python program for the next step in a single block.
+3. Your response should focus exclusively on implementing the solution for the next step, adhering closely to the specified function header and the context provided by the initial steps.
+4. DO NOT include previous function code, example usage or test code in your response.
+5. Ensure your response is in the format of ```python``` and includes the necessary background as a comment at the top.
+
+Example:
+```python
+# Background: [Here, insert the necessary scientific knowledge required for the next step.]
+
+[Insert the Python code here based on the provided function header and dependencies.]
+```
+=== skip logic grep ===
+71:                    if (prob_id == "13" and prev_step == 5) or (prob_id == "62" and prev_step == 0)\
+72:                            or (prob_id == "76" and prev_step == 2):
+204:            if (prob_id == "13" and i == 5) or (prob_id == "62" and i == 0)\
+205:                    or (prob_id == "76" and i == 2):

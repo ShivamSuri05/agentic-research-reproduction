@@ -1,0 +1,67 @@
+"""S4 gate: check the staged generation covers exactly the 288 evaluated test steps of the 65
+subset problems, files are non-empty, and each defines the function from its function_header.
+Also copies staged files into the authors' default layout.
+"""
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+REPO = Path("/workspace/repo")
+sys.path.insert(0, str(REPO))
+STAGE = Path("/workspace/.ssa/scratch/coder/gen/gpt-4o-2024-05-13/without_background")
+DEST = REPO / "eval_results" / "generated_code" / "GPT-4o" / "without_background"
+SKIP = {("13", 6), ("62", 1), ("76", 3)}
+
+from scicode.parse.parse import read_from_hf_dataset  # noqa: E402
+from scicode.parse.parse import extract_function_name  # noqa: E402
+
+ids = set(json.loads(Path("/workspace/.ssa/subset.json").read_text())["ids"])
+data = [p for p in read_from_hf_dataset("test") if p["problem_id"] in ids]
+
+expected = []
+for p in data:
+    pid = p["problem_id"]
+    for i, sub in enumerate(p["sub_steps"], start=1):
+        if (pid, i) in SKIP:
+            continue
+        expected.append((pid, i, sub["function_header"]))
+print(f"problems={len(data)} expected evaluated steps={len(expected)}")
+
+missing, empty, nofunc = [], [], []
+for pid, i, header in expected:
+    f = STAGE / f"{pid}.{i}.py"
+    if not f.is_file():
+        missing.append(f"{pid}.{i}")
+        continue
+    txt = f.read_text(encoding="utf-8")
+    if not txt.strip():
+        empty.append(f"{pid}.{i}")
+        continue
+    name = extract_function_name(header)
+    if name and not re.search(rf"^\s*def\s+{re.escape(name)}\b", txt, re.MULTILINE):
+        nofunc.append(f"{pid}.{i}:{name}")
+
+print("missing:", len(missing), missing[:20])
+print("empty:", len(empty), empty[:20])
+print("no function def:", len(nofunc), nofunc[:20])
+
+stage_files = sorted(x.name for x in STAGE.glob("*.py"))
+print("staged files:", len(stage_files))
+
+ok = not missing and not empty and len(stage_files) == len(expected)
+print("(no-function-def entries are model errors, kept as-is; scorer will fail them)")
+print("GATE:", "PASS" if ok else "FAIL")
+if ok:
+    DEST.mkdir(parents=True, exist_ok=True)
+    for f in STAGE.glob("*.py"):
+        shutil.copy2(f, DEST / f.name)
+    n = len(list(DEST.glob("*.py")))
+    model_dirs = sorted(x.name for x in (REPO / "eval_results" / "generated_code").iterdir() if x.is_dir())
+    print("copied to", DEST, "files:", n)
+    print("model dirs under eval_results/generated_code:", model_dirs)
+else:
+    sys.exit(1)
+---
+-rw-r--r-- 1 shivam shivam 1049345865 Dec  7 23:35 eval/data/test_data.h5

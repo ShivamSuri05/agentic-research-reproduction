@@ -1,0 +1,4 @@
+workspace writable: False
+[setup] downloaded eval/data/76.3.txt
+[setup] restored previous outputs from /workspace
+files ready: 6

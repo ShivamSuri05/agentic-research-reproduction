@@ -1,0 +1,181 @@
+[19] and CodeT5 [94], while Codex [12] arguably kick-started the LLM era for code-generation
+models. Since Codex, the field has experienced rapid growth in quantity and quality of large code
+generation models, including specially trained models like Codegen [60], StarCoder models [45, 52],
+and generalist models with code adapation [12] such as CodeLlama [75], CodeQwen [8], and
+DeepSeek-Coder [25]. As code generation gains more attention and becomes increasingly useful,
+contemporary generalist models often include non-trivial coding capabilities [66, 85].
+
+Evaluating code generation. Before the emergence of very capable code synthesis models, when
+most models struggled to produce executable code, datasets like CoNaLa typically included n-gram-
+based metrics [100]. Soon after model capabilities improved, execution-based evaluation gained in
+popularity [28, 7, 11]. While n-gram or general text-based evaluation still exists, we opted to omit
+them from SciCode due to obvious limitations of surface form matching in scientific coding.
+Code generation benchmarks now take various forms. For simple function completion, MBPP [7] and
+HumanEval [11] are two widely used benchmarks that contain basic programming questions, mainly
+evaluating LMs’ ability to turn natural language instructions into Python programs. Other benchmarks
+assess the models’ competence in real-world programming scenarios, such as writing data science
+code [42, 101], repository-level code completion [18], and more complex tasks in real-world software
+engineering [34]. Though our work is similar to MTPB [60] in terms of using a multi-turn setup,
+our subproblem instructions correspond to a high-level task, while theirs correspond to specific code
+actions (e.g., replace X with Y in the string).
+
+Language models for science. Scientific tasks are complex due to their demands for reasoning and
+knowledge. However, Recent advances in general and specialized language models have revolution-
+ized the processing of text and other data modalities, such as molecules and proteins, in scientific
+fields. Galactica [84], a general-purpose scientific model, can perform tasks like citation prediction,
+scientific reasoning, document generation, and molecular property prediction. Many models focus on
+one single domain or task, like math (e.g., Minerva [43] and Deepseek-Math [78] ), protein structure
+prediction (e.g., ESM-2 [48]), medical reasoning (e.g., Med-PaLM [80], BioGPT [53]), and others.
+
+5   Conclusion
+We introduce SciCode, a scientific research benchmark curated by professional natural scientists. We
+designed SciCode for scientific problem evaluation and collected problems representing 16 diverse
+domains. By assessing SciCode with ten contemporary state-of-the-art AI models, we demonstrated
+that our benchmark is within reach but remains very challenging. We believe SciCode will serve as a
+helpful guideline for building future code language models for varied scientific applications.
+
+
+
+
+                                                  9
+References
+ [1] M. R. AI4Science and M. A. Quantum. The impact of large language models on scientific
+     discovery: a preliminary study using gpt-4, 2023.
+ [2] AI@Meta. Llama 3 model card. 2024.
+ [3] Anthropic.            Introducing   the   next         generation     of    claude,      2024.
+     https://www.anthropic.com/news/claude-3-family.
+ [4] Anthropic.         Introducing the next generation               of    claude    3.5,    2024.
+     https://www.anthropic.com/news/claude-3-5-sonnet.
+ [5] G. Ashiotis, A. Deschildre, Z. Nawaz, J. P. Wright, D. Karkoulis, F. E. Picca, and J. Kieffer.
+     The fast azimuthal integration python library: pyfai. Journal of applied crystallography,
+     48(2):510–519, 2015.
+ [6] A. Ashkin. Acceleration and trapping of particles by radiation pressure. Physical review
+     letters, 24(4):156, 1970.
+ [7] J. Austin, A. Odena, M. Nye, M. Bosma, H. Michalewski, D. Dohan, E. Jiang, C. Cai, M. Terry,
+     Q. Le, and C. Sutton. Program synthesis with large language models, 2021.
+ [8] J. Bai, S. Bai, Y. Chu, Z. Cui, K. Dang, X. Deng, Y. Fan, W. Ge, Y. Han, F. Huang, B. Hui,
+     L. Ji, M. Li, J. Lin, R. Lin, D. Liu, G. Liu, C. Lu, K. Lu, J. Ma, R. Men, X. Ren, X. Ren,
+     C. Tan, S. Tan, J. Tu, P. Wang, S. Wang, W. Wang, S. Wu, B. Xu, J. Xu, A. Yang, H. Yang,
+     J. Yang, S. Yang, Y. Yao, B. Yu, H. Yuan, Z. Yuan, J. Zhang, X. Zhang, Y. Zhang, Z. Zhang,
+     C. Zhou, J. Zhou, X. Zhou, and T. Zhu. Qwen technical report, 2023.
+ [9] Y. Bazilevs and T. J. R. Hughes. Weak imposition of dirichlet boundary conditions in fluid
+     mechanics. Computers & Fluids, 36:12–26, 2007.
+[10] J. Chen, X. Guo, C. Boyd, S. Bettler, C. Kengle, D. Chaudhuri, F. Hoveyda, A. Husain,
+     J. Schneeloch, G. Gu, et al. Consistency between reflection momentum-resolved electron
+     energy loss spectroscopy and optical spectroscopy measurements of the long-wavelength
+     density response of bi 2 sr 2 cacu 2 o 8+ x. Physical Review B, 109(4):045108, 2024.
+[11] M. Chen, J. Tworek, H. Jun, Q. Yuan, H. P. de Oliveira Pinto, J. Kaplan, H. Edwards, Y. Burda,
+     N. Joseph, G. Brockman, A. Ray, R. Puri, G. Krueger, M. Petrov, H. Khlaaf, G. Sastry,
+     P. Mishkin, B. Chan, S. Gray, N. Ryder, M. Pavlov, A. Power, L. Kaiser, M. Bavarian, C. Winter,
+     P. Tillet, F. P. Such, D. Cummings, M. Plappert, F. Chantzis, E. Barnes, A. Herbert-Voss, W. H.
+     Guss, A. Nichol, A. Paino, N. Tezak, J. Tang, I. Babuschkin, S. Balaji, S. Jain, W. Saunders,
+     C. Hesse, A. N. Carr, J. Leike, J. Achiam, V. Misra, E. Morikawa, A. Radford, M. Knight,
+     M. Brundage, M. Murati, K. Mayer, P. Welinder, B. McGrew, D. Amodei, S. McCandlish,
+     I. Sutskever, and W. Zaremba. Evaluating large language models trained on code, 2021.
+[12] M. Chen, J. Tworek, H. Jun, Q. Yuan, H. P. de Oliveira Pinto, J. Kaplan, H. Edwards, Y. Burda,
+     N. Joseph, G. Brockman, A. Ray, R. Puri, G. Krueger, M. Petrov, H. Khlaaf, G. Sastry,
+     P. Mishkin, B. Chan, S. Gray, N. Ryder, M. Pavlov, A. Power, L. Kaiser, M. Bavarian, C. Winter,
+     P. Tillet, F. P. Such, D. Cummings, M. Plappert, F. Chantzis, E. Barnes, A. Herbert-Voss, W. H.
+     Guss, A. Nichol, A. Paino, N. Tezak, J. Tang, I. Babuschkin, S. Balaji, S. Jain, W. Saunders,
+     C. Hesse, A. N. Carr, J. Leike, J. Achiam, V. Misra, E. Morikawa, A. Radford, M. Knight,
+     M. Brundage, M. Murati, K. Mayer, P. Welinder, B. McGrew, D. Amodei, S. McCandlish,
+     I. Sutskever, and W. Zaremba. Evaluating large language models trained on code, 2021.
+[13] Z. Chen, A. H. Cano, A. Romanou, A. Bonnet, K. Matoba, F. Salvi, M. Pagliardini, S. Fan,
+     A. Köpf, A. Mohtashami, A. Sallinen, A. Sakhaeirad, V. Swamy, I. Krawczuk, D. Bayazit,
+     A. Marmet, S. Montariol, M.-A. Hartley, M. Jaggi, and A. Bosselut. Meditron-70b: Scaling
+     medical pretraining for large language models, 2023.
+[14] K. Cobbe, V. Kosaraju, M. Bavarian, M. Chen, H. Jun, L. Kaiser, M. Plappert, J. Tworek,
+     J. Hilton, R. Nakano, et al. Training verifiers to solve math word problems. volume
+     abs/2110.14168, 2021.
+
+
+                                               10
+[15] M. Cross and H. Greenside. Pattern Formation and Dynamics in Nonequilibrium Systems.
+     Cambridge University Press, 2009.
+[16] M. Cross and P. Hohenberg. Pattern formation outside of equilibrium. Reviews of Modern
+     Physics, 65:851–1112, 1993.
+[17] J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova. Bert: Pre-training of deep bidirectional
+     transformers for language understanding, 2018.
+[18] Y. Ding, Z. Wang, W. U. Ahmad, H. Ding, M. Tan, N. Jain, M. K. Ramanathan, R. Nallapati,
+     P. Bhatia, D. Roth, and B. Xiang. Crosscodeeval: A diverse and multilingual benchmark for
+     cross-file code completion. In Thirty-seventh Conference on Neural Information Processing
+     Systems Datasets and Benchmarks Track, 2023.
+[19] Z. Feng, D. Guo, D. Tang, N. Duan, X. Feng, M. Gong, L. Shou, B. Qin, T. Liu, D. Jiang, and
+     M. Zhou. Codebert: A pre-trained model for programming and natural languages, 2020.
+[20] W. M. Foulkes, L. Mitas, R. Needs, and G. Rajagopal. Quantum monte carlo simulations of
+     solids. Reviews of Modern Physics, 73(1):33, 2001.
+[21] L. Gao, A. Madaan, S. Zhou, U. Alon, P. Liu, Y. Yang, J. Callan, and G. Neubig. Pal: program-
+     aided language models. In Proceedings of the 40th International Conference on Machine
+     Learning, 2023.
+[22] D. T. Gillespie. A general method for numerically simulating the stochastic time evolution of
+     coupled chemical reactions. Journal of Computational Physics, 22(4):403–434, 1976.
+[23] D. T. Gillespie. Exact stochastic simulation of coupled chemical reactions. The Journal of
+     Physical Chemistry, 81(25), 1977.
+[24] N. A. Gumerov and R. Duraiswami. Recursions for the computation of multipole translation
+     and rotation coefficients for the 3-d helmholtz equation. SIAM Journal on Scientific Computing,
+     25(4):1344–1381, 2004.
+[25] D. Guo, Q. Zhu, D. Yang, Z. Xie, K. Dong, W. Zhang, G. Chen, X. Bi, Y. Wu, Y. K. Li, F. Luo,
+     Y. Xiong, and W. Liang. Deepseek-coder: When the large language model meets programming
+     – the rise of code intelligence, 2024.
+[26] F. D. M. Haldane. Model for a quantum hall effect without landau levels: Condensed-matter
+     realization of the" parity anomaly". Physical review letters, 61(18):2015, 1988.
+[27] D. Hendrycks, S. Basart, S. Kadavath, M. Mazeika, A. Arora, E. Guo, C. Burns, S. Puranik,
+     H. He, D. Song, et al. Measuring coding challenge competence with apps. In Thirty-fifth
+     Conference on Neural Information Processing Systems Datasets and Benchmarks Track (Round
+     2), 2021.
+[28] D. Hendrycks, S. Basart, S. Kadavath, M. Mazeika, A. Arora, E. Guo, C. Burns, S. Puranik,
+     H. He, D. Song, and J. Steinhardt. Measuring coding challenge competence with apps.
+     NeurIPS, 2021.
+[29] D. Hendrycks, C. Burns, S. Kadavath, A. Arora, S. Basart, E. Tang, D. Song, and J. Steinhardt.
+     Measuring mathematical problem solving with the math dataset. In Thirty-fifth Conference on
+     Neural Information Processing Systems Datasets and Benchmarks Track (Round 2), 2021.
+[30] A. A. Husain, E. W. Huang, M. Mitrano, M. S. Rak, S. I. Rubeck, X. Guo, H. Yang, C. Sow,
+     Y. Maeno, B. Uchoa, et al. Pines’ demon observed as a 3d acoustic plasmon in sr2ruo4. Nature,
+     621(7977):66–70, 2023.
+[31] A. Hyvärinen and E. Oja. Independent component analysis: algorithms and applications.
+     Neural networks, 13(4-5):411–430, 2000.
+[32] J. K. Jain and P. B. Allen. Dielectric response of a semi-infinite layered electron gas and raman
+     scattering from its bulk and surface plasmons. Physical Review B, 32(2):997, 1985.
+
+
+                                                 11
+[33] A. Q. Jiang, A. Sablayrolles, A. Roux, A. Mensch, B. Savary, C. Bamford, D. S. Chaplot,
+     D. de las Casas, E. B. Hanna, F. Bressand, G. Lengyel, G. Bour, G. Lample, L. R. Lavaud,
+     L. Saulnier, M.-A. Lachaux, P. Stock, S. Subramanian, S. Yang, S. Antoniak, T. L. Scao,
+     T. Gervet, T. Lavril, T. Wang, T. Lacroix, and W. E. Sayed. Mixtral of experts, 2024.
+[34] C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press, and K. Narasimhan. Swe-bench:
+     Can language models resolve real-world github issues?, 2024.
+[35] S. Khatri, K. Sharma, and M. M. Wilde. Information-theoretic aspects of the generalized
+     amplitude-damping channel. Physical Review A, 102(1):012401, 2020.
+[36] D. Kiela, M. Bartolo, Y. Nie, D. Kaushik, A. Geiger, Z. Wu, B. Vidgen, G. Prasad, A. Singh,
+     P. Ringshia, Z. Ma, T. Thrush, S. Riedel, Z. Waseem, P. Stenetorp, R. Jia, M. Bansal, C. Potts,
+     and A. Williams. Dynabench: Rethinking benchmarking in NLP. In Proceedings of the 2021
+     Conference of the North American Chapter of the Association for Computational Linguistics:
+     Human Language Technologies, 2021.
+[37] W. Kohn and L. J. Sham. Self-consistent equations including exchange and correlation effects.
+     Physical review, 140(4A):A1133, 1965.
+[38] A. N. Kolmogorov and V. H. Crespi. Registry-dependent interlayer potential for graphitic
+     systems. Physical Review B, 71(23):235415, 2005.
+[39] M. J. Krogstad. Diffuse Scattering and Local Order in Lead-Based Relaxor Ferroelectrics.
+     Northern Illinois University, 2018.
+[40] M. J. Krogstad, S. Rosenkranz, J. M. Wozniak, G. Jennings, J. P. Ruff, J. T. Vaughey, and
+     R. Osborn. Reciprocal space imaging of ionic correlations in intercalation compounds. Nature
+     materials, 19(1):63–68, 2020.
+[41] K. Krongchon, T. Rakib, S. Pathak, E. Ertekin, H. T. Johnson, and L. K. Wagner. Registry-
+     dependent potential energy and lattice corrugation of twisted bilayer graphene from quantum
+     monte carlo. Physical Review B, 108(23):235403, 2023.
+[42] Y. Lai, C. Li, Y. Wang, T. Zhang, R. Zhong, L. Zettlemoyer, S. W. tau Yih, D. Fried, S. Wang,
+     and T. Yu. Ds-1000: A natural and reliable benchmark for data science code generation, 2022.
+[43] A. Lewkowycz, A. Andreassen, D. Dohan, E. Dyer, H. Michalewski, V. Ramasesh, A. Slone,
+     C. Anil, I. Schlag, T. Gutman-Solo, Y. Wu, B. Neyshabur, G. Gur-Ari, and V. Misra. Solving
+     quantitative reasoning problems with language models, 2022.
+[44] Q. Li, L. Cui, X. Zhao, L. Kong, and W. Bi. Gsm-plus: A comprehensive benchmark for evalu-
+     ating the robustness of llms as mathematical problem solvers. ArXiv preprint, abs/2402.19255,
+     2024.
+[45] R. Li, L. B. allal, Y. Zi, N. Muennighoff, D. Kocetkov, C. Mou, M. Marone, C. Akiki, J. LI,
+     J. Chim, Q. Liu, E. Zheltonozhskii, T. Y. Zhuo, T. Wang, O. Dehaene, J. Lamy-Poirier,
+     J. Monteiro, N. Gontier, M.-H. Yee, L. K. Umapathi, J. Zhu, B. Lipkin, M. Oblokulov,
+     Z. Wang, R. Murthy, J. T. Stillerman, S. S. Patel, D. Abulkhanov, M. Zocca, M. Dey, Z. Zhang,
+     U. Bhattacharyya, W. Yu, S. Luccioni, P. Villegas, F. Zhdanov, T. Lee, N. Timor, J. Ding, C. S.
+     Schlesinger, H. Schoelkopf, J. Ebert, T. Dao, M. Mishra, A. Gu, C. J. Anderson, B. Dolan-
+     Gavitt, D. Contractor, S. Reddy, D. Fried, D. Bahdanau, Y. Jernite, C. M. Ferrandis, S. Hughes,

@@ -1,0 +1,26 @@
+total 20
+drwxr-xr-x 6 shivam shivam 4096 Dec 10 13:03 .
+drwxr-xr-x 9 shivam shivam  260 Dec 10 13:12 ..
+drwxr-xr-x 4 shivam shivam 4096 Dec 10 13:11 .ssa
+drwxr-xr-x 6 shivam shivam 4096 Dec 10 13:03 .venv
+drwxr-xr-x 2 shivam shivam 4096 Dec 10 12:47 paper
+drwxr-xr-x 6 shivam shivam 4096 Dec 10 13:10 repo
+total 64
+drwxr-xr-x 6 shivam shivam  4096 Dec 10 13:10 .
+drwxr-xr-x 6 shivam shivam  4096 Dec 10 13:03 ..
+drwxr-xr-x 3 shivam shivam  4096 Oct  7  2025 .github
+-rw-r--r-- 1 shivam shivam  3663 Oct  7  2025 .gitignore
+-rw-r--r-- 1 shivam shivam   606 Oct  7  2025 .pre-commit-config.yaml
+-rw-r--r-- 1 shivam shivam 11357 Oct  7  2025 LICENSE
+-rw-r--r-- 1 shivam shivam  8287 Oct  7  2025 README.md
+drwxr-xr-x 5 shivam shivam  4096 Oct  7  2025 eval
+-rw------- 1 shivam shivam    97 Dec 10 13:10 keys.cfg
+-rw-r--r-- 1 shivam shivam  3373 Oct  7  2025 pyproject.toml
+drwxr-xr-x 4 shivam shivam  4096 Dec 10 13:05 src
+drwxr-xr-x 3 shivam shivam  4096 Oct  7  2025 tests
+total 20
+drwxr-xr-x 4 shivam shivam 4096 Dec 10 13:11 .
+drwxr-xr-x 6 shivam shivam 4096 Dec 10 13:03 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec 10 13:11 mas
+drwxr-xr-x 4 shivam shivam 4096 Dec 10 13:07 scratch
+-rw-r--r-- 1 shivam shivam  598 Dec 10 13:10 subset.json

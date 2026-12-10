@@ -1,0 +1,13 @@
+---
+total 44
+drwxr-xr-x  2 nobody nogroup 4096 Dec  1 19:17 .
+drwxr-xr-x 88 nobody nogroup 4096 Dec  9 02:20 ..
+-rw-r--r--  1 nobody nogroup   96 Apr 22  2024 01-locale-fix.sh
+-rw-r--r--  1 nobody nogroup 1557 Feb 10  2024 Z97-byobu.sh
+-rwxr-xr-x  1 nobody nogroup 3396 Sep  5  2024 Z99-cloud-locale-test.sh
+-rwxr-xr-x  1 nobody nogroup  841 Sep  5  2024 Z99-cloudinit-warnings.sh
+-rw-r--r--  1 nobody nogroup  840 Jul 13 16:38 apps-bin-path.sh
+-rw-r--r--  1 nobody nogroup  726 Sep 18  2023 bash_completion.sh
+-rw-r--r--  1 nobody nogroup 1107 Mar 31  2024 gawk.csh
+-rw-r--r--  1 nobody nogroup  757 Mar 31  2024 gawk.sh
+-rwxr-xr-x  1 nobody nogroup  898 Nov 28  2023 update-motd.sh

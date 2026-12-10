@@ -1,0 +1,18 @@
+import numpy as np
+from scipy.integrate import simps
+
+
+
+# Background: 
+# The diffraction of light through a lens can be modeled using the principles of wave optics. When a Gaussian beam passes through a lens, it gets focused, and the resulting intensity distribution can be computed using the Huygens-Fresnel principle. The refractive index of the lens material, the lens's center thickness, and the 
+Traceback (most recent call last):
+  File "/workspace/dbg/t2.py", line 64, in <module>
+    assert np.allclose(simulate_light_diffraction(n, d, RL, R0, lambda_), target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/numpy/_core/numeric.py", line 2307, in allclose
+    res = all(isclose(a, b, rtol=rtol, atol=atol, equal_nan=equal_nan))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/numpy/_core/numeric.py", line 2417, in isclose
+    result = (less_equal(abs(x-y), atol + rtol * abs(y))
+                             ~^~
+ValueError: operands could not be broadcast together with shapes (61,81) (61,51) 

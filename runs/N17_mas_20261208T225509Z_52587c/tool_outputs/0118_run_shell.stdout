@@ -1,0 +1,12 @@
+/workspace/shards/shard4.log:110:Testing function 60.5 ...
+/workspace/shards/shard4.log:111:Runtime error while running script tmp_1796772869.621407/60.5.py: Command '['python', PosixPath('tmp_1796772869.621407/60.5.py')]' timed out after 1800 seconds
+/workspace/shards/shard4.log-112-Testing function 22.3 ...
+/workspace/shards/shard4.log-113-Error running script tmp_1796772869.621407/22.3.py: Command '['python', PosixPath('tmp_1796772869.621407/22.3.py')]' returned non-zero exit status 1.
+/workspace/shards/shard4.log-114-
+---
+shard0: correct problems: 5/65 correct steps: 6/288 correct problems:  
+shard1: correct problems: 9/65 correct steps: 13/288 correct problems:  
+shard2: correct problems: 8/65 correct steps: 11/288 correct problems:  
+shard3: correct problems: 8/65 correct steps: 12/288 correct problems:  
+shard4: correct problems: 5/65 correct steps: 7/288 correct problems:  
+shard5: correct problems: 12/65 correct steps: 16/288 correct problems:  

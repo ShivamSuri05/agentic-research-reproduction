@@ -1,0 +1,22 @@
+179:        except ValueError:
+---12.5 head---
+from scipy import integrate
+from scipy import optimize
+import numpy as np
+
+# Background: The Schrodinger equation for a hydrogen-like atom can be written in spherical coordinates. 
+# For the radial part of the wavefunction, we can transform the Schrodinger equation into a form involving 
+# the radial function u(r). The transformed equation is u''(r) = f(r)u(r), where f(r) is a function of the 
+# radial distance r, the energy E, and the angular momentum quantum number l. The potential term in the 
+# Schrodinger equation for a hydrogen-like atom with Z=1 is given by the Coulomb potential. The function 
+# f(r) can be derived from the original Schrodinger equation and includes contributions from the kinetic 
+# energy, potential energy, and the centrifugal term due to angular momentum.
+
+def f_Schrod(energy, l, r_grid):
+    '''Input 
+    energy: a float
+    l: angular momentum quantum number; an int
+    r_grid: the radial grid; a 1D array of float
+    Output
+    f_r: a 1D array of float 
+    '''

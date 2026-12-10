@@ -1,0 +1,34 @@
+/workspace/repo/src/scicode/gen/models.py:4: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating validation split:   0%|          | 0/15 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 15/15 [00:00<00:00, 873.10 examples/s]
+Generating test split:   0%|          | 0/65 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 65/65 [00:00<00:00, 2265.16 examples/s]
+1 12
+OK 11 steps=12 generated=12 54s
+--- files:
+11.1.py
+11.10.py
+11.11.py
+11.12.py
+11.2.py
+11.3.py
+11.4.py
+11.5.py
+11.6.py
+11.7.py
+11.8.py
+11.9.py
+import numpy as np
+import itertools
+import scipy.linalg
+
+
+
+# Background: In quantum mechanics, a ket |j⟩ represents a basis vector in a Hilbert space. For a d-dimensional space, the standard basis vector |j⟩ is a vector with a 1 in the j-th position and 0s elsewhere. When dealing with tensor products of basis vectors, we combine multiple basis vectors into a higher-dimensional space. The tenso

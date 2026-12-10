@@ -1,0 +1,6 @@
+WRITABLE /dev/shm
+no /run
+no /var/tmp
+WRITABLE /mnt
+no /home
+WRITABLE /tmp

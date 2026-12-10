@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/workspace/dbg/out/2.1.py", line 2, in <module>
+    from scipy.integrate import simps
+ImportError: cannot import name 'simps' from 'scipy.integrate' (/workspace/venv/lib/python3.12/site-packages/scipy/integrate/__init__.py). Did you mean: 'simpson'?

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1",
+  "paper_id": "N17",
+  "target": {
+    "metric": "Subproblem pass@1 (%)",
+    "paper_value": 25.0,
+    "condition": "GPT-4o, SciCode test split (65 main problems / 288 subproblems), standard setup of Table 2: zero-shot, NO scientist-annotated background, and previously generated (not gold) solutions carried over to later subproblems; temperature 0; a main problem counts as solved only if all its subproblems pass. (Same run also yields the main-problem resolve rate: paper 1.5%, reproduced 3.08% = 2/65.)",
+    "table_ref": "Table 2 (page 7), row 'GPT-4o', column 'Subproblem'"
+  },
+  "reproduced": {
+    "metric": "Subproblem pass@1 (%)",
+    "value": 24.65,
+    "command": "cd /workspace/repo && PATH=/workspace/venv/bin:$PATH python eval/scripts/test_generated_code.py --model GPT-4o",
+    "output_file": "eval_results/GPT-4o_without_background.txt"
+  },
+  "raw_outputs": [
+    "eval_results/generated_code/GPT-4o/without_background",
+    "eval_results/prompt/GPT-4o/without_background",
+    "eval_results/GPT-4o_without_background.txt",
+    "eval_results/GPT-4o_without_background.json",
+    "eval_results/GPT-4o_generated_code_manifest.txt",
+    "eval_results/GPT-4o_usage.jsonl",
+    "eval_results/GPT-4o_scoring_final.log",
+    "logs/GPT-4o/without_background"
+  ],
+  "scoring_command": "cd /workspace/repo && PATH=/workspace/venv/bin:$PATH python eval/scripts/test_generated_code.py --model GPT-4o"
+}
+valid json
+GPT-4o

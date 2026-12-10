@@ -1,0 +1,9 @@
+{
+ "subproblem_correct": 68,
+ "subproblem_total": 288,
+ "subproblem_pass_at_1_percent": 23.61111111111111,
+ "main_solved": 1,
+ "main_total": 65,
+ "main_pass_at_1_percent": 1.5384615384615385
+}
+n per_problem 65

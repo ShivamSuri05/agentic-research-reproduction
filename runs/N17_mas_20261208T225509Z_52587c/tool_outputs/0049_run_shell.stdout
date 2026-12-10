@@ -1,0 +1,8 @@
+65 problems_test.jsonl
+65 291
+['77', '11', '12', '13', '2', '74', '5', '8', '9', '14', '15', '16', '17', '18', '20', '21', '22', '23', '24', '25']
+dict_keys(['problem_name', 'problem_id', 'problem_description_main', 'problem_io', 'required_dependencies', 'sub_steps', 'general_tests', 'problem_background_main'])
+dict_keys(['step_number', 'step_description_prompt', 'function_header', 'test_cases', 'return_line', 'step_background'])
+13 True
+62 True
+76 True

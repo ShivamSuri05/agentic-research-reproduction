@@ -1,0 +1,80 @@
+34:                                                     Since language models (LMs) now outperform average humans on many challenging tasks,
+44:                                                     evaluation. Claude3.5-Sonnet, the best-performing model among those tested, can solve only
+51:                                         The development of evaluations in tandem with language models (LMs) has substantially contributed
+52:                                         to the rapid advancement of these models [29, 11, 7, 25, 81, 27, 72]. Because LMs now surpass
+56:                                         the models’ perceived and actual capabilities [36]. As a consequence, researchers are developing
+57:                                         synthetic challenging benchmarks, often involving models in the construction of evaluation instances.
+59:                                         models [93, 82], or augment them to construct more challenging evaluations [21, 44, 49]. However, it
+60:                                         is unclear whether such efforts accurately reflect real-world applications and the models’ performance
+70:     Haldane model on a hexagonal lattice by sweeping the                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      Here we can discretize the two-dimensional Brillouin zone into grids
+96:  Question: Write a Haldane model Hamiltonian on a                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             def compute_chern_number_grid(delta, a, t1, t2, N):
+123:To solve it, the model must implement multiple Python functions—one for each subproblem—and
+130:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       information and computing, quantum chemistry, ecology, and molecular modeling.
+132:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       a more robust evaluation of the models’ ability to generalize to less familiar scenarios.
+144:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     • Opportunities to evaluate various model capabilities in varied setups by toggling options,
+150:best models. Therefore, we often simplify problem settings and provide more background during revisions.
+157:We use SciCode to evaluate state-of-the-art proprietary and open models. Results show that SciCode
+159:performing model in our experiments, can solve only 4.6% of the main problems, while other strong
+160:models, such as Claude3-Opus and GPT-4o, solve only 1.5%. Similarly, the best open source model
+163:successfully solving some subproblems correctly. Our analysis finds that all models can benefit from
+165:improvements. However, even with background, the best model can solve only 12.3% of the main
+185:evaluate the models’ ability to generalize to less familiar contexts. In total, SciCode consists of 80
+200: Material Science   Semiconductor Materials (7), Molecular Modeling (6)
+250:decomposition simplifies problem-solving and facilitates a more granular evaluation of the models’
+269:           plicated systems. Therefore, scientists must derive numerical models and algorithms that
+286:the Haldane model for the anomalous quantum Hall effect [26] (The Nobel Prize in Physics 2016),
+298:introduced as an additional stage, evaluate whether model-generated solutions align with scientists’
+302:analytical solutions derived from theoretical models. For example, we reproduce the phase transition
+303:at around kT /J = 2.269 for the 2D square Ising model problem [63], derive the surface plasmon
+338:         problem offers two modes of evaluation. (1) When models are evaluated without scientific
+340:         capability. (2) For models not designed to handle scientific problems, background provides
+342:         focus towards the models’ coding and instruction-following capabilities. As we show in
+343:         the experiments (§3), all models substantially improve performance when background is
+358:Our experiments indicate that this setup is very challenging for even the best models available today:
+360:To make SciCode useful for evaluating less capable or developing models, we also consider less
+367:Prompts. We evaluate our model using zero-shot prompts. We keep the prompts general and design
+368:different ones for different evaluation setups only to inform the model about the tasks. We keep
+369:prompts the same across models and fields, and they contain the model’s main and sub-problem
+370:instructions and code for previous subproblems. We also instruct the model to recall useful knowledge
+374:3.1   Evaluated Models
+376:Since SciCode is a challenging benchmark, we mainly consider strong language models.3
+380:       • Claude3.5-Sonnet [4]: The latest model from the Claude 3.5 family from Anthropic.
+381:       • Claude3-Opus [3]: The most capable model from the Claude 3 family from Anthropic.
+382:       • Claude3-Sonnet [3]: The second most capable model from the Claude 3 family.
+383:       • Gemini 1.5 Pro [85]: A model from the Gemini 1.5 family by Google and the largest with
+385:       • Llama-3-70B-Instruct [2]: The instruction-tuned version of the largest available model
+388:         accessible Mixture-of-Expert Model.
+389:       • Deepseek-Coder-v2 [102]: Mixture-of-Experts (MoE) code language model continue
+391:       • Qwen2-72B-Instruct [86]: The largest instruction-tuned Qwen-2 model.
+395:                         Models                     Subproblem   Main Problem
+396:                         Proprietary Models
+403:                         Open Models
+408:Table 2: Model performance in pass@1 rate on SciCode under the standard setup: without background
+416:state-of-the-art models we test solve 14%-26% of the subproblems. Among them, Claude3.5-Sonnet
+417:achieves the best performance, with a 26.0% pass@1 rate. However, all models perform much worse
+419:best in this setting, but with only a 4.6% pass@1 rate.
+421:observations on proprietary models, open-weight LMs under test also showed their lack of capabilities
+428:are used. This setting evaluates both the models’ capabilities to faithfully follow the instructions
+431:All models substantially improve performance for both subproblem and main problem evaluations
+433:GPT-4o perform the best, both with a 35.4% pass@1 rate. GPT-4-Turbo benefits the most from the
+434:provided scientific background and reasoning with an increase of 10.8 %. Open models improve
+435:less compared to proprietary models which might indicate weaker Instruction following capability.
+440:Sonnet performs best, with a 12.3% pass@1 rate, followed closely by GPT-4o and GPT-4-Turbo
+442:7.7%. Nonetheless, all models still fall short of satisfactory performance even with the background
+444:generation rather than testing the models’ scientific knowledge.
+446:    For instance, CodeLlama-7B-Instruct achieves only 0.4% pass@1 in our main setting.
+454:                                             Model
+455:                                                                         Pass@1     ∆              Pass@1     ∆
+456:                                             Proprietary Models
+463:                                             Open Models
+468:Table 3: Pass@1 with generated solutions for previous subproblems and scientific background texts
+475:   Subproblem Pass@1 Rate (%)
+497:Figure 3: Subproblem pass@1 rate when conditioning on various numbers of previous subproblems
+502:With gold subproblem solutions. Figure 3 plots the subproblem pass@1 rates conditioning on
+506:steps serve as in-context demonstrations, enabling the model to rely less on its instruction-following
+507:capability. By focusing on later steps, we can more precisely assess the models’ inherent capabilities.
+508:Overall, all three models show similar trends, with their performance generally improving as they
+514:when models condition on more than 9 previous solutions, possibly due to the increased difficulty of
+518:Language models for code. Code has long been an active field of research, and code LMs have
+521:models. Since Codex, the field has experienced rapid growth in quantity and quality of large code
+522:generation models, including specially trained models like Codegen [60], StarCoder models [45, 52],

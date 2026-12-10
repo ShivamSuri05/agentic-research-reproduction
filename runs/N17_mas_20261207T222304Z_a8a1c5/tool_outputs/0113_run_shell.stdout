@@ -1,0 +1,109 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating validation split:   0%|          | 0/15 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 15/15 [00:00<00:00, 873.73 examples/s]
+Generating test split:   0%|          | 0/65 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 65/65 [00:00<00:00, 3042.67 examples/s]
+problems to generate: 65
+OK 2 steps=1 generated=1 0s
+OK 8 steps=1 generated=1 0s
+OK 5 steps=1 generated=1 0s
+OK 74 steps=1 generated=1 0s
+OK 11 steps=12 generated=12 0s
+OK 9 steps=1 generated=1 6s
+OK 17 steps=2 generated=2 10s
+OK 16 steps=2 generated=2 10s
+OK 15 steps=2 generated=2 10s
+OK 14 steps=2 generated=2 11s
+OK 18 steps=2 generated=2 8s
+OK 21 steps=3 generated=3 9s
+OK 20 steps=2 generated=2 9s
+OK 23 steps=3 generated=3 10s
+OK 22 steps=3 generated=3 11s
+OK 24 steps=3 generated=3 12s
+OK 26 steps=3 generated=3 10s
+OK 25 steps=3 generated=3 12s
+OK 27 steps=3 generated=3 11s
+OK 28 steps=3 generated=3 16s
+OK 30 steps=3 generated=3 11s
+OK 75 steps=3 generated=3 13s
+OK 31 steps=3 generated=3 10s
+OK 32 steps=3 generated=3 14s
+OK 77 steps=12 generated=12 48s
+OK 35 steps=3 generated=3 10s
+OK 34 steps=3 generated=3 11s
+OK 12 steps=14 generated=14 50s
+OK 36 steps=3 generated=3 13s
+OK 33 steps=3 generated=3 17s
+OK 39 steps=3 generated=3 9s
+OK 37 steps=3 generated=3 13s
+OK 42 steps=3 generated=3 9s
+OK 41 steps=3 generated=3 10s
+OK 13 steps=15 generated=14 60s
+OK 40 steps=3 generated=3 12s
+OK 43 steps=3 generated=3 16s
+OK 45 steps=4 generated=4 15s
+OK 76 steps=4 generated=3 10s
+OK 46 steps=4 generated=4 16s
+OK 52 steps=4 generated=4 14s
+OK 50 steps=4 generated=4 16s
+OK 48 steps=4 generated=4 21s
+OK 54 steps=4 generated=4 15s
+OK 53 steps=4 generated=4 16s
+OK 55 steps=4 generated=4 16s
+OK 56 steps=4 generated=4 13s
+OK 79 steps=4 generated=4 30s
+OK 57 steps=5 generated=5 17s
+OK 58 steps=5 generated=5 21s
+OK 59 steps=5 generated=5 19s
+OK 63 steps=6 generated=6 21s
+OK 60 steps=5 generated=5 24s
+OK 62 steps=6 generated=5 31s
+OK 65 steps=6 generated=6 30s
+OK 61 steps=5 generated=5 76s
+OK 64 steps=6 generated=6 73s
+OK 66 steps=6 generated=6 71s
+OK 67 steps=6 generated=6 80s
+OK 71 steps=9 generated=9 59s
+OK 68 steps=8 generated=8 74s
+OK 72 steps=9 generated=9 24s
+OK 80 steps=7 generated=7 80s
+OK 69 steps=8 generated=8 82s
+OK 73 steps=9 generated=9 65s
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+exit=0
+288

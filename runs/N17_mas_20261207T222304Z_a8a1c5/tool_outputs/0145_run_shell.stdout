@@ -1,0 +1,12 @@
+total 1224
+drwxr-xr-x 5 shivam shivam    4096 Dec  8 00:02 .
+drwxr-xr-x 4 shivam shivam    4096 Dec  8 00:00 ..
+drwxr-xr-x 2 shivam shivam    4096 Dec  8 00:00 __pycache__
+-rw-r--r-- 1 shivam shivam    2478 Dec  8 00:13 gate.py
+drwxr-xr-x 3 shivam shivam    4096 Dec  8 00:00 gen
+-rw-r--r-- 1 shivam shivam    1054 Dec  8 00:02 gencode.log
+-rw-r--r-- 1 shivam shivam    3365 Dec  8 00:12 progress.log
+drwxr-xr-x 3 shivam shivam    4096 Dec  8 00:00 prompt
+-rw-r--r-- 1 shivam shivam 1207889 Dec  8 00:12 raw_responses.jsonl
+-rw-r--r-- 1 shivam shivam    5388 Dec  8 00:00 run_gencode.py
+326 /workspace/.ssa/scratch/coder/raw_responses.jsonl

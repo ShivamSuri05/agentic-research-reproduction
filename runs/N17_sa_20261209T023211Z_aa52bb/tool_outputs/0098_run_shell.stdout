@@ -1,0 +1,3 @@
+/bin/bash: line 1: /usr/bin/mount: Input/output error
+exit=126
+fail [Errno 30] Read-only file system: '/workspace/probe.txt'

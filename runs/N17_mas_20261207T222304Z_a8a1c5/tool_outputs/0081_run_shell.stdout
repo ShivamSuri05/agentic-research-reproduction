@@ -1,0 +1,12 @@
+steps total 291 skipped 3
+effective steps 288
+13:PROB_NUM = 80
+14:DEV_PROB_NUM = 15
+15:STEP_NUM = 288
+16:DEV_STEP_NUM = 50
+84:    correct_prob = np.zeros(PROB_NUM)
+85:    tot_prob = np.zeros(PROB_NUM)
+89:    for i in range(PROB_NUM):
+125:    correct_prob_num = sum(1 for i in range(PROB_NUM) if
+129:    print(f'correct problems: {correct_prob_num}/{DEV_PROB_NUM if (split == "validation") else PROB_NUM - DEV_PROB_NUM}')
+130:    print(f'correct steps: {len(correct_step)}/{DEV_STEP_NUM if (split == "validation") else STEP_NUM}')

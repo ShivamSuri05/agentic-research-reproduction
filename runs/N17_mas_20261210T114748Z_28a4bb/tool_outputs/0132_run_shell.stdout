@@ -1,0 +1,9 @@
+ok
+22.1:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError 
+22.2:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError 
+22.3:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError 
+67.2:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError 
+67.3:         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~ ValueError: matmul: Input operand 1 does not have enough dimensions (has 0, gufunc core with signature (n?,k),(k,m?)->(n?,m?) requires 1) 
+69.2:                ^^^^^^^^ ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all() 
+69.3:                ^^^^^^^^ ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all() 
+69.5:                ^^^^^^^^ ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all() 

@@ -1,0 +1,27 @@
+LICENSE
+README.md
+eval
+eval_results
+keys.cfg
+logs
+pyproject.toml
+src
+tests
+===
+GPT-4o_without_background.json
+GPT-4o_without_background.txt
+GPT-4o_without_background_summary.json
+generated_code
+prompt
+===
+GPT-4o
+288
+===
+correct problems: 1/65
+correct steps: 68/288
+
+duration: 0.04105734825134277 seconds
+
+correct problems: 
+
+[74]

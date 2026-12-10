@@ -1,0 +1,3 @@
+RO
+fail /proc/1/root/workspace [Errno 30] Read-only file system: '/proc/1/root/workspace/.ssa/_p'
+fail /proc/self/root/workspace [Errno 30] Read-only file system: '/proc/self/root/workspace/.ssa/_p'

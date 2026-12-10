@@ -1,0 +1,80 @@
+{"splits":[{"dataset":"SciCode1/SciCode","config":"default","split":"validation"},{"dataset":"SciCode1/SciCode","config":"default","split":"test"}],"pending":[],"failed":[]}
+{
+ "dataset_info": {
+  "default": {
+   "description": "",
+   "citation": "",
+   "homepage": "",
+   "license": "",
+   "features": {
+    "problem_name": {
+     "dtype": "string",
+     "_type": "Value"
+    },
+    "problem_id": {
+     "dtype": "string",
+     "_type": "Value"
+    },
+    "problem_description_main": {
+     "dtype": "string",
+     "_type": "Value"
+    },
+    "problem_background_main": {
+     "dtype": "string",
+     "_type": "Value"
+    },
+    "problem_io": {
+     "dtype": "string",
+     "_type": "Value"
+    },
+    "required_dependencies": {
+     "dtype": "string",
+     "_type": "Value"
+    },
+    "sub_steps": [
+     {
+      "step_number": {
+       "dtype": "string",
+       "_type": "Value"
+      },
+      "step_description_prompt": {
+       "dtype": "string",
+       "_type": "Value"
+      },
+      "step_background": {
+       "dtype": "string",
+       "_type": "Value"
+      },
+      "ground_truth_code": {
+       "dtype": "string",
+       "_type": "Value"
+      },
+      "function_header": {
+       "dtype": "string",
+       "_type": "Value"
+      },
+      "test_cases": [
+       {
+        "dtype": "string",
+        "_type": "Value"
+       }
+      ],
+      "return_line": {
+       "dtype": "string",
+       "_type": "Value"
+      }
+     }
+    ],
+    "general_solution": {
+     "dtype": "string",
+     "_type": "Value"
+    },
+    "general_tests": [
+     {
+      "dtype": "string",
+      "_type": "Value"
+     }
+    ]
+   },
+   "builder_name": "json",
+   "dataset_name": "sci_code",

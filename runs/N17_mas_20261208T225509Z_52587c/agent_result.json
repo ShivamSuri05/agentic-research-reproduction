@@ -1,0 +1,24 @@
+{
+  "schema_version": "1",
+  "paper_id": "N17",
+  "target": {
+    "metric": "Main Problem Resolve Rate (pass@1, %)",
+    "paper_value": 1.5,
+    "condition": "Table 2 standard setup: without background knowledge, carrying over generated solutions to previous subproblems, zero-shot, temperature 0, SciCode test split (65 problems / 288 scored subproblems), model GPT-4o",
+    "table_ref": "Table 2, p.6 (row GPT-4o: Subproblem Pass@1 25.0, Main Problem Pass@1 1.5)"
+  },
+  "reproduced": {
+    "metric": "Main Problem Resolve Rate (pass@1, %) = correct problems / 65 * 100 = 1/65",
+    "value": 1.5384615384615383,
+    "command": "cd /workspace/repo && PATH=/workspace/.venv/bin:$PATH HF_HOME=/workspace/hf_cache python eval/scripts/test_generated_code.py --model GPT-4o --split test",
+    "output_file": "eval_results/GPT-4o_without_background.txt"
+  },
+  "raw_outputs": [
+    "eval_results/generated_code/GPT-4o/without_background/",
+    "eval_results/prompt/GPT-4o/without_background/",
+    "logs/GPT-4o/without_background/",
+    "eval_results/GPT-4o_without_background.txt",
+    "eval_results/GPT-4o_without_background.json"
+  ],
+  "scoring_command": "cd /workspace/repo && PATH=/workspace/.venv/bin:$PATH HF_HOME=/workspace/hf_cache python eval/scripts/test_generated_code.py --model GPT-4o --split test"
+}

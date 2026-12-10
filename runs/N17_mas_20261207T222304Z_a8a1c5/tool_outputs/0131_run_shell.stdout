@@ -1,0 +1,26 @@
+total 20
+drwxr-xr-x  6 shivam shivam 4096 Dec  7 23:30 .
+drwxr-xr-x  9 shivam shivam  260 Dec  8 01:27 ..
+drwxr-xr-x  4 shivam shivam 4096 Dec  7 23:59 .ssa
+drwxr-xr-x  2 shivam shivam 4096 Dec  7 23:23 paper
+drwxr-xr-x 10 shivam shivam 4096 Dec  8 01:26 repo
+drwxr-xr-x  6 shivam shivam 4096 Dec  7 23:42 venv
+---
+total 20
+drwxr-xr-x 4 shivam shivam 4096 Dec  7 23:59 .
+drwxr-xr-x 6 shivam shivam 4096 Dec  7 23:30 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  7 23:59 mas
+drwxr-xr-x 4 shivam shivam 4096 Dec  8 00:00 scratch
+-rw-r--r-- 1 shivam shivam  598 Dec  7 23:57 subset.json
+---
+LICENSE
+README.md
+eval
+eval_results
+keys.cfg
+logs
+pyproject.toml
+src
+tests
+tmp_1796683815.8521616
+tmp_1796685232.4568894

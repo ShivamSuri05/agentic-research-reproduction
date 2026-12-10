@@ -1,0 +1,28 @@
+eval/scripts/:
+total 36
+drwxr-xr-x 3 shivam shivam 4096 Dec  9 00:22 .
+drwxr-xr-x 5 shivam shivam 4096 Oct  7  2025 ..
+-rw-r--r-- 1 shivam shivam 3025 Oct  7  2025 README.md
+drwxr-xr-x 2 shivam shivam 4096 Dec  9 00:22 __pycache__
+-rw-r--r-- 1 shivam shivam 9182 Oct  7  2025 gencode.py
+-rw-r--r-- 1 shivam shivam 6865 Oct  7  2025 test_generated_code.py
+
+src/scicode/gen/:
+total 20
+drwxr-xr-x 3 shivam shivam 4096 Dec  9 00:22 .
+drwxr-xr-x 7 shivam shivam 4096 Dec  9 00:12 ..
+-rw-r--r-- 1 shivam shivam    0 Oct  7  2025 __init__.py
+drwxr-xr-x 2 shivam shivam 4096 Dec  9 00:22 __pycache__
+-rw-r--r-- 1 shivam shivam 6274 Oct  7  2025 models.py
+
+src/scicode/parse/:
+total 24
+drwxr-xr-x 3 shivam shivam 4096 Dec  9 00:12 .
+drwxr-xr-x 7 shivam shivam 4096 Dec  9 00:12 ..
+-rw-r--r-- 1 shivam shivam    0 Oct  7  2025 __init__.py
+drwxr-xr-x 2 shivam shivam 4096 Dec  9 00:12 __pycache__
+-rw-r--r-- 1 shivam shivam 8996 Oct  7  2025 parse.py
+43eb8cfd1ffea4a8ad4f86821c2a7a53  eval/scripts/gencode.py
+5ab50e73dda5a690fc4b86bb5321d941  eval/scripts/test_generated_code.py
+237926cb952fa9881e1cb2bf4c1800be  src/scicode/gen/models.py
+7b9d0162f65ca4825dde4a5e7a0b644c  src/scicode/parse/parse.py

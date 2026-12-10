@@ -1,0 +1,90 @@
+PROBLEM DESCRIPTION:
+You will be provided with the main description of the problem, previous steps, and the next step. Your task will be to generate the disciplinary knowledge necessary for solving the next step and then develop a Python solution focused on this step.
+
+PREVIOUS STEPS DESCRIPTION:
+Given $j$ and $d$, write a function that returns a standard basis vector $|j\rangle$ in $d$-dimensional space. If $d$ is given as an int and $j$ is given as a list $[j_1,j_2\cdots,j_n]$, then return the tensor product $|j_1\rangle|j_2\rangle\cdots|j_n\rangle$ of $d$-dimensional basis vectors. If $d$ is also given as a list $[d_1,d_2,\cdots,d_n]$, return $|j_1\rangle|j_2\rangle\cdots|j_n\rangle$ as tensor product of $d_1$, $d_2$, ..., and $d_n$ dimensional basis vectors.
+
+
+# Background: In quantum mechanics, a ket |j⟩ represents a basis vector in a Hilbert space. For a d-dimensional space, the standard basis vector |j⟩ is a column vector with a 1 in the j-th position and 0s elsewhere. When dealing with tensor products of basis vectors, we combine multiple basis vectors into a higher-dimensional space. If j is a list, we compute the tensor product of the corresponding basis vectors. If d is also a list, each element of j corresponds to a basis vector in the respective dimension specified by d.
+
+
+
+
+def ket(dim, args):
+    '''Input:
+    dim: int or list, dimension of the ket
+    args: int or list, the i-th basis vector
+    Output:
+    out: dim dimensional array of float, the matrix representation of the ket
+    '''
+    if isinstance(dim, int):
+        # Create a single basis vector in dim-dimensional space
+        out = np.zeros(dim)
+        out[args] = 1
+    else:
+        # Create tensor product of basis vectors
+        basis_vectors = []
+        for d, j in zip(dim, args):
+            vec = np.zeros(d)
+            vec[j] = 1
+            basis_vectors.append(vec)
+        out = basis_vectors[0]
+        for vec in basis_vectors[1:]:
+            out = np.kron(out, vec)
+    
+    return out
+
+
+NEXT STEP - PROBLEM DESCRIPTION AND FUNCTION HEADER:
+This part will describe the next step in the problem-solving process. First, provide the necessary scientific background knowledge as a comment at the beginning of your response, starting with 'Background: '. Then, a function header will be provided, and your task is to develop the Python code for this next step based on the provided description and function header.
+
+Using the ket function, write a function that generates a bipartite maximally entangled state where both parties are encoded by $m$-rail encoding.
+
+def multi_rail_encoding_state(rails):
+    '''Returns the density matrix of the multi-rail encoding state
+    Input:
+    rails: int, number of rails
+    Output:
+    state: 2**(2*rails) x 2**(2*rails) dimensional array of numpy.float64 type
+    '''
+
+    return state
+
+DEPENDENCIES:
+Use only the following dependencies in your solution. Do not include these dependencies at the beginning of your code.
+import numpy as np
+import itertools
+import scipy.linalg
+
+RESPONSE GUIDELINES:
+1. Start with the scientific background required for the next step, formatted as a comment.
+=== grep step_background markers:
+3
+PROBLEM DESCRIPTION:
+You will be provided with the main description of the problem, previous steps, and the next step. Your task will be to generate the disciplinary knowledge necessary for solving the next step and then develop a Python solution focused on this step.
+
+PREVIOUS STEPS DESCRIPTION:
+{problem_steps_str}
+
+NEXT STEP - PROBLEM DESCRIPTION AND FUNCTION HEADER:
+This part will describe the next step in the problem-solving process. First, provide the necessary scientific background knowledge as a comment at the beginning of your response, starting with 'Background: '. Then, a function header will be provided, and your task is to develop the Python code for this next step based on the provided description and function header.
+
+{next_step_str}
+
+DEPENDENCIES:
+Use only the following dependencies in your solution. Do not include these dependencies at the beginning of your code.
+{dependencies}
+
+RESPONSE GUIDELINES:
+1. Start with the scientific background required for the next step, formatted as a comment.
+2. Then write the complete and executable Python program for the next step in a single block.
+3. Your response should focus exclusively on implementing the solution for the next step, adhering closely to the specified function header and the context provided by the initial steps.
+4. DO NOT include previous function code, example usage or test code in your response.
+5. Ensure your response is in the format of ```python``` and includes the necessary background as a comment at the top.
+
+Example:
+```python
+# Background: [Here, insert the necessary scientific knowledge required for the next step.]
+
+[Insert the Python code here based on the provided function header and dependencies.]
+```

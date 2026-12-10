@@ -1,0 +1,10 @@
+usage(total=1081101176832, used=60835557376, free=965273264128)
+dl
+hf
+paper
+repo
+venv
+LICENSE
+README.md
+eval
+/dev/sdd /workspace ext4 rw,nosuid,nodev,relatime,discard,errors=remount-ro,data=ordered,emergency_ro 0 0

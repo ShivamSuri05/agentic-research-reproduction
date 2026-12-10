@@ -1,0 +1,5 @@
+prompt files: 288
+prompts not matching DEFAULT (without_background) template: [] 0
+multistep template has BACKGROUND section: True | any prompt contains multistep marker: n/a
+prompt file sizes == usage prompt_chars (as chars): False [1919, 2071, 2098] [1919, 2071, 2096]
+total prompt chars: 2521585

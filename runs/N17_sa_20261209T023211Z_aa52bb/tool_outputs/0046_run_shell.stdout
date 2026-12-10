@@ -1,0 +1,83 @@
+    key: str = get_config()["GOOGLE_KEY"]  # type: ignore
+    genai.configure(api_key=key)
+    model = genai.GenerativeModel(model_name=model)
+    response = model.generate_content(prompt,
+                                      generation_config=genai.GenerationConfig(temperature=temperature),
+                                      # safety_settings=[
+                                      #     {
+                                      #         "category": "HARM_CATEGORY_HARASSMENT",
+                                      #         "threshold": "BLOCK_NONE",
+                                      #     },
+                                      #     {
+                                      #         "category": "HARM_CATEGORY_HATE_SPEECH",
+                                      #         "threshold": "BLOCK_NONE",
+                                      #     },
+                                      #     {
+                                      #         "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+                                      #         "threshold": "BLOCK_NONE",
+                                      #     },
+                                      #     {
+                                      #         "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+                                      #         "threshold": "BLOCK_NONE"
+                                      #     }
+                                      # ]
+                                      )
+    try:
+        return response.text
+    except ValueError:
+        print(f'prompt:\n{prompt}')
+        # If the response doesn't contain text, check if the prompt was blocked.
+        print(f'prompt feedback:\n{response.prompt_feedback}')
+        # Also check the finish reason to see if the response was blocked.
+        print(f'finish reason:\n{response.candidates[0].finish_reason.name}')
+        # If the finish reason was SAFETY, the safety ratings have more details.
+        print(f'safety rating:\n{response.candidates[0].safety_ratings}')
+        raise ValueError("Generate response failed.")
+
+
+def get_model_function(model: str, **kwargs):
+    """Return the appropriate function to generate a response based on the model"""
+    if model.startswith("litellm/"):
+        model = model.removeprefix("litellm/")
+        fct = generate_litellm_response
+    elif "gpt" in model:
+        fct = generate_openai_response
+    elif "claude" in model:
+        fct = generate_anthropic_response
+    elif "gemini" in model:
+        fct = generate_google_response
+    elif model == "dummy":
+        fct = generate_dummy_response
+    else:
+        raise ValueError(f"Model {model} not supported")
+    return partial(fct, model=model, **kwargs)
+
+
+def generate_dummy_response(prompt: str, **kwargs) -> str:
+    """Used for testing as a substitute for actual models"""
+    return "Blah blah\n```python\nprint('Hello, World!')\n```\n"
+
+
+def extract_python_script(response: str):
+    # We will extract the python script from the response
+    if '```' in response:
+        python_script = response.split("```python")[1].split("```")[0] if '```python' in response else response.split('```')[1].split('```')[0]
+    else:
+        print("Fail to extract python code from specific format.")
+        python_script = response
+    python_script = re.sub(r'^\s*(import .*|from .*\s+import\s+.*)', '', python_script, flags=re.MULTILINE)
+    return python_script
+
+====
+from pathlib import Path
+
+__version__ = "1.0.0"
+
+
+keys_cfg_path = Path(__file__).resolve().parent.parent.parent / "keys.cfg"
+
+
+__all__ = [
+    "keys_cfg_path",
+    "__version__",
+]

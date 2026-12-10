@@ -1,0 +1,80 @@
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+/workspace/repo/src/scicode/gen/models.py:4: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+finished 77: 12 steps, 0 failures
+finished 11: 12 steps, 0 failures
+finished 12: 14 steps, 0 failures
+finished 13: 14 steps, 0 failures
+finished 2: 1 steps, 0 failures
+finished 74: 1 steps, 0 failures
+finished 5: 1 steps, 0 failures
+finished 8: 1 steps, 0 failures
+finished 9: 1 steps, 0 failures
+finished 14: 2 steps, 0 failures
+finished 15: 2 steps, 0 failures
+finished 16: 2 steps, 0 failures
+finished 17: 2 steps, 0 failures
+finished 18: 2 steps, 0 failures
+finished 20: 2 steps, 0 failures
+finished 21: 3 steps, 0 failures
+finished 22: 3 steps, 0 failures
+finished 23: 3 steps, 0 failures
+finished 24: 3 steps, 0 failures
+finished 25: 3 steps, 0 failures
+finished 26: 3 steps, 0 failures
+finished 27: 3 steps, 0 failures
+finished 28: 3 steps, 0 failures
+finished 75: 3 steps, 0 failures
+finished 30: 3 steps, 0 failures
+finished 31: 3 steps, 0 failures
+finished 32: 3 steps, 0 failures
+finished 33: 3 steps, 0 failures
+finished 34: 3 steps, 0 failures
+finished 35: 3 steps, 0 failures
+finished 36: 3 steps, 0 failures
+finished 37: 3 steps, 0 failures
+finished 39: 3 steps, 0 failures
+finished 40: 3 steps, 0 failures
+finished 41: 3 steps, 0 failures
+finished 42: 3 steps, 0 failures
+finished 43: 3 steps, 0 failures
+finished 45: 4 steps, 0 failures
+finished 46: 4 steps, 0 failures
+finished 48: 4 steps, 0 failures
+finished 79: 4 steps, 0 failures
+finished 76: 3 steps, 0 failures
+finished 50: 4 steps, 0 failures
+finished 52: 4 steps, 0 failures
+finished 53: 4 steps, 0 failures
+finished 54: 4 steps, 0 failures
+finished 55: 4 steps, 0 failures
+finished 56: 4 steps, 0 failures
+finished 57: 5 steps, 0 failures
+finished 58: 5 steps, 0 failures
+finished 59: 5 steps, 0 failures
+finished 60: 5 steps, 0 failures
+finished 61: 5 steps, 0 failures
+finished 62: 5 steps, 0 failures
+finished 63: 6 steps, 0 failures
+finished 64: 6 steps, 0 failures
+finished 65: 6 steps, 0 failures
+finished 66: 6 steps, 0 failures
+finished 67: 6 steps, 0 failures
+finished 80: 7 steps, 0 failures
+finished 68: 8 steps, 0 failures
+finished 69: 8 steps, 0 failures
+finished 71: 9 steps, 0 failures
+finished 72: 9 steps, 0 failures
+finished 73: 9 steps, 0 failures
+Rlnm not found with error: invalid syntax (<unknown>, line 47)
+Tnvm not found with error: invalid syntax (<unknown>, line 45)
+TOTAL steps written: 288 failures: 0

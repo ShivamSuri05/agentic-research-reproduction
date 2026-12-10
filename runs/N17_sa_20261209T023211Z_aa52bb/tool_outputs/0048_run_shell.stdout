@@ -1,0 +1,5 @@
+total 165840
+drwxr-xr-x 2 shivam shivam      4096 Dec  9 03:51 .
+drwxr-xr-x 7 shivam shivam      4096 Dec  9 03:50 ..
+-rw-r--r-- 1 shivam shivam         0 Dec  9 03:51 dl.log
+-rw-r--r-- 1 shivam shivam 169811968 Dec  9 04:11 test_data.h5

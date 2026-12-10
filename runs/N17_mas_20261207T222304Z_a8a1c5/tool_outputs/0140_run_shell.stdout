@@ -1,0 +1,19 @@
+{'pass': 66, 'fail': 221, 'time out': 1} 288
+---
+total 88
+drwxr-xr-x 10 shivam shivam  4096 2026-12-08 01:26:10.072040619 +0100 .
+drwxr-xr-x  6 shivam shivam  4096 2026-12-07 23:30:48.012784818 +0100 ..
+drwxr-xr-x  3 shivam shivam  4096 2025-10-07 03:22:38.000000000 +0200 .github
+-rw-r--r--  1 shivam shivam  3663 2025-10-07 03:22:38.000000000 +0200 .gitignore
+-rw-r--r--  1 shivam shivam   606 2025-10-07 03:22:38.000000000 +0200 .pre-commit-config.yaml
+-rw-r--r--  1 shivam shivam 11357 2025-10-07 03:22:38.000000000 +0200 LICENSE
+-rw-r--r--  1 shivam shivam  8287 2025-10-07 03:22:38.000000000 +0200 README.md
+drwxr-xr-x  5 shivam shivam  4096 2025-10-07 03:22:38.000000000 +0200 eval
+drwxr-xr-x  4 shivam shivam  4096 2026-12-08 01:26:30.570162052 +0100 eval_results
+-rw-r--r--  1 shivam shivam    97 2026-12-07 23:59:37.755521173 +0100 keys.cfg
+drwxr-xr-x  3 shivam shivam  4096 2026-12-08 00:13:52.491493099 +0100 logs
+-rw-r--r--  1 shivam shivam  3373 2025-10-07 03:22:38.000000000 +0200 pyproject.toml
+drwxr-xr-x  4 shivam shivam  4096 2026-12-07 23:39:36.039829695 +0100 src
+drwxr-xr-x  3 shivam shivam  4096 2025-10-07 03:22:38.000000000 +0200 tests
+drwxr-xr-x  2 shivam shivam  4096 2026-12-07 23:50:15.851257818 +0100 tmp_1796683815.8521616
+drwxr-xr-x  2 shivam shivam 12288 2026-12-08 00:13:52.491400711 +0100 tmp_1796685232.4568894

@@ -1,0 +1,12 @@
+/workspace/venv/lib/python3.12/site-packages/litellm/llms/openrouter/responses/transformation.py:44:    - Uses OPENROUTER_API_KEY for authentication
+/workspace/venv/lib/python3.12/site-packages/litellm/llms/openrouter/responses/transformation.py:49:        return LlmProviders.OPENROUTER
+/workspace/venv/lib/python3.12/site-packages/litellm/llms/openrouter/responses/transformation.py:117:            or get_secret_str("OPENROUTER_API_KEY")
+/workspace/venv/lib/python3.12/site-packages/litellm/llms/openrouter/responses/transformation.py:123:                "OpenRouter API key is required. Set OPENROUTER_API_KEY environment variable or pass api_key parameter."
+/workspace/venv/lib/python3.12/site-packages/litellm/llms/openrouter/responses/transformation.py:139:            api_base or litellm.api_base or get_secret_str("OPENROUTER_API_BASE") or "https://openrouter.ai/api/v1"
+/workspace/venv/lib/python3.12/site-packages/litellm/llms/openrouter/common_utils.py:48:            or get_secret_str("OPENROUTER_API_KEY")
+/workspace/venv/lib/python3.12/site-packages/litellm/llms/openrouter/common_utils.py:54:        return api_base or litellm.api_base or get_secret_str("OPENROUTER_API_BASE") or _DEFAULT_API_BASE
+/workspace/venv/lib/python3.12/site-packages/litellm/llms/openrouter/common_utils.py:80:            raise ValueError("Set OPENROUTER_API_KEY or the deployment's api_key to list OpenRouter models")
+/workspace/venv/lib/python3.12/site-packages/litellm/llms/openrouter/image_edit/transformation.py:173:        api_key = api_key or litellm.api_key or get_secret_str("OPENROUTER_API_KEY")
+/workspace/venv/lib/python3.12/site-packages/litellm/llms/openrouter/image_edit/transformation.py:175:            raise ValueError("OPENROUTER_API_KEY is not set")
+/workspace/venv/lib/python3.12/site-packages/litellm/llms/openrouter/common_utils.py:14:_DEFAULT_API_BASE: Final = "https://openrouter.ai/api/v1"
+/workspace/venv/lib/python3.12/site-packages/litellm/llms/openrouter/common_utils.py:54:        return api_base or litellm.api_base or get_secret_str("OPENROUTER_API_BASE") or _DEFAULT_API_BASE

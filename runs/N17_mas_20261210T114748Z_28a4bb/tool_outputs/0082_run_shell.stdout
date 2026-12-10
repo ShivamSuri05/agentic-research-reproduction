@@ -1,0 +1,43 @@
+.ssa/scratch:
+total 16
+drwxr-xr-x 4 shivam shivam 4096 Dec 10 13:07 .
+drwxr-xr-x 4 shivam shivam 4096 Dec 10 13:11 ..
+drwxr-xr-x 4 shivam shivam 4096 Dec 10 13:07 hf_cache
+drwxr-xr-x 3 shivam shivam 4096 Dec 10 13:11 planner
+
+.ssa/scratch/hf_cache:
+total 28
+drwxr-xr-x 4 shivam shivam 4096 Dec 10 13:07 .
+drwxr-xr-x 4 shivam shivam 4096 Dec 10 13:07 ..
+-rw-r--r-- 1 shivam shivam 9285 Dec 10 13:07 .agent_harnesses.json
+drwxr-xr-x 3 shivam shivam 4096 Dec 10 13:07 datasets
+drwxr-xr-x 4 shivam shivam 4096 Dec 10 13:07 hub
+
+.ssa/scratch/planner:
+total 2136
+drwxr-xr-x 3 shivam shivam   4096 Dec 10 13:11 .
+drwxr-xr-x 4 shivam shivam   4096 Dec 10 13:07 ..
+-rw-r--r-- 1 shivam shivam      0 Dec 10 13:03 dl.log
+-rw-r--r-- 1 shivam shivam   4800 Dec 10 13:02 notes.md
+-rw-r--r-- 1 shivam shivam 940593 Dec 10 12:51 or_models.json
+-rw-r--r-- 1 shivam shivam   4322 Dec 10 13:11 plan_detail.md
+-rw-r--r-- 1 shivam shivam 279558 Dec 10 13:02 problems_dev.jsonl
+-rw-r--r-- 1 shivam shivam 933500 Dec 10 12:53 problems_test.jsonl
+drwxr-xr-x 5 shivam shivam   4096 Dec 10 13:00 venvtest
+repo/src:
+total 16
+drwxr-xr-x 4 shivam shivam 4096 Dec 10 13:05 .
+drwxr-xr-x 6 shivam shivam 4096 Dec 10 13:10 ..
+drwxr-xr-x 7 shivam shivam 4096 Dec 10 13:05 scicode
+drwxr-xr-x 2 shivam shivam 4096 Dec 10 13:05 scicode.egg-info
+
+repo/src/scicode:
+total 32
+drwxr-xr-x 7 shivam shivam 4096 Dec 10 13:05 .
+drwxr-xr-x 4 shivam shivam 4096 Dec 10 13:05 ..
+-rw-r--r-- 1 shivam shivam  181 Oct  7  2025 __init__.py
+drwxr-xr-x 2 shivam shivam 4096 Dec 10 13:05 __pycache__
+drwxr-xr-x 2 shivam shivam 4096 Oct  7  2025 compare
+drwxr-xr-x 3 shivam shivam 4096 Dec 10 13:08 gen
+drwxr-xr-x 3 shivam shivam 4096 Dec 10 13:05 parse
+drwxr-xr-x 3 shivam shivam 4096 Dec 10 13:08 utils

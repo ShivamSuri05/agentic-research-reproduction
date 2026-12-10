@@ -1,0 +1,31 @@
+    grad_div_z = np.zeros_like(A_z)
+    
+    for i in range(1, nx-1):
+        for j in range(1, ny-1):
+            for k in range(1, nz-1):
+                div = (
+                    (A_x[i+1, j, k] - A_x[i-1, j, k]) / (2*delta) +
+                    (A_y[i, j+1, k] - A_y[i, j-1, k]) / (2*delta) +
+                    (A_z[i, j, k+1] - A_z[i, j, k-1]) / (2*delta)
+                )
+                grad_div_x[i, j, k] = (div - (A_x[i-1, j, k] - A_x[i-2, j, k]) / (2*delta)) / (2*delta)
+                grad_div_y[i, j, k] = (div - (A_y[i, j-1, k] - A_y[i, j-2, k]) / (2*delta)) / (2*delta)
+                grad_div_z[i, j, k] = (div - (A_z[i, j, k-1] - A_z[i, j, k-2]) / (2*delta)) / (2*delta)
+    
+    return grad_div_x, grad_div_y, grad_div_z
+
+def __init__(self, n_grid, x_out):
+    """Constructor sets up coordinates, memory for variables.
+        The variables:
+            mesh points:
+                x: the x coordinate for each mesh grid
+                y: the y coordinate for each mesh grid
+                z: the z coordinate for each mesh grid
+                t: the time coordinate of the simulation
+                r: the distance to the origin for each mesh grid
+            evolving fields:
+                E_x: the x component of the field E
+                E_y: the y componnet of the field E
+                E_z: the z component of the field E
+                A_x: the x component of the field A
+                A_y: the y component of the field A

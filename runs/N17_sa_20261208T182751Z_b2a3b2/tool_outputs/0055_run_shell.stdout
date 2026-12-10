@@ -1,0 +1,22 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating validation split:   0%|          | 0/15 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 15/15 [00:00<00:00, 840.81 examples/s]
+Generating test split:   0%|          | 0/65 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 65/65 [00:00<00:00, 3588.46 examples/s]
+Testing function 69.8 ...
+Traceback (most recent call last):
+  File "/workspace/repo/eval/scripts/test_generated_code.py", line 202, in <module>
+    main(**vars(args))
+  File "/workspace/repo/eval/scripts/test_generated_code.py", line 197, in main
+    test_code(model, split, code_dir, log_dir, output_dir, with_background)
+  File "/workspace/repo/eval/scripts/test_generated_code.py", line 109, in test_code
+    ret = run_script(file_path)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/repo/eval/scripts/test_generated_code.py", line 73, in run_script
+    subprocess.run(['python', script_path], check=True, capture_output=True,
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'python'

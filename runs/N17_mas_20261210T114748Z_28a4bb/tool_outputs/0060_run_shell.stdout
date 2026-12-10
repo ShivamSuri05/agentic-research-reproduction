@@ -1,0 +1,12 @@
+import argparse
+from pathlib import Path
+
+from scicode.parse.parse import (
+    extract_function_name,
+./src/scicode/gen/models.py:11:from scicode import keys_cfg_path
+./src/scicode/gen/models.py:18:    if not keys_cfg_path.exists():
+./src/scicode/gen/models.py:19:        raise FileNotFoundError(f"Config file not found: {keys_cfg_path}")
+./src/scicode/gen/models.py:20:    return config.Config(str(keys_cfg_path))
+./src/scicode/__init__.py:6:keys_cfg_path = Path(__file__).resolve().parent.parent.parent / "keys.cfg"
+./src/scicode/__init__.py:10:    "keys_cfg_path",
+2:keys.cfg

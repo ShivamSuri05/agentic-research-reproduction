@@ -1,0 +1,18 @@
+# code 1.6
+class Maxwell:
+    """ The base class for evolution of Maxwell's equations.
+...
+class Block:
+    def __init__(self, length, basis_size, operator_dict):
+        self.length = length
+...
+def generate_dna(N: int, PWM: dict) -> tuple:
+    '''
+    Input:
+
+  49 eval/data/13.6.txt
+  28 eval/data/62.1.txt
+  26 eval/data/76.3.txt
+  28 eval/data/background_comment_template.txt
+  22 eval/data/multistep_template.txt
+ 153 total

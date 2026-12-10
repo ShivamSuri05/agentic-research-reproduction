@@ -1,0 +1,55 @@
+total 12
+drwxr-xr-x   9 shivam shivam   260 Dec  9 21:22 .
+drwxr-xr-x   9 shivam shivam   260 Dec  9 21:22 ..
+lrwxrwxrwx   1 shivam shivam     7 Dec  9 21:22 bin -> usr/bin
+drwxr-xr-x   4 shivam shivam   320 Dec  9 21:22 dev
+drwxr-xr-x  88 nobody nogroup 4096 Dec  9 21:03 etc
+lrwxrwxrwx   1 shivam shivam     7 Dec  9 21:22 lib -> usr/lib
+lrwxrwxrwx   1 shivam shivam     9 Dec  9 21:22 lib64 -> usr/lib64
+drwx------   3 shivam shivam    60 Dec  9 21:22 mnt
+dr-xr-xr-x 211 nobody nogroup    0 Dec  9 21:22 proc
+lrwxrwxrwx   1 shivam shivam     8 Dec  9 21:22 sbin -> usr/sbin
+drwxr-xr-x   2 shivam shivam    40 Dec  9 21:22 tmp
+drwxr-xr-x  12 nobody nogroup 4096 Sep 27  2024 usr
+drwxr-xr-x   6 shivam shivam  4096 Dec  9 21:22 workspace
+ls: cannot access '/root': No such file or directory
+/
+/workspace
+/workspace/venv
+/workspace/get-pip.py
+/workspace/paper
+/workspace/repo
+/workspace/.ssa
+/tmp
+/mnt
+/mnt/wsl
+/etc
+/etc/logrotate.d
+/etc/ca-certificates.conf.dpkg-old
+/etc/ca-certificates.conf
+/etc/landscape
+/etc/dpkg
+/etc/PackageKit
+/etc/systemd
+/etc/init.d
+/etc/alternatives
+/etc/udev
+/etc/depmod.d
+/etc/terminfo
+/etc/apparmor.d
+/etc/locale.gen
+/etc/modprobe.d
+/etc/timezone
+/etc/security
+/etc/gnutls
+/etc/ld.so.conf.d
+/etc/resolv.conf
+/etc/pam.d
+/etc/bash_completion.d
+/etc/ubuntu-advantage
+/etc/localtime
+/etc/cron.daily
+/etc/default
+/etc/ld.so.cache
+/etc/ssh
+/etc/update-motd.d

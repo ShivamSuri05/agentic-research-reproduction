@@ -1,0 +1,38 @@
+=== 11.1.py (raw generated file) ===
+import numpy as np
+import itertools
+import scipy.linalg
+
+
+
+# Background: In quantum mechanics, a ket |j⟩ represents a basis vector in a Hilbert space. For a d-dimensional space, the standard basis vector |j⟩ is a column vector with a 1 at the j-th position and 0s elsewhere. When dealing with tensor products of basis vectors, we combine multiple basis vectors into a higher-dimensional space. If j is a list, we need to compute the tensor product of the corresponding basis vectors. If d is also a list, each element of j corresponds to a basis vector in the respective dimension specified by d.
+
+
+
+
+def ket(dim, args):
+    '''Input:
+    dim: int or list, dimension of the ket
+    args: int or list, the i-th basis vector
+    Output:
+    out: dim dimensional array of float, the matrix representation of the ket
+    '''
+    if isinstance(dim, int):
+        # Create a single basis vector in dim-dimensional space
+        out = np.zeros(dim)
+        out[args] = 1.0
+    else:
+        # Create tensor product of basis vectors
+        basis_vectors = []
+        for d, j in zip(dim, args):
+            vec = np.zeros(d)
+            vec[j] = 1.0
+            basis_vectors.append(vec)
+        out = basis_vectors[0]
+        for vec in basis_vectors[1:]:
+            out = np.kron(out, vec)
+    
+    return out
+=== grep quote style ===
+2
+0

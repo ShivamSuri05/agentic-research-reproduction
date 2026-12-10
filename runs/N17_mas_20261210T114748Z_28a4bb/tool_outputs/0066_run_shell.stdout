@@ -1,0 +1,5 @@
+3
+shivam         1  0.0  0.0   3592  1496 ?        S    13:05   0:00 /usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N17_mas_20261210T114748Z_28a4bb /workspace --chdir /workspace /bin/bash -c ps aux | grep -c curl; ps aux | grep curl | head -3; ls -la /workspace/repo/eval/data/test_data.h5.part
+shivam         2  0.0  0.0   4764  3544 ?        S    13:05   0:00 /bin/bash -c ps aux | grep -c curl; ps aux | grep curl | head -3; ls -la /workspace/repo/eval/data/test_data.h5.part
+shivam         6  0.0  0.0   4100  2096 ?        S    13:05   0:00 grep curl
+-rw-r--r-- 1 shivam shivam 55865344 Dec 10 13:03 /workspace/repo/eval/data/test_data.h5.part

@@ -1,0 +1,31 @@
+30:def get_function_from_code(code_string, function_name):
+31-    """
+32-    Extracts and returns the source code of the specified function from a given source code string.
+33-
+34-    :param code_string: String containing Python source code
+35-    :param function_name: Name of the function to extract
+36-    :return: String containing the source code of the function, or None if the function is not found
+37-    """
+38-    if code_string is None:
+39-        return None
+40-    try:
+41-        # Parse the code into an AST
+42-        tree = ast.parse(code_string)
+43-        # Iterate through all nodes in the AST
+44-        for node in ast.walk(tree):
+45-            # Check if the node is a function definition
+46-            if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and node.name == function_name:
+47-                # Convert the AST back to a string containing the Python code for the function
+48-                return ast.unparse(node)
+49-    except Exception as e:
+50-        print(f'{function_name} not found with error: {e}')
+51-        return code_string
+52-
+53-def read_from_jsonl(file_path):
+54-    data = []
+55-    with open(file_path, 'r', encoding='utf-8') as file:
+56-        for line in file:
+57-            data.append(json.loads(line.strip()))
+58-    return data
+59-
+60-def read_from_hf_dataset(split='validation'):

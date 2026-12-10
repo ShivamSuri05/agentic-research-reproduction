@@ -1,0 +1,22 @@
+total 1520
+drwxr-xr-x 3 shivam shivam   4096 Dec  9 00:06 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  8 23:59 ..
+-rw-r--r-- 1 shivam shivam      0 Dec  9 00:06 curl_dl.log
+-rw-r--r-- 1 shivam shivam 315230 Dec  8 23:59 folder.html
+-rw-r--r-- 1 shivam shivam    661 Dec  9 00:02 gdown.log
+-rw-r--r-- 1 shivam shivam    230 Dec  9 00:04 gdown2.log
+drwxr-xr-x 2 shivam shivam   4096 Dec  9 00:00 gdrive
+-rw-r--r-- 1 shivam shivam 279558 Dec  9 00:03 problems_dev.jsonl
+-rw-r--r-- 1 shivam shivam 933500 Dec  9 00:03 problems_test.jsonl
+-rw-r--r-- 1 shivam shivam   1652 Dec  8 23:59 test_data.h5
+/workspace/.ssa/scratch
+/workspace/.ssa/scratch/planner
+/workspace/.ssa/scratch/planner/gdown2.log
+/workspace/.ssa/scratch/planner/curl_dl.log
+/workspace/.ssa/scratch/planner/folder.html
+/workspace/.ssa/scratch/planner/gdrive
+/workspace/.ssa/scratch/planner/gdrive/test_data.h5yft_z2o9.part
+/workspace/.ssa/scratch/planner/gdown.log
+/workspace/.ssa/scratch/planner/test_data.h5
+/workspace/.ssa/scratch/planner/problems_dev.jsonl
+/workspace/.ssa/scratch/planner/problems_test.jsonl

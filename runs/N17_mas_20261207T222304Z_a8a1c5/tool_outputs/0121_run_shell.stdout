@@ -1,0 +1,12 @@
+problems=65 expected evaluated steps=288
+missing: 0 []
+empty: 0 []
+no function def: 1 ['58.3:eos_eps_from_press']
+staged files: 288
+(no-function-def entries are model errors, kept as-is; scorer will fail them)
+GATE: PASS
+copied to /workspace/repo/eval_results/generated_code/GPT-4o/without_background files: 288
+model dirs under eval_results/generated_code: ['GPT-4o']
+--- dest count:
+288
+GPT-4o

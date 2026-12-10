@@ -1,0 +1,4 @@
+uid=1000(shivam) gid=1000(shivam) groups=1000(shivam),65534(nogroup)
+ls: cannot access '/home/': No such file or directory
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
+ls: cannot access '/home/shivam': No such file or directory

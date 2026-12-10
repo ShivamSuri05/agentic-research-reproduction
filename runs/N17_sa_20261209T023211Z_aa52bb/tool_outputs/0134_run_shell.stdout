@@ -1,0 +1,12 @@
+/tmp/run_test.sh: line 2: /workspace/p.txt: Read-only file system
+WS_RO
+copyfail eval/data/76.3.txt [Errno 5] Input/output error
+setup ok
+aiobotocore 3.10.0 requires python-dateutil<3.0.0,>=2.1, but you have python-dateutil 4.0.0 which is incompatible.
+botocore 1.43.117 requires python-dateutil<3.0.0,>=2.1, but you have python-dateutil 4.0.0 which is incompatible.
+pandas 3.1.2 requires numpy>=2.0.2; python_version < "3.14", but you have numpy 1.26.4 which is incompatible.
+import numpy, scipy, matplotlib; matplotlib.use('\''Agg'\''); import matplotlib.pyplot as plt
+from scipy.integrate import simps
+print('\''numpy'\'',numpy.__version__,'\''scipy'\'',scipy.__version__,'\''mpl'\'',matplotlib.__version__,'\''simps ok'\'')
+'
+numpy 1.26.4 scipy 1.13.1 mpl 3.8.4 simps ok

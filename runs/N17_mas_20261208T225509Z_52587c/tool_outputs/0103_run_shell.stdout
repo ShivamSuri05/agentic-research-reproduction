@@ -1,0 +1,62 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/workspace/repo/src/scicode/gen/models.py:4: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+12
+('11', 12, [])
+---
+total 168
+drwxr-xr-x 2 shivam shivam  4096 Dec  9 00:23 .
+drwxr-xr-x 3 shivam shivam  4096 Dec  9 00:22 ..
+-rw-r--r-- 1 shivam shivam  1298 Dec  9 00:22 11.1.py
+-rw-r--r-- 1 shivam shivam 17245 Dec  9 00:23 11.10.py
+-rw-r--r-- 1 shivam shivam 21397 Dec  9 00:23 11.11.py
+-rw-r--r-- 1 shivam shivam 26577 Dec  9 00:23 11.12.py
+-rw-r--r-- 1 shivam shivam  2637 Dec  9 00:22 11.2.py
+-rw-r--r-- 1 shivam shivam  3762 Dec  9 00:22 11.3.py
+-rw-r--r-- 1 shivam shivam  6154 Dec  9 00:22 11.4.py
+-rw-r--r-- 1 shivam shivam  7683 Dec  9 00:22 11.5.py
+-rw-r--r-- 1 shivam shivam 10354 Dec  9 00:22 11.6.py
+-rw-r--r-- 1 shivam shivam 12490 Dec  9 00:23 11.7.py
+-rw-r--r-- 1 shivam shivam 13935 Dec  9 00:23 11.8.py
+-rw-r--r-- 1 shivam shivam 16207 Dec  9 00:23 11.9.py
+import numpy as np
+import itertools
+import scipy.linalg
+
+
+
+# Background: In quantum mechanics, a ket |j⟩ represents a basis vector in a Hilbert space. For a d-dimensional space, the standard basis vector |j⟩ is a column vector with a 1 in the j-th position and 0s elsewhere. When dealing with tensor products of basis vectors, we combine multiple basis vectors into a higher-dimensional space. If j is a list, we compute the tensor product of the corresponding basis vectors. If d is also a list, each element of j corresponds to a basis vector in the respective dimension specified by d.
+
+
+
+
+def ket(dim, args):
+    '''Input:
+    dim: int or list, dimension of the ket
+    args: int or list, the i-th basis vector
+    Output:
+    out: dim dimensional array of float, the matrix representation of the ket
+    '''
+    if isinstance(dim, int):
+        # Create a single basis vector in dim-dimensional space
+        out = np.zeros(dim)
+        out[args] = 1
+    else:
+        # Create tensor product of basis vectors
+        basis_vectors = []
+        for d, j in zip(dim, args):
+            vec = np.zeros(d)
+            vec[j] = 1
+            basis_vectors.append(vec)
+        out = basis_vectors[0]
+        for vec in basis_vectors[1:]:
+            out = np.kron(out, vec)
+    
+    return out

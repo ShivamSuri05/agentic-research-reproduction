@@ -1,0 +1,8 @@
+Your numpy version is 1.26.4.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+  File "/workspace/venv/lib/python3.12/site-packages/pandas/__init__.py", line 27, in <module>
+ImportError: C extension: None not built. If you want to import pandas from the source directory, you may need to run 'python -m pip install -ve . --no-build-isolation -Ceditable-verbose=true' to build the C extensions first.

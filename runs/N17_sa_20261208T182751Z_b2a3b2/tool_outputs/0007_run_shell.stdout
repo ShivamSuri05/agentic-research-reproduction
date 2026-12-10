@@ -1,0 +1,34 @@
+./.gitignore
+./.pre-commit-config.yaml
+./LICENSE
+./README.md
+./eval/data/13.6.txt
+./eval/data/62.1.txt
+./eval/data/76.3.txt
+./eval/data/background_comment_template.txt
+./eval/data/multistep_template.txt
+./eval/inspect_ai/README.md
+./eval/inspect_ai/scicode.py
+./eval/scripts/README.md
+./eval/scripts/gencode.py
+./eval/scripts/test_generated_code.py
+./pyproject.toml
+./src/scicode/__init__.py
+./src/scicode/compare/__init__.py
+./src/scicode/compare/cmp.py
+./src/scicode/gen/__init__.py
+./src/scicode/gen/models.py
+./src/scicode/parse/__init__.py
+./src/scicode/parse/parse.py
+./src/scicode/utils/log.py
+./tests/test_cli.py
+./tests/test_data/first_problem.jsonl
+---
+total 28
+drwxr-xr-x 2 shivam shivam 4096 Oct  7  2025 .
+drwxr-xr-x 5 shivam shivam 4096 Oct  7  2025 ..
+-rw-r--r-- 1 shivam shivam 2098 Oct  7  2025 13.6.txt
+-rw-r--r-- 1 shivam shivam  978 Oct  7  2025 62.1.txt
+-rw-r--r-- 1 shivam shivam 1020 Oct  7  2025 76.3.txt
+-rw-r--r-- 1 shivam shivam 1712 Oct  7  2025 background_comment_template.txt
+-rw-r--r-- 1 shivam shivam 1565 Oct  7  2025 multistep_template.txt

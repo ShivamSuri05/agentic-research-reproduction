@@ -1,0 +1,8 @@
+test problems: 65 ids in subset: 65
+subset == test ids: True
+expected step files: 288 raw steps: 291
+actual: 288 missing: [] extra: []
+skipped present? []
+model dirs: ['GPT-4o']
+empty files: []
+problem ids covered: 65 all subset ids: True

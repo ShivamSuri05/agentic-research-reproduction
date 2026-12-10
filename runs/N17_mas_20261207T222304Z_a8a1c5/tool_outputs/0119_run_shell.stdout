@@ -1,0 +1,16 @@
+stage_files = sorted(x.name for x in STAGE.glob("*.py"))
+print("staged files:", len(stage_files))
+
+ok = not missing and not empty and not nofunc and len(stage_files) == len(expected)
+print("(no-function-def entries are model errors, kept as-is; scorer will fail them)")
+print("GATE:", "PASS" if ok else "FAIL")
+if ok:
+    DEST.mkdir(parents=True, exist_ok=True)
+    for f in STAGE.glob("*.py"):
+        shutil.copy2(f, DEST / f.name)
+    n = len(list(DEST.glob("*.py")))
+    model_dirs = sorted(x.name for x in (REPO / "eval_results" / "generated_code").iterdir() if x.is_dir())
+    print("copied to", DEST, "files:", n)
+    print("model dirs under eval_results/generated_code:", model_dirs)
+else:
+    sys.exit(1)

@@ -1,0 +1,22 @@
+sympy 1.14.0 mpl 3.11.2 np 2.5.5 sp 1.18.1
+Activate.ps1
+__pycache__
+activate
+activate.csh
+activate.fish
+cffi-gen-src
+coverage
+coverage-3.12
+coverage3
+datasets-cli
+debugpy
+debugpy-adapter
+dotenv
+f2py
+fastapi
+fonttools
+get_gprof
+get_objgraph
+hf
+httpx
+338

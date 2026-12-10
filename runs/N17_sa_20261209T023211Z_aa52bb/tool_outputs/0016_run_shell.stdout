@@ -1,0 +1,10 @@
+total 0
+drwxr-xr-x 2 shivam shivam  40 Dec  9 03:34 .
+drwxr-xr-x 9 shivam shivam 260 Dec  9 03:34 ..
+PWD=/workspace
+HOME=/tmp
+LANG=C.UTF-8
+TMPDIR=/tmp
+SHLVL=1
+PATH=/usr/local/bin:/usr/bin:/bin
+_=/usr/bin/printenv

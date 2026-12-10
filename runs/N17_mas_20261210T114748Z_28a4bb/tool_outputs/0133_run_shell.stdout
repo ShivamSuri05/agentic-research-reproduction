@@ -1,0 +1,8 @@
+total 76
+drwxr-xr-x 3 shivam shivam  4096 Dec 10 15:14 .
+drwxr-xr-x 3 shivam shivam  4096 Dec 10 13:28 ..
+-rw-r--r-- 1 shivam shivam  3080 Dec 10 15:14 gen_parallel_driver.py
+-rw-r--r-- 1 shivam shivam 32958 Dec 10 15:14 scoring_run1_partial.log
+-rw-r--r-- 1 shivam shivam 14041 Dec 10 15:14 scoring_run2.log
+drwxr-xr-x 2 shivam shivam 12288 Dec 10 14:41 without_background
+1.2M	logs/GPT-4o

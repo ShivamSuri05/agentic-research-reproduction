@@ -1,0 +1,10 @@
+== Srimadh/Scicode-test-data-h5
+Srimadh/Scicode-test-data-h5 [('.gitattributes',), ('test_data.h5',)]
+== arcee-train/scicode-test-data
+arcee-train/scicode-test-data [('.gitattributes',), ('README.md',), ('test_data.h5',)]
+== Innovator-Evaluation/scicode_h5py_file
+Innovator-Evaluation/scicode_h5py_file [('.gitattributes',), ('test_data.h5',)]
+== Zilinghan/scicode
+Zilinghan/scicode [('.gitattributes',), ('README.md',), ('problems_dev.jsonl',), ('problems_test.jsonl',)]
+== akshathmangudi/SciCode
+akshathmangudi/SciCode [('.gitattributes',), ('README.md',), ('data/train-00000-of-00004.parquet',), ('data/train-00001-of-00004.parquet',), ('data/train-00002-of-00004.parquet',), ('data/train-00003-of-00004.parquet',), ('raw/raw_ground.h5',)]

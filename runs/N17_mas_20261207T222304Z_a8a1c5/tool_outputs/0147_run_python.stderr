@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0147.py", line 3, in <module>
+    prov=collections.Counter(r['hidden'].get('upstream_provider') for r in rows)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/collections/__init__.py", line 607, in __init__
+    self.update(iterable, **kwds)
+  File "/usr/lib/python3.12/collections/__init__.py", line 699, in update
+    _count_elements(self, iterable)
+  File "/workspace/.ssa/scripts/script_0147.py", line 3, in <genexpr>
+    prov=collections.Counter(r['hidden'].get('upstream_provider') for r in rows)
+                             ~^^^^^^^^^^
+KeyError: 'hidden'

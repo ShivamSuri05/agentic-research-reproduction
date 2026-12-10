@@ -1,0 +1,13 @@
+446:    For instance, CodeLlama-7B-Instruct achieves only 0.4% pass@1 in our main setting.
+523:and generalist models with code adapation [12] such as CodeLlama [75], CodeQwen [8], and
+Sonnet performs best, with a 12.3% pass@1 rate, followed closely by GPT-4o and GPT-4-Turbo
+at 9.2%. GPT-4o, GPT-4-Turbo, and Claude3.5-Sonnet improve most from background content, at
+7.7%. Nonetheless, all models still fall short of satisfactory performance even with the background
+knowledge provided. This reaffirms that SciCode is challenging even when focusing on code
+generation rather than testing the models’ scientific knowledge.
+      3
+    For instance, CodeLlama-7B-Instruct achieves only 0.4% pass@1 in our main setting.
+      4
+    Without background and carrying over generated subproblem solutions. See §2.4 for a more detailed
+discussion.
+

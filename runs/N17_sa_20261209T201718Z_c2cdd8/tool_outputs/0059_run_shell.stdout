@@ -1,0 +1,9 @@
+3
+shivam         1  0.0  0.0   3592  1496 ?        S    21:34   0:00 /usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N17_sa_20261209T201718Z_c2cdd8 /workspace --chdir /workspace /bin/bash -c ps aux | grep -c gdown; ps aux | grep gdown | head -3; sleep 45; ls -la /workspace/dl
+shivam         2  0.0  0.0   4764  3588 ?        S    21:34   0:00 /bin/bash -c ps aux | grep -c gdown; ps aux | grep gdown | head -3; sleep 45; ls -la /workspace/dl
+shivam         6  0.0  0.0   4100  2096 ?        S    21:34   0:00 grep gdown
+total 998420
+drwxr-xr-x 2 shivam shivam       4096 Dec  9 21:32 .
+drwxr-xr-x 7 shivam shivam       4096 Dec  9 21:27 ..
+-rw-r--r-- 1 shivam shivam       5591 Dec  9 21:33 dl.log
+-rw------- 1 shivam shivam 1022361600 Dec  9 21:33 test_data.h5s1jbxaki.part

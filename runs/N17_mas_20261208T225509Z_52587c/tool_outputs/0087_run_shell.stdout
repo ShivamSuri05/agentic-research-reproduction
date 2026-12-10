@@ -1,0 +1,23 @@
+total 1024764
+drwxr-xr-x 2 shivam shivam       4096 Dec  9 00:06 .
+drwxr-xr-x 7 shivam shivam       4096 Dec  9 00:02 ..
+-rw-r--r-- 1 shivam shivam 1049345865 Dec  9 00:11 test_data.h5
+total 28
+drwxr-xr-x 2 shivam shivam 4096 Oct  7  2025 .
+drwxr-xr-x 5 shivam shivam 4096 Oct  7  2025 ..
+-rw-r--r-- 1 shivam shivam 2098 Oct  7  2025 13.6.txt
+-rw-r--r-- 1 shivam shivam  978 Oct  7  2025 62.1.txt
+-rw-r--r-- 1 shivam shivam 1020 Oct  7  2025 76.3.txt
+-rw-r--r-- 1 shivam shivam 1712 Oct  7  2025 background_comment_template.txt
+-rw-r--r-- 1 shivam shivam 1565 Oct  7  2025 multistep_template.txt
+total 232
+drwxr-xr-x 3 shivam shivam 4096 Dec  9 00:19 .
+drwxr-xr-x 6 shivam shivam 4096 Dec  9 00:12 ..
+-rw-r--r-- 1 shivam shivam 9033 Dec  9 00:11 Activate.ps1
+drwxr-xr-x 2 shivam shivam 4096 Dec  9 00:18 __pycache__
+-rw-r--r-- 1 shivam shivam 2022 Dec  9 00:11 activate
+-rw-r--r-- 1 shivam shivam  914 Dec  9 00:11 activate.csh
+-rw-r--r-- 1 shivam shivam 2189 Dec  9 00:11 activate.fish
+-rwxr-xr-x 1 shivam shivam  175 Dec  9 00:19 cffi-gen-src
+-rwxr-xr-x 1 shivam shivam  175 Dec  9 00:19 coverage
+---

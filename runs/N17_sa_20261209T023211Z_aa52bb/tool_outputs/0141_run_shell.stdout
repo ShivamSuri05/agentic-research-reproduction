@@ -1,0 +1,7 @@
+/tmp/pilot.sh: line 3: cd: /tmp/w/repo: No such file or directory
+== generate 2,5 ==
+/workspace/venv/bin/python: can't open file '/workspace/eval/scripts/gencode_openrouter.py': [Errno 2] No such file or directory
+== score ==
+/workspace/venv/bin/python: can't open file '/workspace/eval/scripts/test_generated_code.py': [Errno 2] No such file or directory
+== result file ==
+cat: eval_results/GPT-4o_without_background.txt: No such file or directory

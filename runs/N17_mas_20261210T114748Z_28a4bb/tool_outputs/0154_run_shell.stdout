@@ -1,0 +1,5 @@
+steps with background generated: 208
+sample 77 1 bg snippet present in prompt? False
+prompt starts with no-bg template header? True
+bg template header present? True
+prompts containing their step background: 0 / 208

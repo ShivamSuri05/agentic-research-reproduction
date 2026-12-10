@@ -1,0 +1,16 @@
+Testing function 40.2 ...
+correct problems: 2/65
+correct steps: 71/288
+---
+correct problems: 2/65
+correct steps: 71/288
+
+duration: 0.04493379592895508 seconds
+
+correct problems: 
+
+[8, 74]
+4c4
+< duration: 1935.832938671112 seconds
+---
+> duration: 0.04493379592895508 seconds

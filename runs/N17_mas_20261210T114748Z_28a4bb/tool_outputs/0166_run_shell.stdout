@@ -1,0 +1,5 @@
+problems 65 total generated 288
+mismatched problems: []
+sum sub_steps 291 minus skipped 3 = 288
+problem 60 sub_steps: 5
+60 log statuses: {'60.1': 'pass', '60.2': 'pass', '60.3': 'fail', '60.4': 'fail', '60.5': 'time out'}

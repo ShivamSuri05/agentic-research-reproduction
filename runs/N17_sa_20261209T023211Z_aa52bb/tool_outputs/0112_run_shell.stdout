@@ -1,0 +1,12 @@
+OK   eval/scripts/gencode.py
+OK   eval/scripts/test_generated_code.py
+OK   eval/scripts/gencode_openrouter.py
+OK   src/scicode/parse/parse.py
+OK   src/scicode/gen/models.py
+OK   src/scicode/__init__.py
+OK   eval/data/background_comment_template.txt
+OK   eval/data/multistep_template.txt
+OK   eval/data/13.6.txt
+OK   eval/data/62.1.txt
+FAIL eval/data/76.3.txt
+import ok

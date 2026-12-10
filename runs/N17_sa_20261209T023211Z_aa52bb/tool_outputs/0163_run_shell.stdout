@@ -1,0 +1,20 @@
+STACK numpy 1.26.4 scipy 1.13.1 datasets 5.2.0
+repo ready
+=== GENERATION START ===
+gen rc=0
+65
+step files: 288
+=== SCORING ===
+score rc=0
+=== RESULT FILE ===
+correct problems: 1/65
+correct steps: 58/288
+
+duration: 7255.4818816185 seconds
+
+correct problems: 
+
+[74]
+=== METRIC ===
+subproblem pass@1 = 58/288 = 20.14%
+main-problem pass@1 = 1/65 = 1.54%

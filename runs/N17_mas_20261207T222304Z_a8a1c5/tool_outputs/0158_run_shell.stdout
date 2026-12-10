@@ -1,0 +1,9 @@
+64.6.py
+---
+import numpy as np
+import itertools
+
+# Background: In computational simulations, especially in molecular dynamics, it is common to use periodic boundary conditions (PBC) to simulate an infinite system by repeating the simulation box in all directions. When a particle moves out of the simulation box, it re-enters from the opposite side. This ensures that particles do not escape the simulation space and helps in maintaining a constant density. The wrapping of coordinates ensures that all particle positions are mapped back into the primary simulation box of size L.
+
+---
+OPENROUTER_API_KEY = 'sk-or-REDACTED

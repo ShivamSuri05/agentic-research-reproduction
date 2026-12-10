@@ -1,0 +1,3 @@
+-rw-r--r-- 1 shivam shivam 5517312 Dec  7 23:29 /workspace/repo/eval/data/test_data.h5
+1 /usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N17_mas_20261207T222304Z_a8a1c5 /workspace --chdir /workspace /bin/bash -c sleep 20; ls -la /workspace/repo/eval/data/test_data.h5; pgrep -af curl | head
+2 /bin/bash -c sleep 20; ls -la /workspace/repo/eval/data/test_data.h5; pgrep -af curl | head

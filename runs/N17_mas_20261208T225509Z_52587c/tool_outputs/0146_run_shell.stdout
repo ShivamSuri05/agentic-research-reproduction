@@ -1,0 +1,22 @@
+total 252
+drwxr-xr-x  2 shivam shivam   4096 Dec  9 01:07 .
+drwxr-xr-x 11 shivam shivam   4096 Dec  9 00:34 ..
+-rw-r--r--  1 shivam shivam   2607 Dec  9 00:24 gencode.log
+-rw-r--r--  1 shivam shivam   1294 Dec  9 01:07 result_proposed.json
+-rw-r--r--  1 shivam shivam   7684 Dec  9 01:07 test_generated_code.stdout.log
+-rw-r--r--  1 shivam shivam 227940 Dec  9 00:33 usage.jsonl
+.ssa/scratch/:
+planner
+
+.ssa/scratch/planner:
+curl_dl.log
+folder.html
+gdown.log
+gdown2.log
+gdrive
+problems_dev.jsonl
+problems_test.jsonl
+test_data.h5
+
+.ssa/scratch/planner/gdrive:
+test_data.h5yft_z2o9.part

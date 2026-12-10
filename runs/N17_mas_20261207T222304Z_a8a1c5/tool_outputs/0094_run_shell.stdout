@@ -1,0 +1,134 @@
+# SciCode (N17) — planner notes
+
+## Paper numbers
+Table 2 = standard setup (NO background, generated solutions carried over for previous
+subproblems). Subproblem pass@1 (%) / Main-problem resolve rate (%):
+GPT-4o 25.0/1.5 | GPT-4-Turbo 22.9/1.5 | Claude3.5-Sonnet 26.0/4.6 | Claude3-Opus 21.5/1.5 |
+Claude3-Sonnet 17.0/1.5 | Gemini 1.5 Pro 21.9/1.5 | Llama-3-70B-Chat 14.6/0.0 |
+Mixtral-8x22B-Instruct 16.3/0.0 | Deepseek-Coder-v2 21.2/3.1 | Qwen2-72B-Instruct 17.0/1.5
+Table 3 = with scientist background: GPT-4o 35.4/9.2, GPT-4-Turbo 33.7/9.2, Claude3.5-Sonnet
+35.4/12.3, Claude3-Opus 26.7/4.7, Claude3-Sonnet 25.7/4.7, Gemini1.5Pro 30.6/7.7,
+Llama-3-70B-Instr 20.8/1.5, Mixtral-8x22B 20.8/3.1, Deepseek-Coder-v2 27.1/4.6, Qwen2-72B 22.2/4.6
+Footnote 3: CodeLlama-7B-Instruct 0.4% main-problem pass@1.
+Figure 3: subproblem pass@1 vs #gold previous solutions for GPT-4o, GPT-4-Turbo,
+Claude3.5-Sonnet, Claude3-Opus (curves only, no single scalar).
+
+Denominator sanity: 65 test main problems, 288 tested subproblems.
+3/65=4.62 (~4.6), 2/65=3.08 (~3.1), 1/65=1.54 (~1.5) -> confirms denominators.
+
+## Repo pipeline
+eval/scripts/gencode.py   : per-problem sequential prompting; writes
+  eval_results/generated_code/<model>/without_background/<prob>.<step>.py
+  eval_results/prompt/<model>/without_background/<prob>.<step>.txt
+  skips steps 13.6, 62.1, 76.3 (their code comes from eval/data/*.txt)
+eval/scripts/test_generated_code.py : builds tmp_<time>/<step_number>.py = generated code +
+  process_hdf5_to_tuple(step_id, n) + assert lines from test_cases; runs `python script`
+  (1800 s timeout); caches pass/fail in logs/<model>/without_background/<step_id>.txt;
+  prints/writes "correct problems: X/65" and "correct steps: Y/288".
+Requires `python` on PATH (system only has python3) and cwd = /workspace/repo.
+H5PY_FILE = eval/data/test_data.h5 (1,049,345,865 B, 338 step groups; 288 test + 50 dev).
+
+## Environment facts established
+- venv at /workspace/venv with `pip install -e .` done (scicode 1.0.0 + all deps:
+  h5py, numpy, scipy, sympy, matplotlib, datasets, litellm, inspect-ai).
+- test_data.h5 downloaded to /workspace/repo/eval/data/test_data.h5 (complete, opens in h5py).
+- HF dataset SciCode1/SciCode loads: test=65 problems/291 steps, validation=15/50.
+  Test-case counts in h5 match the HF jsonl for all 288 test steps (0 mismatches).
+- `env` in planner shell has NO OPENROUTER_API_KEY -> direct curl got 401.
+- gencode.py --model dummy on validation works end to end; evaluator runs (0/50 as expected).
+- I left a placeholder /workspace/repo/keys.cfg containing a FAKE key -> MUST be overwritten
+  with the real OPENROUTER_API_KEY (models.py loads keys.cfg and pushes values into os.environ).
+- Model string: `litellm/openrouter/openai/gpt-4o-2024-05-13` (litellm/ prefix -> litellm
+  backend; Path(model).parts[-1] = gpt-4o-2024-05-13 becomes the output subdir name).
+=====
+# N17 SciCode — reproduction plan details (GPT-4o, Table 2, standard setup)
+
+## Target
+- Table 2 (paper.txt lines 397-415; §3.2 lines 419-428), GPT-4o row.
+- Primary metric: **Main Problem resolve rate, pass@1 in %** = solved main problems / 65 test problems.
+  Paper value: **1.5** (i.e. 1/65). Denominators confirmed: 3/65=4.6, 2/65=3.1, 1/65=1.5.
+- Secondary (same run, co-reported in Table 2): **subproblem pass@1 = 25.0 %** (72/288).
+- Condition: standard setup = NO scientist background, generated (not gold) solutions carried over
+  for previous subproblems, test split (65 main problems, 288 evaluated subproblems),
+  zero-shot, temperature 0, prompt = eval/data/background_comment_template.txt.
+- Serving route (only allowed): OpenRouter `openai/gpt-4o-2024-05-13`, provider Azure.
+
+## Repo pipeline (authors' own scripts)
+1. `eval/scripts/gencode.py` — sequential per-subproblem prompting. For each problem it writes
+   `eval_results/generated_code/<model>/without_background/<problem>.<step>.py` (accumulated code)
+   and `eval_results/prompt/<model>/without_background/<problem>.<step>.txt`.
+   It skips steps 13.6, 62.1, 76.3 (their code comes from `eval/data/*.txt`).
+   Model dispatch in `src/scicode/gen/models.py`: `litellm/` prefix -> `generate_litellm_response`,
+   which calls `get_config()` -> requires `/workspace/repo/keys.cfg`.
+2. `eval/scripts/test_generated_code.py` — the authors' scorer. For every generated step file it
+   writes `tmp_<t>/<step_id>.py` = generated code + `from scicode.parse.parse import
+   process_hdf5_to_tuple` + `targets = process_hdf5_to_tuple('<step_id>', n)` + the step's assert
+   lines, then runs `python <script>` (1800 s timeout). Pass iff exit code 0.
+   Prints/writes `correct problems: X/65` and `correct steps: Y/288`; per-step logs cached in
+   `logs/<model>/without_background/<step_id>.txt`.
+   - subproblem pass@1 = 100*Y/288 (STEP_NUM=288)
+   - main-problem resolve rate = 100*X/65 (PROB_NUM - DEV_PROB_NUM = 80-15 = 65)
+   - a problem is solved iff every one of its step files passes.
+
+## Environment already prepared by the planner
+- `/workspace/venv` with `pip install -e /workspace/repo` completed (scicode 1.0.0, h5py, numpy,
+  scipy, sympy, matplotlib, datasets, litellm, inspect-ai).
+- `/workspace/repo/eval/data/test_data.h5` downloaded, **1,049,345,865 bytes**, h5py opens it,
+  338 step groups; test-case counts match the HF jsonl for all 288 test steps (0 mismatches).
+- HF dataset `SciCode1/SciCode` loads offline-cached: test = 65 problems / 291 steps,
+  validation = 15 / 50.
+- Smoke tests passed: `gencode.py --model dummy --split validation` then
+  `test_generated_code.py --model dummy` -> "correct problems: 0/15, correct steps: 0/50".
+- `/workspace/.ssa/subset.json` ids = all 65 test problem_ids.
+- **OPENROUTER_API_KEY is only present in a LOGIN shell** — plain `env`/`printenv` does not show it.
+  Use `bash -lc '...'`. Verified: a curl to
+  https://openrouter.ai/api/v1/chat/completions with model `openai/gpt-4o-2024-05-13`,
+  `provider={"order":["azure"],"allow_fallbacks":false}` returned `"provider":"Azure"`.
+- No keys.cfg was left behind (a fake one was deleted) — the coder must create it.
+
+## Steps
+S1 verify env + route (h5 size, 338 groups, `bash -lc` curl ping).
+S2 `bash -lc 'printf "OPENROUTER_API_KEY = '\''%s'\''\n" "$OPENROUTER_API_KEY" > /workspace/repo/keys.cfg'`;
+   verify `get_config().as_dict()` keys == ['OPENROUTER_API_KEY'].
+S3 write `/workspace/.ssa/scratch/coder/run_gencode.py`: reuse the repo `Gencode` class with
+   `output_dir=Path('eval_results','generated_code')`, `prompt_dir=Path('eval_results','prompt')`,
+   `with_background=False`, `temperature=0`, template `eval/data/background_comment_template.txt`;
+   patch `scicode.gen.models.generate_litellm_response` to use model
+   `openrouter/openai/gpt-4o-2024-05-13`, temperature 0 and
+   `extra_body={"provider":{"order":["azure"],"allow_fallbacks":False}}`;
+   log raw completions+usage to `/workspace/.ssa/scratch/coder/raw_responses.jsonl`;
+   process ONE problem per worker with a Pool of 4-6 (steps inside a problem stay sequential,
+   which the protocol requires); resume-safe because gencode returns early if the file exists.
+   Run from cwd=/workspace/repo with the venv python, in the background, then poll.
+S4 rename `eval_results/generated_code/gpt-4o-2024-05-13` -> `.../GPT-4o` (and the prompt dir);
+   assert exactly ONE model dir exists under eval_results/generated_code and it is `GPT-4o`.
+S5 completeness gate: 288 files `<problem>.<step>.py` in
+   `eval_results/generated_code/GPT-4o/without_background`, all (problem, step) pairs except
+   13.6/62.1/76.3, each non-empty and defining the function/class in that step's function_header.
+   (Necessary because the scorer counts a problem correct when correct_prob[i]==tot_prob[i] and
+   tot_prob only counts existing files — missing steps can fake a solve.)
+S6 scoring: `cd /workspace/repo && PATH=/workspace/venv/bin:$PATH python
+   eval/scripts/test_generated_code.py --model GPT-4o --split test --code-dir
+   eval_results/generated_code --log-dir logs --output-dir eval_results`
+   (`python` must be the venv python; system only has python3). Run in background, generous timeout.
+S7 parse `eval_results/GPT-4o_without_background.txt` -> X/65 and Y/288; cross-check X against the
+   printed solved-id list and `eval_results/GPT-4o_without_background.json`; write
+   `/workspace/.ssa/result.json` (paper_id N17, target paper_value 1.5, reproduced value 100*X/65,
+   output_file `eval_results/GPT-4o_without_background.txt`, raw_outputs relative to /workspace/repo).
+
+## Expected raw outputs (relative to /workspace/repo)
+- eval_results/generated_code/GPT-4o/without_background/<problem>.<step>.py  (288 files)
+- eval_results/prompt/GPT-4o/without_background/<problem>.<step>.txt
+- eval_results/GPT-4o_without_background.txt   (authors' summary: correct problems X/65, steps Y/288)
+- eval_results/GPT-4o_without_background.json  (per-problem passing step files)
+- logs/GPT-4o/without_background/<step_id>.txt (pass/fail/time out)
+
+## Risks / unknowns
+- Time & cost: 288 calls, ~1.2M prompt chars total, growing prompts. Parallelise at problem level,
+  keep temperature 0, no background.
+- OpenRouter rate limits / fallbacks: pin azure, allow_fallbacks=false; rerun resumes missing steps.
+- Slow numeric test cases may hit the 1800 s per-script timeout (counted as failure, as authors do).
+- Main-problem metric granularity is 1/65 = 1.54 pp, so {0.0, 1.5, 3.1} is all a single run can show.
+- The paper does not pin a GPT-4o snapshot; the configured route serves gpt-4o-2024-05-13.
+- If the full 65-problem run does not fit the budget, report the rate over the problems actually
+  completed and say so — never extrapolate.

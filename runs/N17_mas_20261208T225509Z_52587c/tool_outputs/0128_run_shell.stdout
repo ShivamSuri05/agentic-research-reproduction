@@ -1,0 +1,17 @@
+2.6M	eval_results/generated_code
+1.2M	logs/GPT-4o
+3.0M	eval_results/prompt
+gencode.log
+result_proposed.json
+test_generated_code.stdout.log
+usage.jsonl
+shard0
+shard0.log
+shard1
+shard1.log
+shard2
+shard2.log
+shard3
+shard3.log
+shard4
+shard4.log

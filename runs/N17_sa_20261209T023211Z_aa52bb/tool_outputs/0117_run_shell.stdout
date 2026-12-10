@@ -1,0 +1,12 @@
+/ tmpfs
+/proc proc
+/dev tmpfs
+/dev/null devtmpfs
+/dev/zero devtmpfs
+/dev/full devtmpfs
+/dev/random devtmpfs
+/dev/urandom devtmpfs
+/dev/tty devtmpfs
+/dev/pts devpts
+/tmp tmpfs
+/workspace /dev/sdd

@@ -1,0 +1,7 @@
+total 2292
+drwxr-xr-x 299 shivam shivam  20480 Dec  9 04:17 .
+drwxr-xr-x   3 shivam shivam   4096 Dec  9 03:35 ..
+-rw-r--r--   1 shivam shivam   1484 Dec  9 04:12 COPYING
+drwxr-xr-x   3 shivam shivam   4096 Dec  9 04:12 PIL
+/bin/bash: line 1: /usr/bin/touch: Input/output error
+ls: cannot access 'venv/test_write': No such file or directory

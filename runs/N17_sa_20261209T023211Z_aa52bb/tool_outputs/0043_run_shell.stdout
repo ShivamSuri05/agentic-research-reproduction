@@ -1,0 +1,15 @@
+113:Figure 1: A SciCode main problem is decomposed into multiple smaller and easier subproblems.
+126:reliable automatic evaluation. Figure 1 shows an example.
+235:                   Figure 2: Distributions of (a) main problems and (b) subproblems.
+295:shown in Figure 4.
+446:    For instance, CodeLlama-7B-Instruct achieves only 0.4% pass@1 in our main setting.
+497:Figure 3: Subproblem pass@1 rate when conditioning on various numbers of previous subproblems
+502:With gold subproblem solutions. Figure 3 plots the subproblem pass@1 rates conditioning on
+523:and generalist models with code adapation [12] such as CodeLlama [75], CodeQwen [8], and
+1167:                     Figure 4: Python libraries used by problems in SciCode.
+1207:                     Figure 5: SciCode Example General Problem and Dependencies
+1237:                                   Figure 6: SciCode Example Subproblem 1
+1334:                             Figure 7: SciCode Example Subproblem 2
+1396:                                    Figure 8: SciCode Example Subproblem 3
+1403:For complementary plots Figure 9, we can see that these phase diagrams are similar to the one in the
+1485:       Figure 9: Complementary Figures of Domain Specific Test Cases

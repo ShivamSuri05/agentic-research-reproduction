@@ -1,0 +1,100 @@
+total 80
+drwxr-xr-x  8 shivam shivam 4096 Dec  9 00:34 .
+drwxr-xr-x 11 shivam shivam 4096 Dec  9 00:34 ..
+drwxr-xr-x  4 shivam shivam 4096 Dec  9 00:56 shard0
+-rw-r--r--  1 shivam shivam 7862 Dec  9 00:56 shard0.log
+drwxr-xr-x  4 shivam shivam 4096 Dec  9 00:37 shard1
+-rw-r--r--  1 shivam shivam 6859 Dec  9 00:37 shard1.log
+drwxr-xr-x  4 shivam shivam 4096 Dec  9 00:40 shard2
+-rw-r--r--  1 shivam shivam 7096 Dec  9 00:40 shard2.log
+drwxr-xr-x  4 shivam shivam 4096 Dec  9 00:37 shard3
+-rw-r--r--  1 shivam shivam 6945 Dec  9 00:37 shard3.log
+drwxr-xr-x  4 shivam shivam 4096 Dec  9 01:06 shard4
+-rw-r--r--  1 shivam shivam 7704 Dec  9 01:06 shard4.log
+drwxr-xr-x  4 shivam shivam 4096 Dec  9 00:38 shard5
+-rw-r--r--  1 shivam shivam 6267 Dec  9 00:38 shard5.log
+== shards/shard0.log
+Error running script tmp_1796772869.3966744/77.5.py: Command '['python', PosixPath('tmp_1796772869.3966744/77.5.py')]' returned non-zero exit status 1.
+
+correct problems: 5/65
+correct steps: 6/288
+== shards/shard1.log
+Error running script tmp_1796772869.6218152/57.5.py: Command '['python', PosixPath('tmp_1796772869.6218152/57.5.py')]' returned non-zero exit status 1.
+
+correct problems: 9/65
+correct steps: 13/288
+== shards/shard2.log
+Error running script tmp_1796772869.4201596/24.1.py: Command '['python', PosixPath('tmp_1796772869.4201596/24.1.py')]' returned non-zero exit status 1.
+
+correct problems: 8/65
+correct steps: 11/288
+== shards/shard3.log
+Error running script tmp_1796772869.6587625/40.2.py: Command '['python', PosixPath('tmp_1796772869.6587625/40.2.py')]' returned non-zero exit status 1.
+
+correct problems: 8/65
+correct steps: 12/288
+== shards/shard4.log
+Error running script tmp_1796772869.621407/42.3.py: Command '['python', PosixPath('tmp_1796772869.621407/42.3.py')]' returned non-zero exit status 1.
+
+correct problems: 5/65
+correct steps: 7/288
+== shards/shard5.log
+
+Testing function 53.1 ...
+correct problems: 12/65
+correct steps: 16/288
+=== shard results ===
+-- shards/shard0/results
+correct problems: 5/65
+correct steps: 6/288
+
+duration: 1342.1572399139404 seconds
+
+correct problems: 
+
+[41, 57, 60, 66, 68]
+-- shards/shard1/results
+correct problems: 9/65
+correct steps: 13/288
+
+duration: 168.7569682598114 seconds
+
+correct problems: 
+
+[46, 52, 53, 59, 60, 64, 65, 66, 72]
+-- shards/shard2/results
+correct problems: 8/65
+correct steps: 11/288
+
+duration: 352.2052221298218 seconds
+
+correct problems: 
+
+[16, 26, 31, 35, 40, 42, 45, 58]
+-- shards/shard3/results
+correct problems: 8/65
+correct steps: 12/288
+
+duration: 202.36327624320984 seconds
+
+correct problems: 
+
+[20, 45, 50, 58, 59, 64, 65, 72]
+-- shards/shard4/results
+correct problems: 5/65
+correct steps: 7/288
+
+duration: 1949.2846155166626 seconds
+
+correct problems: 
+
+[45, 50, 58, 72, 74]
+-- shards/shard5/results
+correct problems: 12/65
+correct steps: 16/288
+
+duration: 234.44768834114075 seconds
+
+correct problems: 
+
+[25, 27, 30, 34, 53, 62, 64, 72, 75, 77, 79, 80]

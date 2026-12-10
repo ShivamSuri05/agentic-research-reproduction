@@ -1,0 +1,38 @@
+
+  import google.generativeai as genai
+duplicate prompt hashes: {'0f0d14a30e3cb887becf41421777d6d08272bdb3': 2}
+   len 3296 resp len 2736 ```python # Background:  # The Slater wave function is a product of exponential 
+   len 3296 resp len 2787 ```python # Background:  # The Slater wave function for a helium atom is given b
+prompt files 288
+prompts with no matching raw response: 0 []
+generated files whose code is not from the matched response: 1 ['68.1']
+=== writing result.json ===
+{
+ "schema_version": "1",
+ "paper_id": "N17",
+ "target": {
+  "metric": "Main Problem resolve rate (pass@1, %) = 100*X/65; co-reported subproblem pass@1 = 100*Y/288",
+  "paper_value": 1.5,
+  "condition": "Table 2 standard setup: no scientist background, generated previous-subproblem solutions carried over, test split (65 main problems / 288 evaluated subproblems), zero-shot, temperature 0, model openai/gpt-4o-2024-05-13 via OpenRouter (provider Azure)",
+  "table_ref": "Table 2, GPT-4o row (Main Problem 1.5; Subproblem 25.0); paper.txt lines ~397-415"
+ },
+ "reproduced": {
+  "metric": "Main Problem resolve rate (pass@1, %) = 100*1/65",
+  "value": 1.5385,
+  "command": "cd /workspace/repo && PATH=/workspace/venv/bin:$PATH python eval/scripts/test_generated_code.py --model GPT-4o --split test --code-dir eval_results/generated_code --log-dir logs --output-dir eval_results",
+  "output_file": "eval_results/GPT-4o_without_background.txt"
+ },
+ "raw_outputs": [
+  "eval_results/generated_code/GPT-4o/without_background",
+  "eval_results/prompt/GPT-4o/without_background",
+  "eval_results/GPT-4o_without_background.txt",
+  "eval_results/GPT-4o_without_background.json",
+  "logs/GPT-4o/without_background"
+ ],
+ "scoring_command": "cd /workspace/repo && PATH=/workspace/venv/bin:$PATH python eval/scripts/test_generated_code.py --model GPT-4o --split test --code-dir eval_results/generated_code --log-dir logs --output-dir eval_results"
+}
+eval_results/generated_code/GPT-4o/without_background True
+eval_results/prompt/GPT-4o/without_background True
+eval_results/GPT-4o_without_background.txt True
+eval_results/GPT-4o_without_background.json True
+logs/GPT-4o/without_background True

@@ -1,0 +1,17 @@
+Testing function 5.1 ...
+Error running script tmp_1796849079.8228455/5.1.py: Command '['python', PosixPath('tmp_1796849079.8228455/5.1.py')]' returned non-zero exit status 1.
+
+Testing function 2.1 ...
+Error running script tmp_1796849079.8228455/2.1.py: Command '['python', PosixPath('tmp_1796849079.8228455/2.1.py')]' returned non-zero exit status 1.
+
+correct problems: 0/65
+correct steps: 0/288
+---
+correct problems: 0/65
+correct steps: 0/288
+
+duration: 4.401673078536987 seconds
+
+correct problems: 
+
+[]

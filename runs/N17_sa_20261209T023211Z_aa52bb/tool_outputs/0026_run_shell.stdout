@@ -1,0 +1,10 @@
+/usr/local/bin:
+total 8
+drwxr-xr-x  2 nobody nogroup 4096 Nov 23 03:17 .
+drwxr-xr-x 10 nobody nogroup 4096 Sep 27  2024 ..
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin"
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  9 03:34 .
+drwxr-xr-x 6 shivam shivam 4096 Dec  9 03:35 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  9 03:34 scripts
+/workspace/venv/pyvenv.cfg

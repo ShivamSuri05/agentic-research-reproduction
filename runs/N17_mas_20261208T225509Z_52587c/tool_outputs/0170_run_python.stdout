@@ -1,0 +1,6 @@
+74.1 exit 0 | my result: pass | cached log: pass | stderr tail: 
+72.1 exit 0 | my result: pass | cached log: pass | stderr tail: 
+45.1 exit 0 | my result: pass | cached log: pass | stderr tail: 
+16.1 exit 0 | my result: pass | cached log: pass | stderr tail: 
+11.1 exit 1 | my result: fail | cached log: fail | stderr tail: AssertionError
+13.15 exit 1 | my result: fail | cached log: fail | stderr tail: NameError: name 'Maxwell' is not defined. Did you mean: 'maxwell'?

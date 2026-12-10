@@ -1,0 +1,33 @@
+288
+{'openai/gpt-4o-2024-05-13'}
+total tokens 816121
+import numpy as np
+import itertools
+import scipy.linalg
+
+# Background: In quantum mechanics, a ket |j⟩ represents a basis vector in a Hilbert space. For a d-dimensional space, the standard basis vector |j⟩ is a vector with a 1 in the j-th position and 0s elsewhere. When dealing with multiple dimensions, the tensor product of basis vectors is used to represent the combined state. The tensor product of vectors is computed by taking the Kronecker product of the individual vectors.
+
+
+def ket(dim, args):
+    '''Input:
+    dim: int or list, dimension of the ket
+    args: int or list, the i-th basis vector
+    Output:
+    out: dim dimensional array of float, the matrix representation of the ket
+    '''
+    if isinstance(dim, int):
+        # Create a single basis vector in dim-dimensional space
+        out = np.zeros(dim)
+        out[args] = 1.0
+    elif isinstance(dim, list):
+        # Create tensor product of basis vectors for each dimension in dim
+        basis_vectors = []
+        for d, j in zip(dim, args):
+            vec = np.zeros(d)
+            vec[j] = 1.0
+            basis_vectors.append(vec)
+        out = basis_vectors[0]
+        for vec in basis_vectors[1:]:
+            out = np.kron(out, vec)
+    return out
+

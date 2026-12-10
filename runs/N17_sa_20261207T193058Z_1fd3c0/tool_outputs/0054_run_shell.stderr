@@ -1,0 +1,2 @@
+tail: cannot open 'eval_run2.log' for reading: No such file or directory
+ls: cannot access 'logs/GPT-4o/without_background': No such file or directory

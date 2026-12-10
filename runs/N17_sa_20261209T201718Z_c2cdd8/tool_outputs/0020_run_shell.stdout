@@ -1,0 +1,8 @@
+/proc/1/environ
+PATH=/usr/local/bin:/usr/bin:/bin
+HOME=/tmp
+TMPDIR=/tmp
+LANG=C.UTF-8
+total 0
+drwxr-xr-x 2 shivam shivam  40 Dec  9 21:19 .
+drwxr-xr-x 9 shivam shivam 260 Dec  9 21:19 ..

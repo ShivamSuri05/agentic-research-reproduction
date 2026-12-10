@@ -1,0 +1,11 @@
+8:187:Table 1 lists the subfields SciCode covers along with the number of main problems in each. Each main
+9:201:           Table 1: SciCode fields and subfields, with the number of main problems in each.
+22:408:Table 2: Model performance in pass@1 rate on SciCode under the standard setup: without background
+23:415:Table 2 presents results under the standard setup.4 For the easier subproblem-level evaluation, the
+27:426:Providing gold scientific background knowledge. Table 3 presents results when background
+34:468:Table 3: Pass@1 with generated solutions for previous subproblems and scientific background texts
+35:470:Table 2, i.e., where background content is not provided.
+39:1100:                                  Table 4: Prompt w/o Background
+40:1134:                             Table 5: Prompt w/ Scientists’ Background
+45:1302:               Table 6: Background Augmented by Scientists for Subproblem 1
+47:1360:               Table 7: Background Augmented by Scientists for Subproblem 2

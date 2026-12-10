@@ -1,0 +1,9 @@
+logs 288 Counter({'fail': 221, 'pass': 66, 'time out': 1})
+problems with files 65
+solved problems ['74'] 1
+X/65 = 1 / 65 => 1.5384615384615385
+Y/288 = 66 => 22.916666666666668
+json non-empty problems 35
+json solved (all steps of problem passed): ['74']
+json total steps 66
+json vs logs mismatches []

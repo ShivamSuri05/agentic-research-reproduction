@@ -1,0 +1,3 @@
+cfg keys ['OPENROUTER_API_KEY']
+functools.partial(<function generate_litellm_response at 0x763335a53740>, model='openrouter/openai/gpt-4o-2024-05-13', temperature=0)
+None

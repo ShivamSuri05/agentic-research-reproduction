@@ -1,0 +1,25 @@
+ls: cannot access 'eval_results/generated_code/GPT-4o/without_background/13.6.py': No such file or directory
+import numpy as np
+import itertools
+import scipy.linalg
+def ket(dim, args):
+    """Input:
+    dim: int or list, dimension of the ket
+    args: int or list, the i-th basis vector
+    Output:
+    out: dim dimensional array of float, the matrix representation of the ket
+    """
+    if isinstance(dim, int):
+        out = np.zeros(dim)
+        out[args] = 1.0
+    else:
+        basis_vectors = []
+        for d, j in zip(dim, args):
+            vec = np.zeros(d)
+            vec[j] = 1.0
+            basis_vectors.append(vec)
+        out = basis_vectors[0]
+...
+  19243 eval_results/generated_code/GPT-4o/without_background/80.7.py
+   2146 eval_results/generated_code/GPT-4o/without_background/9.1.py
+2099262 total

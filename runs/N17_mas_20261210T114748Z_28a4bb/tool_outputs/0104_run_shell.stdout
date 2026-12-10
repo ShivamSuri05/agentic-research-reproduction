@@ -1,0 +1,27 @@
+/workspace/repo/src/scicode/gen/models.py:4: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+65 problems
+[1/65] problem 11: made=0 ok total_files=19 elapsed=0s
+[2/65] problem 2: made=1 ok total_files=20 elapsed=4s
+[3/65] problem 74: made=1 ok total_files=24 elapsed=8s
+[4/65] problem 5: made=1 ok total_files=28 elapsed=11s
+[5/65] problem 8: made=1 ok total_files=31 elapsed=14s
+[6/65] problem 9: made=1 ok total_files=35 elapsed=18s
+[7/65] problem 14: made=2 ok total_files=43 elapsed=28s
+[8/65] problem 77: made=5 ok total_files=45 elapsed=30s
+[9/65] problem 15: made=2 ok total_files=50 elapsed=37s
+[10/65] problem 16: made=2 ok total_files=52 elapsed=38s
+[11/65] problem 18: made=2 ok total_files=59 elapsed=46s
+[12/65] problem 17: made=2 ok total_files=60 elapsed=46s
+[13/65] problem 12: made=14 ok total_files=64 elapsed=51s
+===
+3
+Thu Dec 10 13:23:37 CET 2026

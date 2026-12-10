@@ -1,0 +1,15 @@
+/workspace/.ssa/mas:
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  9 00:21 .
+drwxr-xr-x 4 shivam shivam 4096 Dec  9 00:21 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  9 00:21 messages
+
+/workspace/.ssa/scratch:
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  8 23:59 .
+drwxr-xr-x 4 shivam shivam 4096 Dec  9 00:21 ..
+drwxr-xr-x 3 shivam shivam 4096 Dec  9 00:06 planner
+---
+---
+---
+OPENROUTER_API_KEY=<set>

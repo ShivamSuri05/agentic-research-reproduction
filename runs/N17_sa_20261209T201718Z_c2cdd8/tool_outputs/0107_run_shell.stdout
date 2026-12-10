@@ -1,0 +1,63 @@
+import numpy as np
+
+# Background: 
+# Periodic boundary conditions are used in simulations to model a small part of a larger system by wrapping coordinates around a defined boundary. 
+# When a particle moves out of the simulation box, it re-enters from the opposite side, ensuring continuity and avoiding edge effects.
+# This is particularly useful in molecular dynamics simulations to mimic an infinite system using a finite box.
+# The wrapping is done by taking the modulus of the coordinates with respect to the box size.
+
+
+def wrap(r, L):
+    '''Apply periodic boundary conditions to a vector of coordinates r for a cubic box of size L.
+    Parameters:
+    r : The (x, y, z) coordinates of a particle.
+    L (float): The length of each side of the cubic box.
+    Returns:
+    coord: numpy 1d array of floats, the wrapped coordinates such that they lie within the cubic box.
+    '''
+    coord = np.mod(r, L)
+    return coord
+
+
+# Background: 
+# The Lennard-Jones potential is a mathematical model that describes the interaction between a pair of neutral atoms or molecules. 
+# It is given by the formula: V(r) = 4 * epsilon * [(sigma / r)^12 - (sigma / r)^6], where:
+# - r is the distance between the particles,
+# - epsilon is the depth of the potential well,
+# - sigma is the distance at which the potential is zero.
+# The minimum image convention is used in periodic boundary conditions to ensure that the shortest distance between particles is considered, 
+# accounting for the periodicity of the simulation box. 
+# The cut-off distance (r_c) is used to limit the interactions to a certain range, beyond which the potential is considered negligible.
+
+def E_i(r, pos, sigma, epsilon, L, r_c):
+    '''Calculate the total Lennard-Jones potential energy of a particle with other particles in a periodic system.
+    Parameters:
+    r : array, the (x, y, z) coordinates of the target particle.
+    pos : An array of (x, y, z) coordinates for each of the other particles in the system.
+    sigma : float, the distance at which the potential minimum occurs
+    epsilon : float, the depth of the potential well
+    L : float, the length of the side of the cubic box
+    r_c : float, cut-off distance
+...
+tmp_parallel_1796853099/60.5.py
+tmp_parallel_1796854880/60.5.py
+epsilon,sigma = 1.0 ,1.0
+T = 3.0
+r_c = 2.5
+N = 216
+rho_list = np.arange(0.3,0.9,0.1)
+mu_ext_list = np.zeros(len(rho_list))
+checks = []
+for i in range(len(rho_list)):
+    rho = rho_list[i]
+    np.random.seed(i**2+1024)
+    E_array,mu_ext, n_accp, accp_rate = MC(N,sigma,epsilon,r_c,rho,T,n_eq = int(1e4), n_prod = int(4e4),
+                                            insertion_freq = 2,
+                                            move_magnitude = 0.3)
+    mu_ext_list[i] = mu_ext
+    ## checks.append(np.abs(mu - mu_expected)/mu_expected < 0.05)  ##
+    #print("Finish with acceptance rate ", accp_rate)
+mu_ext_list = np.array(mu_ext_list)
+ref = np.array([ 0.39290198,  1.01133745,  2.21399804,  3.70707519,  6.93916947,
+       16.13690354, 54.55808743])
+assert (np.abs(np.mean((mu_ext_list-ref)/ref)) < 0.1) == target

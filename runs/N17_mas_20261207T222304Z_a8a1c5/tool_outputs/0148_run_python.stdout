@@ -1,0 +1,3 @@
+Counter({('attempt', 'hidden', 'latency_s', 'model', 'prompt_chars', 'prompt_sha1', 'provider', 'response', 'ts', 'usage'): 288, ('attempt', 'error', 'latency_s', 'model', 'prompt_chars', 'ts'): 38})
+38
+{"ts": 1796685047.3491673, "model": "openrouter/openai/gpt-4o-2024-05-13", "attempt": 0, "error": "litellm.APIError: APIError: OpenrouterException - This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.", "prompt_chars": 13700, "latency_s": 0.87}

@@ -1,0 +1,11 @@
+/workspace/.ssa:
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  9 21:19 .
+drwxr-xr-x 5 shivam shivam 4096 Dec  9 21:19 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  9 21:19 scripts
+
+/workspace/.ssa/scripts:
+total 12
+drwxr-xr-x 2 shivam shivam 4096 Dec  9 21:19 .
+drwxr-xr-x 3 shivam shivam 4096 Dec  9 21:19 ..
+-rw-r--r-- 1 shivam shivam  153 Dec  9 21:19 script_0022.py

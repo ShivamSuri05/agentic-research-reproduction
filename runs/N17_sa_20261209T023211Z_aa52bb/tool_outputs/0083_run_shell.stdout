@@ -1,0 +1,14 @@
+cp: cannot access '/workspace/repo/eval/inspect_ai': Input/output error
+cp: error reading '/workspace/repo/eval/scripts/README.md': Input/output error
+cp: error reading '/workspace/repo/src/scicode/compare/cmp.py': Input/output error
+cp: error reading '/workspace/repo/tests/test_cli.py': Input/output error
+cp: cannot access '/workspace/repo/tests/test_data': Input/output error
+LICENSE
+README.md
+eval
+eval_results
+logs
+pyproject.toml
+src
+tests
+tmp_dbg

@@ -1,0 +1,6 @@
+    for file_path in code_dir_.iterdir():
+  File "/usr/lib/python3.12/pathlib.py", line 1058, in iterdir
+    for name in os.listdir(self):
+                ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/gen_dummy/dummy/without_background'
+--- out ---

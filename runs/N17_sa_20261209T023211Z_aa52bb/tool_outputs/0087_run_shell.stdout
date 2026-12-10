@@ -1,0 +1,4 @@
+FAIL /workspace/.ssa/t.txt [Errno 30] Read-only file system: '/workspace/.ssa/t.txt'
+FAIL /workspace/repo/t.txt [Errno 30] Read-only file system: '/workspace/repo/t.txt'
+FAIL /workspace/dl/t.txt [Errno 30] Read-only file system: '/workspace/dl/t.txt'
+/dev/sdd /workspace ext4 rw,nosuid,nodev,relatime,discard,errors=remount-ro,data=ordered,emergency_ro 0 0

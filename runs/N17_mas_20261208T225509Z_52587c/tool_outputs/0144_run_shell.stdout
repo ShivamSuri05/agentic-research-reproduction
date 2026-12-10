@@ -1,0 +1,24 @@
+=== repo files modified after run start (00:15) ===
+./eval/data/test_data.h5
+./src/scicode.egg-info/PKG-INFO
+./src/scicode.egg-info/top_level.txt
+./src/scicode.egg-info/dependency_links.txt
+./src/scicode.egg-info/SOURCES.txt
+./src/scicode.egg-info/requires.txt
+=== pyc ===
+./eval/scripts/__pycache__/gencode.cpython-312.pyc
+./src/scicode/utils/__pycache__/log.cpython-312.pyc
+./src/scicode/gen/__pycache__/__init__.cpython-312.pyc
+./src/scicode/gen/__pycache__/models.cpython-312.pyc
+./src/scicode/compare/__pycache__/cmp.cpython-312.pyc
+./src/scicode/compare/__pycache__/__init__.cpython-312.pyc
+./src/scicode/__pycache__/__init__.cpython-312.pyc
+./src/scicode/parse/__pycache__/parse.cpython-312.pyc
+./src/scicode/parse/__pycache__/__init__.cpython-312.pyc
+=== stat key files ===
+2025-10-07 03:22:38.000000000 +0200 eval/scripts/gencode.py
+2025-10-07 03:22:38.000000000 +0200 eval/scripts/test_generated_code.py
+2025-10-07 03:22:38.000000000 +0200 src/scicode/gen/models.py
+2025-10-07 03:22:38.000000000 +0200 src/scicode/parse/parse.py
+2025-10-07 03:22:38.000000000 +0200 eval/data/background_comment_template.txt
+2025-10-07 03:22:38.000000000 +0200 eval/data/13.6.txt

@@ -1,0 +1,5 @@
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+s3fs 2026.6.0 requires fsspec<2026.6.1,>=2026.6.0, but you have fsspec 2024.5.0 which is incompatible.
+numpy 1.26.4 scipy 1.13.1 pandas 2.2.2
+legacy scipy fns ok
+scicode import ok

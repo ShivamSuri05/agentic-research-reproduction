@@ -1,0 +1,15 @@
+Srimadh/Scicode-test-data-h5
+    .gitattributes 2461 None
+    test_data.h5 1049345865 {'oid': '48b0272a88b17dbd29777c217e1b4fb2b019b92e11cc2add847409db9541b890', 'size': 1049345865, 'pointerSize': 135}
+Innovator-Evaluation/scicode_h5py_file
+    .gitattributes 2504 None
+    test_data.h5 1049345865 {'oid': '48b0272a88b17dbd29777c217e1b4fb2b019b92e11cc2add847409db9541b890', 'size': 1049345865, 'pointerSize': 135}
+arcee-train/scicode-test-data
+    .gitattributes 2504 None
+    README.md 390 None
+    test_data.h5 1049345865 {'oid': '48b0272a88b17dbd29777c217e1b4fb2b019b92e11cc2add847409db9541b890', 'size': 1049345865, 'pointerSize': 135}
+SciCode1/SciCode
+    .gitattributes 2461 None
+    README.md 333 None
+    problems_dev.jsonl 279558 None
+    problems_test.jsonl 933500 None

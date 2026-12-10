@@ -1,0 +1,61 @@
+failing steps: 220
+11.4 1 AssertionError
+11.11 1 ValueError: cannot reshape array of size 6 into shape (3,3)
+55.4 1 AssertionError
+12.4 1 AssertionError
+67.3 1 ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+68.2 1 AssertionError
+64.2 1 IndexError: invalid index to scalar variable.
+79.4 1 AssertionError
+62.4 1 NameError: name 'Block' is not defined
+46.4 1 AssertionError
+71.5 1 ValueError: axes don't match array
+73.7 1 ValueError: operands could not be broadcast together with shapes (8,3) (0,)
+42.2 1 AssertionError
+34.3 1 numpy.core._exceptions._ArrayMemoryError: Unable to allocate 3.63 TiB for an array with shape (499532662632,) and data t
+56.4 1 AssertionError
+16.2 1 AssertionError
+76.4 1 AssertionError
+50.3 1 AssertionError
+62.2 1 NameError: name 'Block' is not defined
+80.4 1 ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+59.2 1 AssertionError
+42.3 1 AssertionError
+65.2 1 AssertionError
+62.6 1 NameError: name 'Block' is not defined
+76.2 1 AssertionError
+69.2 1 AssertionError
+56.2 1 AssertionError
+35.2 1 NameError: name 'heapq' is not defined. Did you mean: 'help'? Or did you forget to import 'heapq'?
+31.2 1 AssertionError
+61.2 1 AssertionError
+80.5 1 AssertionError
+48.2 1 AssertionError
+71.9 1 ValueError: axis1 and axis2 cannot be the same
+80.7 1 ValueError: operands could not be broadcast together with shapes (216,3) (200,3)
+36.3 1 NameError: name 'spence' is not defined
+36.2 1 NameError: name 'spence' is not defined
+48.3 1 AssertionError
+52.3 1 AssertionError
+54.3 1 AssertionError
+77.3 1 AssertionError
+77.12 TIMEOUT 
+36.1 1 AssertionError
+54.1 1 AssertionError
+11.12 1 AssertionError
+13.13 1 NameError: name 'Maxwell' is not defined
+55.2 1 AssertionError
+14.2 1 AssertionError
+13.14 1 NameError: name 'Maxwell' is not defined
+37.3 1 ZeroDivisionError: float division by zero
+57.4 1 AssertionError
+77.6 1 AssertionError
+64.6 TIMEOUT 
+11.1 1 AssertionError
+21.2 1 AssertionError
+59.5 1 AssertionError
+73.5 1 AssertionError
+57.3 1 AssertionError
+55.1 1 AssertionError
+21.3 1 AssertionError
+72.5 1 AssertionError

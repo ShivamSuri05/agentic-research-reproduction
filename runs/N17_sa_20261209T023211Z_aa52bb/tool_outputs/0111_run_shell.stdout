@@ -1,0 +1,3 @@
+mkdir: cannot create directory ‘/workspace/newdir’: Read-only file system
+mkdir_exit=1
+READ FAIL [Errno 5] Input/output error

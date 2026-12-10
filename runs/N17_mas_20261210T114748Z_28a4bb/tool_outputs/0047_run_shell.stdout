@@ -1,0 +1,8 @@
+408:Table 2: Model performance in pass@1 rate on SciCode under the standard setup: without background
+417:achieves the best performance, with a 26.0% pass@1 rate. However, all models perform much worse
+419:best in this setting, but with only a 4.6% pass@1 rate.
+433:GPT-4o perform the best, both with a 35.4% pass@1 rate. GPT-4-Turbo benefits the most from the
+440:Sonnet performs best, with a 12.3% pass@1 rate, followed closely by GPT-4o and GPT-4-Turbo
+446:    For instance, CodeLlama-7B-Instruct achieves only 0.4% pass@1 in our main setting.
+497:Figure 3: Subproblem pass@1 rate when conditioning on various numbers of previous subproblems
+502:With gold subproblem solutions. Figure 3 plots the subproblem pass@1 rates conditioning on

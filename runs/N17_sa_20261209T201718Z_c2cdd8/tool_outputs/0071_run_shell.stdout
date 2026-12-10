@@ -1,0 +1,21 @@
+/workspace/venv/bin/python
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating validation split:   0%|          | 0/15 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 15/15 [00:00<00:00, 459.15 examples/s]
+Generating test split:   0%|          | 0/65 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 65/65 [00:00<00:00, 3315.13 examples/s]
+Testing function 5.1 ...
+Error running script tmp_1796848848.7393954/5.1.py: Command '['python', PosixPath('tmp_1796848848.7393954/5.1.py')]' returned non-zero exit status 1.
+
+Testing function 2.1 ...
+Error running script tmp_1796848848.7393954/2.1.py: Command '['python', PosixPath('tmp_1796848848.7393954/2.1.py')]' returned non-zero exit status 1.
+
+correct problems: 0/65
+correct steps: 0/288
+---
+correct problems: 0/65
+correct steps: 0/288
+
+duration: 3.396188974380493 seconds
+
+correct problems: 
+
+[]

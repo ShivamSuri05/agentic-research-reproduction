@@ -1,0 +1,88 @@
+
+
+                                              80
+
+                                              70
+
+                                              60
+
+                                              50
+
+                                              40
+
+                                              30
+
+                                              20
+
+                                              10
+
+                                               0
+
+                                                   numpy scipy itertools math   cmath sympy
+
+                     Figure 4: Python libraries used by problems in SciCode.
+
+
+
+
+                                                                  20
+A.3     SciCode Full Problem Example
+
+A.3.1    Example Main Problem
+
+
+  Main Question
+  1. Generate an array of Chern numbers for the Haldane model on a hexagonal lattice by sweeping
+  the following parameters: the on-site energy to next-nearest-neighbor coupling constant ratio
+===
+ Material Science   Semiconductor Materials (7), Molecular Modeling (6)
+           Table 1: SciCode fields and subfields, with the number of main problems in each.
+
+
+2.2   A Main Problem with Multiple Subproblems
+
+In their everyday workflow, scientists often decompose a complex problem into multiple smaller,
+more manageable parts. They may write relatively independent code for each part and then integrate
+these parts into a complete solution to the main problem. In developing our dataset, we leverage
+
+
+                                                    3
+                 Biology                                             Material         Biology
+                                     Math
+                  10%                                                Science            8%
+                                     18%                                                        Math
+                                                                       17%
+                                                                                                10%
+      Material
+      Science
+        16%
+
+                                                         Chemistry
+                                                           16%
+
+  Chemistry
+    10%
+
+
+                                      Physics
+                                                                                          Physics
+                                       46%
+                                                                                           49%
+
+                           (a)                                                  (b)
+                   Figure 2: Distributions of (a) main problems and (b) subproblems.
+
+
+this natural and intuitive structure and further standardize our dataset by instructing the scientists to
+adhere to the following format.
+
+Main Problem A main problem is a primary task that needs to be addressed. It defines the overall
+objective of the research and guides the direction of the study. The main problem encompasses
+all subproblems, with detailed instructions on required inputs and expected outputs articulated in a
+docstring block. With the main problem defined, scientists have sufficient guidance to solve the task.
+
+Subproblem Decomposition Subproblems focus on questions derived from the main problem.
+They decompose the complex main problem into smaller, more manageable parts, enabling a more
+detailed and systematic investigation. Detailed docstrings for each subproblem describe the required
+input and expected output, ensuring clarity and aiding in accurate code generation. This structured
+decomposition simplifies problem-solving and facilitates a more granular evaluation of the models’

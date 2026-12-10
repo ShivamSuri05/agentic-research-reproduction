@@ -1,0 +1,5 @@
+ls: cannot access '/tmp/work': No such file or directory
+ls: cannot access '/tmp/work/repo': No such file or directory
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/work/repo'

@@ -1,0 +1,17 @@
+correct problems: 2/65
+correct steps: 70/288
+
+duration: 1928.537413597107 seconds
+
+correct problems: 
+
+[8, 74]
+
+problems fully correct: ['8', '74']
+
+e4ec23b852b4ed7631863c8f3830c388  eval_results/GPT-4o_without_background.txt
+total 1976
+drwxr-xr-x 2 shivam shivam    4096 Dec 10 12:47 .
+drwxr-xr-x 6 shivam shivam    4096 Dec 10 13:03 ..
+-rwxrwxrwx 1 shivam shivam 1847172 Nov 23 02:18 SciCode.pdf
+-rw-r--r-- 1 shivam shivam  166529 Dec 10 12:47 paper.txt

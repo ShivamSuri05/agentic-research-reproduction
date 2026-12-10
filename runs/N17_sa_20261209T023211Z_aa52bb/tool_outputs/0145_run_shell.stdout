@@ -1,0 +1,25 @@
+== generate 2,5 ==
+Generating 5 (1 steps) ...
+done 5
+done 2
+ALL DONE
+2.1.py
+5.1.py
+== score ==
+Testing function 5.1 ...
+Error running script tmp_1796787769.4387825/5.1.py: Command '['python', PosixPath('tmp_1796787769.4387825/5.1.py')]' returned non-zero exit status 1.
+
+Testing function 2.1 ...
+Error running script tmp_1796787769.4387825/2.1.py: Command '['python', PosixPath('tmp_1796787769.4387825/2.1.py')]' returned non-zero exit status 1.
+
+correct problems: 0/65
+correct steps: 0/288
+== result ==
+correct problems: 0/65
+correct steps: 0/288
+
+duration: 2.3997440338134766 seconds
+
+correct problems: 
+
+[]

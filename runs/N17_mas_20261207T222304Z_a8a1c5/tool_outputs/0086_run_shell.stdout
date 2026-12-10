@@ -1,0 +1,7 @@
+97:        extra_body: Final = {}
+102:            extra_body["transforms"] = transforms
+104:            extra_body["models"] = models
+106:            extra_body["route"] = route
+107:        mapped_openai_params["extra_body"] = extra_body  # openai client supports `extra_body` param
+189:        extra_body: Final = optional_params.pop("extra_body", {})
+191:        response.update(extra_body)

@@ -1,0 +1,8 @@
+import numpy as np
+
+
+
+# Background: QR factorization is a method to decompose a matrix A into a product of an orthogonal matrix Q and an upper triangular matrix R. 
+...
+1
+=== 74.2 head ===

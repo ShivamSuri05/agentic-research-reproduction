@@ -1,0 +1,11 @@
+STACK numpy 1.26.4 scipy 1.13.1 datasets 2.20.0
+downloaded eval/data/76.3.txt
+repo ready
+=== GENERATION now ===
+gen rc=1
+0
+step files: 0
+=== SCORING ===
+score rc=1
+=== RESULT ===
+cat: eval_results/GPT-4o_without_background.txt: No such file or directory

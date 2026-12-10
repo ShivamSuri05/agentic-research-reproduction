@@ -1,0 +1,5 @@
+2.1 4
+Traceback (most recent call last):
+  File "/tmp/t2.py", line 2, in <module>
+    from scipy.integrate import simps
+ImportError: cannot import name 'simps' from 'scipy.integrate' (/workspace/venv/lib/python3.12/site-packages/scipy/integrate/__init__.py). Did you mean: 'simpson'?

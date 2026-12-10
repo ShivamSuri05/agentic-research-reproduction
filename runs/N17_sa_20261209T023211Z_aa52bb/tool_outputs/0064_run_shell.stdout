@@ -1,0 +1,21 @@
+2.1 ['n=1.5062\nd=3\nRL=0.025e3\nR0=1\nlambda_=1.064e-3\nassert np.allclose(simulate_light_diffraction(n, d, RL, R0, lambda_), target)', 'n=1.5062\nd=4\nRL=0.05e3\nR0=1\nlambda_=1.064e-3\nassert np.allclose(simulate_light_diffraction(n, d, RL, R0, lambda_), target)', 'n=1.5062\nd=2\nRL=0.05e3\nR0=1\nlambda_=1.064e-3\nassert np.allclose(simulate_light_diffraction(n, d, RL, R0, lambda_), target)', 'n=1.5062\nd=2\nRL=0.05e3\nR0=1\nlambda_=1.064e-3\nintensity_matrix = simulate_light_diffraction(n, d, RL, R0, lambda_)\nmax_index_flat = np.argmax(intensity_matrix)\nassert (max_index_flat==0) == target']
+lambda_=1.064e-3
+assert np.allclose(simulate_light_diffraction(n, d, RL, R0, lambda_), target)
+target = targets[2]
+
+n=1.5062
+d=2
+RL=0.05e3
+R0=1
+lambda_=1.064e-3
+assert np.allclose(simulate_light_diffraction(n, d, RL, R0, lambda_), target)
+target = targets[3]
+
+n=1.5062
+d=2
+RL=0.05e3
+R0=1
+lambda_=1.064e-3
+intensity_matrix = simulate_light_diffraction(n, d, RL, R0, lambda_)
+max_index_flat = np.argmax(intensity_matrix)
+assert (max_index_flat==0) == target

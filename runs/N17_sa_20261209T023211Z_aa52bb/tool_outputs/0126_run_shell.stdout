@@ -1,0 +1,5 @@
+aiobotocore 3.10.0 requires python-dateutil<3.0.0,>=2.1, but you have python-dateutil 4.0.0 which is incompatible.
+botocore 1.43.117 requires python-dateutil<3.0.0,>=2.1, but you have python-dateutil 4.0.0 which is incompatible.
+scipy 1.13.1 requires numpy<2.3,>=1.22.4, but you have numpy 2.5.5 which is incompatible.
+2.5.5 1.13.1 2.2.2 3.8.4 5.2.0
+simps ok

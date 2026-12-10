@@ -1,0 +1,44 @@
+/workspace/repo/src/scicode/gen/models.py:4: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating validation split:   0%|          | 0/15 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 15/15 [00:00<00:00, 912.92 examples/s]
+Generating test split:   0%|          | 0/65 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 65/65 [00:00<00:00, 2369.46 examples/s]
+problems to generate: 65
+OK 11 steps=12 generated=12 0s
+OK 74 steps=1 generated=1 4s
+OK 5 steps=1 generated=1 5s
+OK 2 steps=1 generated=1 5s
+OK 8 steps=1 generated=1 3s
+=== dmesg
+[196710.940402] MemoryReclaim (158): drop_caches: 3
+[196991.169462] MemoryReclaim (158): drop_caches: 3
+[197511.427402] MemoryReclaim (158): drop_caches: 3
+[197841.755861] MemoryReclaim (158): drop_caches: 3
+[198031.899042] MemoryReclaim (158): drop_caches: 3
+[198121.939995] MemoryReclaim (158): drop_caches: 3
+[198852.031855] MemoryReclaim (158): drop_caches: 3
+[216835.322241] hv_utils: TimeSync IC version 4.0
+[216852.059955] WSL (157) ERROR: CheckConnection: getaddrinfo() failed: -5
+[217257.788674] MemoryReclaim (158): drop_caches: 3
+[219311.347607] MemoryReclaim (158): drop_caches: 3
+[219984.605699] MemoryReclaim (158): drop_caches: 3
+[220201.757550] MemoryReclaim (158): drop_caches: 3
+[225508.964516] MemoryReclaim (158): drop_caches: 3
+[228509.938591] MemoryReclaim (158): drop_caches: 3
+[229520.260378] MemoryReclaim (158): drop_caches: 3
+[230000.534763] MemoryReclaim (158): drop_caches: 3
+[230070.588710] MemoryReclaim (158): drop_caches: 3
+[231001.366603] MemoryReclaim (158): drop_caches: 3
+[231621.652655] MemoryReclaim (158): drop_caches: 3
+=== free
+               total        used        free      shared  buff/cache   available
+Mem:            7786         579        7104           4         256        7207
+Swap:           2048           0        2048
+=== cgroup

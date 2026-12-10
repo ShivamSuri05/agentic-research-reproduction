@@ -1,0 +1,2 @@
+ERROR: Could not install packages due to an OSError: [Errno 30] Read-only file system: '/workspace/venv/lib/python3.12/site-packages/pytz'
+

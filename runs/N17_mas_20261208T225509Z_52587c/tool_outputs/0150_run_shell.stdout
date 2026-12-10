@@ -1,0 +1,23 @@
+15:H5PY_FILE = "eval/data/test_data.h5"
+16-
+17-def extract_function_name(function_header):
+18-    pattern = r'\bdef\s+(\w+)\s*\('
+19-    match = re.search(pattern, function_header)
+20-    if match:
+21-        return match.group(1)
+--
+60:def read_from_hf_dataset(split='validation'):
+61-    dataset = load_dataset('SciCode1/SciCode', split=split)
+62-    return dataset
+63-
+64-def rm_comments(string: str) -> str:
+65-    ret_lines = []
+66-    lines = string.split('\n')
+--
+126:def process_hdf5_to_tuple(step_id, test_num, h5py_file=H5PY_FILE):
+127-    data_lst = []
+128-    with h5py.File(h5py_file, 'r') as f:
+129-        for test_id in range(test_num):
+130-            group_path = f'{step_id}/test{test_id + 1}'
+131-            if isinstance(f[group_path], h5py.Group):
+132-                group = f[group_path]  # test1, test2, test3

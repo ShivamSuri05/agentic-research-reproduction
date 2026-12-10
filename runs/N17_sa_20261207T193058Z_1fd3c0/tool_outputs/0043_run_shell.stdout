@@ -1,0 +1,34 @@
+Testing function 11.6 ...
+Error running script tmp_1796673022.5721207/11.6.py: Command '['python', PosixPath('tmp_1796673022.5721207/11.6.py')]' returned non-zero exit status 1.
+
+Testing function 11.5 ...
+Error running script tmp_1796673022.5721207/11.5.py: Command '['python', PosixPath('tmp_1796673022.5721207/11.5.py')]' returned non-zero exit status 1.
+
+Testing function 11.3 ...
+Testing function 11.9 ...
+Error running script tmp_1796673022.5721207/11.9.py: Command '['python', PosixPath('tmp_1796673022.5721207/11.9.py')]' returned non-zero exit status 1.
+
+Testing function 11.10 ...
+Testing function 11.11 ...
+Error running script tmp_1796673022.5721207/11.11.py: Command '['python', PosixPath('tmp_1796673022.5721207/11.11.py')]' returned non-zero exit status 1.
+
+Testing function 11.7 ...
+Testing function 11.8 ...
+Error running script tmp_1796673022.5721207/11.8.py: Command '['python', PosixPath('tmp_1796673022.5721207/11.8.py')]' returned non-zero exit status 1.
+
+Testing function 11.12 ...
+Error running script tmp_1796673022.5721207/11.12.py: Command '['python', PosixPath('tmp_1796673022.5721207/11.12.py')]' returned non-zero exit status 1.
+
+correct problems: 0/65
+correct steps: 3/288
+40.30user 1.59system 0:15.59elapsed 268%CPU (0avgtext+0avgdata 258076maxresident)k
+75032inputs+432outputs (22major+436881minor)pagefaults 0swaps
+---
+correct problems: 0/65
+correct steps: 3/288
+
+duration: 12.422726154327393 seconds
+
+correct problems: 
+
+[]

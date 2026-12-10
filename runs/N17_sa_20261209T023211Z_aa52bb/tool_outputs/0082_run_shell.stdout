@@ -1,0 +1,16 @@
+LICENSE
+README.md
+eval
+eval_results
+logs
+pyproject.toml
+src
+tests
+tmp_dbg
+---
+# SciCode 
+
+[**Homepage**](https://scicode-bench.github.io/) | [**Paper**](https://arxiv.org/abs/2407.13168)
+---
+fail [Errno 30] Read-only file system: '/workspace/t.txt'
+/dev/sdd /workspace ext4 rw,nosuid,nodev,relatime,discard,errors=remount-ro,data=ordered,emergency_ro 0 0

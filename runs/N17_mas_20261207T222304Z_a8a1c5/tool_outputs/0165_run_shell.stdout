@@ -1,0 +1,13 @@
+Error running script tmp_1796689744.7336352/42.3.py: Command '['python', PosixPath('tmp_1796689744.7336352/42.3.py')]' returned non-zero exit status 1.
+
+correct problems: 5/65
+correct steps: 8/288
+---
+correct problems: 5/65
+correct steps: 8/288
+
+duration: 28.68887233734131 seconds
+
+correct problems: 
+
+[43, 64, 71, 72, 80]

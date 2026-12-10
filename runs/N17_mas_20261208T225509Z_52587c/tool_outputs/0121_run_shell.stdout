@@ -1,0 +1,6 @@
+calls 288
+Counter({'openai': 288})
+Counter({'openai/gpt-4o-2024-05-13': 288})
+total cost 5.726035
+total tokens 801359
+0

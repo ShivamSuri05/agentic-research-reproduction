@@ -1,0 +1,49 @@
+Sonnet performs best, with a 12.3% pass@1 rate, followed closely by GPT-4o and GPT-4-Turbo
+at 9.2%. GPT-4o, GPT-4-Turbo, and Claude3.5-Sonnet improve most from background content, at
+7.7%. Nonetheless, all models still fall short of satisfactory performance even with the background
+knowledge provided. This reaffirms that SciCode is challenging even when focusing on code
+generation rather than testing the models’ scientific knowledge.
+      3
+    For instance, CodeLlama-7B-Instruct achieves only 0.4% pass@1 in our main setting.
+      4
+    Without background and carrying over generated subproblem solutions. See §2.4 for a more detailed
+discussion.
+
+
+                                                     7
+                                                                          Subproblem               Main Problem
+                                             Model
+                                                                         Pass@1     ∆              Pass@1     ∆
+                                             Proprietary Models
+                                               GPT-4o                        35.4       10.4           9.2   7.7
+                                               GPT-4-Turbo-2024-04-09        33.7       10.8           9.2   7.7
+                                               Claude3.5-Sonnet              35.4        9.4          12.3   7.7
+                                               Claude3-Opus                  26.7        5.2           4.7   3.0
+                                               Claude3-Sonnet                25.7        8.7           4.7   3.0
+                                               Gemini 1.5 Pro                30.6        8.7           7.7   6.2
+                                             Open Models
+                                               Llama-3-70B-Instruct          20.8        6.3           1.5   1.5
+                                               Mixtral-8x22B-Instruct        20.8        4.5           3.1   3.1
+                                               Deepseek-Coder-v2             27.1        5.9           4.6   1.5
+                                               Qwen2-72B-Instruct            22.2        5.2           4.6   3.1
+Table 3: Pass@1 with generated solutions for previous subproblems and scientific background texts
+provided. The ∆ columns show the performance differences compared to the standard setting in
+Table 2, i.e., where background content is not provided.
+
+
+
+                                80
+   Subproblem Pass@1 Rate (%)
+
+
+
+
+                                70
+===
+189:subproblems) for the development split and use the remaining 65 main problems (288 subproblems)
+357:problems is the closest to scientists’ real use case of LMs. Therefore, we dub this the standard setup.
+408:Table 2: Model performance in pass@1 rate on SciCode under the standard setup: without background
+415:Table 2 presents results under the standard setup.4 For the easier subproblem-level evaluation, the
+430:performance differences compared to the standard setup.
+437:trend that differs from the standard setup: Llama-3-70B-Instruct benefits more from the scientific
+439:For the main problem evaluation, the trend remains similar to the standard setup. Claude3.5-

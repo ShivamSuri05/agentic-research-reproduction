@@ -1,0 +1,21 @@
+ERROR: Could not install packages due to an OSError: [Errno 30] Read-only file system: '/workspace/venv/bin/f2py'
+
+3.11.2 1.26.4
+Traceback (most recent call last):
+  File "/workspace/venv/lib/python3.12/site-packages/pandas/__init__.py", line 22, in <module>
+  File "/workspace/venv/lib/python3.12/site-packages/pandas/compat/__init__.py", line 28, in <module>
+  File "/workspace/venv/lib/python3.12/site-packages/pandas/compat/numpy/__init__.py", line 19, in <module>
+ImportError: Please upgrade numpy to >= 2.0.2 to use this pandas version.
+Your numpy version is 1.26.4.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/repo/tmp_dbg/2.1.py", line 57, in <module>
+    from scicode.parse.parse import process_hdf5_to_tuple
+  File "/workspace/repo/src/scicode/parse/parse.py", line 11, in <module>
+    from datasets import load_dataset
+  File "/workspace/venv/lib/python3.12/site-packages/datasets/__init__.py", line 17, in <module>
+  File "/workspace/venv/lib/python3.12/site-packages/datasets/arrow_dataset.py", line 58, in <module>
+  File "/workspace/venv/lib/python3.12/site-packages/pandas/__init__.py", line 27, in <module>
+ImportError: C extension: None not built. If you want to import pandas from the source directory, you may need to run 'python -m pip install -ve . --no-build-isolation -Ceditable-verbose=true' to build the C extensions first.

@@ -1,0 +1,27 @@
+eval/data/test_data.h5
+eval/scripts/__pycache__/gencode.cpython-312.pyc
+src/scicode.egg-info/PKG-INFO
+src/scicode.egg-info/SOURCES.txt
+src/scicode.egg-info/dependency_links.txt
+src/scicode.egg-info/requires.txt
+src/scicode.egg-info/top_level.txt
+src/scicode/__pycache__/__init__.cpython-312.pyc
+src/scicode/compare/__pycache__/__init__.cpython-312.pyc
+src/scicode/compare/__pycache__/cmp.cpython-312.pyc
+src/scicode/gen/__pycache__/__init__.cpython-312.pyc
+src/scicode/gen/__pycache__/models.cpython-312.pyc
+src/scicode/parse/__pycache__/__init__.cpython-312.pyc
+src/scicode/parse/__pycache__/parse.cpython-312.pyc
+src/scicode/utils/__pycache__/log.cpython-312.pyc
+--- all eval/src mtimes
+      1 2025-10-07 eval/inspect_ai/scicode.py
+      1 2025-10-07 eval/scripts/gencode.py
+      1 2025-10-07 eval/scripts/test_generated_code.py
+      1 2025-10-07 src/scicode/__init__.py
+      1 2025-10-07 src/scicode/compare/__init__.py
+      1 2025-10-07 src/scicode/compare/cmp.py
+      1 2025-10-07 src/scicode/gen/__init__.py
+      1 2025-10-07 src/scicode/gen/models.py
+      1 2025-10-07 src/scicode/parse/__init__.py
+      1 2025-10-07 src/scicode/parse/parse.py
+      1 2025-10-07 src/scicode/utils/log.py

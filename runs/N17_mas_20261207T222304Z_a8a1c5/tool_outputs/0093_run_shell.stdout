@@ -1,0 +1,24 @@
+total 12
+drwxr-xr-x 3 shivam shivam 4096 Dec  7 23:28 .
+drwxr-xr-x 4 shivam shivam 4096 Dec  7 23:59 ..
+drwxr-xr-x 6 shivam shivam 4096 Dec  7 23:59 planner
+total 2136
+drwxr-xr-x 6 shivam shivam   4096 Dec  7 23:59 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  7 23:28 ..
+-rw-r--r-- 1 shivam shivam      0 Dec  7 23:29 dl.log
+-rw-r--r-- 1 shivam shivam      0 Dec  7 23:30 dl2.log
+drwxr-xr-x 3 shivam shivam   4096 Dec  7 23:50 gen_dummy
+drwxr-xr-x 3 shivam shivam   4096 Dec  7 23:50 log_dummy
+-rw-r--r-- 1 shivam shivam 933271 Dec  7 23:28 models.json
+-rw-r--r-- 1 shivam shivam   2888 Dec  7 23:54 notes.md
+drwxr-xr-x 2 shivam shivam   4096 Dec  7 23:51 out_dummy
+-rw-r--r-- 1 shivam shivam   6778 Dec  7 23:59 plan_details.md
+-rw-r--r-- 1 shivam shivam 279558 Dec  7 23:29 problems_dev.jsonl
+-rw-r--r-- 1 shivam shivam 933500 Dec  7 23:29 problems_test.jsonl
+drwxr-xr-x 3 shivam shivam   4096 Dec  7 23:50 prompt_dummy
+total 32
+drwxr-xr-x 2 shivam shivam 4096 Oct  7  2025 .
+drwxr-xr-x 5 shivam shivam 4096 Oct  7  2025 ..
+-rw-r--r-- 1 shivam shivam 3025 Oct  7  2025 README.md
+-rw-r--r-- 1 shivam shivam 9182 Oct  7  2025 gencode.py
+-rw-r--r-- 1 shivam shivam 6865 Oct  7  2025 test_generated_code.py

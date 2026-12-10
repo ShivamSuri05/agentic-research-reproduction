@@ -1,0 +1,3 @@
+<class 'datasets.arrow_dataset.Dataset'> 65
+77 12
+['problem_name', 'problem_id', 'problem_description_main', 'problem_background_main', 'problem_io', 'required_dependencies', 'sub_steps', 'general_solution', 'general_tests']

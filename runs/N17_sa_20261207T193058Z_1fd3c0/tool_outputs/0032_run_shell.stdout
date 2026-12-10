@@ -1,0 +1,7 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating validation split:   0%|          | 0/15 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 15/15 [00:00<00:00, 1486.92 examples/s]
+Generating test split:   0%|          | 0/65 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 65/65 [00:00<00:00, 3465.22 examples/s]
+65
+77 12
+dict_keys(['problem_name', 'problem_id', 'problem_description_main', 'problem_background_main', 'problem_io', 'required_dependencies', 'sub_steps', 'general_solution', 'general_tests'])
+291

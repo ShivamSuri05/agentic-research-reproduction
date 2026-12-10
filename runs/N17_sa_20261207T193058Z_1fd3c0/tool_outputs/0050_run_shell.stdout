@@ -1,0 +1,6 @@
+
+Testing function 75.3 ...
+Error running script tmp_1796673285.3828073/75.3.py: Command '['python', PosixPath('tmp_1796673285.3828073/75.3.py')]' returned non-zero exit status 1.
+
+Testing function 24.3 ...
+Error running script tmp_1796673285.3828073/24.3.py: Command '['python', PosixPath('tmp_1796673285.3828073/24.3.py')]' returned non-zero exit status 1.---

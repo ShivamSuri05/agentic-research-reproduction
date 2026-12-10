@@ -1,0 +1,4 @@
+
+         
+{"id":"gen-1796848034-Iz1Di7WC1La1gEaxYqfH","object":"chat.completion","created":1796848034,"model":"openai/gpt-4o-2024-05-13","provider":"Azure","system_fingerprint":"fp_0e7fe4f295","service_tier":"default","choices":[{"index":0,"logprobs":null,"finish_reason":"stop","native_finish_reaso
+keylen=73

@@ -1,0 +1,2 @@
+/workspace/.ssa/scripts/script_0019.py:3:print(repr(os.environ.get('OPENROUTER_API_KEY')))
+done

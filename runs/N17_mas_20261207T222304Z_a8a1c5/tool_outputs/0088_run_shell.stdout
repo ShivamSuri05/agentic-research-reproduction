@@ -1,0 +1,60 @@
+"""
+Support for OpenAI's `/v1/chat/completions` endpoint.
+
+Calls done in OpenAI/openai.py as OpenRouter is openai-compatible.
+
+Docs: https://openrouter.ai/docs/parameters
+"""
+
+from collections.abc import AsyncIterator, Iterator, Mapping
+from enum import Enum
+from typing import TYPE_CHECKING, Final, cast
+
+import httpx
+from pydantic import ConfigDict, TypeAdapter
+
+from litellm.litellm_core_utils.core_helpers import finite_cost
+from litellm.litellm_core_utils.hidden_params import HIDDEN_PARAMS_ATTR, get_hidden_params, set_hidden_params
+from litellm.llms.base_llm.base_model_iterator import BaseModelResponseIterator
+from litellm.llms.base_llm.chat.transformation import BaseLLMException
+from litellm.types.llms.openai import AllMessageValues, ChatCompletionToolParam
+from litellm.types.llms.openrouter import OpenRouterErrorMessage
+from litellm.types.utils import ModelResponse, ModelResponseStream
+
+from ...openai.chat.gpt_transformation import OpenAIGPTConfig
+from ..common_utils import OpenRouterException
+
+if TYPE_CHECKING:
+    from litellm.litellm_core_utils.litellm_logging import Logging as LiteLLMLoggingObj
+    from litellm.litellm_core_utils.tokenizer import Encoding as Tokenizer
+
+_JSON_OBJECT: Final = TypeAdapter(Mapping[str, object], config=ConfigDict(hide_input_in_errors=True))
+
+
+_RESPONSE_CHOICES: Final = TypeAdapter(tuple[Mapping[str, object], ...], config=ConfigDict(hide_input_in_errors=True))
+
+
+def _non_streaming_error(response: Mapping[str, object], headers: httpx.Headers) -> OpenRouterException | None:
+    choices: Final = _RESPONSE_CHOICES.validate_python(response.get("choices") or ())
+    choice: Final = next(
+        (choice for choice in choices if choice.get("finish_reason") == "error" or choice.get("error")), None
+    )
+    if choice is None:
+        return None
+    error: Final = choice.get("error")
+    details: Final[Mapping[str, object]] = _JSON_OBJECT.validate_python(error) if isinstance(error, Mapping) else {}
+    code: Final = details.get("code")
+    message: Final = details.get("message")
+    return OpenRouterException(
+        status_code=code if isinstance(code, int) and 400 <= code < 600 else 502,
+        message=(
+            message
+            if isinstance(message, str) and message
+            else "OpenRouter returned finish_reason 'error': the provider failed during generation"
+        ),
+        headers=headers,
+        body=dict(response),
+    )
+
+
+class CacheControlSupportedModels(str, Enum):

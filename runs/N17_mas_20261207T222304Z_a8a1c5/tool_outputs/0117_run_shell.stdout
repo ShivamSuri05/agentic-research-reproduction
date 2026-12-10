@@ -1,0 +1,94 @@
+import numpy as np
+import scipy as sp
+import scipy.integrate as si
+
+# Background: 
+# A polytropic equation of state (EOS) is a relation between the pressure and density of a fluid or gas. 
+# It is often used in astrophysics to model the behavior of stars and other celestial objects. 
+# The polytropic EOS is given by the formula:
+# P = K * rho^Gamma
+# where P is the pressure, rho is the density, K is a constant (eos_kappa), and Gamma is the adiabatic exponent (eos_Gamma).
+# This relationship allows us to compute the pressure of a gas given its density and the parameters of the EOS.
+
+def eos_press_from_rho(rho, eos_Gamma, eos_kappa):
+    '''This function computes pressure for a polytropic equation of state given the density.
+    Inputs:
+    rho: the density, a float.
+    eos_Gamma: adiabatic exponent of the equation of state, a float
+    eos_kappa: coefficient of the equation of state, a float
+    Outputs:
+    press: pressure corresponding to the given density, a float
+    '''
+    press = eos_kappa * rho**eos_Gamma
+    return press
+
+
+# Background: 
+# A polytropic equation of state (EOS) is a relation between the pressure and density of a fluid or gas. 
+# It is often used in astrophysics to model the behavior of stars and other celestial objects. 
+# The polytropic EOS is given by the formula:
+# P = K * rho^Gamma
+# where P is the pressure, rho is the density, K is a constant (eos_kappa), and Gamma is the adiabatic exponent (eos_Gamma).
+# To find the density given the pressure, we need to rearrange the equation to solve for rho:
+# rho = (P / K)^(1 / Gamma)
+# This relationship allows us to compute the density of a gas given its pressure and the parameters of the EOS.
+
+def eos_rho_from_press(press, eos_Gamma, eos_kappa):
+    '''This function computes density for a polytropic equation of state given the pressure.
+    Inputs:
+    press: pressure, a float
+    eos_Gamma: adiabatic exponent of the equation of state, a float
+    eos_kappa: coefficient of the equation of state, a float
+    Outputs:
+    rho: density corresponding to the given pressure, a float
+    '''
+    rho = (press / eos_kappa)**(1 / eos_Gamma)
+    return rho
+
+
+
+# Background: 
+# The specific internal energy (eps) of a gas can be derived from the polytropic equation of state and the Gamma-law equation of state.
+# The polytropic EOS is given by the formula:
+# P = K * rho^Gamma
+# where P is the pressure, rho is the density, K is a constant (eos_kappa), and Gamma is the adiabatic exponent (eos_Gamma).
+# The specific internal energy (eps) is related to the pressure and density by the Gamma-law EOS:
+# eps = P / ((Gamma - 1) * rho)
+# By substituting the polytropic EOS into the Gamma-law EOS, we can express eps in terms of rho, eos_kappa, and eos_Gamma:
+# eps = (K * rho^Gamma) / ((Gamma - 1) * rho)
+# Simplifying this, we get:
+# eps = K * rho^(Gamma - 1) / (Gamma - 1)
+# This relationship allows us to compute the specific internal energy of a gas given its density and the parameters of the EOS.
+
+def eos_eps_from_rho(rho, eos_Gamma, eos_kappa):
+    '''This function computes specific internal energy for a polytropic equation of state given the density.
+    Inputs:
+    rho: the density, a float.
+    eos_Gamma: adiabatic exponent of the equation of state, a float
+    eos_kappa: coefficient of the equation of state, a float
+    Outputs:
+    eps: the specific internal energy, a float.
+    '''
+    eps = eos_kappa * rho**(eos_Gamma - 1) / (eos_Gamma - 1)
+    return eps
+=== 58.2:
+import numpy as np
+import scipy as sp
+import scipy.integrate as si
+
+# Background: 
+# A polytropic equation of state (EOS) is a relation between the pressure and density of a fluid or gas. 
+# It is often used in astrophysics to model the behavior of stars and other celestial objects. 
+# The polytropic EOS is given by the formula:
+# P = K * rho^Gamma
+# where P is the pressure, rho is the density, K is a constant (eos_kappa), and Gamma is the adiabatic exponent (eos_Gamma).
+# This relationship allows us to compute the pressure of a gas given its density and the parameters of the EOS.
+
+def eos_press_from_rho(rho, eos_Gamma, eos_kappa):
+    '''This function computes pressure for a polytropic equation of state given the density.
+    Inputs:
+    rho: the density, a float.
+    eos_Gamma: adiabatic exponent of the equation of state, a float
+    eos_kappa: coefficient of the equation of state, a float
+    Outputs:
+    press: pressure corresponding to the given density, a float

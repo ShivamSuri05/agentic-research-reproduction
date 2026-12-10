@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scripts/script_0160.py", line 4, in <module>
+    from scicode.parse.parse import read_from_hf_dataset, extract_function_name
+  File "/workspace/repo/src/scicode/parse/parse.py", line 7, in <module>
+    import h5py
+ModuleNotFoundError: No module named 'h5py'

@@ -1,0 +1,5 @@
+Generating validation split:   0%|          | 0/15 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 15/15 [00:00<00:00, 1401.37 examples/s]
+Generating test split:   0%|          | 0/65 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 65/65 [00:00<00:00, 3819.25 examples/s]
+65 65 True
+total steps 291
+[('13', 15), ('12', 14), ('77', 12), ('11', 12), ('71', 9)]

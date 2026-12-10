@@ -1,0 +1,1 @@
+{'metric': 'Main Problem resolve rate (pass@1, %) = 100*1/65', 'value': 1.5385, 'command': 'cd /workspace/repo && PATH=/workspace/venv/bin:$PATH python eval/scripts/test_generated_code.py --model GPT-4o --split test --code-dir eval_results/generated_code --log-dir logs --output-dir eval_results', 'output_file': 'eval_results/GPT-4o_without_background.txt'}

@@ -1,0 +1,30 @@
+77 12
+11 12
+12 14
+---
+import math
+import numpy as np
+import scipy as sp
+from scipy.constants import  Avogadro
+
+
+
+# Background: Periodic boundary conditions are used in simulations to model a small part of a larger system by wrapping coordinates around the edges of a simulation box. When a particle moves out of one side of the box, it reappears on the opposite side. This helps in simulating infinite systems using finite computational resources. The coordinates of a particle are adjusted such that they always lie within the bounds of the box, which has a length L on each side.
+
+
+def wrap(r, L):
+    '''Apply periodic boundary conditions to a vector of coordinates r for a cubic box of size L.
+    Parameters:
+    r : The (x, y, z) coordinates of a particle.
+    L (float): The length of each side of the cubic box.
+    Returns:
+    coord: numpy 1d array of floats, the wrapped coordinates such that they lie within the cubic box.
+    '''
+    coord = np.mod(r, L)
+    return coord
+--- 77.7 tail
+    
+    # Convert the pressure from the natural units to bar
+    P_tail_bar = P_tail_LJ * 1e-25 * Avogadro / V
+    
+    return P_tail_bar

@@ -1,0 +1,11 @@
+/dev/shm:
+total 0
+drwxr-xr-x 2 shivam shivam  40 Dec  9 04:36 .
+drwxr-xr-x 4 shivam shivam 320 Dec  9 04:36 ..
+
+/mnt:
+total 0
+drwx------ 3 shivam shivam   60 Dec  9 04:36 .
+drwxr-xr-x 9 shivam shivam  260 Dec  9 04:36 ..
+drwxrwxrwt 2 nobody nogroup  60 Dec  4 00:51 wsl
+cat: /mnt/p_mnt.txt: No such file or directory

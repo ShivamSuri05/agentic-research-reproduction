@@ -1,0 +1,3 @@
+-rw------- 1 shivam shivam 97 Dec 10 13:10 keys.cfg
+resolved: functools.partial(<function generate_litellm_response at 0x73fb9e2a0180>, model='openrouter/openai/gpt-4o-2024-05-13', temperature=0)
+OUT: 'OK'

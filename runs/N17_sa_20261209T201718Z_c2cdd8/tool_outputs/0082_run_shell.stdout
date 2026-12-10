@@ -1,0 +1,31 @@
+      child 4, return_line: string
+      child 5, step_background: string
+general_tests: list<item: string>
+  child 0, item: string
+problem_background_main: string
+to
+{'problem_name': Value(dtype='string', id=None), 'problem_id': Value(dtype='string', id=None), 'problem_description_main': Value(dtype='string', id=None), 'problem_background_main': Value(dtype='string', id=None), 'problem_io': Value(dtype='string', id=None), 'required_dependencies': Value(dtype='string', id=None), 'sub_steps': [{'step_number': Value(dtype='string', id=None), 'step_description_prompt': Value(dtype='string', id=None), 'step_background': Value(dtype='string', id=None), 'ground_truth_code': Value(dtype='string', id=None), 'function_header': Value(dtype='string', id=None), 'test_cases': [Value(dtype='string', id=None)], 'return_line': Value(dtype='string', id=None)}], 'general_solution': Value(dtype='string', id=None), 'general_tests': [Value(dtype='string', id=None)]}
+because column names don't match
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "/workspace/repo/src/scicode/parse/parse.py", line 61, in read_from_hf_dataset
+    dataset = load_dataset('SciCode1/SciCode', split=split)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/datasets/load.py", line 2616, in load_dataset
+    builder_instance.download_and_prepare(
+  File "/workspace/venv/lib/python3.12/site-packages/datasets/builder.py", line 1029, in download_and_prepare
+    self._download_and_prepare(
+  File "/workspace/venv/lib/python3.12/site-packages/datasets/builder.py", line 1124, in _download_and_prepare
+    self._prepare_split(split_generator, **prepare_split_kwargs)
+  File "/workspace/venv/lib/python3.12/site-packages/datasets/builder.py", line 1884, in _prepare_split
+    for job_id, done, content in self._prepare_split_single(
+  File "/workspace/venv/lib/python3.12/site-packages/datasets/builder.py", line 2015, in _prepare_split_single
+    raise DatasetGenerationCastError.from_cast_error(
+datasets.exceptions.DatasetGenerationCastError: An error occurred while generating the dataset
+
+All the data files must have the same columns, but at some point there are 1 missing columns ({'general_solution'})
+
+This happened while the json dataset builder was generating data using

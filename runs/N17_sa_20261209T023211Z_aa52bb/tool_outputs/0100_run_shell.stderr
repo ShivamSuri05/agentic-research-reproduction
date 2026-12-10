@@ -1,0 +1,2 @@
+cat: /workspace/repo/eval/data/76.3.txt: Input/output error
+/bin/bash: line 1: /workspace/probe.txt: Read-only file system

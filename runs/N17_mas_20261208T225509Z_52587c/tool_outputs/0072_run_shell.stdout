@@ -1,0 +1,6 @@
+shivam         1  0.0  0.0   3592  1500 ?        S    00:08   0:00 /usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N17_mas_20261208T225509Z_52587c /workspace --chdir /workspace /bin/bash -c ps aux | grep -E "[c]url|[g]down" | head -5; cat /workspace/.ssa/scratch/planner/curl_dl.log | tail -5; ls -la /workspace/data/
+shivam         2  0.0  0.0   4764  3488 ?        S    00:08   0:00 /bin/bash -c ps aux | grep -E "[c]url|[g]down" | head -5; cat /workspace/.ssa/scratch/planner/curl_dl.log | tail -5; ls -la /workspace/data/
+total 59540
+drwxr-xr-x 2 shivam shivam     4096 Dec  9 00:06 .
+drwxr-xr-x 7 shivam shivam     4096 Dec  9 00:02 ..
+-rw-r--r-- 1 shivam shivam 60960768 Dec  9 00:06 test_data.h5

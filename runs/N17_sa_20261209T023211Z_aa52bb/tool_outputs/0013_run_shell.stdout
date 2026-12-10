@@ -1,0 +1,201 @@
+SciCode is mainly drawn from the scripts that scientists use in their everyday workflow. Many of
+these have been used in one or more publications, demonstrating their robustness and correctness.
+However, they are primarily for internal use, which means that they are seldomly open-sourced
+and often poorly annotated. Consequently, unlike general-domain coding problems, natural science
+problems have less exposure in most current LMs’ training data. This offers a unique opportunity to
+evaluate the models’ ability to generalize to less familiar contexts. In total, SciCode consists of 80
+main problems, decomposed into 338 subproblems.
+Table 1 lists the subfields SciCode covers along with the number of main problems in each. Each main
+problem has a median of 3 subproblems, with a maximum of 15. We reserve 15 main problems (50
+subproblems) for the development split and use the remaining 65 main problems (288 subproblems)
+as the test data. The 15 main development problems cover all five domains; over half of these have
+less than 4 subproblems each for easier few-shot settings.
+
+Fields              Subfields
+ Mathematics        Numerical linear Algebra (8), Computational Mechanics (5), Computational Finance (1)
+                    Condensed Matter Physics (13), Optics (10), Quantum Information/Computing (6),
+ Physics
+                    Computational Physics (5), Astrophysics (2), Particle Physics (1)
+Chemistry           Quantum Chemistry (5), Computational Chemistry (3)
+ Biology            Ecology (6), Biochemistry (1), Genetics (1)
+ Material Science   Semiconductor Materials (7), Molecular Modeling (6)
+           Table 1: SciCode fields and subfields, with the number of main problems in each.
+
+
+2.2   A Main Problem with Multiple Subproblems
+
+In their everyday workflow, scientists often decompose a complex problem into multiple smaller,
+more manageable parts. They may write relatively independent code for each part and then integrate
+these parts into a complete solution to the main problem. In developing our dataset, we leverage
+
+
+                                                    3
+                 Biology                                             Material         Biology
+                                     Math
+                  10%                                                Science            8%
+                                     18%                                                        Math
+                                                                       17%
+                                                                                                10%
+      Material
+      Science
+        16%
+
+                                                         Chemistry
+                                                           16%
+
+  Chemistry
+    10%
+
+
+                                      Physics
+                                                                                          Physics
+                                       46%
+                                                                                           49%
+
+                           (a)                                                  (b)
+                   Figure 2: Distributions of (a) main problems and (b) subproblems.
+
+
+this natural and intuitive structure and further standardize our dataset by instructing the scientists to
+adhere to the following format.
+
+Main Problem A main problem is a primary task that needs to be addressed. It defines the overall
+objective of the research and guides the direction of the study. The main problem encompasses
+all subproblems, with detailed instructions on required inputs and expected outputs articulated in a
+docstring block. With the main problem defined, scientists have sufficient guidance to solve the task.
+
+Subproblem Decomposition Subproblems focus on questions derived from the main problem.
+They decompose the complex main problem into smaller, more manageable parts, enabling a more
+detailed and systematic investigation. Detailed docstrings for each subproblem describe the required
+input and expected output, ensuring clarity and aiding in accurate code generation. This structured
+decomposition simplifies problem-solving and facilitates a more granular evaluation of the models’
+scientific coding capabilities.
+
+2.3     Data Annotation
+
+This process consists of three main stages:
+       (1) Problem selection: Deciding on question topics related to the research domain (§2.3.1).
+       (2) Evaluation design: Designing both numerical and domain-specific test cases to ensure the
+           problem’s validity (§2.3.2).
+       (3) Problem validation: Iterating on the problems through three rounds of revisions to further
+           enhance question design (§2.3.3).
+We now examine the design choices for each stage.
+
+2.3.1     Problem Selection
+Throughout the research project cycle, various coding needs arise, such as data processing, fitting,
+and plotting. To use SciCode, scientists select the problems that require intense scientific knowledge
+and reasoning to optimally test LM’s science capability. This approach ensures that both the breadth
+and depth of frontier research are addressed. We focus on:
+         • Numerical methods. Analytical forms are usually impossible to achieve for very com-
+           plicated systems. Therefore, scientists must derive numerical models and algorithms that
+           describe physical phenomena [9, 74, 35, 77, 32], chemical reactions [22, 23, 87], biological
+           systems [96, 97, 95, 83, 16, 15, 51, 89], or statistical behaviors[79, 69, 57, 55, 50, 24, 47].
+         • Simulation of systems. In fields of natural science, scientists write code to simulate systems
+           and processes. These simulations are based on theoretical principles and empirical data,
+
+
+                                                     4
+           reflecting deep scientific insights into the system being studied [76, 99, 62, 56, 73, 20, 90,
+           98, 38, 68, 41, 59, 71].
+         • Scientific calculation. During data post-processing and visualization, scientists often
+           perform many transformations based on scientific formulas to get physical observable of
+           interest instead of raw experimental data [10, 88, 30, 39, 40, 67, 5, 31].
+We also include several research problems that are built upon or reproduce methods used in Nobel
+Prize-winning studies to highlight current trends in scientific research: the self-consistent field (SCF)
+method for density functional theory (DFT) calculations [37] (The Nobel Prize in Chemistry 1998),
+the PMNS matrix for neutrino oscillation in matter [54, 61] (The Nobel Prize in Physics 2015),
+the Haldane model for the anomalous quantum Hall effect [26] (The Nobel Prize in Physics 2016),
+optical tweezer [46, 6] simulations for microscopic thermodynamics [50, 24, 47] (The Nobel Prize in
+Physics 2018), and the replica method for spin glasses [79, 69, 57, 55] (The Nobel Prize in Physics
+2021).
+
+2.3.2    Evaluation Design
+
+To facilitate evaluation, we have scientist annotators use only widely adopted and well-documented
+packages such as NumPy, SciPy, and SymPy when writing the solution code for their problems, as
+shown in Figure 4.
+Our test suite involves two key components. (1) Numerical tests list input-output pairs to check
+if the generated code produces the same outputs as ground truth. (2) Domain-specific test cases,
+introduced as an additional stage, evaluate whether model-generated solutions align with scientists’
+practical needs and further ensure the correctness and applicability of each solution within its specific
+field. These tests are extracted from real scientific workflows: scientists must design domain-specific
+test cases to verify code accuracy by reproducing results published in academic papers or matching
+analytical solutions derived from theoretical models. For example, we reproduce the phase transition
+at around kT /J = 2.269 for the 2D square Ising model problem [63], derive the surface plasmon
+mode in a 2D layered electron gas [10, 32], verify the ballistic Brownian motion in optical tweezer
+[46], etc. By doing so, we validate that the code not only functions correctly but also accurately
+represents the underlying scientific problem.
+Overall, the evaluation design aims to balance the fidelity of the scientific problem with the practicality
+of the evaluation process, ensuring that the solutions are both accurate and accessible.
+
+2.3.3    Problem Validation for Quality Control
+
+We conduct three rounds of validation and revision for each problem:
+      (1) In-domain scientist validation. At least two scientists in the same research domain cross-
+          check the question design, solution code, and domain-specific test cases, providing detailed
+          feedback. The scientists who design the workflows iterate on them based on this feedback
+          to ensure the problems are scientifically accurate.
+      (2) Out-of-domain scientist validation. One scientist from a different domain reviews the
+          question design to ensure it is clear and that the information provided is precise and sufficient
+          to solve the problem (e.g., all scientific constants are given). This helps to identify any
+          assumptions that might be unclear to those outside the immediate field of study.
+      (3) GPT-4 validation. GPT-4 assists with the final review round. The previously validated sub-
+          questions are input to GPT-4 to generate code solutions. Scientists perform error analysis
+          for the generated solutions and redesign the numerical test cases if necessary to prevent
+          false positives.Based on the code solutions from GPT-4, the scientist may also revise the
+          entire workflow a third time to addressany potential ambiguity.
+This multi-round validation approach ensures that the problems are scientifically rigorous, clear, and
+unambiguous, facilitating accurate and effective evaluation.
+
+2.4     Various Types of Evaluations
+
+SciCode offers unique opportunities for evaluating LMs across diverse settings, comprehensively
+testing their coding capabilities.
+
+
+                                                     5
+       • Without vs. with scientific background. A subproblem can provide scientific background
+         knowledge to guide LMs in solving the coding task. SciCode’s scientific background for each
+         problem offers two modes of evaluation. (1) When models are evaluated without scientific
+         background, it tests their inherent scientific knowledge and reasoning along with their coding
+         capability. (2) For models not designed to handle scientific problems, background provides
+         the necessary knowledge and reasoning steps to solve the problems, shifting the evaluation’s
+         focus towards the models’ coding and instruction-following capabilities. As we show in
+         the experiments (§3), all models substantially improve performance when background is
+         provided, indicating their lack of knowledge and reasoning capability in these natural science
+         fields.
+       • Gold vs. generated solutions to previous subproblems. Each main problem in SciCode
+         factorizes into multiple subproblems, and solutions to previous problems provide vital
+         information for solving the current one. SciCode enables use of gold or generated solutions
+         to previous subproblems. Gold solutions focus only on the current problem, while generated
+         ones provide a more realistic evaluation setting and are more challenging due to error
+         accumulation.
+       • Main vs. subproblem levels. (1) The LM is considered to have successfully solved the main
+         problem when all subproblem solutions are correct and the integrated solution to the main
+         problem is correct. (2) Alternatively, SciCode can assess at a subproblem level, evaluating a
+         subproblem independently of other subproblems or its main problem.
+Among these setups, evaluation without background carrying over generated solutions to previous
+problems is the closest to scientists’ real use case of LMs. Therefore, we dub this the standard setup.
+Our experiments indicate that this setup is very challenging for even the best models available today:
+Claude3.5-Sonnet, the best performing one, can solve only 4.6% of the main problems.
+To make SciCode useful for evaluating less capable or developing models, we also consider less
+challenging settings in our experiments.
+
+
+
+3     Experiments
+
+Prompts. We evaluate our model using zero-shot prompts. We keep the prompts general and design
+different ones for different evaluation setups only to inform the model about the tasks. We keep
+prompts the same across models and fields, and they contain the model’s main and sub-problem
+instructions and code for previous subproblems. We also instruct the model to recall useful knowledge
+when gold background knowledge is not provided. §A.1 presents an example.
+
+
+3.1   Evaluated Models
+
+Since SciCode is a challenging benchmark, we mainly consider strong language models.3
+       • GPT-4o [65]: An optimized version of GPT-4 [64] by OpenAI with multi-modal capability.
+       • GPT-4-Turbo: A faster and more cost-effective variant of GPT-4 [64]. We use the ‘gpt-4-
+         turbo-2024-04-09’ snapshot.
+       • Claude3.5-Sonnet [4]: The latest model from the Claude 3.5 family from Anthropic.

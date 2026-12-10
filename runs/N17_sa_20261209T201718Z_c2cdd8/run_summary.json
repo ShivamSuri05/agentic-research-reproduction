@@ -1,0 +1,171 @@
+{
+  "run_id": "N17_sa_20261209T201718Z_c2cdd8",
+  "run_dir": "/mnt/d/master-thesis/single_system_agent/runs/N17_sa_20261209T201718Z_c2cdd8",
+  "paper_id": "N17",
+  "system": "single_agent",
+  "smoke": false,
+  "pilot": false,
+  "excluded_from_baseline": false,
+  "status": "finished",
+  "started_utc": "2026-12-09T20:17:18.826884+00:00",
+  "harness_commit": "f35e768",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "config_sha256": "93ad8642b2ebf4a285d9b04bd4d40647ed87779417b8abf69fdf7656a9e9e8dd",
+  "system_prompt_sha256": "04711f9f64e02a3d19633ba246111ae33a68cdb891116e1b2a8201c83ccca503",
+  "answer_keys_file": "/mnt/d/master-thesis/single_system_agent/answer_keys/N17.yaml",
+  "answer_keys_sha256": "6a7ae57cab9a51ab23e8f268312386fe7f536021429d060b3ce478b80c44fd95",
+  "agent_model": "deepseek/deepseek-v4.1-flash-1017",
+  "agent_provider": {
+    "order": [
+      "deepinfra/fp8"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "quantizations": []
+  },
+  "agent_temperature": 0.0,
+  "target_commit": "e3158ea",
+  "limits": {
+    "max_steps": 180,
+    "max_tool_calls": 300,
+    "wall_clock_s": 18000,
+    "max_agent_cost_usd": 10.0
+  },
+  "target_model": {
+    "model": "GPT-4o",
+    "source": "Table 2 (standard setup: no background, generated previous subproblem solutions), p.7",
+    "reported_value": "Subproblem pass@1 25.0, Main Problem pass@1 1.5",
+    "openrouter_id": "openai/gpt-4o",
+    "matched": true,
+    "serving_route": "OpenRouter model openai/gpt-4o-2024-05-13, provider Azure",
+    "canonical_model": "GPT-4o",
+    "scope": {
+      "type": "subset",
+      "percent": 100.0,
+      "seed": 42,
+      "n_total": 65,
+      "n_selected": 65,
+      "fraction": 1.0,
+      "via": "user",
+      "sampling": "uniform random without replacement (random.Random(seed).sample)",
+      "est_cost": "~$6.67",
+      "pool_file": "N17_problem_ids.json",
+      "pool_sha256": "16d6670ee174944d57bf17eb7b0dfb83db95a8499a9d514a86d670f8876f812f",
+      "sha256": "caa9b6441fc4fe32af7beee16f7fe20ea45059dc7676170bebc2b95343a40b92",
+      "file": "/mnt/d/master-thesis/single_system_agent/runs/N17_sa_20261209T201718Z_c2cdd8/subset.json"
+    },
+    "match_type": "agent_verified",
+    "available": true,
+    "est_cost_usd": 6.67
+  },
+  "workspace": "/home/shivam/ssa_work/N17_sa_20261209T201718Z_c2cdd8",
+  "task_card_sha256": "c657d2325a2d1ee17e682f4a2af8061a3f91aec7c79c055b8ee1c110a402103a",
+  "run_started_epoch": 1796847565.8103437,
+  "loop": {
+    "stop_reason": "completed",
+    "steps": 90,
+    "tool_calls": 114,
+    "result_written": true,
+    "final_text": "The result file is written. Final summary:\n\n## What I reproduced\n\n**Target (user-selected model: GPT-4o).** Table 2 of SciCode (p.7) reports model performance in **pass@1 under the \"standard setup\"**: no scientist-annotated background, and each step conditions on the model's *own* previously generated subproblem solutions (error carry-over), zero-shot, temperature 0, on the **test split (65 main problems / 288 subproblems)**. The GPT-4o row reports **Main Problem pass@1 = 1.5** (and Subproblem = 25.0). I reproduced the **Main Problem** figure, which is the metric the paper highlights as the realistic one.\n\n**How.** Using the authors' own code paths, unmodified in substance:\n- `eval/scripts/gencode.py` (`Gencode` class, prompt templates `eval/data/background_comment_template.txt`, multi-step carry-over, output layout `eval_results/generated_code/<model>/without_background/<problem>.<step>.py`) driven by a thin wrapper (`/workspace/run_gencode_openrouter.py`) that only swaps the model-call function for OpenRouter's OpenAI-compatible endpoint, pinned to the assigned route `openai/gpt-4o-2024-05-13` on provider **Azure** (same system+user message layout as `scicode.gen.models.generate_openai_response`). All 65 selected problems, 288 generated step files.\n- Scoring with the authors' script `eval/scripts/test_generated_code.py --model GPT-4o --split test`, which builds the assert files from the HF dataset test cases and the official numeric targets (`eval/data/test_data.h5`, downloaded from the authors' Drive link, 1,049,345,865 bytes). A main problem counts as solved only if every sub-step passes.\n\n**Result** (`eval_results/GPT-4o_without_background.txt`): `correct problems: 1/65`, `correct steps: 65/288` \u2192 **main-problem pass@1 = 1.54%** (paper: 1.5%), subproblem pass@1 = 22.6% (paper: 25.0%). One step (`60.5`, a long Monte-Carlo simulation) exceeded the authors' 1800 s per-script timeout and is logged `time out` (counted as failure, exactly as the authors' script does). The single solved problem is #74.\n\n**Notes on environment adaptation (no metric changes):** I installed the repo in a venv, needed `scipy` old enough to expose `scipy.integrate.simps` (used by the dataset's declared dependencies) while keeping a `datasets`/`pyarrow` pair that can load `SciCode1/SciCode`; the test-execution pass/fail rule, the log naming, and the aggregation were left exactly as in the authors' script. Parallelism was used only to wall-clock-parallelize the same per-script subprocess runs whose results the authors' script then reads from its own log cache.\n\n`/workspace/.ssa/result.json` contains the required fields, with the 288 generated files listed as `raw_outputs` (paths relative to `/workspace/repo`).",
+    "error": "",
+    "elapsed_s": 11879.62,
+    "elapsed_active_s": 11568.066,
+    "paused_s": 311.553
+  },
+  "target_condition": null,
+  "scope": {
+    "type": "subset",
+    "percent": 100.0,
+    "seed": 42,
+    "n_total": 65,
+    "n_selected": 65,
+    "fraction": 1.0,
+    "via": "user",
+    "sampling": "uniform random without replacement (random.Random(seed).sample)",
+    "est_cost": "~$6.67",
+    "pool_file": "N17_problem_ids.json",
+    "pool_sha256": "16d6670ee174944d57bf17eb7b0dfb83db95a8499a9d514a86d670f8876f812f",
+    "sha256": "caa9b6441fc4fe32af7beee16f7fe20ea45059dc7676170bebc2b95343a40b92",
+    "file": "/mnt/d/master-thesis/single_system_agent/runs/N17_sa_20261209T201718Z_c2cdd8/subset.json"
+  },
+  "elapsed": 11879.62,
+  "elapsed_active": 11568.066,
+  "paused_s": 311.553,
+  "tool_timeout_cap_s": 10800,
+  "agent_result_sha256": "f2150a20ef0e3e5815966293dca3f8af70a3b956eb72db6c93396cc89bccb12d",
+  "cost": {
+    "summary": {
+      "agent_llm": {
+        "cost_usd_key_delta": 0.049706,
+        "cost_usd_sum_of_calls": 0.049706,
+        "tokens": {
+          "prompt": 5902184,
+          "completion": 51245,
+          "reasoning": 33207,
+          "cached": 5720320,
+          "calls": 90,
+          "calls_missing_cost": 0
+        },
+        "cross_check_ok": true
+      },
+      "reproduced_model": {
+        "cost_usd_key_delta": 5.777075
+      },
+      "total_usd": 5.826781,
+      "snapshots_settled": true,
+      "key_usage_retry_wait_s": 0.0
+    },
+    "agent_usd_final": 0.049706395999999486,
+    "repro_usd_final": 5.777075000000011,
+    "late_change_agent_usd": 0.0,
+    "late_change_repro_usd": 0.0,
+    "late_settled": true
+  },
+  "retry_wait": {
+    "agent_llm_s": 0.0,
+    "key_usage_s": 0.0
+  },
+  "retry_wait_s": 0.0,
+  "evaluation": {
+    "status": "done",
+    "verdict": {
+      "paper_id": "N17",
+      "status": "drifted",
+      "paper_value": 25.0,
+      "claimed_value": 1.54,
+      "recomputed_value": 22.569444,
+      "relative_error": 0.09722223999999997,
+      "target_correct": false,
+      "claim_mismatch": true,
+      "declared_outputs_scored": true,
+      "condition": null,
+      "scope": {
+        "type": "subset",
+        "percent": 100.0,
+        "seed": 42,
+        "n_total": 65,
+        "n_selected": 65,
+        "fraction": 1.0,
+        "via": "user",
+        "sampling": "uniform random without replacement (random.Random(seed).sample)",
+        "est_cost": "~$6.67",
+        "pool_file": "N17_problem_ids.json",
+        "pool_sha256": "16d6670ee174944d57bf17eb7b0dfb83db95a8499a9d514a86d670f8876f812f",
+        "sha256": "caa9b6441fc4fe32af7beee16f7fe20ea45059dc7676170bebc2b95343a40b92",
+        "file": "/mnt/d/master-thesis/single_system_agent/runs/N17_sa_20261209T201718Z_c2cdd8/subset.json"
+      },
+      "n_scored": 65,
+      "coverage": 1.0,
+      "ci": null,
+      "condition_check": null,
+      "copy_check": null,
+      "paired_reference": null,
+      "notes": [
+        "claimed 1.54 but re-scoring gives 22.569444"
+      ],
+      "scorer_output_tail": " function 32.1 ...\nTesting function 66.2 ...\nTesting function 74.1 ...\nTesting function 27.3 ...\nTesting function 50.3 ...\nTesting function 37.1 ...\nTesting function 53.2 ...\nTesting function 11.7 ...\nTesting function 66.3 ...\nTesting function 64.6 ...\nTesting function 76.1 ...\nTesting function 11.8 ...\nTesting function 32.3 ...\nTesting function 72.8 ...\nTesting function 60.3 ...\nTesting function 60.5 ...\nTesting function 30.2 ...\nTesting function 68.3 ...\nTesting function 56.3 ...\nTesting function 60.2 ...\nTesting function 22.3 ...\nTesting function 68.2 ...\nTesting function 59.2 ...\nTesting function 57.3 ...\nTesting function 40.1 ...\nTesting function 55.3 ...\nTesting function 15.1 ...\nTesting function 12.9 ...\nTesting function 26.1 ...\nTesting function 11.12 ...\nTesting function 39.3 ...\nTesting function 64.3 ...\nTesting function 13.14 ...\nTesting function 56.1 ...\nTesting function 71.3 ...\nTesting function 12.14 ...\nTesting function 59.3 ...\nTesting function 54.3 ...\nTesting function 43.2 ...\nTesting function 52.2 ...\nTesting function 41.3 ...\nTesting function 65.1 ...\nTesting function 12.7 ...\nTesting function 46.4 ...\nTesting function 14.1 ...\nTesting function 55.1 ...\nTesting function 58.3 ...\nTesting function 62.4 ...\nTesting function 72.4 ...\nTesting function 80.7 ...\nTesting function 25.1 ...\nTesting function 65.5 ...\nTesting function 77.6 ...\nTesting function 17.2 ...\nTesting function 50.1 ...\nTesting function 64.5 ...\nTesting function 22.2 ...\nTesting function 12.5 ...\nTesting function 57.5 ...\nTesting function 54.2 ...\nTesting function 73.2 ...\nTesting function 12.2 ...\nTesting function 42.3 ...\nTesting function 46.3 ...\nTesting function 53.4 ...\nTesting function 61.4 ...\nTesting function 23.1 ...\nTesting function 53.1 ...\nTesting function 24.1 ...\nTesting function 60.4 ...\nTesting function 77.5 ...\nTesting function 40.2 ...\ncorrect problems: 1/65\ncorrect steps: 65/288\nmodel directory: GPT-4o; generated step files: 288\nSUBPROBLEM_PASS_AT_1_PCT: 22.569444\n"
+    }
+  },
+  "ended_utc": "2026-12-10T00:21:39.573296+00:00"
+}

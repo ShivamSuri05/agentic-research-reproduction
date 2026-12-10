@@ -1,0 +1,8 @@
+  File "<string>", line 2, in <module>
+  File "/workspace/venv/lib/python3.12/site-packages/datasets/__init__.py", line 17, in <module>
+  File "/workspace/venv/lib/python3.12/site-packages/datasets/arrow_dataset.py", line 81, in <module>
+  File "/workspace/venv/lib/python3.12/site-packages/datasets/arrow_writer.py", line 30, in <module>
+  File "/workspace/venv/lib/python3.12/site-packages/datasets/features/__init__.py", line 27, in <module>
+  File "/workspace/venv/lib/python3.12/site-packages/datasets/features/features.py", line 1258, in <module>
+  File "/workspace/venv/lib/python3.12/site-packages/datasets/features/features.py", line 1296, in Json
+AttributeError: module 'pyarrow' has no attribute 'json_'. Did you mean: 'json'?

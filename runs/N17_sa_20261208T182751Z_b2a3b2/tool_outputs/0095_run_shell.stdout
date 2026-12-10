@@ -1,0 +1,15 @@
+n= 220
+ 150  AssertionError
+  29  ValueError
+  18  NameError
+   5  IndexError
+   4  TIMEOUT
+   3  TypeError
+   3  ZeroDivisionError
+   2  numpy.exceptions.AxisError
+   2  numpy.core._exceptions._ArrayMemoryError
+   2  AttributeError
+   1  OverflowError
+   1  numpy.linalg.LinAlgError
+
+ENV-SUSPECT: 0

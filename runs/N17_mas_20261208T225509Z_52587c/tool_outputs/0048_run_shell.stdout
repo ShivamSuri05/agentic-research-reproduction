@@ -1,0 +1,31 @@
+113:Figure 1: A SciCode main problem is decomposed into multiple smaller and easier subproblems.
+126:reliable automatic evaluation. Figure 1 shows an example.
+187:Table 1 lists the subfields SciCode covers along with the number of main problems in each. Each main
+201:           Table 1: SciCode fields and subfields, with the number of main problems in each.
+235:                   Figure 2: Distributions of (a) main problems and (b) subproblems.
+295:shown in Figure 4.
+408:Table 2: Model performance in pass@1 rate on SciCode under the standard setup: without background
+415:Table 2 presents results under the standard setup.4 For the easier subproblem-level evaluation, the
+426:Providing gold scientific background knowledge. Table 3 presents results when background
+468:Table 3: Pass@1 with generated solutions for previous subproblems and scientific background texts
+470:Table 2, i.e., where background content is not provided.
+497:Figure 3: Subproblem pass@1 rate when conditioning on various numbers of previous subproblems
+502:With gold subproblem solutions. Figure 3 plots the subproblem pass@1 rates conditioning on
+1100:                                  Table 4: Prompt w/o Background
+1134:                             Table 5: Prompt w/ Scientists’ Background
+1167:                     Figure 4: Python libraries used by problems in SciCode.
+1207:                     Figure 5: SciCode Example General Problem and Dependencies
+1237:                                   Figure 6: SciCode Example Subproblem 1
+1302:               Table 6: Background Augmented by Scientists for Subproblem 1
+1334:                             Figure 7: SciCode Example Subproblem 2
+1360:               Table 7: Background Augmented by Scientists for Subproblem 2
+1396:                                    Figure 8: SciCode Example Subproblem 3
+1403:For complementary plots Figure 9, we can see that these phase diagrams are similar to the one in the
+1485:       Figure 9: Complementary Figures of Domain Specific Test Cases
+---
+
+  0%|          | 0.00/1.05G [00:00<?, ?B/s]
+  0%|          | 524k/1.05G [00:01<34:09, 512kB/s]total 520
+drwxr-xr-x 2 shivam shivam   4096 Dec  9 00:02 .
+drwxr-xr-x 3 shivam shivam   4096 Dec  9 00:02 ..
+-rw------- 1 shivam shivam 524288 Dec  9 00:02 test_data.h5t5rdzymv.part

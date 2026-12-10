@@ -1,0 +1,6 @@
+  import google.generativeai as genai
+finished 77: 12 steps, 0 failures
+finished 11: 12 steps, 0 failures
+82
+   82 /workspace/logs_gen/usage.jsonl
+   82 total

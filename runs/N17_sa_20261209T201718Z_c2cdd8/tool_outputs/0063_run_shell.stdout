@@ -1,0 +1,10 @@
+total 3288
+drwxr-xr-x 7 shivam shivam    4096 Dec  9 21:27 .
+drwxr-xr-x 9 shivam shivam     260 Dec  9 21:35 ..
+drwxr-xr-x 3 shivam shivam    4096 Dec  9 21:25 .ssa
+drwxr-xr-x 2 shivam shivam    4096 Dec  9 21:35 dl
+-rw-r--r-- 1 shivam shivam 2397294 Dec  9 21:22 get-pip.py
+-rw-r--r-- 1 shivam shivam  941827 Dec  9 21:22 or_models.json
+drwxr-xr-x 2 shivam shivam    4096 Dec  9 21:17 paper
+drwxr-xr-x 6 shivam shivam    4096 Dec  9 21:17 repo
+drwxr-xr-x 6 shivam shivam    4096 Dec  9 21:26 venv

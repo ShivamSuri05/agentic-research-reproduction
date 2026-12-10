@@ -1,0 +1,18 @@
+/tmp/dbg.sh: line 25: /usr/bin/which: Input/output error
+/workspace/venv/bin/python 2.2.6 1.13.1
+done 2
+ALL DONE
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== run temp script ==
+  Ie[i, j] = np.abs(simps(simps(integrand, r), theta))**2
+Traceback (most recent call last):
+  File "/tmp/w/repo/tmp_dbg/2.1.py", line 76, in <module>
+    assert np.allclose(simulate_light_diffraction(n, d, RL, R0, lambda_), target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pylibs/numpy/_core/numeric.py", line 2329, in allclose
+    res = all(isclose(a, b, rtol=rtol, atol=atol, equal_nan=equal_nan))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pylibs/numpy/_core/numeric.py", line 2447, in isclose
+    result = (less_equal(abs(x-y), atol + rtol * abs(y))
+                             ~^~
+ValueError: operands could not be broadcast together with shapes (51,51) (61,51) 

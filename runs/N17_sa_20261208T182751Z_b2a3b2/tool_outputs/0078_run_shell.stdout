@@ -1,0 +1,6 @@
+written 288
+288
+rc=0
+    assert np.allclose(make_IC(n_x), target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

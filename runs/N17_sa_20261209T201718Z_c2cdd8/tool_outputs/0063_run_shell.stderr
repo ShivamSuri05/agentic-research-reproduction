@@ -1,0 +1,16 @@
+<string>:2: FutureWarning: 
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving 
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+  File "/workspace/venv/lib/python3.12/site-packages/litellm/__init__.py", line 2532, in __getattr__
+    return resolve_lazy_attribute(__name__, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/litellm/_lazy_imports.py", line 156, in resolve_lazy_attribute
+    raise AttributeError(f"module {module_name!r} has no attribute {name!r}")
+AttributeError: module 'litellm' has no attribute '__version__'

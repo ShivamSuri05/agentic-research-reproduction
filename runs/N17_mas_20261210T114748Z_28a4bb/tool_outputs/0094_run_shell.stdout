@@ -1,0 +1,18 @@
+3
+shivam         1  0.0  0.0   3592  1500 ?        S    13:17   0:00 /usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N17_mas_20261210T114748Z_28a4bb /workspace --chdir /workspace /bin/bash -c cd /workspace/repo && ps aux | grep -c gencode; ps aux | grep gencode | head -5; echo ---; ls eval_results/generated_code/gpt-4o-2024-05-13/without_background | sort; echo ---; ls -la eval_results/prompt/gpt-4o-2024-05-13/without_background 2>/dev/null | tail -5
+shivam         2  0.0  0.0   4764  3572 ?        S    13:17   0:00 /bin/bash -c cd /workspace/repo && ps aux | grep -c gencode; ps aux | grep gencode | head -5; echo ---; ls eval_results/generated_code/gpt-4o-2024-05-13/without_background | sort; echo ---; ls -la eval_results/prompt/gpt-4o-2024-05-13/without_background 2>/dev/null | tail -5
+shivam         6  0.0  0.0   4100  2100 ?        S    13:17   0:00 grep gencode
+---
+77.1.py
+77.2.py
+77.3.py
+77.4.py
+77.5.py
+77.6.py
+77.7.py
+---
+-rw-r--r-- 1 shivam shivam  6474 Dec 10 13:12 77.4.txt
+-rw-r--r-- 1 shivam shivam  8850 Dec 10 13:12 77.5.txt
+-rw-r--r-- 1 shivam shivam 11190 Dec 10 13:13 77.6.txt
+-rw-r--r-- 1 shivam shivam 13489 Dec 10 13:13 77.7.txt
+-rw-r--r-- 1 shivam shivam 15760 Dec 10 13:13 77.8.txt

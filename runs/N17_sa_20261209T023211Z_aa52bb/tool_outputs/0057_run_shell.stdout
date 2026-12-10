@@ -1,0 +1,12 @@
+# code 1.6
+class Maxwell:
+    """ The base class for evolution of Maxwell's equations.
+    """
+
+...
+class Block:
+    def __init__(self, length, basis_size, operator_dict):
+        self.length = length
+---
+338 ['1.1', '10.1', '10.10', '10.11', '10.2', '10.3', '10.4', '10.5', '10.6', '10.7']
+['1.1', '2.1', '3.1', '4.1', '5.1']

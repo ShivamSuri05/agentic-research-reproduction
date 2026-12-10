@@ -1,0 +1,53 @@
+65 import numpy as np
+6 import itertools
+3 import math
+3 import scipy as sp
+2 from scipy.constants import  Avogadro
+2 from scipy.integrate import simps
+2 import scipy
+2 from math import *
+2 import numpy.linalg as la
+2 from scipy import integrate, optimize
+1 import scipy.linalg
+1 from scipy import integrate
+1 from scipy import optimize
+1 from numpy import zeros, linspace, exp, sqrt
+1 from numpy.fft import fft2, ifft2, fftshift, ifftshift
+1 from scipy import linalg, sparse
+1 import sympy as sp
+1 from scipy.integrate import solve_ivp
+1 from functools import partial
+1 from scipy.optimize import root_scalar
+1 from scipy import special
+1 import copy
+1 from scipy import signal
+1 from scipy.constants import epsilon_0, c
+1 import cmath
+1 from math import pi, sin, cos, sqrt
+1 from scipy.integrate import quad
+1 from scipy.optimize import newton
+1 from math import exp
+1 from scipy.integrate import solve_bvp
+1 import scipy.interpolate as interpolate
+1 import random
+1 from collections import Counter
+1 from scipy.interpolate import interp1d
+1 from numpy.fft import fft, fftfreq
+1 from numpy.fft import fft2, ifft2, fftshift, rfft2, irfft2, fftfreq, rfftfreq
+1 from scipy.signal import find_peaks, peak_widths
+1 import scipy.integrate as si
+1 from cmath import exp
+1 from scipy.linalg import block_diag
+1 from scipy.optimize import minimize
+1 from scipy.linalg import expm
+1 from scipy.sparse import kron, identity
+1 from scipy.sparse.linalg import eigsh  # Lanczos routine from ARPACK
+1 from scipy import sparse
+1 from scipy.sparse.linalg import spsolve
+1 from scipy.linalg import sqrtm
+1 import os
+1 import time
+1 from mpl_toolkits.mplot3d import Axes3D
+1 import pickle
+1 from scipy.optimize import fminbound
+1 from scipy.linalg import logm

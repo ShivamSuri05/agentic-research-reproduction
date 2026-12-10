@@ -1,0 +1,4 @@
+ls: cannot access 'venv/lib/python3.12/site-packages/pytz': No such file or directory
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+OSError: [Errno 30] Read-only file system: '/workspace/venv/test_write'

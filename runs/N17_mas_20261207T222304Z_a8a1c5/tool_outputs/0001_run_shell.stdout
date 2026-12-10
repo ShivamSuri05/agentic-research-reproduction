@@ -1,0 +1,24 @@
+total 12
+drwxr-xr-x 4 shivam shivam 4096 Dec  7 23:23 .
+drwxr-xr-x 9 shivam shivam  260 Dec  7 23:25 ..
+drwxr-xr-x 2 shivam shivam 4096 Dec  7 23:23 paper
+drwxr-xr-x 6 shivam shivam 4096 Dec  7 23:23 repo
+---
+total 1976
+drwxr-xr-x 2 shivam shivam    4096 Dec  7 23:23 .
+drwxr-xr-x 4 shivam shivam    4096 Dec  7 23:23 ..
+-rwxrwxrwx 1 shivam shivam 1847172 Nov 23 02:18 SciCode.pdf
+-rw-r--r-- 1 shivam shivam  166529 Dec  7 23:23 paper.txt
+---
+total 60
+drwxr-xr-x 6 shivam shivam  4096 Dec  7 23:23 .
+drwxr-xr-x 4 shivam shivam  4096 Dec  7 23:23 ..
+drwxr-xr-x 3 shivam shivam  4096 Oct  7  2025 .github
+-rw-r--r-- 1 shivam shivam  3663 Oct  7  2025 .gitignore
+-rw-r--r-- 1 shivam shivam   606 Oct  7  2025 .pre-commit-config.yaml
+-rw-r--r-- 1 shivam shivam 11357 Oct  7  2025 LICENSE
+-rw-r--r-- 1 shivam shivam  8287 Oct  7  2025 README.md
+drwxr-xr-x 5 shivam shivam  4096 Oct  7  2025 eval
+-rw-r--r-- 1 shivam shivam  3373 Oct  7  2025 pyproject.toml
+drwxr-xr-x 3 shivam shivam  4096 Oct  7  2025 src
+drwxr-xr-x 3 shivam shivam  4096 Oct  7  2025 tests

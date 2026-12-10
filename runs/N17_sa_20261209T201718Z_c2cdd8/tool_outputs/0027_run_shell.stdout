@@ -1,0 +1,32 @@
+45:                                                     4.6% of the problems in the most realistic setting. We believe that SciCode demonstrates
+159:performing model in our experiments, can solve only 4.6% of the main problems, while other strong
+160:models, such as Claude3-Opus and GPT-4o, solve only 1.5%. Similarly, the best open source model
+161:under test, Deepseek-Coder-v2, can only solve 3.1% of the problems. The other open-source LLMs
+165:improvements. However, even with background, the best model can solve only 12.3% of the main
+214:                  10%                                                Science            8%
+215:                                     18%                                                        Math
+216:                                                                       17%
+217:                                                                                                10%
+220:        16%
+223:                                                           16%
+226:    10%
+231:                                       46%
+232:                                                                                           49%
+359:Claude3.5-Sonnet, the best performing one, can solve only 4.6% of the main problems.
+408:Table 2: Model performance in pass@1 rate on SciCode under the standard setup: without background
+416:state-of-the-art models we test solve 14%-26% of the subproblems. Among them, Claude3.5-Sonnet
+417:achieves the best performance, with a 26.0% pass@1 rate. However, all models perform much worse
+419:best in this setting, but with only a 4.6% pass@1 rate.
+433:GPT-4o perform the best, both with a 35.4% pass@1 rate. GPT-4-Turbo benefits the most from the
+434:provided scientific background and reasoning with an increase of 10.8 %. Open models improve
+440:Sonnet performs best, with a 12.3% pass@1 rate, followed closely by GPT-4o and GPT-4-Turbo
+441:at 9.2%. GPT-4o, GPT-4-Turbo, and Claude3.5-Sonnet improve most from background content, at
+442:7.7%. Nonetheless, all models still fall short of satisfactory performance even with the background
+446:    For instance, CodeLlama-7B-Instruct achieves only 0.4% pass@1 in our main setting.
+455:                                                                         Pass@1     ∆              Pass@1     ∆
+468:Table 3: Pass@1 with generated solutions for previous subproblems and scientific background texts
+475:   Subproblem Pass@1 Rate (%)
+497:Figure 3: Subproblem pass@1 rate when conditioning on various numbers of previous subproblems
+502:With gold subproblem solutions. Figure 3 plots the subproblem pass@1 rates conditioning on
+523:and generalist models with code adapation [12] such as CodeLlama [75], CodeQwen [8], and
+1142:                        % of Main Problems

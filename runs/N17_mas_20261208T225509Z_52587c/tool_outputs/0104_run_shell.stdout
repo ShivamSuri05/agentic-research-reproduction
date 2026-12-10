@@ -1,0 +1,7 @@
+started
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+finished 77: 12 steps, 0 failures
+finished 11: 12 steps, 0 failures
+82

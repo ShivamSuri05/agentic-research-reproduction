@@ -1,0 +1,20 @@
+/tmp/save.sh: line 5: /usr/bin/sleep: Input/output error
+/tmp/save.sh: line 4: /workspace/.ssa/_p: Input/output error
+/tmp/save.sh: line 5: /usr/bin/sleep: Input/output error
+/tmp/save.sh: line 4: /workspace/.ssa/_p: Input/output error
+/tmp/save.sh: line 5: /usr/bin/sleep: Input/output error
+/tmp/save.sh: line 4: /workspace/.ssa/_p: Input/output error
+/tmp/save.sh: line 5: /usr/bin/sleep: Input/output error
+/tmp/save.sh: line 4: /workspace/.ssa/_p: Input/output error
+/tmp/save.sh: line 5: /usr/bin/sleep: Input/output error
+/tmp/save.sh: line 4: /workspace/.ssa/_p: Input/output error
+/tmp/save.sh: line 5: /usr/bin/sleep: Input/output error
+/tmp/save.sh: line 4: /workspace/.ssa/_p: Input/output error
+/tmp/save.sh: line 5: /usr/bin/sleep: Input/output error
+/tmp/save.sh: line 4: /workspace/.ssa/_p: Input/output error
+/tmp/save.sh: line 5: /usr/bin/sleep: Input/output error
+/tmp/save.sh: line 4: /workspace/.ssa/_p: Input/output error
+/tmp/save.sh: line 5: /usr/bin/sleep: Input/output error
+WS_OK=0
+/tmp/save.sh: line 7: grep: command not found
+STILL_READONLY

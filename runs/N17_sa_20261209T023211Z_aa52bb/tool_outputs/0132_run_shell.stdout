@@ -1,0 +1,12 @@
+/dev/shm:
+total 4
+drwxr-xr-x 2 shivam shivam  60 Dec  9 04:36 .
+drwxr-xr-x 4 shivam shivam 320 Dec  9 04:36 ..
+-rw-r--r-- 1 shivam shivam  12 Dec  9 04:36 p_shm.txt
+
+/mnt:
+total 4
+drwx------ 3 shivam shivam   80 Dec  9 04:36 .
+drwxr-xr-x 9 shivam shivam  260 Dec  9 04:36 ..
+-rw-r--r-- 1 shivam shivam   12 Dec  9 04:36 p_mnt.txt
+drwxrwxrwt 2 nobody nogroup  60 Dec  4 00:51 wsl

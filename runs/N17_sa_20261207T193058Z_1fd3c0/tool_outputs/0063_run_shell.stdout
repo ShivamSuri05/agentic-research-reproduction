@@ -1,0 +1,13 @@
+Testing function 40.2 ...
+correct problems: 2/65
+correct steps: 71/288
+total 252
+drwxr-xr-x 4 shivam shivam   4096 Dec  7 22:21 .
+drwxr-xr-x 8 shivam shivam   4096 Dec  7 22:21 ..
+-rw-r--r-- 1 shivam shivam  17869 Dec  7 22:20 GPT-4o_generated_code_manifest.txt
+-rw-r--r-- 1 shivam shivam   8036 Dec  7 22:21 GPT-4o_scoring_final.log
+-rw-r--r-- 1 shivam shivam 198300 Dec  7 20:54 GPT-4o_usage.jsonl
+-rw-r--r-- 1 shivam shivam   2394 Dec  7 22:21 GPT-4o_without_background.json
+-rw-r--r-- 1 shivam shivam    113 Dec  7 22:21 GPT-4o_without_background.txt
+drwxr-xr-x 3 shivam shivam   4096 Dec  7 20:50 generated_code
+drwxr-xr-x 3 shivam shivam   4096 Dec  7 20:50 prompt

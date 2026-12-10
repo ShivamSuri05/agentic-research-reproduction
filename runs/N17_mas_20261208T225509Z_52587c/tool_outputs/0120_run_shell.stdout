@@ -1,0 +1,53 @@
+    ecp = []
+    n_accp = 0
+    
+    # Function to calculate the total energy of the system
+    def total_energy(positions):
+        E_total = 0.0
+        for i in range(N):
+            E_total += E_i(positions[i], positions, sigma, epsilon, L, r_c)
+        return E_total / 2  # Each pair interaction is counted twice
+    
+    # Equilibration phase
+    for step in range(n_eq):
+        for i in range(N):
+            # Propose a random move
+            old_pos = positions[i].copy()
+            new_pos = old_pos + np.random.uniform(-move_magnitude, move_magnitude, 3)
+            new_pos = wrap(new_pos, L)
+            
+            # Calculate energy change
+            delta_E = E_i(new_pos, positions, sigma, epsilon, L, r_c) - E_i(old_pos, positions, sigma, epsilon, L, r_c)
+            
+            # Metropolis criterion
+            if delta_E < 0 or np.random.rand() < np.exp(-beta * delta_E):
+                positions[i] = new_pos
+                n_accp += 1
+    
+    # Production phase
+    for step in range(n_prod):
+        for i in range(N):
+            # Propose a random move
+            old_pos = positions[i].copy()
+            new_pos = old_pos + np.random.uniform(-move_magnitude, move_magnitude, 3)
+            new_pos = wrap(new_pos, L)
+            
+            # Calculate energy change
+            delta_E = E_i(new_pos, positions, sigma, epsilon, L, r_c) - E_i(old_pos, positions, sigma, epsilon, L, r_c)
+            
+            # Metropolis criterion
+            if delta_E < 0 or np.random.rand() < np.exp(-beta * delta_E):
+                positions[i] = new_pos
+                n_accp += 1
+        
+        # Record the total energy of the system
+        E.append(total_energy(positions))
+        
+        # Perform Widom test particle insertion
+        if step % insertion_freq == 0:
+            ecp.append(Widom_insertion(positions, sigma, epsilon, L, r_c, T))
+    
+    # Calculate acceptance ratio
+    accp_ratio = n_accp / (N * (n_eq + n_prod))
+    
+    return E, ecp, n_accp, accp_ratio

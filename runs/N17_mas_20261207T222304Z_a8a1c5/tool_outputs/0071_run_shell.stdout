@@ -1,0 +1,5 @@
+3 <class 'numpy.ndarray'> [0.5 3.8 0.3]
+particle_position = np.array([10.5, -1.2, 20.3])
+box_length = 5.0
+# Applying the wrap function
+assert np.allclose(wrap(particle_position, box_length), target)

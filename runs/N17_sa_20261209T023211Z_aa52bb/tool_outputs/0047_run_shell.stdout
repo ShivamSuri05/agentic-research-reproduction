@@ -1,0 +1,15 @@
+total 129000
+drwxr-xr-x 2 shivam shivam      4096 Dec  9 03:51 .
+drwxr-xr-x 7 shivam shivam      4096 Dec  9 03:50 ..
+-rw-r--r-- 1 shivam shivam         0 Dec  9 03:51 dl.log
+-rw-r--r-- 1 shivam shivam 132087808 Dec  9 03:51 test_data.h5
+HTTP/2 302 
+content-type: text/plain; charset=utf-8
+content-length: 1018
+location: https://us.aws.cdn.hf.co/xet-bridge-us/6ae9703c9ffc1eecec946503/e821fed325623c1ecaaf96536712560a8ab7885e37caed8c03ce5b51252b7189?response-content-disposition=inline%3B+filename*%3DUTF-8%27%27test_data.h5%3B+filename%3D%22test_data.h5%22%3B&user_id=public&X-Xet-Cas-Uid=public&xip=jqK8HmC7mNY&Expires=1796789490&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNmFlOTcwM2M5ZmZjMWVlY2VjOTQ2NTAzL2U4MjFmZWQzMjU2MjNjMWVjYWFmOTY1MzY3MTI1NjBhOGFiNzg4NWUzN2NhZWQ4YzAzY2U1YjUxMjUyYjcxODlcXD9yZXNwb25zZS1jb250ZW50LWRpc3Bvc2l0aW9uPWlubGluZSUzQitmaWxlbmFtZSUyQSUzRFVURi04JTI3JTI3dGVzdF9kYXRhLmg1JTNCK2ZpbGVuYW1lJTNEJTIydGVzdF9kYXRhLmg1JTIyJTNCJnVzZXJfaWQ9cHVibGljJlgtWGV0LUNhcy1VaWQ9cHVibGljJnhpcD1qcUs4SG1DN21OWSIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiRXBvY2hUaW1lIjoxNzk2Nzg5NDkwfX19XX0_&Signature=MEUCIQD3Qc9rXnkZOObGmM%7EqzhsX2fy3HH7ltTM4Ezo8CNyGVAIgQrLZyqMjbMZTdXPhln2SF7S5dwhs4Pi-qUZXx28pomo_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256
+date: Wed, 09 Dec 2026 03:11:30 GMT
+x-powered-by: huggingface-moon
+x-request-id: Root=1-6b18c6e2-6072d6df7cd9a6ec07c92c24
+ratelimit: "resolvers";r=2999;t=14
+ratelimit-policy: "fixed window";"resolvers";q=3000;w=300
+cross-origin-opener-policy: same-origin

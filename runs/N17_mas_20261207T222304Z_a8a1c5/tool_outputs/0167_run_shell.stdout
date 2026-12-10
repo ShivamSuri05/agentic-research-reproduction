@@ -1,0 +1,20 @@
+13:def eos_press_from_rho(rho, eos_Gamma, eos_kappa):
+36:def eos_rho_from_press(press, eos_Gamma, eos_kappa):
+63:def eos_eps_from_rho(rho, eos_Gamma, eos_kappa):
+---
+pass
+---
+def eos_eps_from_press(press, eos_Gamma, eos_kappa):
+    '''This function computes specific internal energy for a polytropic equation of state given the pressure.
+    Inputs:
+    press: the pressure, a float.
+    eos_Gamma: adiabatic exponent of the equation of state, a float
+    eos_kappa: coefficient of the equation of state, a float
+    Outputs:
+    eps: the specific internal energy, a float.
+    '''
+---TEST---
+press = 10
+eos_Gamma = 15
+eos_kappa = 20
+assert np.allclose(eos_rho_from_press(press, eos_Gamma, eos_kappa), target)

@@ -1,0 +1,25 @@
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+/tmp/final.sh: line 6: /workspace/.ssa/_p: Read-only file system
+WS_OK=0
+/dev/sdd /workspace ext4 rw,nosuid,nodev,relatime,discard,errors=remount-ro,data=ordered,emergency_ro 0 0
+ABORT: workspace read-only

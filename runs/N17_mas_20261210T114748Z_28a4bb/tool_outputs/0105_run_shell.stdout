@@ -1,0 +1,14 @@
+---
+pid 1
+State:	S (sleeping)
+Threads:	1
+pid 2
+State:	S (sleeping)
+Threads:	1
+---
+total 928
+-rw-r--r-- 1 shivam shivam  6321 Dec 10 13:20 21.3.txt
+-rw-r--r-- 1 shivam shivam 36357 Dec 10 13:20 13.12.txt
+-rw-r--r-- 1 shivam shivam  2688 Dec 10 13:20 22.1.txt
+-rw-r--r-- 1 shivam shivam  4107 Dec 10 13:20 21.2.txt
+Thu Dec 10 13:23:39 CET 2026

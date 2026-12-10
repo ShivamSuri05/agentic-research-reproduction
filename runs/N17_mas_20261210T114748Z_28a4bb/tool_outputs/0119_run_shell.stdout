@@ -1,0 +1,30 @@
+        for i in range(N):
+            # Propose a random move
+            old_pos = positions[i].copy()
+            new_pos = old_pos + np.random.uniform(-move_magnitude, move_magnitude, 3)
+            new_pos = wrap(new_pos, L)
+            
+            # Calculate the energy change
+            delta_E = 0.0
+            for j in range(N):
+                if i != j:
+                    delta_E += E_ij(new_pos, positions[j], sigma, epsilon, L, r_c) - E_ij(old_pos, positions[j], sigma, epsilon, L, r_c)
+            
+            # Metropolis criterion
+            if delta_E < 0 or np.random.rand() < np.exp(-beta * delta_E):
+                positions[i] = new_pos
+                E += delta_E
+                n_accp += 1
+        
+        # Record the energy
+        E_array.append(E)
+        
+        # Perform Widom insertion
+        if step % insertion_freq == 0:
+            Boltz = Widom_insertion(positions, sigma, epsilon, L, r_c, T)
+            ecp.append(Boltz)
+    
+    # Calculate acceptance ratio
+    accp_ratio = n_accp / (N * (n_eq + n_prod))
+    
+    return E_array, ecp, n_accp, accp_ratio

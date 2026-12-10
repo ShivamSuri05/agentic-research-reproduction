@@ -1,0 +1,6 @@
+result.json OK, keys: ['schema_version', 'paper_id', 'target', 'reproduced', 'raw_outputs', 'scoring_command']
+value 1.5384615384615383
+--- shard step sums ---
+65
+--- logs consistency ---
+problems 65 steps 288 passing 65 solved ['74']

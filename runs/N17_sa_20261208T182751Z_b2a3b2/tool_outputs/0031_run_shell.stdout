@@ -1,0 +1,10 @@
+datasets           5.2.0
+h5py               3.16.0
+numpy              2.5.5
+openai             3.66.0
+scipy              1.18.1
+sympy              1.14.0
+total 1024764
+drwxr-xr-x 2 shivam shivam       4096 Dec  8 19:37 .
+drwxr-xr-x 7 shivam shivam       4096 Dec  8 19:34 ..
+-rw------- 1 shivam shivam 1049345865 Jul 12  2024 test_data.h5

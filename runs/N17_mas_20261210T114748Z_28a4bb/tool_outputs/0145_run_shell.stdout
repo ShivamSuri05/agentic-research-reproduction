@@ -1,0 +1,12 @@
+total 36
+drwxr-xr-x 3 shivam shivam 4096 2026-12-10 13:17:59.882831454 +0100 .
+drwxr-xr-x 5 shivam shivam 4096 2025-10-07 03:22:38.000000000 +0200 ..
+-rw-r--r-- 1 shivam shivam 3025 2025-10-07 03:22:38.000000000 +0200 README.md
+drwxr-xr-x 2 shivam shivam 4096 2026-12-10 13:17:59.888975771 +0100 __pycache__
+-rw-r--r-- 1 shivam shivam 9182 2025-10-07 03:22:38.000000000 +0200 gencode.py
+-rw-r--r-- 1 shivam shivam 6865 2025-10-07 03:22:38.000000000 +0200 test_generated_code.py
+=== md5 ===
+5ab50e73dda5a690fc4b86bb5321d941  eval/scripts/test_generated_code.py
+43eb8cfd1ffea4a8ad4f86821c2a7a53  eval/scripts/gencode.py
+237926cb952fa9881e1cb2bf4c1800be  src/scicode/gen/models.py
+7b9d0162f65ca4825dde4a5e7a0b644c  src/scicode/parse/parse.py

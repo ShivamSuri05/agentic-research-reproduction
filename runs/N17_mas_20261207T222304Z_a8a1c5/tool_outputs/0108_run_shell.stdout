@@ -1,0 +1,35 @@
+ERR 11
+Traceback (most recent call last):
+  File "/workspace/venv/lib/python3.12/site-packages/config/__init__.py", line 198, in __getitem__
+    result = config._evaluated(data[key])
+                               ~~~~^^^^^
+KeyError: 'OPENAI_KEY'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/.ssa/scratch/coder/run_gencode.py", line 118, in work
+    gc.generate_response_with_steps(problem, i + 1, steps, "gpt-4o",
+  File "/workspace/repo/eval/scripts/gencode.py", line 99, in generate_response_with_steps
+    response_from_llm = model_fct(prompt)
+                        ^^^^^^^^^^^^^^^^^
+  File "/workspace/repo/src/scicode/gen/models.py", line 48, in generate_openai_response
+    key: str = get_config()["OPENAI_KEY"]  # type: ignore
+               ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/config/__init__.py", line 771, in __getitem__
+    result = self._data[key]
+             ~~~~~~~~~~^^^^^
+  File "/workspace/venv/lib/python3.12/site-packages/config/__init__.py", line 200, in __getitem__
+    raise KeyNotFoundError('not found in configuration: %s' % key)
+config.KeyNotFoundError: not found in configuration: OPENAI_KEY
+
+OK 11 steps=12 generated=12 54s
+OK 11 steps=12 generated=12 0s
+OK 74 steps=1 generated=1 4s
+OK 5 steps=1 generated=1 5s
+OK 2 steps=1 generated=1 5s
+OK 8 steps=1 generated=1 3s
+=== procs
+0
+11.1.py 11.10.py 11.11.py 11.12.py 11.2.py 11.3.py 11.4.py 11.5.py 11.6.py 11.7.py 11.8.py 11.9.py 12.1.py 13.1.py 2.1.py 5.1.py 74.1.py 77.1.py 77.2.py 8.1.py 
+20 /workspace/.ssa/scratch/coder/raw_responses.jsonl

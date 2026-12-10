@@ -1,0 +1,141 @@
+J. Hoover, D. E. Badawy, D. Soergel, D. Vnukov, M. Miecnikowski, J. Simsa, P. Kumar,
+T. Sellam, D. Vlasic, S. Daruki, N. Shabat, J. Zhang, G. Su, J. Zhang, J. Liu, Y. Sun, E. Palmer,
+A. Ghaffarkhah, X. Xiong, V. Cotruta, M. Fink, L. Dixon, A. Sreevatsa, A. Goedeckemeyer,
+A. Dimitriev, M. Jafari, R. Crocker, N. FitzGerald, A. Kumar, S. Ghemawat, I. Philips, F. Liu,
+Y. Liang, R. Sterneck, A. Repina, M. Wu, L. Knight, M. Georgiev, H. Lee, H. Askham, A. Chak-
+ladar, A. Louis, C. Crous, H. Cate, D. Petrova, M. Quinn, D. Owusu-Afriyie, A. Singhal,
+N. Wei, S. Kim, D. Vincent, M. Nasr, C. A. Choquette-Choo, R. Tojo, S. Lu, D. de Las Casas,
+Y. Cheng, T. Bolukbasi, K. Lee, S. Fatehi, R. Ananthanarayanan, M. Patel, C. Kaed, J. Li,
+S. R. Belle, Z. Chen, J. Konzelmann, S. Põder, R. Garg, V. Koverkathu, A. Brown, C. Dyer,
+R. Liu, A. Nova, J. Xu, A. Walton, A. Parrish, M. Epstein, S. McCarthy, S. Petrov, D. Hassabis,
+K. Kavukcuoglu, J. Dean, and O. Vinyals. Gemini 1.5: Unlocking multimodal understanding
+across millions of tokens of context, 2024.
+
+
+                                           17
+ [86] Q. Team. Introducing qwen2, June 2024.
+ [87] A. V. Tkachenko and S. Maslov. Onset of natural selection in populations of autocatalytic
+      heteropolymers. The Journal of chemical physics, 149(13), 2018.
+ [88] S. Vig, A. Kogar, M. Mitrano, A. Husain, L. Venema, M. Rak, V. Mishra, P. Johnson, G. Gu,
+      E. Fradkin, et al. Measurement of the dynamic charge response of materials using low-energy,
+      momentum-resolved electron energy-loss spectroscopy (m-eels). SciPost Physics, 3(4):026,
+      2017.
+ [89] V. Volterra. Variations and fluctuations of the number of individuals in animal species living
+      together. ICES Journal of Marine Science, 3(1):3–51, 1928.
+ [90] L. K. Wagner. Correlations and effective interactions from first principles using quantum monte
+      carlo. Handbook of Materials Modeling: Methods: Theory and Modeling, pages 417–433,
+      2020.
+ [91] A. Wang, A. Singh, J. Michael, F. Hill, O. Levy, and S. Bowman. GLUE: A multi-task
+      benchmark and analysis platform for natural language understanding. In Proceedings of the
+      2018 EMNLP Workshop BlackboxNLP: Analyzing and Interpreting Neural Networks for NLP,
+      2018.
+ [92] X. Wang, Z. Hu, P. Lu, Y. Zhu, J. Zhang, S. Subramaniam, A. R. Loomba, S. Zhang, Y. Sun,
+      and W. Wang. Scibench: Evaluating college-level scientific problem-solving abilities of large
+      language models, 2024.
+ [93] X. Wang, Z. Wang, J. Liu, Y. Chen, L. Yuan, H. Peng, and H. Ji. Mint: Evaluating llms in
+      multi-turn interaction with tools and language feedback. ArXiv preprint, abs/2309.10691,
+      2023.
+ [94] Y. Wang, W. Wang, S. Joty, and S. C. H. Hoi. Codet5: Identifier-aware unified pre-trained
+      encoder-decoder models for code understanding and generation, 2021.
+ [95] Z. Wang, Y. Fu, A. Goyal, and S. Maslov. Emergent ecological advantage of sequential
+      metabolic strategies in complex microbial communities. Manuscript unsubmitted, jun 2024.
+ [96] Z. Wang, A. Goyal, V. Dubinkina, A. B. George, T. Wang, Y. Fridman, and S. Maslov.
+      Complementary resource preferences spontaneously emerge in diauxic microbial communities.
+      Nature communications, 12(1):6661, 2021.
+ [97] Z. Wang, A. Goyal, and S. Maslov. The ecological consequences of microbial metabolic
+      strategies in fluctuating environments. bioRxiv, pages 2023–07, 2023.
+ [98] W. A. Wheeler, S. Pathak, K. G. Kleiner, S. Yuan, J. N. Rodrigues, C. Lorsung, K. Krongchon,
+      Y. Chang, Y. Zhou, B. Busemeyer, et al. Pyqmc: An all-python real-space quantum monte
+      carlo module in pyscf. The Journal of Chemical Physics, 158(11), 2023.
+ [99] B. Widom. Some Topics in the Theory of Fluids. The Journal of Chemical Physics,
+      39(11):2808–2812, 12 1963.
+[100] P. Yin, B. Deng, E. Chen, B. Vasilescu, and G. Neubig. Learning to mine aligned code and
+      natural language pairs from stack overflow. In International Conference on Mining Software
+      Repositories, MSR, pages 476–486. ACM, 2018.
+[101] P. Yin, W.-D. Li, K. Xiao, A. Rao, Y. Wen, K. Shi, J. Howland, P. Bailey, M. Catasta,
+      H. Michalewski, A. Polozov, and C. Sutton. Natural language to code generation in interactive
+      data science notebooks, 2022.
+[102] Q. Zhu, D. Guo, Z. Shao, D. Yang, P. Wang, R. Xu, Y. Wu, Y. Li, H. Gao, S. Ma, et al.
+      Deepseek-coder-v2: Breaking the barrier of closed-source models in code intelligence. arXiv
+      preprint arXiv:2406.11931, 2024.
+
+
+
+
+                                                18
+A     Appendix
+A.1   Prompt
+
+ PROBLEM DESCRIPTION:
+ You will be provided with problem steps along with background knowledge necessary for solving
+ the problem. Your task will be to develop a Python solution focused on the next step of the problem-
+ solving process.
+
+ PROBLEM STEPS AND FUNCTION CODE:
+ Here, you’ll find the Python code for the initial steps of the problem-solving process. This code is
+ integral to building the solution.
+ {problem_steps_str}
+
+ NEXT STEP - PROBLEM STEP AND FUNCTION HEADER:
+ This part will describe the next step in the problem-solving process. A function header will be
+ provided, and your task is to develop the Python code for this next step based on the provided
+ description and function header.
+ {next_step_str}
+
+ DEPENDENCIES:
+ Use only the following dependencies in your solution. Do not include these dependencies at the
+ beginning of your code.
+ {dependencies}
+
+ RESPONSE GUIDELINES:
+ 1. Start with the scientific background required for the next step, formatted as a comment.
+ 2. Then write the complete and executable Python program for the next step in a single block.
+ 3. Your response should focus exclusively on implementing the solution for the next step, adhering
+ closely to the specified function header and the context provided by the initial steps.
+ 4. DO NOT include previous function code, example usage or test code in your response.
+ 5. Ensure your response is in the format of “‘python“‘ and includes the necessary background as a
+ comment at the top.
+ Example:
+ Background: [Here, insert the necessary scientific knowledge required for the next step.]
+ [Insert the Python code here based on the provided function header and dependencies.]
+                                  Table 4: Prompt w/o Background
+
+
+
+
+                                                19
+ PROBLEM DESCRIPTION:
+ You will be provided with problem steps along with background knowledge necessary for solving
+ the problem. Your task will be to develop a Python solution focused on the next step of the problem-
+ solving process.
+
+ PROBLEM STEPS AND FUNCTION CODE:
+ Here, you’ll find the Python code for the initial steps of the problem-solving process. This code is
+ integral to building the solution.
+ {problem_steps_str}
+
+ NEXT STEP - PROBLEM STEP AND FUNCTION HEADER:
+ This part will describe the next step in the problem-solving process. A function header will be
+ provided, and your task is to develop the Python code for this next step based on the provided
+ description and function header.
+ {next_step_str}
+
+ DEPENDENCIES:
+ Use only the following dependencies in your solution. Do not include these dependencies at the
+ beginning of your code.
+ {dependencies}
+
+ RESPONSE GUIDELINES:
+ 1. Write the complete and executable Python program for the next step in a single block.
+ 2. Your response should focus exclusively on implementing the solution for the next step, adhering
+ closely to the specified function header and the context provided by the initial steps.
+ 3. DO NOT include previous function code, example usage or test code in your response.
+ 4. Ensure your response is in the format of “‘python“‘ and includes the necessary background as a
+ comment at the top.
+                             Table 5: Prompt w/ Scientists’ Background
+
+
+A.2   Python libraries used in SciCode.
+
+                                             100
+

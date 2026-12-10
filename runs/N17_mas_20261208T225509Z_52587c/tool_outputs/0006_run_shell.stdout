@@ -1,0 +1,43 @@
+44:                                                     evaluation. Claude3.5-Sonnet, the best-performing model among those tested, can solve only
+45:                                                     4.6% of the problems in the most realistic setting. We believe that SciCode demonstrates
+157:We use SciCode to evaluate state-of-the-art proprietary and open models. Results show that SciCode
+158:is a very challenging benchmark: in the most realist evaluation setup, Claude3.5-Sonnet, the best-
+159:performing model in our experiments, can solve only 4.6% of the main problems, while other strong
+161:under test, Deepseek-Coder-v2, can only solve 3.1% of the problems. The other open-source LLMs
+256:       (1) Problem selection: Deciding on question topics related to the research domain (§2.3.1).
+257:       (2) Evaluation design: Designing both numerical and domain-specific test cases to ensure the
+258:           problem’s validity (§2.3.2).
+260:           enhance question design (§2.3.3).
+263:2.3.1     Problem Selection
+291:2.3.2    Evaluation Design
+310:2.3.3    Problem Validation for Quality Control
+329:2.4     Various Types of Evaluations
+359:Claude3.5-Sonnet, the best performing one, can solve only 4.6% of the main problems.
+365:3     Experiments
+374:3.1   Evaluated Models
+380:       • Claude3.5-Sonnet [4]: The latest model from the Claude 3.5 family from Anthropic.
+399:                           Claude3.5-Sonnet              26.0        4.6
+404:                           Llama-3-70B-Chat              14.6        0.0
+406:                           Deepseek-Coder-v2             21.2        3.1
+413:3.2       Main Results
+416:state-of-the-art models we test solve 14%-26% of the subproblems. Among them, Claude3.5-Sonnet
+418:on the more realistic and challenging main problem evaluation. Claude3.5-Sonnet still performs the
+419:best in this setting, but with only a 4.6% pass@1 rate.
+424:3.3       Additional Results with Other Evaluation Settings
+432:when given scientific background knowledge. For the subproblem evaluation, Claude3.5-Sonnet and
+439:For the main problem evaluation, the trend remains similar to the standard setup. Claude3.5-
+441:at 9.2%. GPT-4o, GPT-4-Turbo, and Claude3.5-Sonnet improve most from background content, at
+458:                                               GPT-4-Turbo-2024-04-09        33.7       10.8           9.2   7.7
+459:                                               Claude3.5-Sonnet              35.4        9.4          12.3   7.7
+460:                                               Claude3-Opus                  26.7        5.2           4.7   3.0
+461:                                               Claude3-Sonnet                25.7        8.7           4.7   3.0
+465:                                               Mixtral-8x22B-Instruct        20.8        4.5           3.1   3.1
+466:                                               Deepseek-Coder-v2             27.1        5.9           4.6   1.5
+467:                                               Qwen2-72B-Instruct            22.2        5.2           4.6   3.1
+494:                                                        GPT-4o          GPT-4-Turbo                Claude3.5-Sonnet
+566: [4] Anthropic.         Introducing the next generation               of    claude    3.5,    2024.
+1175:A.3.1    Example Main Problem
+1210:A.3.2    Example Subproblems
+1339:Society of Japan 74.6 (2005): 1674-1677.
+1399:A.3.3     Example Domain Specific Test Cases
+1431:                                  (a) delta = 2π/30, a = 1.0, t1 = 4.0, t2 = 1.0, N = 40

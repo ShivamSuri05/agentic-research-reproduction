@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/workspace/.ssa/scratch/retest/60.5.py", line 292, in <module>
+    targets = process_hdf5_to_tuple('60.5', 2)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/repo/src/scicode/parse/parse.py", line 128, in process_hdf5_to_tuple
+    with h5py.File(h5py_file, 'r') as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.venv/lib/python3.12/site-packages/h5py/_hl/files.py", line 555, in __init__
+    fid = make_fid(name, mode, userblock_size, fapl, fcpl, swmr=swmr)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.venv/lib/python3.12/site-packages/h5py/_hl/files.py", line 232, in make_fid
+    fid = h5f.open(name, flags, fapl=fapl)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "h5py/_objects.pyx", line 54, in h5py._objects.with_phil.wrapper
+  File "h5py/_objects.pyx", line 55, in h5py._objects.with_phil.wrapper
+  File "h5py/h5f.pyx", line 106, in h5py.h5f.open
+FileNotFoundError: [Errno 2] Unable to synchronously open file (unable to open file: name = 'eval/data/test_data.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)
+
+real	0m1.592s
+user	0m2.637s
+sys	0m0.148s

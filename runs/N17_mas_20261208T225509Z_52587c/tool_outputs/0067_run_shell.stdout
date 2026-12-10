@@ -1,0 +1,58 @@
+total 59540
+drwxr-xr-x 2 shivam shivam     4096 Dec  9 00:06 .
+drwxr-xr-x 7 shivam shivam     4096 Dec  9 00:02 ..
+-rw-r--r-- 1 shivam shivam 60960768 Dec  9 00:06 test_data.h5
+53
+from cmath import exp
+from collections import Counter
+from functools import partial
+from math import *
+from math import exp
+from math import pi, sin, cos, sqrt
+from mpl_toolkits.mplot3d import Axes3D
+from numpy import zeros, linspace, exp, sqrt
+from numpy.fft import fft, fftfreq
+from numpy.fft import fft2, ifft2, fftshift, ifftshift
+from numpy.fft import fft2, ifft2, fftshift, rfft2, irfft2, fftfreq, rfftfreq
+from scipy import integrate
+from scipy import integrate, optimize
+from scipy import linalg, sparse
+from scipy import optimize
+from scipy import signal
+from scipy import sparse
+from scipy import special
+from scipy.constants import  Avogadro
+from scipy.constants import epsilon_0, c
+from scipy.integrate import quad
+from scipy.integrate import simps
+from scipy.integrate import solve_bvp
+from scipy.integrate import solve_ivp
+from scipy.interpolate import interp1d
+from scipy.linalg import block_diag
+from scipy.linalg import expm
+from scipy.linalg import logm
+from scipy.linalg import sqrtm
+from scipy.optimize import fminbound
+from scipy.optimize import minimize
+from scipy.optimize import newton
+from scipy.optimize import root_scalar
+from scipy.signal import find_peaks, peak_widths
+from scipy.sparse import kron, identity
+from scipy.sparse.linalg import eigsh  # Lanczos routine from ARPACK
+from scipy.sparse.linalg import spsolve
+import cmath
+import copy
+import itertools
+import math
+import numpy as np
+import numpy.linalg as la
+import os
+import pickle
+import random
+import scipy
+import scipy as sp
+import scipy.integrate as si
+import scipy.interpolate as interpolate
+import scipy.linalg
+import sympy as sp
+import time

@@ -1,0 +1,20 @@
+-rw-r--r-- 1 shivam shivam  3196 Dec  9 21:46 34.2.py
+-rw-r--r-- 1 shivam shivam  1492 Dec  9 21:46 35.1.py
+-rw-r--r-- 1 shivam shivam  1129 Dec  9 21:45 5.1.py
+-rw-r--r-- 1 shivam shivam  2009 Dec  9 21:45 8.1.py
+-rw-r--r-- 1 shivam shivam  2146 Dec  9 21:45 9.1.py
+more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating validation split:   0%|          | 0/15 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 15/15 [00:00<00:00, 692.15 examples/s]
+Generating test split:   0%|          | 0/65 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 65/65 [00:00<00:00, 3067.67 examples/s]
+running 65 problems, 291 sub-steps
+[1/65] problem 2 done (8s)
+[2/65] problem 5 done (8s)
+[3/65] problem 8 done (8s)
+[4/65] problem 9 done (8s)
+[5/65] problem 11 done (49s)
+3

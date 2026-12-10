@@ -1,0 +1,4 @@
+verdict counts: {'pass': 70, 'fail': 217, 'time out': 1} total 288
+subproblem pass@1 = 70/288 = 24.305556 %
+main problem pass@1 = 2/65 = 3.076923 %
+candidate json valid

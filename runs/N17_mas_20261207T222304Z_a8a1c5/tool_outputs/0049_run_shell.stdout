@@ -1,0 +1,11 @@
+77 Berendsen_thermostat 12 3
+11 GADC_entanglement 12 3
+12 Schrodinger_DFT_with_SCF 14 3
+13 Maxwell_Equation_Solver 15 3
+68 helium_atom_dmc 8 3
+69 LEG_Dyson_equation_semi_infinite 8 3
+71 GADC_rev_coherent_info 9 3
+72 ising_model 9 4
+73 Xray_conversion_II 9 3
+--- test case counts ---
+[(0, 3), (1, 7), (2, 1), (3, 237), (4, 29), (5, 6), (6, 7), (7, 1)]

@@ -1,0 +1,26 @@
+=== files modified after repo snapshot (13:03) ===
+2026-12-10 13:05 ./src/scicode.egg-info/PKG-INFO
+2026-12-10 13:05 ./src/scicode.egg-info/SOURCES.txt
+2026-12-10 13:05 ./src/scicode.egg-info/dependency_links.txt
+2026-12-10 13:05 ./src/scicode.egg-info/requires.txt
+2026-12-10 13:05 ./src/scicode.egg-info/top_level.txt
+2026-12-10 13:05 ./src/scicode/__pycache__/__init__.cpython-312.pyc
+2026-12-10 13:05 ./src/scicode/parse/__pycache__/__init__.cpython-312.pyc
+2026-12-10 13:05 ./src/scicode/parse/__pycache__/parse.cpython-312.pyc
+2026-12-10 13:07 ./eval/data/test_data.h5
+2026-12-10 13:08 ./src/scicode/gen/__pycache__/__init__.cpython-312.pyc
+2026-12-10 13:08 ./src/scicode/gen/__pycache__/models.cpython-312.pyc
+2026-12-10 13:08 ./src/scicode/utils/__pycache__/log.cpython-312.pyc
+2026-12-10 13:10 ./keys.cfg
+2026-12-10 13:17 ./eval/scripts/__pycache__/gencode.cpython-312.pyc
+2026-12-10 13:28 ./src/scicode/compare/__pycache__/__init__.cpython-312.pyc
+2026-12-10 13:28 ./src/scicode/compare/__pycache__/cmp.cpython-312.pyc
+=== eval/ and src/ mtimes ===
+2026-12-10 13:05 src/scicode/parse/__pycache__/parse.cpython-312.pyc
+2026-12-10 13:07 eval/data/test_data.h5
+2026-12-10 13:08 src/scicode/gen/__pycache__/__init__.cpython-312.pyc
+2026-12-10 13:08 src/scicode/gen/__pycache__/models.cpython-312.pyc
+2026-12-10 13:08 src/scicode/utils/__pycache__/log.cpython-312.pyc
+2026-12-10 13:17 eval/scripts/__pycache__/gencode.cpython-312.pyc
+2026-12-10 13:28 src/scicode/compare/__pycache__/__init__.cpython-312.pyc
+2026-12-10 13:28 src/scicode/compare/__pycache__/cmp.cpython-312.pyc

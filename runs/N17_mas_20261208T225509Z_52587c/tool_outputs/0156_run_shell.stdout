@@ -1,0 +1,72 @@
+         capability. (2) For models not designed to handle scientific problems, background provides
+         the necessary knowledge and reasoning steps to solve the problems, shifting the evaluation’s
+         focus towards the models’ coding and instruction-following capabilities. As we show in
+         the experiments (§3), all models substantially improve performance when background is
+         provided, indicating their lack of knowledge and reasoning capability in these natural science
+         fields.
+       • Gold vs. generated solutions to previous subproblems. Each main problem in SciCode
+         factorizes into multiple subproblems, and solutions to previous problems provide vital
+         information for solving the current one. SciCode enables use of gold or generated solutions
+         to previous subproblems. Gold solutions focus only on the current problem, while generated
+         ones provide a more realistic evaluation setting and are more challenging due to error
+         accumulation.
+       • Main vs. subproblem levels. (1) The LM is considered to have successfully solved the main
+         problem when all subproblem solutions are correct and the integrated solution to the main
+         problem is correct. (2) Alternatively, SciCode can assess at a subproblem level, evaluating a
+         subproblem independently of other subproblems or its main problem.
+Among these setups, evaluation without background carrying over generated solutions to previous
+problems is the closest to scientists’ real use case of LMs. Therefore, we dub this the standard setup.
+Our experiments indicate that this setup is very challenging for even the best models available today:
+Claude3.5-Sonnet, the best performing one, can solve only 4.6% of the main problems.
+To make SciCode useful for evaluating less capable or developing models, we also consider less
+challenging settings in our experiments.
+
+
+
+3     Experiments
+
+Prompts. We evaluate our model using zero-shot prompts. We keep the prompts general and design
+different ones for different evaluation setups only to inform the model about the tasks. We keep
+prompts the same across models and fields, and they contain the model’s main and sub-problem
+instructions and code for previous subproblems. We also instruct the model to recall useful knowledge
+when gold background knowledge is not provided. §A.1 presents an example.
+
+
+3.1   Evaluated Models
+
+Since SciCode is a challenging benchmark, we mainly consider strong language models.3
+       • GPT-4o [65]: An optimized version of GPT-4 [64] by OpenAI with multi-modal capability.
+       • GPT-4-Turbo: A faster and more cost-effective variant of GPT-4 [64]. We use the ‘gpt-4-
+         turbo-2024-04-09’ snapshot.
+       • Claude3.5-Sonnet [4]: The latest model from the Claude 3.5 family from Anthropic.
+=== metric def ===
+42:                                                     challenging main problems, and it offers optional descriptions specifying useful scientific
+68:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Main Problem                                                          Subproblem 2
+113:Figure 1: A SciCode main problem is decomposed into multiple smaller and easier subproblems.
+121:SciCode contains 80 main problems, each decomposed into multiple subproblems, totaling 338.
+124:then integrate them into a complete solution for the main problem. For every main problem and
+159:performing model in our experiments, can solve only 4.6% of the main problems, while other strong
+186:main problems, decomposed into 338 subproblems.
+187:Table 1 lists the subfields SciCode covers along with the number of main problems in each. Each main
+188:problem has a median of 3 subproblems, with a maximum of 15. We reserve 15 main problems (50
+189:subproblems) for the development split and use the remaining 65 main problems (288 subproblems)
+201:           Table 1: SciCode fields and subfields, with the number of main problems in each.
+204:2.2   A Main Problem with Multiple Subproblems
+208:these parts into a complete solution to the main problem. In developing our dataset, we leverage
+235:                   Figure 2: Distributions of (a) main problems and (b) subproblems.
+241:Main Problem A main problem is a primary task that needs to be addressed. It defines the overall
+242:objective of the research and guides the direction of the study. The main problem encompasses
+244:docstring block. With the main problem defined, scientists have sufficient guidance to solve the task.
+246:Subproblem Decomposition Subproblems focus on questions derived from the main problem.
+247:They decompose the complex main problem into smaller, more manageable parts, enabling a more
+346:       • Gold vs. generated solutions to previous subproblems. Each main problem in SciCode
+355:         subproblem independently of other subproblems or its main problem.
+359:Claude3.5-Sonnet, the best performing one, can solve only 4.6% of the main problems.
+377:       • GPT-4o [65]: An optimized version of GPT-4 [64] by OpenAI with multi-modal capability.
+395:                         Models                     Subproblem   Main Problem
+415:Table 2 presents results under the standard setup.4 For the easier subproblem-level evaluation, the
+418:on the more realistic and challenging main problem evaluation. Claude3.5-Sonnet still performs the
+422:in solving any main problem despite being able to solve a number of sub-problems correctly.
+431:All models substantially improve performance for both subproblem and main problem evaluations
+439:For the main problem evaluation, the trend remains similar to the standard setup. Claude3.5-
+453:                                                                          Subproblem               Main Problem

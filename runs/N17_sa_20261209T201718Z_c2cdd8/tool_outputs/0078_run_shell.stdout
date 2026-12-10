@@ -1,0 +1,7 @@
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+datasets 5.2.0 requires pyarrow>=24.0.0, but you have pyarrow 16.1.0 which is incompatible.
+    class Json:
+  File "/workspace/venv/lib/python3.12/site-packages/datasets/features/features.py", line 1296, in Json
+    pa_type: ClassVar[Any] = pa.json_()
+                             ^^^^^^^^
+AttributeError: module 'pyarrow' has no attribute 'json_'. Did you mean: 'json'?

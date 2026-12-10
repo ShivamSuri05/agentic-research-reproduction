@@ -1,0 +1,11 @@
+logs/GPT-4o/without_background/60.5.txt
+===
+Error running script tmp_1796908172.241493/60.4.py: Command '['python', PosixPath('tmp_1796908172.241493/60.4.py')]' returned non-zero exit status 1.
+Error running script tmp_1796908172.241493/77.5.py: Command '['python', PosixPath('tmp_1796908172.241493/77.5.py')]' returned non-zero exit status 1.
+Error running script tmp_1796908172.241493/40.2.py: Command '['python', PosixPath('tmp_1796908172.241493/40.2.py')]' returned non-zero exit status 1.
+===
+-rw-r--r-- 1 shivam shivam 2374 Dec 10 14:41 eval_results/GPT-4o_without_background.json
+-rw-r--r-- 1 shivam shivam  111 Dec 10 14:41 eval_results/GPT-4o_without_background.txt
+eval_results/generated_code
+eval_results/generated_code/GPT-4o
+eval_results/generated_code/GPT-4o/without_background

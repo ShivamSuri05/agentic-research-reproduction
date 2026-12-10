@@ -1,0 +1,9 @@
+1 1.1 3
+rc 1
+
+Traceback (most recent call last):
+  File "/tmp/gold_test.py", line 44, in <module>
+    A = np.diag(diagonal) + np.diag(diagonal_up, 1) + np.diag(diagonal_down, -1)
+        ^^
+NameError: name 'np' is not defined. Did you mean: 'n'?
+

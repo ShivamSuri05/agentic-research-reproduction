@@ -1,0 +1,18 @@
+22.1: still fails -> AssertionError
+22.2: still fails -> AssertionError
+22.3: still fails -> AssertionError
+67.2: still fails -> AssertionError
+67.3: still fails -> ValueError: matmul: Input operand 1 does not have enough dimensions (has 0, gufunc core wi
+67.4: still fails -> AssertionError
+67.6: still fails -> AssertionError
+69.2: still fails -> ValueError: The truth value of an array with more than one element is ambiguous. Use a.any
+69.3: still fails -> ValueError: The truth value of an array with more than one element is ambiguous. Use a.any
+69.4: still fails -> ValueError: The truth value of an array with more than one element is ambiguous. Use a.any
+69.5: still fails -> ValueError: The truth value of an array with more than one element is ambiguous. Use a.any
+69.6: still fails -> ValueError: The truth value of an array with more than one element is ambiguous. Use a.any
+69.7: still fails -> ValueError: The truth value of an array with more than one element is ambiguous. Use a.any
+69.8: still fails -> ValueError: The truth value of an array with more than one element is ambiguous. Use a.any
+
+flipped 0 []
+still failing 14 ['22.1', '22.2', '22.3', '67.2', '67.3', '67.4', '67.6', '69.2', '69.3', '69.4', '69.5', '69.6', '69.7', '69.8']
+hypothetical pass@1 if these were numpy1-compatible: 24.31%

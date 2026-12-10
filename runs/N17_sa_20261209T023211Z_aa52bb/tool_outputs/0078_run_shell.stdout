@@ -1,0 +1,3 @@
+tmpfs /tmp tmpfs rw,nosuid,nodev,relatime,mode=755,uid=1000,gid=1000 0 0
+/dev/sdd /workspace ext4 rw,nosuid,nodev,relatime,discard,errors=remount-ro,data=ordered,emergency_ro 0 0
+fail [Errno 30] Read-only file system: '/workspace/t.txt'

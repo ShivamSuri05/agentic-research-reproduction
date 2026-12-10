@@ -1,0 +1,35 @@
+ok
+=== 11.12
+    assert np.allclose(rate(2,0.2,0.2,0.2,0.2), target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+=== 12.2
+    assert np.allclose(Numerov(f_Schrod(1,3, np.linspace(1e-5,10,20)), 0.0, -1e-10, np.linspace(1e-5,10,20)[0]-np.linspace(1e-5,10,20)[1]), target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+=== 14.1
+    assert np.allclose(harmonic_mannella_leapfrog(x0, v0, t0, steps, taup, omega0, vrms), target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+=== 22.2
+    D = scipy.special.sph_harm(v, n, alpha, beta) * np.conj(scipy.special.sph_harm(m, n, gamma, 0))
+        ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'scipy.special' has no attribute 'sph_harm'. Did you mean: 'sph_harm_y'?
+=== 24.1
+    assert np.allclose(make_IC(n_x), target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+=== 46.3
+    assert np.allclose(metropolis(np.random.normal(size=(1, 2, 3)), wf, tau=0.01, nsteps=2000), target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+=== 50.1
+=== 65.1
+=== 77.5
+    assert np.allclose(f_ij(r,sigma,epsilon,rc), target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+=== 80.7
+    new_positions = positions + velocities * dt + 0.5 * (forces_initial / m_kg) * dt**2
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (216,3) (200,3) 

@@ -1,0 +1,22 @@
+without_background
+without_background
+without_background
+--- usage ---
+288 /workspace/logs_gen/usage.jsonl
+{"model": "openai/gpt-4o-2024-05-13", "provider": "openai", "usage": {"completion_tokens": 308, "prompt_tokens": 567, "total_tokens": 875, "completion_tokens_details": {"accepted_prediction_tokens": null, "audio_tokens": 0, "reasoning_tokens": 0, "rejected_prediction_tokens": null, "text_tokens": null, "image_tokens": 0, "video_tokens": null}, "prompt_tokens_details": {"audio_tokens": 0, "cache_write_tokens": 0, "cached_tokens": 0, "image_tokens": null, "text_tokens": null, "video_tokens": 0, "initial_prompt_tokens": null, "cache_creation_tokens": 0}, "cost": 0.007455, "is_byok": false, "cost_details": {"upstream_inference_cost": 0.007455, "upstream_inference_prompt_cost": 0.002835, "upstream_inference_completions_cost": 0.00462}}, "prompt_chars": 2424, "ts": 1796772152.2277184}
+{"model": "openai/gpt-4o-2024-05-13", "provider": "openai", "usage": {"completion_tokens": 409, "prompt_tokens": 905, "total_tokens": 1314, "completion_tokens_details": {"accepted_prediction_tokens": null, "audio_tokens": 0, "reasoning_tokens": 0, "rejected_prediction_tokens": null, "text_tokens": null, "image_tokens": 0, "video_tokens": null}, "prompt_tokens_details": {"audio_tokens": 0, "cache_write_tokens": 0, "cached_tokens": 0, "image_tokens": null, "text_tokens": null, "video_tokens": 0, "initial_prompt_tokens": null, "cache_creation_tokens": 0}, "cost": 0.01066, "is_byok": false, "cost_details": {"upstream_inference_cost": 0.01066, "upstream_inference_prompt_cost": 0.004525, "upstream_inference_completions_cost": 0.006135}}, "prompt_chars": 3843, "ts": 1796772156.0847094}
+calls 288
+models Counter({'openai/gpt-4o-2024-05-13': 288})
+providers Counter({'openai': 288})
+total tokens 801359
+--- errors ---
+0
+--- gencode log tail ---
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+finished 77: 12 steps, 0 failures
+finished 11: 12 steps, 0 failures

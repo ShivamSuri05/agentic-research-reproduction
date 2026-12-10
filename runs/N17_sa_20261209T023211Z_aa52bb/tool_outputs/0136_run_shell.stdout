@@ -1,0 +1,2 @@
+numpy 2.2.6 scipy 1.13.1 pandas 3.1.2 pyarrow 26.0.1 datasets 5.2.0
+test split: 65 77 12

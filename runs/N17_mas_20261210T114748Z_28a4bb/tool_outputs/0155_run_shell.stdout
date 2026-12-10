@@ -1,0 +1,9 @@
+logs/GPT-4o/gen_parallel_driver.py:26:MODEL = "litellm/openrouter/openai/gpt-4o-2024-05-13"
+=== model string in driver ===
+26:MODEL = "litellm/openrouter/openai/gpt-4o-2024-05-13"
+29:TEMPERATURE = 0.0
+34:    gcode = Gencode(model=MODEL, output_dir=OUTPUT_DIR, prompt_dir=PROMPT_DIR,
+35:                    with_background=False, temperature=TEMPERATURE)
+42:        f = OUTPUT_DIR / Path(MODEL).parts[-1] / "without_background" / f"{prob_id}.{i+1}.py"
+47:                gcode.generate_response_with_steps(problem, i + 1, steps, MODEL,
+73:            n = len(list((OUTPUT_DIR / Path(MODEL).parts[-1] / "without_background").glob("*.py")))

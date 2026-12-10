@@ -1,0 +1,6 @@
+288
+Testing function 40.2 ...
+Error running script tmp_1796756010.8223095/40.2.py: Command '['python', PosixPath('tmp_1796756010.8223095/40.2.py')]' returned non-zero exit status 1.
+
+correct problems: 0/65
+correct steps: 0/288

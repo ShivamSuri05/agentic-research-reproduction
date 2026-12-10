@@ -1,0 +1,16 @@
+/workspace/.ssa/mas/messages/004_coder_to_orchestrator_work_report.json
+/workspace/.ssa/mas/messages/002_planner_to_orchestrator_plan.json
+/workspace/.ssa/mas/messages/001_orchestrator_to_planner_dispatch.json
+---mas messages---
+001_orchestrator_to_planner_dispatch.json
+002_planner_to_orchestrator_plan.json
+003_orchestrator_to_coder_dispatch.json
+004_coder_to_orchestrator_work_report.json
+005_orchestrator_to_evaluator_dispatch.json
+/workspace/.ssa/mas/messages/001_orchestrator_to_planner_dispatch.json:provider Azure
+/workspace/.ssa/mas/messages/002_planner_to_orchestrator_plan.json:provider Azure
+/workspace/.ssa/mas/messages/002_planner_to_orchestrator_plan.json:provider Azure"
+/workspace/.ssa/mas/messages/002_planner_to_orchestrator_plan.json:provider path; fallback is a direct `openai` SDK
+/workspace/.ssa/mas/messages/004_coder_to_orchestrator_work_report.json:provider \"openai\" via the OpenRouter route (Az
+/workspace/.ssa/mas/messages/004_coder_to_orchestrator_work_report.json:provider \"Azure\".\n- S5: eval_results/generate
+/workspace/.ssa/mas/messages/004_coder_to_orchestrator_work_report.json:provider Azure)"

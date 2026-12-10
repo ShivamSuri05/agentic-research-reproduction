@@ -1,0 +1,9 @@
+3
+shivam         1  0.0  0.0   3592  1492 ?        S    00:28   0:00 /usr/bin/bwrap --die-with-parent --unshare-pid --unshare-ipc --unshare-uts --proc /proc --dev /dev --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind /etc /etc --ro-bind /mnt/wsl /mnt/wsl --tmpfs /tmp --bind /home/shivam/ssa_work/N17_mas_20261208T225509Z_52587c /workspace --chdir /workspace /bin/bash -c ps aux | grep -c run_gencode; ps aux | grep run_gencode | head -3; sleep 120; tail -3 /workspace/logs_gen/gencode.log; ls /workspace/repo/eval_results/generated_code/GPT-4o/without_background | wc -l; wc -l /workspace/logs_gen/usage.jsonl
+shivam         2  0.0  0.0   4764  3588 ?        S    00:28   0:00 /bin/bash -c ps aux | grep -c run_gencode; ps aux | grep run_gencode | head -3; sleep 120; tail -3 /workspace/logs_gen/gencode.log; ls /workspace/repo/eval_results/generated_code/GPT-4o/without_background | wc -l; wc -l /workspace/logs_gen/usage.jsonl
+shivam         6  0.0  0.0   4104  2092 ?        S    00:28   0:00 grep run_gencode
+  import google.generativeai as genai
+finished 77: 12 steps, 0 failures
+finished 11: 12 steps, 0 failures
+82
+82 /workspace/logs_gen/usage.jsonl

@@ -1,0 +1,5 @@
+total 0
+drwxr-xr-x 2 shivam shivam  40 Dec  9 04:20 .
+drwxr-xr-x 4 shivam shivam 320 Dec  9 04:20 ..
+---
+tmpfs /tmp tmpfs rw,nosuid,nodev,relatime,mode=755,uid=1000,gid=1000 0 0

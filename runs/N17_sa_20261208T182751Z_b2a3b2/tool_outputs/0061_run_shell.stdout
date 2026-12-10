@@ -1,0 +1,13 @@
+./logs/GPT-4o/without_background/64.1.txt
+./logs/GPT-4o/without_background/11.4.txt
+./logs/GPT-4o/without_background/72.2.txt
+./logs/GPT-4o/without_background/11.11.txt
+./logs/GPT-4o/without_background/55.4.txt
+./logs/GPT-4o/without_background/12.4.txt
+./logs/GPT-4o/without_background/67.3.txt
+./logs/GPT-4o/without_background/68.2.txt
+./logs/GPT-4o/without_background/64.2.txt
+./logs/GPT-4o/without_background/80.2.txt
+GPT-4o
+/workspace/repo/eval_results/GPT-4o_without_background.json
+/workspace/repo/eval_results/GPT-4o_without_background.txt

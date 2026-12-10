@@ -1,0 +1,27 @@
+474
+== gpt-4o
+['openai/gpt-4o', 'openai/gpt-4o-2024-05-13', 'openai/gpt-4o-2024-08-06', 'openai/gpt-4o-2024-11-20', 'openai/gpt-4o-mini', 'openai/gpt-4o-mini-2024-07-18', 'openai/gpt-4o-mini:batch', 'openai/gpt-4o:batch']
+== claude-3.5
+[]
+== claude-3-
+[]
+== deepseek-coder
+[]
+== deepseek
+['deepseek/deepseek-chat', 'deepseek/deepseek-chat-v3-0324', 'deepseek/deepseek-chat-v3.1', 'deepseek/deepseek-r1-0528', 'deepseek/deepseek-v3.1-terminus', 'deepseek/deepseek-v3.2', 'deepseek/deepseek-v3.2-exp', 'deepseek/deepseek-v4-flash', 'deepseek/deepseek-v4-flash-0731', 'deepseek/deepseek-v4-flash-0731:batch', 'deepseek/deepseek-v4-flash-vision-exp', 'deepseek/deepseek-v4-pro', 'deepseek/deepseek-v4-pro-0813', 'deepseek/deepseek-v4.1-flash', 'deepseek/deepseek-v4.1-flash-1017', 'deepseek/deepseek-v4.1-flash-1017:batch', 'deepseek/deepseek-v4.1-flash-1017:tee', 'deepseek/deepseek-v4.1-flash:batch', 'tngtech/deepseek-r1t2-chimera', '~deepseek/deepseek-flash-latest', '~deepseek/deepseek-flash-latest:tee', '~deepseek/deepseek-pro-latest', '~deepseek/deepseek-v4-flash-latest']
+== llama-3-70b
+[]
+== llama-3
+['aion-labs/aion-rp-llama-3.1-8b', 'meta-llama/llama-3.1-70b-instruct', 'meta-llama/llama-3.1-8b-instruct', 'meta-llama/llama-3.2-3b-instruct', 'meta-llama/llama-3.3-70b-instruct']
+== mixtral-8x22
+[]
+== qwen-2
+['qwen/qwen-2.5-72b-instruct', 'qwen/qwen-2.5-coder-32b-instruct']
+== gemini-1.5
+[]
+== gpt-4-turbo
+[]
+== o1-
+[]
+== o3-mini
+[]

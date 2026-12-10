@@ -1,0 +1,28 @@
+repo ready
+=== SMOKE: 2 problems ===
+  File "/tmp/gen_openrouter.py", line 42, in <module>
+    data = list(read_from_hf_dataset(a.split))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/repo/src/scicode/parse/parse.py", line 61, in read_from_hf_dataset
+    dataset = load_dataset('SciCode1/SciCode', split=split)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pylibs/datasets/load.py", line 2616, in load_dataset
+    builder_instance.download_and_prepare(
+  File "/tmp/pylibs/datasets/builder.py", line 1029, in download_and_prepare
+    self._download_and_prepare(
+  File "/tmp/pylibs/datasets/builder.py", line 1124, in _download_and_prepare
+    self._prepare_split(split_generator, **prepare_split_kwargs)
+  File "/tmp/pylibs/datasets/builder.py", line 1884, in _prepare_split
+    for job_id, done, content in self._prepare_split_single(
+  File "/tmp/pylibs/datasets/builder.py", line 2015, in _prepare_split_single
+    raise DatasetGenerationCastError.from_cast_error(
+datasets.exceptions.DatasetGenerationCastError: An error occurred while generating the dataset
+
+All the data files must have the same columns, but at some point there are 1 missing columns ({'general_solution'})
+
+This happened while the json dataset builder was generating data using
+
+hf://datasets/SciCode1/SciCode/problems_test.jsonl (at revision 4510f6a6aa27c43fad7b43da2c59602a86e88480)
+
+Please either edit the data files to have matching columns, or separate them into different configurations (see docs at https://hf.co/docs/hub/datasets-manual-configuration#multiple-configurations)
+ls: cannot access 'eval_results/generated_code/GPT-4o/without_background/': No such file or directory

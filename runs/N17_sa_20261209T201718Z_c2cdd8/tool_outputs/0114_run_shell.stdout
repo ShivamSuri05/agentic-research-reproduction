@@ -1,0 +1,10 @@
+['schema_version', 'paper_id', 'target', 'reproduced', 'raw_outputs', 'scoring_command']
+288
+correct problems: 1/65
+correct steps: 65/288
+
+duration: 0.10452556610107422 seconds
+
+correct problems: 
+
+[74]

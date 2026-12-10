@@ -1,0 +1,6 @@
+set? 
+total 0
+drwx------ 3 shivam shivam   60 Dec  7 23:44 .
+drwxr-xr-x 9 shivam shivam  260 Dec  7 23:44 ..
+drwxrwxrwt 2 nobody nogroup  60 Dec  4 00:51 wsl
+sudo: /etc/sudo.conf is owned by uid 65534, should be 0

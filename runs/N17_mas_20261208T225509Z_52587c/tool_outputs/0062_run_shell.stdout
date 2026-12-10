@@ -1,0 +1,10 @@
+ls: cannot access '/home/shivam': No such file or directory
+ls: cannot access '/home/shivam/ssa_work': No such file or directory
+7
+PWD=/workspace
+HOME=/tmp
+LANG=C.UTF-8
+TMPDIR=/tmp
+SHLVL=0
+PATH=/usr/local/bin:/usr/bin:/bin
+_=/usr/bin/env

@@ -1,0 +1,8 @@
+231
+    179 fail
+     52 pass
+tmp_1796755916.1387088
+tmp_1796759263.8170893
+
+Testing function 76.1 ...
+Error running script tmp_1796759263.8170893/76.1.py: Command '['python', PosixPath('tmp_1796759263.8170893/76.1.py')]' returned non-zero exit status 1.

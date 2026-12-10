@@ -1,0 +1,6 @@
+logs/GPT-4o/without_background/64.6.txt
+=== counts:
+{'pass': 66, 'fail': 221, 'time out': 1}
+steps pass 66 of 288
+subproblem pass@1 = 22.92
+main problem = 1/65 = 1.5385

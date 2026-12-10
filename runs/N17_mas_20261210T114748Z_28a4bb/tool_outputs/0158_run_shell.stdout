@@ -1,0 +1,6 @@
+=== failing steps: look at a few generated files' heads and their log error content ===
+time out
+--- 11.3 (pass) ---
+pass
+--- sample fail step 11.1 ---
+fail

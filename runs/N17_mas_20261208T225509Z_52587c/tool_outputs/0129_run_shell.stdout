@@ -1,0 +1,36 @@
+total 52
+drwxr-xr-x 11 shivam shivam 4096 Dec  9 00:34 .
+drwxr-xr-x  9 shivam shivam  260 Dec  9 01:08 ..
+drwxr-xr-x  4 shivam shivam 4096 Dec  9 00:21 .ssa
+drwxr-xr-x  6 shivam shivam 4096 Dec  9 00:12 .venv
+drwxr-xr-x  2 shivam shivam 4096 Dec  9 00:22 __pycache__
+drwxr-xr-x  2 shivam shivam 4096 Dec  9 00:06 data
+drwxr-xr-x  4 shivam shivam 4096 Dec  9 00:21 hf_cache
+drwxr-xr-x  2 shivam shivam 4096 Dec  9 01:07 logs_gen
+drwxr-xr-x  2 shivam shivam 4096 Dec  8 23:55 paper
+drwxr-xr-x  8 shivam shivam 4096 Dec  9 01:07 repo
+-rw-r--r--  1 shivam shivam 4784 Dec  9 00:22 run_gencode_openrouter.py
+-rw-r--r--  1 shivam shivam 2132 Dec  9 00:34 run_shard_score.py
+drwxr-xr-x  8 shivam shivam 4096 Dec  9 00:34 shards
+---SSA---
+total 20
+drwxr-xr-x  4 shivam shivam 4096 Dec  9 00:21 .
+drwxr-xr-x 11 shivam shivam 4096 Dec  9 00:34 ..
+drwxr-xr-x  3 shivam shivam 4096 Dec  9 00:21 mas
+drwxr-xr-x  3 shivam shivam 4096 Dec  8 23:59 scratch
+-rw-r--r--  1 shivam shivam  598 Dec  9 00:17 subset.json
+---repo---
+total 68
+drwxr-xr-x  8 shivam shivam  4096 Dec  9 01:07 .
+drwxr-xr-x 11 shivam shivam  4096 Dec  9 00:34 ..
+drwxr-xr-x  3 shivam shivam  4096 Oct  7  2025 .github
+-rw-r--r--  1 shivam shivam  3663 Oct  7  2025 .gitignore
+-rw-r--r--  1 shivam shivam   606 Oct  7  2025 .pre-commit-config.yaml
+-rw-r--r--  1 shivam shivam 11357 Oct  7  2025 LICENSE
+-rw-r--r--  1 shivam shivam  8287 Oct  7  2025 README.md
+drwxr-xr-x  5 shivam shivam  4096 Oct  7  2025 eval
+drwxr-xr-x  4 shivam shivam  4096 Dec  9 01:07 eval_results
+drwxr-xr-x  3 shivam shivam  4096 Dec  9 00:34 logs
+-rw-r--r--  1 shivam shivam  3373 Oct  7  2025 pyproject.toml
+drwxr-xr-x  4 shivam shivam  4096 Dec  9 00:19 src
+drwxr-xr-x  3 shivam shivam  4096 Oct  7  2025 tests

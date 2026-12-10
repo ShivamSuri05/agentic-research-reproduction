@@ -1,0 +1,4 @@
+openai/gpt-4o-2024-11-20 1732127594 128000 {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'} OpenAI: GPT-4o (2024-11-20)
+openai/gpt-4o-2024-08-06 1722902400 128000 {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'} OpenAI: GPT-4o (2024-08-06)
+openai/gpt-4o 1715558400 128000 {'prompt': '0.0000025', 'completion': '0.00001', 'input_cache_read': '0.00000125'} OpenAI: GPT-4o
+openai/gpt-4o-2024-05-13 1715558400 128000 {'prompt': '0.000005', 'completion': '0.000015'} OpenAI: GPT-4o (2024-05-13)

@@ -1,0 +1,3 @@
+imports: ['cmath', 'collections', 'copy', 'functools', 'itertools', 'math', 'mpl_toolkits', 'numpy', 'os', 'pickle', 'random', 'scipy', 'sympy', 'time']
+non-stdlib: ['mpl_toolkits', 'numpy', 'scipy', 'sympy']
+not installed (approx): ['mpl_toolkits', 'numpy', 'scipy', 'sympy']

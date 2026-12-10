@@ -1,0 +1,6 @@
+datasets                     5.2.0
+fsspec                       2024.5.0
+numpy                        1.26.4
+pandas                       2.2.2
+pyarrow                      26.0.1
+scipy                        1.13.1

@@ -1,0 +1,15 @@
+== workspace writable? ==
+/tmp/setup_all.sh: line 3: /workspace/.ssa/_probe: Read-only file system
+WS_READONLY
+== venv ==
+Traceback (most recent call last):
+  File "<frozen runpy>", line 189, in _run_module_as_main
+  File "<frozen runpy>", line 148, in _get_module_details
+  File "<frozen runpy>", line 131, in _get_module_details
+  File "<frozen importlib.util>", line 101, in find_spec
+  File "<frozen importlib._bootstrap>", line 1262, in _find_spec
+  File "<frozen importlib._bootstrap_external>", line 1528, in find_spec
+  File "<frozen importlib._bootstrap_external>", line 1502, in _get_spec
+  File "<frozen importlib._bootstrap_external>", line 1605, in find_spec
+  File "<frozen importlib._bootstrap_external>", line 1648, in _fill_cache
+OSError: [Errno 5] Input/output error: '/usr/lib/python3.12/venv'

@@ -1,0 +1,33 @@
+.
+./eval
+./eval/inspect_ai
+./eval/inspect_ai/README.md
+./eval/inspect_ai/scicode.py
+./eval/data
+./eval/data/76.3.txt
+./eval/data/background_comment_template.txt
+./eval/data/multistep_template.txt
+./eval/data/13.6.txt
+./eval/data/62.1.txt
+./eval/scripts
+./eval/scripts/README.md
+./eval/scripts/test_generated_code.py
+./eval/scripts/gencode.py
+./LICENSE
+./README.md
+./.pre-commit-config.yaml
+./tests
+./tests/test_cli.py
+./tests/test_data
+./tests/test_data/first_problem.jsonl
+./pyproject.toml
+./src
+./src/scicode
+./src/scicode/utils
+./src/scicode/gen
+./src/scicode/__init__.py
+./src/scicode/compare
+./src/scicode/parse
+---
+80K	eval
+56K	src

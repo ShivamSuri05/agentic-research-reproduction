@@ -1,0 +1,42 @@
+h5py                         3.16.0
+litellm                      1.113.1
+numpy                        2.5.5
+openai                       3.66.0
+scicode                      1.0.0       /workspace/repo
+scipy                        1.18.1
+                         Models                     Subproblem   Main Problem
+                         Proprietary Models
+                           GPT-4o                        25.0        1.5
+                           GPT-4-Turbo                   22.9        1.5
+                           Claude3.5-Sonnet              26.0        4.6
+                           Claude3-Opus                  21.5        1.5
+                           Claude3-Sonnet                17.0        1.5
+                           Gemini 1.5 Pro                21.9        1.5
+                         Open Models
+                           Llama-3-70B-Chat              14.6        0.0
+                           Mixtral-8x22B-Instruct        16.3        0.0
+                           Deepseek-Coder-v2             21.2        3.1
+                           Qwen2-72B-Instruct            17.0        1.5
+Table 2: Model performance in pass@1 rate on SciCode under the standard setup: without background
+knowledge and carrying over generated solutions to previous subproblems.
+
+
+
+3.2       Main Results
+
+Table 2 presents results under the standard setup.4 For the easier subproblem-level evaluation, the
+state-of-the-art models we test solve 14%-26% of the subproblems. Among them, Claude3.5-Sonnet
+achieves the best performance, with a 26.0% pass@1 rate. However, all models perform much worse
+on the more realistic and challenging main problem evaluation. Claude3.5-Sonnet still performs the
+best in this setting, but with only a 4.6% pass@1 rate.
+These results show that SciCode is a difficult benchmark for current LMs. Consistent with our
+observations on proprietary models, open-weight LMs under test also showed their lack of capabilities
+in solving any main problem despite being able to solve a number of sub-problems correctly.
+
+3.3       Additional Results with Other Evaluation Settings
+
+Providing gold scientific background knowledge. Table 3 presents results when background
+text authored by scientists is provided to the LMs and generated solutions to previous subproblems
+are used. This setting evaluates both the models’ capabilities to faithfully follow the instructions
+provided in the background as well as their code-generation performance. The ∆ columns indicate
+performance differences compared to the standard setup.

@@ -1,0 +1,11 @@
+74.1.py 
+74.1.txt: pass
+=== 64 steps:
+64.1.txt: pass
+64.2.txt: fail
+64.3.txt: pass
+64.4.txt: fail
+64.5.txt: pass
+64.6.txt: time out
+=== 13/62/76 skipped steps present?
+none (correct)

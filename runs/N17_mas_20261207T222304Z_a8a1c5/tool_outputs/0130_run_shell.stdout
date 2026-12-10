@@ -1,0 +1,16 @@
+=== scorer output:
+correct problems: 1/65
+correct steps: 66/288
+=== paths (relative to /workspace/repo):
+eval_results/generated_code/GPT-4o/without_background        exists=yes
+eval_results/prompt/GPT-4o/without_background                exists=yes
+eval_results/GPT-4o_without_background.txt                   exists=yes
+eval_results/GPT-4o_without_background.json                  exists=yes
+logs/GPT-4o/without_background                               exists=yes
+=== counts:
+288
+288
+=== derived:
+X/65 = 1 -> main problem rate = 1.5385 %
+Y/288 = 66 -> subproblem pass@1 = 22.92 %
+tally {'pass': 66, 'fail': 221, 'time out': 1}

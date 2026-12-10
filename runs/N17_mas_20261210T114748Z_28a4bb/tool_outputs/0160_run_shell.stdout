@@ -1,0 +1,24 @@
+FAIL 21.2: AssertionError
+FAIL 34.3: numpy._core._exceptions._ArrayMemoryError: Unable to allocat
+FAIL 35.3: AssertionError
+FAIL 42.2: AssertionError
+FAIL 42.3: AssertionError
+FAIL 46.4: AssertionError
+FAIL 50.3: AssertionError
+FAIL 52.3: AssertionError
+FAIL 62.6: AssertionError
+FAIL 69.4: ImportError/Attr
+FAIL 69.5: ImportError/Attr
+FAIL 71.1: AssertionError
+FAIL 73.4: AssertionError
+FAIL 73.9: numpy.linalg.LinAlgError: 0-dimensional array given. Array m
+FAIL 75.1: AssertionError
+FAIL 75.2: ValueError: operands could not be broadcast together with sh
+FAIL 77.9: AssertionError
+FAIL 77.10: AssertionError
+FAIL categories: {'AssertionError': 13, 'numpy._core._exceptions._ArrayMemoryError: Unable to allocat': 1, 'ImportError/Attr': 2, 'numpy.linalg.LinAlgError: 0-dimensional array given. Array m': 1, 'ValueError: operands could not be broadcast together with sh': 1}
+--- passes re-run ---
+PASS-step 8.1: rc=0 (log says pass)
+PASS-step 11.3: rc=0 (log says pass)
+PASS-step 59.5: rc=0 (log says pass)
+PASS-step 72.1: rc=0 (log says pass)

@@ -1,0 +1,65 @@
+=== sizes of generated files (min/max) ===
+860 eval_results/generated_code/GPT-4o/without_background/64.1.py
+879 eval_results/generated_code/GPT-4o/without_background/60.1.py
+897 eval_results/generated_code/GPT-4o/without_background/57.1.py
+33224 eval_results/generated_code/GPT-4o/without_background/73.8.py
+42506 eval_results/generated_code/GPT-4o/without_background/73.9.py
+=== any file with 'Error' or traceback text? ===
+eval_results/generated_code/GPT-4o/without_background/12.10.py
+eval_results/generated_code/GPT-4o/without_background/12.11.py
+eval_results/generated_code/GPT-4o/without_background/12.12.py
+eval_results/generated_code/GPT-4o/without_background/12.13.py
+eval_results/generated_code/GPT-4o/without_background/12.14.py
+eval_results/generated_code/GPT-4o/without_background/12.5.py
+eval_results/generated_code/GPT-4o/without_background/12.6.py
+eval_results/generated_code/GPT-4o/without_background/12.7.py
+eval_results/generated_code/GPT-4o/without_background/12.8.py
+eval_results/generated_code/GPT-4o/without_background/12.9.py
+=== sample generated file 8.1 ===
+import numpy as np
+from numpy.fft import fft2, ifft2, fftshift, ifftshift
+
+
+
+# Background: 
+# Fourier Optics is a field that uses the principles of Fourier transforms to analyze and manipulate optical systems. 
+# A spatial filter in Fourier optics is used to modify the frequency components of an image. 
+# A high-pass filter allows high-frequency components to pass through while blocking low-frequency components. 
+# In this case, a cross-shaped band high-pass filter will be used to remove unwanted frequencies from the image.
+# The filter will be designed to exclude the specified bandwidth frequency, creating a cross shape in the frequency domain.
+
+
+
+def apply_cshband_pass_filter(image_array, bandwidth):
+    '''Applies a cross shaped high band pass filter to the given image array based on the frequency bandwidth.
+    Input:
+    image_array: float;2D numpy array, the input image.
+    bandwitdh: bandwidth of cross-shaped filter, int
+    Ouput:
+    T: 2D numpy array of float, The spatial filter used.
+    filtered_image: 2D numpy array of float, the filtered image in the original domain.
+    '''
+    
+    # Get the dimensions of the image
+    rows, cols = image_array.shape
+    
+    # Create the frequency grid
+    u = np.arange(-cols//2, cols//2)
+    v = np.arange(-rows//2, rows//2)
+    U, V = np.meshgrid(u, v)
+    
+    # Create the cross-shaped high-pass filter mask
+    T = np.ones((rows, cols))
+    T[np.abs(U) < bandwidth] = 0
+    T[np.abs(V) < bandwidth] = 0
+    
+    # Apply Fourier Transform to the image
+    F_image = fftshift(fft2(image_array))
+    
+    # Apply the filter in the frequency domain
+    F_filtered = F_image * T
+    
+    # Inverse Fourier Transform to get the filtered image in the spatial domain
+    filtered_image = np.real(ifft2(ifftshift(F_filtered)))
+    
+    return T, filtered_image
